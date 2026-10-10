@@ -1,0 +1,9 @@
+# Values the code runs on. Changed only by pull request, reviewed against the research doc.
+# Placeholders until the team chooses between the two plans; the chosen plan's design fixes them.
+
+[toy]
+restarts = 3
+
+[real_network]
+sae_seeds = 2
+imagenet_subset = 10000

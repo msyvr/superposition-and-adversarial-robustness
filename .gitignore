@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.venv
+.pytest_cache/
+.ruff_cache/
+
+# Local
+.env
+.DS_Store
+*.log
+
+# Never committed: run outputs, cached activations, model weights, checkpoints and large arrays.
+# Small summary files (JSON, CSV, figures) are committed beside the script that produced them.
+results/
+states/
+checkpoints/
+*.pt
+*.safetensors
+*.npy
+*.npz
