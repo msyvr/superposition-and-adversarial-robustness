@@ -39,7 +39,7 @@ uv run pytest
 
 1. Code lands by pull request, reviewed by one other team member before it merges; self approval is fine when a review would be delayed, or for code that others will not run or use. Before opening a pull request, run `uv run ruff check` and `uv run pytest`. There is no CI; the checks run locally.
 2. Every task ends with its code and its results committed: the script or notebook that ran, and the small files recording what it produced. A result that exists only in Slack, on Kaggle or on a laptop is not done.
-3. Nothing under `results/`, `states/` or `checkpoints/`, and no weights, activations or large arrays, is committed (gitignored). Large run outputs go to a private Kaggle dataset per track; small summary files (JSON, CSV, figures) are committed beside the script that produced them.
+3. No file under `results/`, `states/`, or `checkpoints/`, and no weights, activations, or large arrays, is committed (gitignored). Large run outputs go to a private Kaggle dataset per track; small summary files (JSON, CSV, and figures) are committed beside the script that produced them.
 4. Values the code runs on live in `config.toml`, read by every script through `iuha.config.load()`; it changes only by pull request, reviewed against the research doc.
 5. `docs/prereg.md` is the preregistration. It is committed before the sweeps run, because the commit timestamp is the evidence of what was registered and when, and it is not edited after the freeze; a later change is a new dated section.
 
