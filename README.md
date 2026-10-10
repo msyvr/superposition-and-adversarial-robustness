@@ -14,7 +14,9 @@ A layer with fewer dimensions than concepts stores several concepts per directio
 
 - Monica (mentor): [@msyvr](https://github.com/msyvr)
 - Indranil: _handle to add_
-- _three more members, to add_
+- Umamaheswar Edara: _handle to add_
+- Harrison Margolin: _handle to add_
+- Ashlesha Chaudhari: _handle to add_
 
 ## Meetings
 
