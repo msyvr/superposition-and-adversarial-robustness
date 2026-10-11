@@ -19,6 +19,11 @@ build-backend = "uv_build"
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+# Indranil's imported tree keeps its own style; the repo's lint applies to src/, tests/, and new scripts.
+extend-exclude = ["scripts/monosemanticity_experiment"]
 
 [dependency-groups]
 dev = [

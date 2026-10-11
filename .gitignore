@@ -16,9 +16,9 @@ wheels/
 
 # Never committed: run outputs, cached activations, model weights, checkpoints and large arrays.
 # Small summary files (JSON, CSV, figures) are committed beside the script that produced them.
-results/
-states/
-checkpoints/
+/results/
+/states/
+/checkpoints/
 *.pt
 *.safetensors
 *.npy

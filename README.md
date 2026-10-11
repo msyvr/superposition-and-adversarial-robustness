@@ -48,7 +48,7 @@ uv run pytest
 ## Repo layout
 
 - `src/iuha/`: shared code (risk formulas, measures, config loader)
-- `scripts/`: runnable entry points; Indranil's `project1_toy` package goes here with its small saved outputs
+- `scripts/`: runnable entry points. `scripts/monosemanticity_experiment/` is Indranil's code and small result files, imported from [niluiuc/monosemanticity_experiment](https://github.com/niluiuc/monosemanticity_experiment) (branch `nil-research`, commit `ec7349b1`); arrays, archives, and files over 1 MB stay in that repository and are listed in its `IMPORT_MANIFEST.md`
 - `tests/`: `uv run pytest`; `test_reference_boundaries.py` recomputes the Overleaf's two-concept and five-concept crossings
 - `docs/`: `github-from-zero.md`, `lit-review-how-to.md`, `prereg.md`
 - `config.toml`: the one file of values
