@@ -2,9 +2,9 @@
 
 Source: https://github.com/niluiuc/monosemanticity_experiment, branch `nil-research`, commit `ec7349b1924bd565f4728fb073199461dcf7ced7` (2026-10-08, Indranil Das). The `main` branch of that repository holds only its initial scaffold.
 
-Rule: every file is copied with its path unchanged except (a) arrays and archives (`.npy`, `.npz`, `.pt`, `.zip`, `.tar`), (b) any file over 1 MB, and (c) the `tmp/` directory. Those stay in the source repository at the commit above, which is public, and are listed below so nothing is lost silently.
+Rule: every file is copied with its path unchanged except (a) arrays and archives (`.npy`, `.npz`, `.pt`, `.zip`, `.tar`), (b) any file over 1 MB, and (c) the `tmp/` directory. Those stay in the source repository at the commit above, which is public, and are listed below so nothing is lost silently. The copy was made on 2026-10-11; a first version of this import included `tmp/` by mistake and was corrected in the following commit.
 
-Kept: 3117 files, 136.7 MB. Left in the source: 898 files, 417 MB.
+Kept and tracked: 2576 files, 68.6 MB. Left in the source: 898 files, 417 MB. Copied but not tracked, because this repository's `.gitignore` excludes them: 6 files (claude_agent/agent_reviews/numerics_results/logs/ww_s0.001_c0.log, claude_agent/agent_reviews/numerics_results/logs/ww_s0.01_c0.log, project1_toy/real_projected_ncl_20261008/outputs/logs/gate_diagnostic_11212585.log, project1_toy/real_projected_ncl_20261008/outputs/logs/prevalence_11212722.log, project1_toy/real_projected_ncl_20261008/outputs/logs/probe_replication_11212673.log, project1_toy/runs/protocol_v1_2026-10-05/run.log).
 
 ## Files over 1 MB, left in the source
 
@@ -147,4 +147,4 @@ Kept: 3117 files, 136.7 MB. Left in the source: 898 files, 417 MB.
 - project1_toy/vision_transfer_20261006/mechanism_audit_v1: 1
 - project1_toy/vision_transfer_20261006/vision_run_v1: 4
 
-## `tmp/`, left in the source: 535 files, 68 MB (scratch: paper audit, PDFs, a source dump)
+## `tmp/`, left in the source: 535 files, 68 MB (scratch: a paper audit, PDFs, a source dump)
