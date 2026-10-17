@@ -7,3 +7,14 @@ restarts = 3
 [real_network]
 sae_seeds = 2
 imagenet_subset = 10000
+
+# Week 1, Track A1: fixed pair and pentagon from notes Sections 14 and 16-19.
+# These settings do not change the toy-training or real-network tracks.
+[track_a.a1]
+concept_counts = [2, 5]
+hidden_widths = [1, 2]
+omission_stored_indices = [[0], [0, 1]]
+equal_amplitude = 1.0
+equal_total_energies = [1.0, 2.0]
+midpoint_fraction = 0.5
+numerical_tolerance = 1e-11

@@ -1,0 +1,13 @@
+{
+  "status": "verified",
+  "finite_readout_rows_replayed": 488,
+  "independent_boundary_optimization_count": 80,
+  "max_radius_or_alignment_error": 4.440892098500626e-16,
+  "max_solver_radius_error": 2.220446049250313e-16,
+  "max_boundary_residual": 2.220446049250313e-16,
+  "exact_pentagon_threshold_ties": {
+    "equal_amplitude": 20,
+    "equal_energy": 20
+  },
+  "limitations": "Fixed codes and midpoint detectors; unrestricted L2 attacks; no learned or pixel-space certificate. Constant-absent errors are not robust successes."
+}
