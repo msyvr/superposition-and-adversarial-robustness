@@ -24,76 +24,81 @@
 # SOFTWARE.
 
 import torch
- 
- 
-def L2_attack(input, model, label, criterion, epsilon_factor=0.1):
-    input = input.clone()
-    noise = torch.randn_like(input) * 1e-4
-    input = input + noise
-    input.requires_grad_(True)
- 
-    output = model(input)
+
+
+def L2_attack(input, model, label, criterion, epsilon_factor, radius_norm, noise_std):
+    """One-step L2 attack (Section 3.1.3, Eq. 2): x_adv = x + eps * g / ||g||, with g the gradient of the error at a
+    noisy copy of x. radius_norm "own" sets eps to epsilon_factor times each input's own norm; "mean" sets it to
+    epsilon_factor times the batch's mean input norm. Only the input's gradient is taken; the model's are left."""
+    if radius_norm not in ("own", "mean"):
+        raise ValueError(f"radius_norm must be 'own' or 'mean', got {radius_norm!r}")
+    noisy = (input + torch.randn_like(input) * noise_std).requires_grad_(True)
+
+    output = model(noisy)
     loss_n = criterion(output, label)
-    loss_n.backward()
- 
-    norm = torch.linalg.norm(input, ord=2, dim=1)
-    avrg_norm = norm.mean()
-    epsilon = avrg_norm * epsilon_factor
- 
-    grad = input.grad
-    grad_norm = torch.linalg.norm(grad, ord=2, dim=1, keepdim=True).clamp(min=1e-8)
+    (grad,) = torch.autograd.grad(loss_n, noisy)
+
+    norm = torch.linalg.norm(input, ord=2, dim=1, keepdim=True)
+    epsilon = norm * epsilon_factor if radius_norm == "own" else norm.mean() * epsilon_factor
+
+    # The floor only stops 0 / 0 for an input whose gradient is exactly zero; any nonzero gradient gets a full step.
+    grad_norm = torch.linalg.norm(grad, ord=2, dim=1, keepdim=True).clamp(min=torch.finfo(grad.dtype).tiny)
     unit_direction = grad / grad_norm
- 
+
     perturbation = epsilon * unit_direction
     adversarial = input + perturbation
- 
+
     return adversarial.detach()
- 
- 
-def adv_train(dataloader, criterion, optimizer, model, device):
+
+
+def mixed_loss(model, x, y, attack, criterion, mix):
+    """Section 3.1.4, Eq. (3): mix * L(x) + (1 - mix) * L(x_adv)."""
+    return mix * criterion(model(x), y) + (1 - mix) * criterion(model(attack), y)
+
+
+def adv_train(batches, criterion, optimizer, model, device, settings):
     model.train()
-    for x, y in dataloader:
+    for x, y in batches:
         x, y = x.to(device), y.to(device)
-        attack = L2_attack(x, model, y, criterion, epsilon_factor=0.1)
-        preds_adv = model(attack)
-        preds_clean = model(x)
-        loss_adv = criterion(preds_adv, y)
-        loss_clean = criterion(preds_clean, y)
-        loss_fn = 0.5 * loss_adv + 0.5 * loss_clean
- 
+        attack = L2_attack(
+            x, model, y, criterion, settings.attack_radius, settings.attack_norm_train, settings.attack_noise
+        )
+        loss_fn = mixed_loss(model, x, y, attack, criterion, settings.adversarial_mix)
+
         optimizer.zero_grad()
         loss_fn.backward()
         optimizer.step()
- 
- 
-def clean_train(dataloader, criterion, optimizer, model, device):
+
+
+def clean_train(batches, criterion, optimizer, model, device):
     model.train()
-    for x, y in dataloader:
+    for x, y in batches:
         x, y = x.to(device), y.to(device)
         preds = model(x)
         loss = criterion(preds, y)
- 
+
         optimizer.zero_grad()
         loss.backward()
         optimizer.step()
- 
- 
-def test(dataloader, criterion, model, device):
+
+
+def test(batches, criterion, model, device, settings):
+    """Mean clean and attacked reconstruction error over the batches, attacked as Section 3.1.3 measures."""
     model.eval()
     loss_attack = 0.0
     loss_clean = 0.0
-    for x, y in dataloader:
+    count = 0
+    for x, y in batches:
         x, y = x.to(device), y.to(device)
-        attack = L2_attack(x, model, y, criterion, epsilon_factor=0.1)
- 
+        attack = L2_attack(
+            x, model, y, criterion, settings.attack_radius, settings.attack_norm_measure, settings.attack_noise
+        )
+
         with torch.inference_mode():
             preds_adv = model(attack)
             loss_attack += criterion(preds_adv, y).item()
             preds_clean = model(x)
             loss_clean += criterion(preds_clean, y).item()
- 
-    avg_loss_adv = loss_attack / len(dataloader)
-    avg_loss_clean = loss_clean / len(dataloader)
-    local_vuln = avg_loss_adv / avg_loss_clean
- 
-    return local_vuln
+        count += 1
+
+    return loss_clean / count, loss_attack / count

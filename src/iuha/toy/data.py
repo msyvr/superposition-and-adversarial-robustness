@@ -24,12 +24,20 @@
 # SOFTWARE.
 
 import torch
- 
- 
-def create_data(sparsity: float, num_samples: int):
-    values = torch.rand(num_samples, 100)
-    mask = values > sparsity
-    input_data = values * mask.float()
+
+
+def create_data(sparsity: float, num_samples: int, n_features: int):
+    """Each feature is zero with probability S (Section 3.1.1); otherwise its amplitude is uniform on [0, 1], drawn
+    independently of whether it is present, as in Elhage et al. (2022), whose setup Section 3.1.1 simplifies. The
+    target is the input itself."""
+    amplitudes = torch.rand(num_samples, n_features)
+    present = torch.rand(num_samples, n_features) > sparsity
+    input_data = amplitudes * present.float()
     target = input_data.clone()
     return input_data, target
- 
+
+
+def fresh_batches(sparsity: float, batch_size: int, steps: int, n_features: int):
+    """One new batch per step: training never revisits an input."""
+    for _ in range(steps):
+        yield create_data(sparsity, batch_size, n_features)

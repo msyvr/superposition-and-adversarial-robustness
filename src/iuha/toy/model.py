@@ -29,11 +29,14 @@ from torch import nn
 
 
 class Model(nn.Module):
-    def __init__(self, n: int, m: int):
+    """h = W x and x' = ReLU(W^T h + b) (Section 3.1.1, which prints W^T x for W^T h). W is n_hidden by n_features,
+    so feature i's direction is the column w[:, i]."""
+
+    def __init__(self, n_features: int, n_hidden: int, init_std: float):
         super().__init__()
-        self.w = nn.Parameter(torch.randn(n, m) * 0.01)
-        self.b = nn.Parameter(torch.zeros(m))
- 
+        self.w = nn.Parameter(torch.randn(n_hidden, n_features) * init_std)
+        self.b = nn.Parameter(torch.zeros(n_features))
+
     def forward(self, x):
-        encoder = x @ self.w.T      # (batch, m) -> (batch, n)
-        return F.relu(encoder @ self.w + self.b)  # (batch, n) -> (batch, m)
+        hidden = x @ self.w.T  # (batch, n_features) -> (batch, n_hidden)
+        return F.relu(hidden @ self.w + self.b)  # (batch, n_hidden) -> (batch, n_features)

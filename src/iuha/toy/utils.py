@@ -37,8 +37,18 @@ def set_seed(seed: int):
         torch.cuda.manual_seed_all(seed)
     torch.backends.cudnn.deterministic = True
     torch.backends.cudnn.benchmark = False
- 
- 
+
+
 def superposition(model):
-    return (model.w ** 2).sum().item() / model.w.shape[1]
- 
+    """Features per dimension, ||W||_F^2 / n_hidden (Elhage et al. 2022). Section 3.1.2's Eq. (1) prints the
+    denominator as n, the 100 features, but then the ratio cannot pass the 1 that the next sentence reads as
+    superposition; dividing by the hidden width is the definition it describes."""
+    return (model.w**2).sum().item() / model.w.shape[0]
+
+
+def interference(model):
+    """Mean of (w_i . w_j)^2 over feature pairs i != j, with w_i = w[:, i] (Section 3.3.2's edge weights)."""
+    with torch.no_grad():
+        gram = model.w.T @ model.w
+        distinct = ~torch.eye(gram.shape[0], dtype=torch.bool, device=gram.device)
+        return (gram[distinct] ** 2).mean().item()
