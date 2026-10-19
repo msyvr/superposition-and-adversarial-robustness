@@ -1,0 +1,102 @@
+{
+  "status": "verified",
+  "max_raw_loss_discrepancy": 0.0,
+  "max_formula_discrepancy": 4.440892098500626e-16,
+  "max_clean_replay_discrepancy": 0.0,
+  "frozen_hashes": true,
+  "ideal_prediction_precedes_training": true,
+  "calibration_prediction_precedes_test": true,
+  "new_backgrounds_disjoint_from_old": true,
+  "all_four_models_completed_80_epochs": true,
+  "bootstrap_recomputed": true,
+  "results": {
+    "status": "complete",
+    "outcomes": [
+      {
+        "start": 0,
+        "clean_gap": -0.2486800000000001,
+        "observed_bracket": [
+          0.255,
+          0.26
+        ],
+        "ideal_root": 0.25879991190255497,
+        "calibration_root": 0.25848453892417034,
+        "ideal_error": 0.0012999119025549621,
+        "calibration_error": 0.0009845389241703306,
+        "passed": true,
+        "bootstrap_resolved": 512,
+        "bootstrap_interval": [
+          0.2525,
+          0.2625
+        ]
+      },
+      {
+        "start": 1,
+        "clean_gap": -0.12361250000000001,
+        "observed_bracket": [
+          0.105,
+          0.11
+        ],
+        "ideal_root": 0.11398722805295079,
+        "calibration_root": 0.10448211821515192,
+        "ideal_error": 0.006487228052950794,
+        "calibration_error": 0.0030178817848480755,
+        "passed": true,
+        "bootstrap_resolved": 512,
+        "bootstrap_interval": [
+          0.10250000000000001,
+          0.1125
+        ]
+      },
+      {
+        "start": 2,
+        "clean_gap": -0.31324000000000013,
+        "observed_bracket": [
+          0.12,
+          0.125
+        ],
+        "ideal_root": 0.1289123652580631,
+        "calibration_root": 0.12752294015634336,
+        "ideal_error": 0.006412365258063102,
+        "calibration_error": 0.0050229401563433584,
+        "passed": true,
+        "bootstrap_resolved": 512,
+        "bootstrap_interval": [
+          0.1225,
+          0.1275
+        ]
+      }
+    ],
+    "all_ideal_predictions_passed": true,
+    "point_order_preserved": true,
+    "pairwise_bootstrap": {
+      "2_minus_1": {
+        "resolved": 512,
+        "interval": [
+          0.009999999999999995,
+          0.020000000000000004
+        ],
+        "separated": true
+      },
+      "0_minus_2": {
+        "resolved": 512,
+        "interval": [
+          0.13,
+          0.14
+        ],
+        "separated": true
+      },
+      "0_minus_1": {
+        "resolved": 512,
+        "interval": [
+          0.14500000000000002,
+          0.15500000000000003
+        ],
+        "separated": true
+      }
+    },
+    "all_crossings_separated": true,
+    "scope": "Prescribed learned-toy code targets; four CNNs, one initialization, new backgrounds, code noise only."
+  },
+  "scope": "Conditional on one CNN initialization, controlled synthetic marks and Gaussian bottleneck noise. No novelty or natural-semantic generalization claim."
+}

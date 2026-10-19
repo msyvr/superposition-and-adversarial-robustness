@@ -43,3 +43,8 @@ For a fresh scratch root with the recorded checkpoints/data and cached training 
 Saved-output verification requires no checkpoint download: run `verify_saved_outputs.py`, `audit_consistency.py` where the documented cache is available, and `retrieve_gate_diagnostic.py` for the cluster-backed diagnostic retrieval plus independent saved-logit check. `residual_analysis.py` uses only the retrieved diagnostic arrays. Never edit original outcomes to fit a narrative.
 
 The prevalence-control and finite-response screen records are in their named protocol files and outputs. The latter fails; do not replace the original frozen prediction with it. See PAPER_CLAIMS.md for the supported contribution versus remaining scientific gap.
+
+
+## Later fixed within-network test
+
+See WITHIN_NETWORK_PROTOCOL.md and outputs/within_network_v1/README.md. Completed with independently verified **no reversal**: selective units were better already on clean data. This does not establish the real mono-versus-poly boundary. Integrated in PDF Section 8.41.

@@ -1,0 +1,62 @@
+{
+  "status": "verified",
+  "max_formula_discrepancy": 8.881784197001252e-16,
+  "max_raw_replay_discrepancy": 0.0,
+  "max_standard_error_discrepancy": 0.0,
+  "checks": [
+    {
+      "m": 5,
+      "seed": 20261050,
+      "risk": 0.0034862957667971158,
+      "gradient_error": 6.601441181891336e-12,
+      "min_gram_eigenvalue": 0.9129131389442041,
+      "mean_offdiagonal": -0.021771715263948898
+    },
+    {
+      "m": 5,
+      "seed": 20261051,
+      "risk": 0.003486295766798247,
+      "gradient_error": 7.049636915889905e-12,
+      "min_gram_eigenvalue": 0.912913169686454,
+      "mean_offdiagonal": -0.02177170757838067
+    },
+    {
+      "m": 5,
+      "seed": 20261052,
+      "risk": 0.003486295766797259,
+      "gradient_error": 6.024751010580407e-12,
+      "min_gram_eigenvalue": 0.9129131332585803,
+      "mean_offdiagonal": -0.021771716685351626
+    },
+    {
+      "m": 6,
+      "seed": 20261050,
+      "risk": 0.003486295766797185,
+      "gradient_error": 6.416056054503461e-12,
+      "min_gram_eigenvalue": 0.9129131423034623,
+      "mean_offdiagonal": -0.021771714424132595
+    },
+    {
+      "m": 6,
+      "seed": 20261051,
+      "risk": 0.0034862957667971136,
+      "gradient_error": 7.1199574014358094e-12,
+      "min_gram_eigenvalue": 0.9129131333167199,
+      "mean_offdiagonal": -0.021771716670819875
+    },
+    {
+      "m": 6,
+      "seed": 20261052,
+      "risk": 0.0034862957667983223,
+      "gradient_error": 5.354167630089446e-12,
+      "min_gram_eigenvalue": 0.9129131592374591,
+      "mean_offdiagonal": -0.021771710190622608
+    }
+  ],
+  "symmetric_stationary_c": -0.02177171842929381,
+  "symmetric_stationary_risk": 0.0034862957667970308,
+  "symmetric_derivative_at_orthogonal": 0.0408017596920977,
+  "fraction_cells_within_3se": 0.9971184234987917,
+  "max_standardized_discrepancy": 3.745702872812015,
+  "caveat": "Shared samples make cells dependent; stationary solutions are not certified global optima."
+}
