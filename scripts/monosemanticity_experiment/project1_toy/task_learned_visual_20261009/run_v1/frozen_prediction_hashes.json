@@ -1,0 +1,20 @@
+{
+  "time_ns": 1791581625278526900,
+  "hashes": {
+    "development_images.npz": "a9c31a460fd890321abfb15758d345df3897994b84a5ebf7215615dac471e323",
+    "mono_development_codes.npz": "be7556f2e8dd0bd3a366fa1b5a24118e1167ee0e5ad657677bb090dd2e9c5db0",
+    "mono_history.json": "1a4aceecc729b9bcff37c3942358027603c62e7f990af3f5242bfbe9426ee035",
+    "mono_model.pt": "d943f98bb9ac06fba22b1780b50cffc6cef68ad83a199abcb1b84664b21cdf73",
+    "mono_spec.npz": "465c81eaf3fa4d7c253356bd7f7b893b1d65e71f8e0bf8fd22b98a8d9fac94fc",
+    "prediction.json": "852fb8562043539c8fa41ada9a4696dc88a5ea6a1357e1a5b3c1d778d77147be",
+    "prediction.npz": "8ba99c5b0b65738f21f67e418270dc8b410f7cb7aaf21799d4a75d3d881c742a",
+    "PROTOCOL.md": "6dcc2156a47651fd1604cc939d587cc97bbc6554f35b7b8c987e894e875d8bb2",
+    "shared_development_codes.npz": "e5aeaacbf44809cb7df7a0849dc50a07c2ee7732f280e43ffb10b1d501e009ec",
+    "shared_history.json": "fe964818830378f98d89c74d23d82ae2ff7c3b23376b1a01d0f363029ffe4dfe",
+    "shared_model.pt": "0e618fa2f905870df957b1c453640b9e26fb39ba6782f09f3308a9ffe7efa520",
+    "shared_spec.npz": "73682f0f6c2bf7de173b0a5cb060a7957f5b2db8c2f9441f8c50a6cac929f71b",
+    "source_snapshot.py": "68efb74ca532227930885a62035c4af2538b5d60b6b8fdde37ef869da35a81cd",
+    "split_ids.npz": "f110b2e298113693d30dfaa6f5b1f7d7e963f30d268ab10f8de8b6899cee1564",
+    "utility_source_snapshot.py": "74771e7b74997345f790f9d1d114ea2efe0569cd94525991edfad914d910d362"
+  }
+}

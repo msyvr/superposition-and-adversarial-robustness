@@ -148,3 +148,8 @@ Kept and tracked: 2576 files, 68.6 MB. Left in the source: 898 files, 417 MB. Co
 - project1_toy/vision_transfer_20261006/vision_run_v1: 4
 
 ## `tmp/`, left in the source: 535 files, 68 MB (scratch: a paper audit, PDFs, a source dump)
+
+
+## Update on 19 October 2026 (A2)
+
+The baseline above is preserved. Later local workspace code and small results are imported separately; see [the A2 update manifest](import_updates/20261019_a2/README.md), its SHA256 inventory and explicit exclusions. The source personal repository still ends at ec7349b1; this update is a local snapshot, not a later source commit.

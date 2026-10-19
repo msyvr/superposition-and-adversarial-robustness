@@ -1,0 +1,19 @@
+{
+  "ideal_roots": [
+    0.3857360569171102
+  ],
+  "calibration_roots": [
+    0.3738076616508967
+  ],
+  "calibration_clean_gap": 0.25231000000000015,
+  "training_complete": true,
+  "calibration_code_rms": {
+    "sharing": 0.09005724632536798,
+    "mono": 0.0712677801833851
+  },
+  "training_window_change": {
+    "sharing": 0.00012578012210724416,
+    "mono": 0.00019114253391308014
+  },
+  "prerequisites_passed": true
+}

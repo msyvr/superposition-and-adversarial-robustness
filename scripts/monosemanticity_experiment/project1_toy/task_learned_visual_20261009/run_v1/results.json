@@ -1,0 +1,67 @@
+{
+  "status": "complete",
+  "clean_shared_risk": 0.33389000000000013,
+  "clean_mono_risk": 0.6000000000000003,
+  "clean_gap": -0.26611000000000007,
+  "observed_bracket": [
+    0.315,
+    0.32
+  ],
+  "calibration_assessment": {
+    "predicted_root": 0.32164183898806736,
+    "absolute_root_error": 0.004141838988067359,
+    "crossing_pass": true,
+    "max_curve_error": 0.00942578167907926,
+    "curve_pass": true
+  },
+  "affine_assessment": {
+    "predicted_root": 0.3095170942962099,
+    "absolute_root_error": 0.007982905703790122,
+    "crossing_pass": true,
+    "max_curve_error": 0.15056672010837452,
+    "curve_pass": false
+  },
+  "bootstrap_resolved": 512,
+  "bootstrap_interval": [
+    0.3125,
+    0.3225
+  ],
+  "head_cosines": [
+    [
+      1.0000000319097353,
+      0.89091461669598,
+      -0.12569078072765194,
+      -0.889168118097416,
+      -0.6330116100595973
+    ],
+    [
+      0.89091461669598,
+      0.9999999892374412,
+      0.33858927624168444,
+      -0.9999926459315915,
+      -0.9155521615399991
+    ],
+    [
+      -0.12569078072765194,
+      0.33858927624168444,
+      0.9999999731931446,
+      -0.342191566563649,
+      -0.6884392466300646
+    ],
+    [
+      -0.889168118097416,
+      -0.9999926459315915,
+      -0.342191566563649,
+      0.9999999797093153,
+      0.9170862884811086
+    ],
+    [
+      -0.6330116100595973,
+      -0.9155521615399991,
+      -0.6884392466300646,
+      0.9170862884811086,
+      1.0000000468506194
+    ]
+  ],
+  "scope": "One initialization; labels train codes; synthetic marks; matched centered training signal energy; frozen unit heads; Gaussian code noise."
+}

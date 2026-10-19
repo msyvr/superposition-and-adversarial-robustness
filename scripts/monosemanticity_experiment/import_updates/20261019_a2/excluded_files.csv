@@ -1,0 +1,1546 @@
+path,reason,bytes
+claude_agen_review_bygpt/__pycache__/verify.cpython-312.pyc,excluded directory,41024
+claude_agen_review_bygpt/calibration_boundary_derivation.tex,"excluded file type, including disguised backups",8369
+claude_agen_review_bygpt/controlled_image_completion_results.tex,"excluded file type, including disguised backups",4405
+claude_agen_review_bygpt/controlled_image_completion_v1/per_image_risk_differences.npz,"excluded file type, including disguised backups",11160
+claude_agen_review_bygpt/controlled_image_completion_v1/test_inference/split_background_ids.npz,"excluded file type, including disguised backups",2380
+claude_agen_review_bygpt/controlled_image_completion_v1/test_inference/test_images.npz,"excluded file type, including disguised backups",635046
+claude_agen_review_bygpt/controlled_image_completion_v1/test_inference/test_scores.npz,"excluded file type, including disguised backups",22326
+claude_agen_review_bygpt/derivation_audit.tex,"excluded file type, including disguised backups",14068
+claude_agent/__pycache__/certify_global.cpython-310.pyc,excluded directory,4494
+claude_agent/__pycache__/fra2.cpython-310.pyc,excluded directory,7625
+claude_agent/__pycache__/fra2.cpython-312.pyc,excluded directory,12252
+claude_agent/__pycache__/fra3.cpython-310.pyc,excluded directory,4711
+claude_agent/__pycache__/fra_nm.cpython-310.pyc,excluded directory,5086
+claude_agent/__pycache__/landscape.cpython-310.pyc,excluded directory,2822
+claude_agent/__pycache__/packing_map.cpython-310.pyc,excluded directory,1988
+claude_agent/__pycache__/real_pairs.cpython-310.pyc,excluded directory,6247
+claude_agent/__pycache__/real_triples.cpython-310.pyc,excluded directory,7103
+claude_agent/__pycache__/result_B_checks.cpython-310.pyc,excluded directory,3874
+claude_agent/__pycache__/S3_scaling_function.cpython-310.pyc,excluded directory,3612
+claude_agent/__pycache__/spinodal.cpython-310.pyc,excluded directory,2624
+claude_agent/__pycache__/train_hysteresis.cpython-310.pyc,excluded directory,3897
+claude_agent/agent_reviews/numerics_results/logs/ww_s0.001_c0.log,"excluded file type, including disguised backups",0
+claude_agent/agent_reviews/numerics_results/logs/ww_s0.01_c0.log,"excluded file type, including disguised backups",0
+claude_agent/agent_reviews/numerics_scripts/__pycache__/diff_test.cpython-310.pyc,excluded directory,3411
+claude_agent/agent_reviews/numerics_scripts/__pycache__/indep_eval.cpython-310.pyc,excluded directory,7684
+claude_agent/agent_reviews/numerics_scripts/__pycache__/well_width.cpython-310.pyc,excluded directory,6047
+claude_agent/derivation_section.tex,"excluded file type, including disguised backups",15626
+claude_agent/derivation_section_preview.pdf,"excluded file type, including disguised backups",188665
+claude_agent/figures/fig_main.pdf,"excluded file type, including disguised backups",37499
+claude_agent/figures/fig_main_v2.pdf,"excluded file type, including disguised backups",46404
+claude_agent/repair_v1/__pycache__/fra2_v2.cpython-310.pyc,excluded directory,4966
+claude_agent/repair_v1/__pycache__/rerun_B_bisections.cpython-310.pyc,excluded directory,2518
+claude_agent/repair_v1/derivation_section_v2.tex,"excluded file type, including disguised backups",16897
+claude_agent/repair_v1/derivation_section_v2_preview.pdf,"excluded file type, including disguised backups",199454
+claude_agent/repair_v1/results/analytic_A_signed.json,excluded directory,515
+claude_agent/repair_v1/results/bisect_v2_eta0.4800_s0.003.json,excluded directory,352
+claude_agent/repair_v1/results/bisect_v2_eta0.5000_s0.001.json,excluded directory,354
+claude_agent/repair_v1/results/bisect_v2_eta0.5000_s0.003.json,excluded directory,349
+claude_agent/repair_v1/results/bisect_v2_eta0.5000_s0.01.json,excluded directory,342
+claude_agent/repair_v1/results/bisect_v2_eta0.5200_s0.003.json,excluded directory,349
+claude_agent/repair_v1/results/bisect_v2_eta0.6667_s0.003.json,excluded directory,363
+claude_agent/repair_v1/results/certificate_relabel.json,excluded directory,665
+claude_agent/repair_v1/results/corr_scaling_v2_compare.json,excluded directory,7207
+claude_agent/repair_v1/results/corr_v2_compare.json,excluded directory,56170
+claude_agent/repair_v1/results/escape_global_v2.json,excluded directory,750
+claude_agent/repair_v1/results/joint_v2_compare.json,excluded directory,55083
+claude_agent/repair_v1/results/noise_v2_compare.json,excluded directory,49868
+claude_agent/repair_v1/results/S3_scaling_vs_v2.json,excluded directory,717
+claude_agent/repair_v1/results/stats_disjoint.json,excluded directory,2766
+claude_agent/repair_v2/derivation_section_v3.tex,"excluded file type, including disguised backups",18409
+claude_agent/repair_v2/derivation_section_v3_preview.pdf,"excluded file type, including disguised backups",202405
+claude_agent/repair_v3/__pycache__/rt_core.cpython-310.pyc,excluded directory,8381
+claude_agent/repair_v3/derivation_section_v4.tex,"excluded file type, including disguised backups",20718
+claude_agent/repair_v3/derivation_section_v4_preview.pdf,"excluded file type, including disguised backups",215998
+claude_agent/repair_v3/results/calib_417_919.json,excluded directory,20417
+claude_agent/repair_v3/results/calib_471_649.json,excluded directory,20516
+claude_agent/repair_v3/results/calib_700_890.json,excluded directory,20363
+claude_agent/repair_v3/results/FROZEN_STATE.json,excluded directory,1665
+claude_agent/repair_v3/results/independent_stop_check.md,excluded directory,1932
+claude_agent/repair_v3/results/pipeline_check_281_207.json,excluded directory,999
+claude_agent/repair_v3/results/predictions.json,excluded directory,41638
+claude_agent/repair_v3/results/selection.json,excluded directory,46146
+claude_agent/repair_v3/results/selection_partial.json,excluded directory,12656
+claude_agent/results/analytic_A.json,excluded directory,3965
+claude_agent/results/analytic_A_series.txt,excluded directory,992
+claude_agent/results/bicritical_identity.json,excluded directory,142
+claude_agent/results/bistability/s0.03_c0.0_p0.285-0.315.json,excluded directory,4459
+claude_agent/results/certificate/p0.25_c-0.005.json,excluded directory,244
+claude_agent/results/certificate/p0.25_c-0.02.json,excluded directory,241
+claude_agent/results/certificate/p0.25_c-0.05.json,excluded directory,242
+claude_agent/results/certificate/p0.25_c0.0.json,excluded directory,238
+claude_agent/results/certificate/p0.25_c0.002.json,excluded directory,243
+claude_agent/results/certificate/p0.25_c0.005.json,excluded directory,241
+claude_agent/results/certificate/p0.25_c0.02.json,excluded directory,242
+claude_agent/results/certificate/p0.25_c0.05.json,excluded directory,241
+claude_agent/results/certificate/p0.34_c-0.005.json,excluded directory,244
+claude_agent/results/certificate/p0.34_c-0.02.json,excluded directory,242
+claude_agent/results/certificate/p0.34_c-0.05.json,excluded directory,241
+claude_agent/results/certificate/p0.34_c0.0.json,excluded directory,239
+claude_agent/results/certificate/p0.34_c0.002.json,excluded directory,242
+claude_agent/results/certificate/p0.34_c0.005.json,excluded directory,243
+claude_agent/results/certificate/p0.34_c0.02.json,excluded directory,241
+claude_agent/results/certificate/p0.34_c0.05.json,excluded directory,240
+claude_agent/results/certificate/p0.36_c-0.005.json,excluded directory,242
+claude_agent/results/certificate/p0.36_c-0.02.json,excluded directory,243
+claude_agent/results/certificate/p0.36_c-0.05.json,excluded directory,243
+claude_agent/results/certificate/p0.36_c0.0.json,excluded directory,240
+claude_agent/results/certificate/p0.36_c0.002.json,excluded directory,244
+claude_agent/results/certificate/p0.36_c0.005.json,excluded directory,243
+claude_agent/results/certificate/p0.36_c0.02.json,excluded directory,241
+claude_agent/results/certificate/p0.36_c0.05.json,excluded directory,238
+claude_agent/results/certificate/p0.38_c-0.005.json,excluded directory,242
+claude_agent/results/certificate/p0.38_c-0.02.json,excluded directory,243
+claude_agent/results/certificate/p0.38_c-0.05.json,excluded directory,242
+claude_agent/results/certificate/p0.38_c0.0.json,excluded directory,243
+claude_agent/results/certificate/p0.38_c0.002.json,excluded directory,244
+claude_agent/results/certificate/p0.38_c0.005.json,excluded directory,244
+claude_agent/results/certificate/p0.38_c0.02.json,excluded directory,241
+claude_agent/results/certificate/p0.38_c0.05.json,excluded directory,240
+claude_agent/results/certificate/p0.3_c-0.005.json,excluded directory,243
+claude_agent/results/certificate/p0.3_c-0.02.json,excluded directory,241
+claude_agent/results/certificate/p0.3_c-0.05.json,excluded directory,239
+claude_agent/results/certificate/p0.3_c0.0.json,excluded directory,238
+claude_agent/results/certificate/p0.3_c0.002.json,excluded directory,241
+claude_agent/results/certificate/p0.3_c0.005.json,excluded directory,241
+claude_agent/results/certificate/p0.3_c0.02.json,excluded directory,238
+claude_agent/results/certificate/p0.3_c0.05.json,excluded directory,239
+claude_agent/results/certificate/p0.42_c-0.005.json,excluded directory,245
+claude_agent/results/certificate/p0.42_c-0.02.json,excluded directory,243
+claude_agent/results/certificate/p0.42_c-0.05.json,excluded directory,241
+claude_agent/results/certificate/p0.42_c0.0.json,excluded directory,242
+claude_agent/results/certificate/p0.42_c0.002.json,excluded directory,245
+claude_agent/results/certificate/p0.42_c0.005.json,excluded directory,243
+claude_agent/results/certificate/p0.42_c0.02.json,excluded directory,241
+claude_agent/results/certificate/p0.42_c0.05.json,excluded directory,239
+claude_agent/results/certificate/p0.45_c-0.005.json,excluded directory,244
+claude_agent/results/certificate/p0.45_c-0.02.json,excluded directory,244
+claude_agent/results/certificate/p0.45_c-0.05.json,excluded directory,242
+claude_agent/results/certificate/p0.45_c0.0.json,excluded directory,232
+claude_agent/results/certificate/p0.45_c0.002.json,excluded directory,244
+claude_agent/results/certificate/p0.45_c0.005.json,excluded directory,240
+claude_agent/results/certificate/p0.45_c0.02.json,excluded directory,243
+claude_agent/results/certificate/p0.45_c0.05.json,excluded directory,240
+claude_agent/results/certificate/p0.4_c-0.005.json,excluded directory,243
+claude_agent/results/certificate/p0.4_c-0.02.json,excluded directory,242
+claude_agent/results/certificate/p0.4_c-0.05.json,excluded directory,239
+claude_agent/results/certificate/p0.4_c0.0.json,excluded directory,227
+claude_agent/results/certificate/p0.4_c0.002.json,excluded directory,244
+claude_agent/results/certificate/p0.4_c0.005.json,excluded directory,242
+claude_agent/results/certificate/p0.4_c0.02.json,excluded directory,239
+claude_agent/results/certificate/p0.4_c0.05.json,excluded directory,236
+claude_agent/results/certificate_v2/p0.25_c-0.005.json,excluded directory,243
+claude_agent/results/certificate_v2/p0.25_c-0.02.json,excluded directory,243
+claude_agent/results/certificate_v2/p0.25_c-0.05.json,excluded directory,242
+claude_agent/results/certificate_v2/p0.25_c0.0.json,excluded directory,241
+claude_agent/results/certificate_v2/p0.25_c0.002.json,excluded directory,243
+claude_agent/results/certificate_v2/p0.25_c0.005.json,excluded directory,243
+claude_agent/results/certificate_v2/p0.25_c0.02.json,excluded directory,242
+claude_agent/results/certificate_v2/p0.25_c0.05.json,excluded directory,241
+claude_agent/results/certificate_v2/p0.34_c-0.005.json,excluded directory,244
+claude_agent/results/certificate_v2/p0.34_c-0.02.json,excluded directory,242
+claude_agent/results/certificate_v2/p0.34_c-0.05.json,excluded directory,243
+claude_agent/results/certificate_v2/p0.34_c0.0.json,excluded directory,238
+claude_agent/results/certificate_v2/p0.34_c0.002.json,excluded directory,240
+claude_agent/results/certificate_v2/p0.34_c0.005.json,excluded directory,242
+claude_agent/results/certificate_v2/p0.34_c0.02.json,excluded directory,240
+claude_agent/results/certificate_v2/p0.34_c0.05.json,excluded directory,239
+claude_agent/results/certificate_v2/p0.36_c-0.005.json,excluded directory,242
+claude_agent/results/certificate_v2/p0.36_c-0.02.json,excluded directory,243
+claude_agent/results/certificate_v2/p0.36_c-0.05.json,excluded directory,243
+claude_agent/results/certificate_v2/p0.36_c0.0.json,excluded directory,240
+claude_agent/results/certificate_v2/p0.36_c0.002.json,excluded directory,244
+claude_agent/results/certificate_v2/p0.36_c0.005.json,excluded directory,244
+claude_agent/results/certificate_v2/p0.36_c0.02.json,excluded directory,240
+claude_agent/results/certificate_v2/p0.36_c0.05.json,excluded directory,240
+claude_agent/results/certificate_v2/p0.38_c-0.005.json,excluded directory,243
+claude_agent/results/certificate_v2/p0.38_c-0.02.json,excluded directory,241
+claude_agent/results/certificate_v2/p0.38_c-0.05.json,excluded directory,243
+claude_agent/results/certificate_v2/p0.38_c0.0.json,excluded directory,243
+claude_agent/results/certificate_v2/p0.38_c0.002.json,excluded directory,245
+claude_agent/results/certificate_v2/p0.38_c0.005.json,excluded directory,242
+claude_agent/results/certificate_v2/p0.38_c0.02.json,excluded directory,240
+claude_agent/results/certificate_v2/p0.38_c0.05.json,excluded directory,241
+claude_agent/results/certificate_v2/p0.3_c-0.005.json,excluded directory,242
+claude_agent/results/certificate_v2/p0.3_c-0.02.json,excluded directory,242
+claude_agent/results/certificate_v2/p0.3_c-0.05.json,excluded directory,241
+claude_agent/results/certificate_v2/p0.3_c0.0.json,excluded directory,239
+claude_agent/results/certificate_v2/p0.3_c0.002.json,excluded directory,240
+claude_agent/results/certificate_v2/p0.3_c0.005.json,excluded directory,241
+claude_agent/results/certificate_v2/p0.3_c0.02.json,excluded directory,238
+claude_agent/results/certificate_v2/p0.3_c0.05.json,excluded directory,239
+claude_agent/results/certificate_v2/p0.42_c-0.005.json,excluded directory,242
+claude_agent/results/certificate_v2/p0.42_c-0.02.json,excluded directory,243
+claude_agent/results/certificate_v2/p0.42_c-0.05.json,excluded directory,242
+claude_agent/results/certificate_v2/p0.42_c0.0.json,excluded directory,244
+claude_agent/results/certificate_v2/p0.42_c0.002.json,excluded directory,245
+claude_agent/results/certificate_v2/p0.42_c0.005.json,excluded directory,243
+claude_agent/results/certificate_v2/p0.42_c0.02.json,excluded directory,241
+claude_agent/results/certificate_v2/p0.42_c0.05.json,excluded directory,240
+claude_agent/results/certificate_v2/p0.45_c-0.005.json,excluded directory,244
+claude_agent/results/certificate_v2/p0.45_c-0.02.json,excluded directory,244
+claude_agent/results/certificate_v2/p0.45_c-0.05.json,excluded directory,243
+claude_agent/results/certificate_v2/p0.45_c0.0.json,excluded directory,232
+claude_agent/results/certificate_v2/p0.45_c0.002.json,excluded directory,243
+claude_agent/results/certificate_v2/p0.45_c0.005.json,excluded directory,240
+claude_agent/results/certificate_v2/p0.45_c0.02.json,excluded directory,241
+claude_agent/results/certificate_v2/p0.45_c0.05.json,excluded directory,239
+claude_agent/results/certificate_v2/p0.4_c-0.005.json,excluded directory,243
+claude_agent/results/certificate_v2/p0.4_c-0.02.json,excluded directory,242
+claude_agent/results/certificate_v2/p0.4_c-0.05.json,excluded directory,242
+claude_agent/results/certificate_v2/p0.4_c0.0.json,excluded directory,227
+claude_agent/results/certificate_v2/p0.4_c0.002.json,excluded directory,244
+claude_agent/results/certificate_v2/p0.4_c0.005.json,excluded directory,242
+claude_agent/results/certificate_v2/p0.4_c0.02.json,excluded directory,240
+claude_agent/results/certificate_v2/p0.4_c0.05.json,excluded directory,239
+claude_agent/results/certificate_v2/summary.json,excluded directory,191
+claude_agent/results/clean_second_transition.json,excluded directory,691
+claude_agent/results/coexistence_clean.json,excluded directory,672
+claude_agent/results/compression/bisection_eta0.3.json,excluded directory,600
+claude_agent/results/compression/bisection_eta0.7.json,excluded directory,582
+claude_agent/results/compression/bisection_eta0.7_same_sign.json,excluded directory,2063
+claude_agent/results/compression/branch_crossover.json,excluded directory,83
+claude_agent/results/compression/n4_m2_eta1.0-1.0-0.5-0.5_c0.0.json,excluded directory,5715
+claude_agent/results/compression/n4_m2_eta1.0-1.0-0.7-0.7_c0.0.json,excluded directory,2026
+claude_agent/results/compression/noise_shift_prediction.json,excluded directory,509
+claude_agent/results/compression/one_two_partner_bisection.json,excluded directory,1069
+claude_agent/results/compression/theory.json,excluded directory,277
+claude_agent/results/compression/theory_general_m.json,excluded directory,470
+claude_agent/results/compression/theory_same_sign.json,excluded directory,266
+claude_agent/results/compression/trained_adam.json,excluded directory,1304
+claude_agent/results/compression/trained_adam_m3.json,excluded directory,4760
+claude_agent/results/compression/trained_adam_m4.json,excluded directory,3749
+claude_agent/results/compression/trained_adam_noise.json,excluded directory,6113
+claude_agent/results/compression/trained_adam_v2.json,excluded directory,14356
+claude_agent/results/compression/trained_general_m_summary.txt,excluded directory,613
+claude_agent/results/compression/transition_bisection.json,excluded directory,1666
+claude_agent/results/consistency_check.json,excluded directory,1332
+claude_agent/results/corr.json,excluded directory,70988
+claude_agent/results/corr_part0.json,excluded directory,23609
+claude_agent/results/corr_part1.json,excluded directory,24094
+claude_agent/results/corr_part2.json,excluded directory,23562
+claude_agent/results/corr_scaling.json,excluded directory,9095
+claude_agent/results/endpoint/s0.003_m0.6.json,excluded directory,6014
+claude_agent/results/endpoint/s0.003_m1.0.json,excluded directory,6004
+claude_agent/results/endpoint/s0.003_m1.2.json,excluded directory,5910
+claude_agent/results/endpoint/s0.003_m1.35.json,excluded directory,5792
+claude_agent/results/endpoint/s0.003_m1.5.json,excluded directory,5802
+claude_agent/results/endpoint/s0.003_m2.0.json,excluded directory,5764
+claude_agent/results/endpoint/s0.01_m0.15.json,excluded directory,6254
+claude_agent/results/endpoint/s0.01_m0.2.json,excluded directory,6157
+claude_agent/results/endpoint/s0.01_m0.25.json,excluded directory,6087
+claude_agent/results/endpoint/s0.01_m0.3.json,excluded directory,5987
+claude_agent/results/endpoint/s0.01_m0.4.json,excluded directory,5935
+claude_agent/results/endpoint/s0.01_m0.6.json,excluded directory,5734
+claude_agent/results/endpoint/s0.01_m0.63.json,excluded directory,5697
+claude_agent/results/endpoint/s0.01_m0.66.json,excluded directory,5776
+claude_agent/results/endpoint/s0.01_m0.7.json,excluded directory,5709
+claude_agent/results/endpoint/s0.01_m0.85.json,excluded directory,5695
+claude_agent/results/endpoint/s0.01_m1.0.json,excluded directory,5610
+claude_agent/results/endpoint/s0.03_m0.0.json,excluded directory,5562
+claude_agent/results/endpoint/s0.03_m0.05.json,excluded directory,6200
+claude_agent/results/endpoint/s0.03_m0.1.json,excluded directory,5954
+claude_agent/results/endpoint/s0.03_m0.2.json,excluded directory,5752
+claude_agent/results/endpoint/s0.03_m0.225.json,excluded directory,5632
+claude_agent/results/endpoint/s0.03_m0.25.json,excluded directory,5690
+claude_agent/results/endpoint/s0.03_m0.275.json,excluded directory,5683
+claude_agent/results/endpoint/s0.03_m0.3.json,excluded directory,5658
+claude_agent/results/endpoint/s0.03_m0.5.json,excluded directory,5606
+claude_agent/results/endpoint/s0.1_m0.1.json,excluded directory,5988
+claude_agent/results/endpoint/s0.1_m0.2.json,excluded directory,5866
+claude_agent/results/endpoint/s0.1_m0.35.json,excluded directory,5755
+claude_agent/results/endpoint/s0.1_m0.5.json,excluded directory,5771
+claude_agent/results/endpoint_refined/s0.002.json,excluded directory,1064
+claude_agent/results/endpoint_refined/s0.003.json,excluded directory,1148
+claude_agent/results/endpoint_refined/s0.005.json,excluded directory,1162
+claude_agent/results/endpoint_refined/s0.01.json,excluded directory,716
+claude_agent/results/endpoint_refined/s0.01_firstpass_bisection.json,excluded directory,919
+claude_agent/results/endpoint_refined/s0.02.json,excluded directory,1027
+claude_agent/results/endpoint_refined/s0.03.json,excluded directory,925
+claude_agent/results/endpoint_refined/summary.json,excluded directory,671
+claude_agent/results/endpoint_theory.json,excluded directory,29682
+claude_agent/results/endpoint_theory_check_s0.002.json,excluded directory,203
+claude_agent/results/escape/s0.003_b1024.json,excluded directory,1883
+claude_agent/results/escape/s0.003_b8192.json,excluded directory,1868
+claude_agent/results/escape/s0.01_b1024.json,excluded directory,1883
+claude_agent/results/escape/s0.01_b8192.json,excluded directory,1872
+claude_agent/results/escape/s0.03_b1024.json,excluded directory,1898
+claude_agent/results/escape/s0.03_b8192.json,excluded directory,1897
+claude_agent/results/escape/stepsize_check.json,excluded directory,527
+claude_agent/results/fig3_shift_brackets.json,excluded directory,330
+claude_agent/results/fig4_landscapes.json,excluded directory,47934
+claude_agent/results/gate_lemma.json,excluded directory,8732
+claude_agent/results/gate_lemma_factor_identities.json,excluded directory,143
+claude_agent/results/hysteresis/nelder_mead_check_p0.28.json,excluded directory,358
+claude_agent/results/hysteresis/s0.03_p0.28.json,excluded directory,2497
+claude_agent/results/hysteresis/s0.03_p0.32.json,excluded directory,2554
+claude_agent/results/hysteresis/s0.0_p0.28.json,excluded directory,2488
+claude_agent/results/joint.json,excluded directory,71209
+claude_agent/results/joint_part0.json,excluded directory,23840
+claude_agent/results/joint_part1.json,excluded directory,23818
+claude_agent/results/joint_part2.json,excluded directory,23829
+claude_agent/results/noise.json,excluded directory,68041
+claude_agent/results/noise_part0.json,excluded directory,23033
+claude_agent/results/noise_part1.json,excluded directory,22642
+claude_agent/results/noise_part2.json,excluded directory,22642
+claude_agent/results/real/analysis.json,excluded directory,1609
+claude_agent/results/real/bistability_check.json,excluded directory,3884
+claude_agent/results/real/landscapes.json,excluded directory,431159
+claude_agent/results/real/linear_response.json,excluded directory,49659
+claude_agent/results/real/pairs.json,excluded directory,22723
+claude_agent/results/real/part0.json,excluded directory,34667
+claude_agent/results/real/part1.json,excluded directory,34635
+claude_agent/results/real/part10.json,excluded directory,32916
+claude_agent/results/real/part11.json,excluded directory,32276
+claude_agent/results/real/part12.json,excluded directory,32515
+claude_agent/results/real/part2.json,excluded directory,34681
+claude_agent/results/real/part3.json,excluded directory,33395
+claude_agent/results/real/part4.json,excluded directory,34393
+claude_agent/results/real/part5.json,excluded directory,32896
+claude_agent/results/real/part6.json,excluded directory,32218
+claude_agent/results/real/part7.json,excluded directory,31988
+claude_agent/results/real/part8.json,excluded directory,31502
+claude_agent/results/real/part9.json,excluded directory,33101
+claude_agent/results/real_branch_coexistence_posthoc.json,excluded directory,1060
+claude_agent/results/real_logits/analysis.json,excluded directory,1606
+claude_agent/results/real_logits/bistability_check.json,excluded directory,2757
+claude_agent/results/real_logits/landscapes.json,excluded directory,252208
+claude_agent/results/real_logits/linear_response.json,excluded directory,29558
+claude_agent/results/real_logits/pairs.json,excluded directory,13759
+claude_agent/results/real_logits/part0.json,excluded directory,30924
+claude_agent/results/real_logits/part1.json,excluded directory,30979
+claude_agent/results/real_logits/part2.json,excluded directory,30725
+claude_agent/results/real_logits/part3.json,excluded directory,31392
+claude_agent/results/real_logits/part4.json,excluded directory,31658
+claude_agent/results/real_logits/part5.json,excluded directory,32530
+claude_agent/results/real_logits/part6.json,excluded directory,32318
+claude_agent/results/real_logits/part7.json,excluded directory,31696
+claude_agent/results/real_stats.json,excluded directory,740
+claude_agent/results/real_triples/analysis.json,excluded directory,882
+claude_agent/results/real_triples/part0.json,excluded directory,4061
+claude_agent/results/real_triples/part1.json,excluded directory,4071
+claude_agent/results/real_triples/part2.json,excluded directory,4039
+claude_agent/results/real_triples/part3.json,excluded directory,4044
+claude_agent/results/real_triples/part4.json,excluded directory,4048
+claude_agent/results/real_triples/part5.json,excluded directory,4062
+claude_agent/results/real_triples/part6.json,excluded directory,4053
+claude_agent/results/real_triples/part7.json,excluded directory,4063
+claude_agent/results/real_triples/part8.json,excluded directory,4067
+claude_agent/results/real_triples/part9.json,excluded directory,4080
+claude_agent/results/real_triples/solutions.json,excluded directory,40570
+claude_agent/results/real_triples/triples.json,excluded directory,23586
+claude_agent/results/real_triples_logits/analysis.json,excluded directory,888
+claude_agent/results/real_triples_logits/part0.json,excluded directory,4065
+claude_agent/results/real_triples_logits/part1.json,excluded directory,4046
+claude_agent/results/real_triples_logits/part2.json,excluded directory,4061
+claude_agent/results/real_triples_logits/part3.json,excluded directory,4071
+claude_agent/results/real_triples_logits/part4.json,excluded directory,4069
+claude_agent/results/real_triples_logits/part5.json,excluded directory,4089
+claude_agent/results/real_triples_logits/part6.json,excluded directory,4036
+claude_agent/results/real_triples_logits/part7.json,excluded directory,4052
+claude_agent/results/real_triples_logits/part8.json,excluded directory,4060
+claude_agent/results/real_triples_logits/part9.json,excluded directory,4059
+claude_agent/results/real_triples_logits/solutions.json,excluded directory,40590
+claude_agent/results/real_triples_logits/T4_T5.json,excluded directory,113
+claude_agent/results/real_triples_logits/triples.json,excluded directory,23646
+claude_agent/results/resultB/bisect_eta0.4800_s0.003.json,excluded directory,305
+claude_agent/results/resultB/bisect_eta0.5000_s0.001.json,excluded directory,302
+claude_agent/results/resultB/bisect_eta0.5000_s0.003.json,excluded directory,301
+claude_agent/results/resultB/bisect_eta0.5000_s0.01.json,excluded directory,297
+claude_agent/results/resultB/bisect_eta0.5200_s0.003.json,excluded directory,303
+claude_agent/results/resultB/bisect_eta0.6667_s0.003.json,excluded directory,301
+claude_agent/results/resultB/correction_diagnosis.json,excluded directory,631
+claude_agent/results/resultB/S3_scaling_function.json,excluded directory,963
+claude_agent/results/resultB/S3_scaling_function2.json,excluded directory,480
+claude_agent/results/resultB/spinodal.json,excluded directory,1869
+claude_agent/results/resultB/spinodal_first_order.json,excluded directory,2997
+claude_agent/results/resultB/stiff_s0.001.json,excluded directory,687
+claude_agent/results/resultB/stiff_s0.01.json,excluded directory,685
+claude_agent/results/resultB/stiff_s0.03.json,excluded directory,1354
+claude_agent/results/three_feature/eta0.5_0.25_s0.0.json,excluded directory,4563
+claude_agent/results/three_feature/eta0.5_0.45_s0.0.json,excluded directory,2788
+claude_agent/results/three_feature/eta0.5_0.45_s0.0_c13_0.05.json,excluded directory,444
+claude_agent/results/three_feature/eta0.5_0.45_s0.0_c13_0.1.json,excluded directory,445
+claude_agent/results/three_feature/eta0.5_0.45_s0.0_c13_0.2.json,excluded directory,442
+claude_agent/results/three_feature/packing_map.json,excluded directory,34787
+claude_agent/results/three_feature/packing_part0.json,excluded directory,11804
+claude_agent/results/three_feature/packing_part1.json,excluded directory,11498
+claude_agent/results/three_feature/packing_part2.json,excluded directory,11489
+claude_agent/results/validate_clean.json,excluded directory,6435
+claude_agent/results/verify.json,excluded directory,6347
+claude_agent/results/verify2.json,excluded directory,1107
+gpt_agen_review_byclaude/results/recheck_calibration_boundary.json,excluded directory,4336
+gpt_agen_review_byclaude/results/recheck_controlled_image.json,excluded directory,1518
+gpt_agen_review_byclaude/results/recheck_small_sigma.json,excluded directory,935
+project1_toy/__pycache__/checks.cpython-312.pyc,excluded directory,6891
+project1_toy/__pycache__/plot_results.cpython-312.pyc,excluded directory,20377
+project1_toy/__pycache__/toy_math.cpython-312.pyc,excluded directory,13921
+project1_toy/broader_toy_20261006/clean_run_v1/mono.npz,"excluded file type, including disguised backups",625
+project1_toy/broader_toy_20261006/clean_run_v1/population.npz,"excluded file type, including disguised backups",1377
+project1_toy/broader_toy_20261006/clean_run_v1/seed_0/checkpoints.npz,"excluded file type, including disguised backups",17705
+project1_toy/broader_toy_20261006/clean_run_v1/seed_0/clean_bias_profiles.json,over 1 MB,9877924
+project1_toy/broader_toy_20261006/clean_run_v1/seed_0/final.npz,"excluded file type, including disguised backups",126262
+project1_toy/broader_toy_20261006/clean_run_v1/seed_1/checkpoints.npz,"excluded file type, including disguised backups",17754
+project1_toy/broader_toy_20261006/clean_run_v1/seed_1/clean_bias_profiles.json,over 1 MB,9874258
+project1_toy/broader_toy_20261006/clean_run_v1/seed_1/final.npz,"excluded file type, including disguised backups",129814
+project1_toy/broader_toy_20261006/clean_run_v1/seed_2/checkpoints.npz,"excluded file type, including disguised backups",17452
+project1_toy/broader_toy_20261006/clean_run_v1/seed_2/clean_bias_profiles.json,over 1 MB,9874015
+project1_toy/broader_toy_20261006/clean_run_v1/seed_2/final.npz,"excluded file type, including disguised backups",122688
+project1_toy/broader_toy_20261006/clean_run_v1/seed_3/checkpoints.npz,"excluded file type, including disguised backups",17715
+project1_toy/broader_toy_20261006/clean_run_v1/seed_3/clean_bias_profiles.json,over 1 MB,9873364
+project1_toy/broader_toy_20261006/clean_run_v1/seed_3/final.npz,"excluded file type, including disguised backups",126339
+project1_toy/broader_toy_20261006/clean_run_v1/seed_4/checkpoints.npz,"excluded file type, including disguised backups",17571
+project1_toy/broader_toy_20261006/clean_run_v1/seed_4/clean_bias_profiles.json,over 1 MB,9875138
+project1_toy/broader_toy_20261006/clean_run_v1/seed_4/final.npz,"excluded file type, including disguised backups",127247
+project1_toy/broader_toy_20261006/clean_run_v1/source_snapshot/__pycache__/bridge_math.cpython-312.pyc,excluded directory,11184
+project1_toy/broader_toy_20261006/clean_run_v1/source_snapshot/__pycache__/toy_math_snapshot.cpython-312.pyc,excluded directory,13980
+project1_toy/broader_toy_20261006/repair_derivation.tex,"excluded file type, including disguised backups",6069
+project1_toy/broader_toy_20261006/repair_run_v1/input_snapshot/population.npz,"excluded file type, including disguised backups",1377
+project1_toy/broader_toy_20261006/repair_run_v1/input_snapshot/seed_0/final.npz,"excluded file type, including disguised backups",126262
+project1_toy/broader_toy_20261006/repair_run_v1/input_snapshot/seed_1/final.npz,"excluded file type, including disguised backups",129814
+project1_toy/broader_toy_20261006/repair_run_v1/input_snapshot/seed_2/final.npz,"excluded file type, including disguised backups",122688
+project1_toy/broader_toy_20261006/repair_run_v1/input_snapshot/seed_3/final.npz,"excluded file type, including disguised backups",126339
+project1_toy/broader_toy_20261006/repair_run_v1/input_snapshot/seed_4/final.npz,"excluded file type, including disguised backups",127247
+project1_toy/broader_toy_20261006/repair_run_v1/seed_0/checkpoints.npz,"excluded file type, including disguised backups",7069
+project1_toy/broader_toy_20261006/repair_run_v1/seed_0/clean_bias_profiles.json,over 1 MB,9877228
+project1_toy/broader_toy_20261006/repair_run_v1/seed_0/final.npz,"excluded file type, including disguised backups",91741
+project1_toy/broader_toy_20261006/repair_run_v1/seed_1/checkpoints.npz,"excluded file type, including disguised backups",7097
+project1_toy/broader_toy_20261006/repair_run_v1/seed_1/clean_bias_profiles.json,over 1 MB,9873295
+project1_toy/broader_toy_20261006/repair_run_v1/seed_1/final.npz,"excluded file type, including disguised backups",94373
+project1_toy/broader_toy_20261006/repair_run_v1/seed_2/checkpoints.npz,"excluded file type, including disguised backups",7082
+project1_toy/broader_toy_20261006/repair_run_v1/seed_2/clean_bias_profiles.json,over 1 MB,9872013
+project1_toy/broader_toy_20261006/repair_run_v1/seed_2/final.npz,"excluded file type, including disguised backups",92938
+project1_toy/broader_toy_20261006/repair_run_v1/seed_3/checkpoints.npz,"excluded file type, including disguised backups",7088
+project1_toy/broader_toy_20261006/repair_run_v1/seed_3/clean_bias_profiles.json,over 1 MB,9873394
+project1_toy/broader_toy_20261006/repair_run_v1/seed_3/final.npz,"excluded file type, including disguised backups",93255
+project1_toy/broader_toy_20261006/repair_run_v1/seed_4/checkpoints.npz,"excluded file type, including disguised backups",7083
+project1_toy/broader_toy_20261006/repair_run_v1/seed_4/clean_bias_profiles.json,over 1 MB,9872363
+project1_toy/broader_toy_20261006/repair_run_v1/seed_4/final.npz,"excluded file type, including disguised backups",93061
+project1_toy/broader_toy_20261006/repair_run_v1/source_snapshot/__pycache__/bridge_math.cpython-312.pyc,excluded directory,11185
+project1_toy/broader_toy_20261006/repair_run_v1/source_snapshot/__pycache__/toy_math_snapshot.cpython-312.pyc,excluded directory,13981
+project1_toy/broader_toy_20261006/repair_run_v1/source_snapshot/repair_derivation.tex,"excluded file type, including disguised backups",4210
+project1_toy/controlled_image_phase_20261007/learning_run_v1/calibration_images.npz,"excluded file type, including disguised backups",160100
+project1_toy/controlled_image_phase_20261007/learning_run_v1/calibration_scores.npz,"excluded file type, including disguised backups",6390
+project1_toy/controlled_image_phase_20261007/learning_run_v1/model.pt,"excluded file type, including disguised backups",141745
+project1_toy/controlled_image_phase_20261007/learning_run_v1/split_background_ids.npz,"excluded file type, including disguised backups",2380
+project1_toy/controlled_image_phase_20261007/learning_run_v1/train_images.npz,"excluded file type, including disguised backups",637336
+project1_toy/controlled_image_phase_20261007/learning_run_v1/train_scores.npz,"excluded file type, including disguised backups",22446
+project1_toy/detection_repair_20261008/run_v1/draws_p0.02.npz,"excluded file type, including disguised backups",313341
+project1_toy/detection_repair_20261008/run_v1/draws_p0.04.npz,"excluded file type, including disguised backups",316843
+project1_toy/detection_repair_20261008/run_v1/draws_p0.06.npz,"excluded file type, including disguised backups",319309
+project1_toy/detection_repair_20261008/run_v1/draws_p0.08.npz,"excluded file type, including disguised backups",321452
+project1_toy/detection_repair_20261008/run_v1/draws_p0.10.npz,"excluded file type, including disguised backups",323193
+project1_toy/detection_repair_20261008/run_v1/draws_p0.12.npz,"excluded file type, including disguised backups",324668
+project1_toy/detection_repair_20261008/run_v1/draws_p0.14.npz,"excluded file type, including disguised backups",326011
+project1_toy/detection_repair_20261008/run_v1/draws_p0.16.npz,"excluded file type, including disguised backups",327364
+project1_toy/detection_repair_20261008/run_v1/draws_p0.18.npz,"excluded file type, including disguised backups",328447
+project1_toy/detection_repair_20261008/run_v1/draws_p0.20.npz,"excluded file type, including disguised backups",329557
+project1_toy/detection_repair_20261008/run_v1/draws_p0.22.npz,"excluded file type, including disguised backups",330437
+project1_toy/detection_repair_20261008/run_v1/draws_p0.24.npz,"excluded file type, including disguised backups",331674
+project1_toy/detection_repair_20261008/run_v1/draws_p0.26.npz,"excluded file type, including disguised backups",332505
+project1_toy/detection_repair_20261008/run_v1/draws_p0.28.npz,"excluded file type, including disguised backups",333507
+project1_toy/detection_repair_20261008/run_v1/draws_p0.30.npz,"excluded file type, including disguised backups",334195
+project1_toy/detection_repair_20261008/run_v1/draws_p0.32.npz,"excluded file type, including disguised backups",334855
+project1_toy/detection_repair_20261008/run_v1/draws_p0.34.npz,"excluded file type, including disguised backups",335284
+project1_toy/detection_repair_20261008/run_v1/draws_p0.36.npz,"excluded file type, including disguised backups",335907
+project1_toy/detection_repair_20261008/run_v1/draws_p0.38.npz,"excluded file type, including disguised backups",336290
+project1_toy/detection_repair_20261008/run_v1/draws_p0.40.npz,"excluded file type, including disguised backups",336816
+project1_toy/detection_repair_20261008/run_v1/draws_p0.42.npz,"excluded file type, including disguised backups",337095
+project1_toy/detection_repair_20261008/run_v1/draws_p0.44.npz,"excluded file type, including disguised backups",337584
+project1_toy/detection_repair_20261008/run_v1/draws_p0.46.npz,"excluded file type, including disguised backups",337605
+project1_toy/detection_repair_20261008/run_v1/draws_p0.48.npz,"excluded file type, including disguised backups",337743
+project1_toy/detection_repair_20261008/run_v1/draws_p0.50.npz,"excluded file type, including disguised backups",337889
+project1_toy/detection_repair_20261008/run_v1/draws_p0.52.npz,"excluded file type, including disguised backups",337870
+project1_toy/detection_repair_20261008/run_v1/draws_p0.54.npz,"excluded file type, including disguised backups",337938
+project1_toy/detection_repair_20261008/run_v1/draws_p0.56.npz,"excluded file type, including disguised backups",337656
+project1_toy/detection_repair_20261008/run_v1/draws_p0.58.npz,"excluded file type, including disguised backups",337668
+project1_toy/detection_repair_20261008/run_v1/draws_p0.60.npz,"excluded file type, including disguised backups",337593
+project1_toy/detection_repair_20261008/run_v1/draws_p0.62.npz,"excluded file type, including disguised backups",337421
+project1_toy/detection_repair_20261008/run_v1/draws_p0.64.npz,"excluded file type, including disguised backups",336980
+project1_toy/detection_repair_20261008/run_v1/draws_p0.66.npz,"excluded file type, including disguised backups",336684
+project1_toy/detection_repair_20261008/run_v1/draws_p0.68.npz,"excluded file type, including disguised backups",336351
+project1_toy/detection_repair_20261008/run_v1/draws_p0.70.npz,"excluded file type, including disguised backups",335871
+project1_toy/detection_repair_20261008/run_v1/draws_p0.72.npz,"excluded file type, including disguised backups",335316
+project1_toy/detection_repair_20261008/run_v1/draws_p0.74.npz,"excluded file type, including disguised backups",334596
+project1_toy/detection_repair_20261008/run_v1/draws_p0.76.npz,"excluded file type, including disguised backups",333985
+project1_toy/detection_repair_20261008/run_v1/draws_p0.78.npz,"excluded file type, including disguised backups",333211
+project1_toy/detection_repair_20261008/run_v1/draws_p0.80.npz,"excluded file type, including disguised backups",331996
+project1_toy/detection_repair_20261008/run_v1/fixed_pentagon_heatmap.npz,"excluded file type, including disguised backups",47375
+project1_toy/detection_repair_20261008/run_v1/heatmap_values.npz,"excluded file type, including disguised backups",215588
+project1_toy/detection_repair_20261008/run_v1/model_seed0.npz,"excluded file type, including disguised backups",6120
+project1_toy/detection_repair_20261008/run_v1/model_seed1.npz,"excluded file type, including disguised backups",2940
+project1_toy/detection_repair_20261008/run_v1/model_seed2.npz,"excluded file type, including disguised backups",4894
+project1_toy/focused_bridge_2026-10-06/math/__pycache__/certify_low_p.cpython-312.pyc,excluded directory,16270
+project1_toy/focused_bridge_2026-10-06/math/__pycache__/verify_derivation.cpython-312.pyc,excluded directory,11263
+project1_toy/focused_bridge_2026-10-06/review/__pycache__/verify_toy.cpython-312.pyc,excluded directory,17752
+project1_toy/focused_bridge_2026-10-06/toy/__pycache__/bridge_math.cpython-312.pyc,excluded directory,11164
+project1_toy/focused_bridge_2026-10-06/toy/__pycache__/run_bridge.cpython-312.pyc,excluded directory,22596
+project1_toy/focused_bridge_2026-10-06/toy/__pycache__/toy_math_snapshot.cpython-312.pyc,excluded directory,13960
+project1_toy/focused_bridge_2026-10-06/toy/run_angle_diagnostic_v1/p_0.05/bias_branches.json,over 1 MB,7302965
+project1_toy/focused_bridge_2026-10-06/toy/run_angle_diagnostic_v1/p_0.05/final.npz,"excluded file type, including disguised backups",1018
+project1_toy/focused_bridge_2026-10-06/toy/run_angle_diagnostic_v1/p_0.20/bias_branches.json,over 1 MB,3982847
+project1_toy/focused_bridge_2026-10-06/toy/run_angle_diagnostic_v1/p_0.20/final.npz,"excluded file type, including disguised backups",1009
+project1_toy/focused_bridge_2026-10-06/toy/run_v1/p_0.05_importance_0.50/landscape.npz,"excluded file type, including disguised backups",11707
+project1_toy/focused_bridge_2026-10-06/toy/run_v1/p_0.05_importance_0.50/landscape_bias_candidates.json,over 1 MB,1681584
+project1_toy/focused_bridge_2026-10-06/toy/run_v1/p_0.05_importance_0.50/seed_0.npz,"excluded file type, including disguised backups",98780
+project1_toy/focused_bridge_2026-10-06/toy/run_v1/p_0.05_importance_0.50/seed_1.npz,"excluded file type, including disguised backups",92137
+project1_toy/focused_bridge_2026-10-06/toy/run_v1/p_0.05_importance_0.50/seed_2.npz,"excluded file type, including disguised backups",104082
+project1_toy/focused_bridge_2026-10-06/toy/run_v1/p_0.05_importance_0.50/seed_3.npz,"excluded file type, including disguised backups",100442
+project1_toy/focused_bridge_2026-10-06/toy/run_v1/p_0.05_importance_0.50/seed_4.npz,"excluded file type, including disguised backups",90649
+project1_toy/focused_bridge_2026-10-06/toy/run_v1/p_0.05_importance_0.50/seed_5.npz,"excluded file type, including disguised backups",91292
+project1_toy/focused_bridge_2026-10-06/toy/run_v1/p_0.05_importance_1.00/landscape.npz,"excluded file type, including disguised backups",10535
+project1_toy/focused_bridge_2026-10-06/toy/run_v1/p_0.05_importance_1.00/landscape_bias_candidates.json,over 1 MB,1681584
+project1_toy/focused_bridge_2026-10-06/toy/run_v1/p_0.05_importance_1.00/seed_0.npz,"excluded file type, including disguised backups",100013
+project1_toy/focused_bridge_2026-10-06/toy/run_v1/p_0.05_importance_1.00/seed_1.npz,"excluded file type, including disguised backups",103129
+project1_toy/focused_bridge_2026-10-06/toy/run_v1/p_0.05_importance_1.00/seed_2.npz,"excluded file type, including disguised backups",103399
+project1_toy/focused_bridge_2026-10-06/toy/run_v1/p_0.05_importance_1.00/seed_3.npz,"excluded file type, including disguised backups",98624
+project1_toy/focused_bridge_2026-10-06/toy/run_v1/p_0.05_importance_1.00/seed_4.npz,"excluded file type, including disguised backups",102455
+project1_toy/focused_bridge_2026-10-06/toy/run_v1/p_0.05_importance_1.00/seed_5.npz,"excluded file type, including disguised backups",103729
+project1_toy/focused_bridge_2026-10-06/toy/run_v1/p_0.20_importance_0.50/landscape.npz,"excluded file type, including disguised backups",11714
+project1_toy/focused_bridge_2026-10-06/toy/run_v1/p_0.20_importance_0.50/landscape_bias_candidates.json,over 1 MB,1717516
+project1_toy/focused_bridge_2026-10-06/toy/run_v1/p_0.20_importance_0.50/seed_0.npz,"excluded file type, including disguised backups",99439
+project1_toy/focused_bridge_2026-10-06/toy/run_v1/p_0.20_importance_0.50/seed_1.npz,"excluded file type, including disguised backups",96839
+project1_toy/focused_bridge_2026-10-06/toy/run_v1/p_0.20_importance_0.50/seed_2.npz,"excluded file type, including disguised backups",100678
+project1_toy/focused_bridge_2026-10-06/toy/run_v1/p_0.20_importance_0.50/seed_3.npz,"excluded file type, including disguised backups",99742
+project1_toy/focused_bridge_2026-10-06/toy/run_v1/p_0.20_importance_0.50/seed_4.npz,"excluded file type, including disguised backups",99443
+project1_toy/focused_bridge_2026-10-06/toy/run_v1/p_0.20_importance_0.50/seed_5.npz,"excluded file type, including disguised backups",97312
+project1_toy/focused_bridge_2026-10-06/toy/run_v1/p_0.20_importance_1.00/landscape.npz,"excluded file type, including disguised backups",10527
+project1_toy/focused_bridge_2026-10-06/toy/run_v1/p_0.20_importance_1.00/landscape_bias_candidates.json,over 1 MB,1717516
+project1_toy/focused_bridge_2026-10-06/toy/run_v1/p_0.20_importance_1.00/seed_0.npz,"excluded file type, including disguised backups",97811
+project1_toy/focused_bridge_2026-10-06/toy/run_v1/p_0.20_importance_1.00/seed_1.npz,"excluded file type, including disguised backups",101927
+project1_toy/focused_bridge_2026-10-06/toy/run_v1/p_0.20_importance_1.00/seed_2.npz,"excluded file type, including disguised backups",99604
+project1_toy/focused_bridge_2026-10-06/toy/run_v1/p_0.20_importance_1.00/seed_3.npz,"excluded file type, including disguised backups",96655
+project1_toy/focused_bridge_2026-10-06/toy/run_v1/p_0.20_importance_1.00/seed_4.npz,"excluded file type, including disguised backups",102699
+project1_toy/focused_bridge_2026-10-06/toy/run_v1/p_0.20_importance_1.00/seed_5.npz,"excluded file type, including disguised backups",101438
+project1_toy/focused_bridge_2026-10-06/toy/run_v1/p_0.50_importance_0.50/landscape.npz,"excluded file type, including disguised backups",10579
+project1_toy/focused_bridge_2026-10-06/toy/run_v1/p_0.50_importance_0.50/landscape_bias_candidates.json,over 1 MB,1637338
+project1_toy/focused_bridge_2026-10-06/toy/run_v1/p_0.50_importance_0.50/seed_0.npz,"excluded file type, including disguised backups",81578
+project1_toy/focused_bridge_2026-10-06/toy/run_v1/p_0.50_importance_0.50/seed_1.npz,"excluded file type, including disguised backups",80251
+project1_toy/focused_bridge_2026-10-06/toy/run_v1/p_0.50_importance_0.50/seed_2.npz,"excluded file type, including disguised backups",83244
+project1_toy/focused_bridge_2026-10-06/toy/run_v1/p_0.50_importance_0.50/seed_3.npz,"excluded file type, including disguised backups",83109
+project1_toy/focused_bridge_2026-10-06/toy/run_v1/p_0.50_importance_0.50/seed_4.npz,"excluded file type, including disguised backups",76960
+project1_toy/focused_bridge_2026-10-06/toy/run_v1/p_0.50_importance_0.50/seed_5.npz,"excluded file type, including disguised backups",79921
+project1_toy/focused_bridge_2026-10-06/toy/run_v1/p_0.50_importance_1.00/landscape.npz,"excluded file type, including disguised backups",9582
+project1_toy/focused_bridge_2026-10-06/toy/run_v1/p_0.50_importance_1.00/landscape_bias_candidates.json,over 1 MB,1637338
+project1_toy/focused_bridge_2026-10-06/toy/run_v1/p_0.50_importance_1.00/seed_0.npz,"excluded file type, including disguised backups",104213
+project1_toy/focused_bridge_2026-10-06/toy/run_v1/p_0.50_importance_1.00/seed_1.npz,"excluded file type, including disguised backups",103856
+project1_toy/focused_bridge_2026-10-06/toy/run_v1/p_0.50_importance_1.00/seed_2.npz,"excluded file type, including disguised backups",102471
+project1_toy/focused_bridge_2026-10-06/toy/run_v1/p_0.50_importance_1.00/seed_3.npz,"excluded file type, including disguised backups",103248
+project1_toy/focused_bridge_2026-10-06/toy/run_v1/p_0.50_importance_1.00/seed_4.npz,"excluded file type, including disguised backups",103629
+project1_toy/focused_bridge_2026-10-06/toy/run_v1/p_0.50_importance_1.00/seed_5.npz,"excluded file type, including disguised backups",103647
+project1_toy/frequency_boundary_2026-10-06/math/__pycache__/certify_noise_sign.cpython-312.pyc,excluded directory,14412
+project1_toy/frequency_boundary_2026-10-06/toy/__pycache__/certificate_backend_snapshot.cpython-312.pyc,excluded directory,16288
+project1_toy/frequency_boundary_2026-10-06/toy/__pycache__/toy_math_snapshot.cpython-312.pyc,excluded directory,13964
+project1_toy/frequency_boundary_2026-10-06/toy/run_v1/p_0.050/selected.npz,"excluded file type, including disguised backups",590
+project1_toy/frequency_boundary_2026-10-06/toy/run_v1/p_0.200/selected.npz,"excluded file type, including disguised backups",590
+project1_toy/frequency_boundary_2026-10-06/toy/run_v1/p_0.350/selected.npz,"excluded file type, including disguised backups",589
+project1_toy/frequency_boundary_2026-10-06/toy/run_v1/p_0.375/selected.npz,"excluded file type, including disguised backups",589
+project1_toy/frequency_boundary_2026-10-06/toy/run_v1/p_0.400/selected.npz,"excluded file type, including disguised backups",572
+project1_toy/frequency_clarification_20261009/clarification.tex,"excluded file type, including disguised backups",5370
+project1_toy/frequency_clarification_20261009/monosemanticity_notes_main.tex.before,"excluded file type, including disguised backups",251731
+project1_toy/frequency_clarification_20261009/project1_n_gt_m_paper_main.tex.before,"excluded file type, including disguised backups",28449
+project1_toy/frequency_clarification_20261009/research_notes_volume2.tex.before,"excluded file type, including disguised backups",471251
+project1_toy/head_transfer_20261007/evaluation_run_v1/bootstrap_indices.npy,"excluded file type, including disguised backups",16384128
+project1_toy/head_transfer_20261007/evaluation_run_v1/bootstrap_statistics.npz,"excluded file type, including disguised backups",332991
+project1_toy/head_transfer_20261007/evaluation_run_v1/clean_selection.json,over 1 MB,1136507
+project1_toy/head_transfer_20261007/evaluation_run_v1/normalized_targets.npz,"excluded file type, including disguised backups",58231
+project1_toy/head_transfer_20261007/evaluation_run_v1/per_image_losses.npz,"excluded file type, including disguised backups",1157650
+project1_toy/head_transfer_20261007/extraction_run_v1/image_indices.npy,"excluded file type, including disguised backups",36992
+project1_toy/head_transfer_20261007/extraction_run_v1/labels.npy,"excluded file type, including disguised backups",36992
+project1_toy/head_transfer_20261007/extraction_run_v1/raw_logits.npy,"excluded file type, including disguised backups",18432128
+project1_toy/head_transfer_20261007/extraction_run_v1/targets.npz,"excluded file type, including disguised backups",52503
+project1_toy/joint_phase_theory_2026-10-06/__pycache__/run_critical_calibration.cpython-312.pyc,excluded directory,14911
+project1_toy/joint_phase_theory_2026-10-06/__pycache__/run_endpoint_policy.cpython-312.pyc,excluded directory,10540
+project1_toy/joint_phase_theory_2026-10-06/__pycache__/run_frozen_map.cpython-312.pyc,excluded directory,13200
+project1_toy/joint_phase_theory_2026-10-06/__pycache__/run_importance_validation.cpython-312.pyc,excluded directory,17809
+project1_toy/joint_phase_theory_2026-10-06/__pycache__/vision_transfer.cpython-312.pyc,excluded directory,29751
+project1_toy/joint_phase_theory_2026-10-06/clean_global_certificate_reproduced/source_snapshot/global_strip_certificate.tex,"excluded file type, including disguised backups",7823
+project1_toy/joint_phase_theory_2026-10-06/clean_global_certificate_v1/source_snapshot/global_strip_certificate.tex,"excluded file type, including disguised backups",7624
+project1_toy/joint_phase_theory_2026-10-06/endpoint_calibration_derivation.tex,"excluded file type, including disguised backups",9930
+project1_toy/joint_phase_theory_2026-10-06/endpoint_policy_run_v1/source_snapshot/endpoint_calibration_derivation.tex,"excluded file type, including disguised backups",9930
+project1_toy/joint_phase_theory_2026-10-06/global_strip_certificate.tex,"excluded file type, including disguised backups",7823
+project1_toy/joint_phase_theory_2026-10-06/importance_interval_derivation.tex,"excluded file type, including disguised backups",14978
+project1_toy/joint_phase_theory_2026-10-06/importance_run_v1/source_snapshot/importance_interval_derivation.tex,"excluded file type, including disguised backups",14978
+project1_toy/joint_phase_theory_2026-10-06/vision_adaptation_run_v1/independent_grid.npz,"excluded file type, including disguised backups",26765
+project1_toy/joint_phase_theory_2026-10-06/vision_calibration_derivation.tex,"excluded file type, including disguised backups",8637
+project1_toy/learned_five_concepts_20261008/run_v1/p0.10_seed0/risks.npz,"excluded file type, including disguised backups",7268
+project1_toy/learned_five_concepts_20261008/run_v1/p0.10_seed0/training.npz,"excluded file type, including disguised backups",138404
+project1_toy/learned_five_concepts_20261008/run_v1/p0.10_seed1/risks.npz,"excluded file type, including disguised backups",7268
+project1_toy/learned_five_concepts_20261008/run_v1/p0.10_seed1/training.npz,"excluded file type, including disguised backups",138101
+project1_toy/learned_five_concepts_20261008/run_v1/p0.10_seed2/risks.npz,"excluded file type, including disguised backups",7268
+project1_toy/learned_five_concepts_20261008/run_v1/p0.10_seed2/training.npz,"excluded file type, including disguised backups",135572
+project1_toy/learned_five_concepts_20261008/run_v1/p0.20_seed0/risks.npz,"excluded file type, including disguised backups",7268
+project1_toy/learned_five_concepts_20261008/run_v1/p0.20_seed0/training.npz,"excluded file type, including disguised backups",136881
+project1_toy/learned_five_concepts_20261008/run_v1/p0.20_seed1/risks.npz,"excluded file type, including disguised backups",7268
+project1_toy/learned_five_concepts_20261008/run_v1/p0.20_seed1/training.npz,"excluded file type, including disguised backups",137189
+project1_toy/learned_five_concepts_20261008/run_v1/p0.20_seed2/risks.npz,"excluded file type, including disguised backups",7268
+project1_toy/learned_five_concepts_20261008/run_v1/p0.20_seed2/training.npz,"excluded file type, including disguised backups",136957
+project1_toy/learned_five_concepts_20261008/run_v1/p0.35_seed0/risks.npz,"excluded file type, including disguised backups",7268
+project1_toy/learned_five_concepts_20261008/run_v1/p0.35_seed0/training.npz,"excluded file type, including disguised backups",135459
+project1_toy/learned_five_concepts_20261008/run_v1/p0.35_seed1/risks.npz,"excluded file type, including disguised backups",7268
+project1_toy/learned_five_concepts_20261008/run_v1/p0.35_seed1/training.npz,"excluded file type, including disguised backups",136573
+project1_toy/learned_five_concepts_20261008/run_v1/p0.35_seed2/risks.npz,"excluded file type, including disguised backups",7268
+project1_toy/learned_five_concepts_20261008/run_v1/p0.35_seed2/training.npz,"excluded file type, including disguised backups",136125
+project1_toy/learned_five_concepts_20261008/run_v1/p0.50_seed0/risks.npz,"excluded file type, including disguised backups",7268
+project1_toy/learned_five_concepts_20261008/run_v1/p0.50_seed0/training.npz,"excluded file type, including disguised backups",135332
+project1_toy/learned_five_concepts_20261008/run_v1/p0.50_seed1/risks.npz,"excluded file type, including disguised backups",7268
+project1_toy/learned_five_concepts_20261008/run_v1/p0.50_seed1/training.npz,"excluded file type, including disguised backups",135851
+project1_toy/learned_five_concepts_20261008/run_v1/p0.50_seed2/risks.npz,"excluded file type, including disguised backups",7268
+project1_toy/learned_five_concepts_20261008/run_v1/p0.50_seed2/training.npz,"excluded file type, including disguised backups",135148
+project1_toy/learned_five_concepts_20261008/run_v1/p0.70_seed0/risks.npz,"excluded file type, including disguised backups",7268
+project1_toy/learned_five_concepts_20261008/run_v1/p0.70_seed0/training.npz,"excluded file type, including disguised backups",134050
+project1_toy/learned_five_concepts_20261008/run_v1/p0.70_seed1/risks.npz,"excluded file type, including disguised backups",7268
+project1_toy/learned_five_concepts_20261008/run_v1/p0.70_seed1/training.npz,"excluded file type, including disguised backups",134693
+project1_toy/learned_five_concepts_20261008/run_v1/p0.70_seed2/risks.npz,"excluded file type, including disguised backups",7268
+project1_toy/learned_five_concepts_20261008/run_v1/p0.70_seed2/training.npz,"excluded file type, including disguised backups",133514
+project1_toy/learned_five_concepts_20261008/run_v1/simulation.npz,"excluded file type, including disguised backups",3291771
+project1_toy/learned_four_concepts_20261008/run_v1/p0.10_seed0/risks.npz,"excluded file type, including disguised backups",7268
+project1_toy/learned_four_concepts_20261008/run_v1/p0.10_seed0/training.npz,"excluded file type, including disguised backups",131668
+project1_toy/learned_four_concepts_20261008/run_v1/p0.10_seed1/risks.npz,"excluded file type, including disguised backups",7268
+project1_toy/learned_four_concepts_20261008/run_v1/p0.10_seed1/training.npz,"excluded file type, including disguised backups",133048
+project1_toy/learned_four_concepts_20261008/run_v1/p0.10_seed2/risks.npz,"excluded file type, including disguised backups",7268
+project1_toy/learned_four_concepts_20261008/run_v1/p0.10_seed2/training.npz,"excluded file type, including disguised backups",136637
+project1_toy/learned_four_concepts_20261008/run_v1/p0.20_seed0/risks.npz,"excluded file type, including disguised backups",7268
+project1_toy/learned_four_concepts_20261008/run_v1/p0.20_seed0/training.npz,"excluded file type, including disguised backups",129833
+project1_toy/learned_four_concepts_20261008/run_v1/p0.20_seed1/risks.npz,"excluded file type, including disguised backups",7268
+project1_toy/learned_four_concepts_20261008/run_v1/p0.20_seed1/training.npz,"excluded file type, including disguised backups",133296
+project1_toy/learned_four_concepts_20261008/run_v1/p0.20_seed2/risks.npz,"excluded file type, including disguised backups",7268
+project1_toy/learned_four_concepts_20261008/run_v1/p0.20_seed2/training.npz,"excluded file type, including disguised backups",135565
+project1_toy/learned_four_concepts_20261008/run_v1/p0.35_seed0/risks.npz,"excluded file type, including disguised backups",7268
+project1_toy/learned_four_concepts_20261008/run_v1/p0.35_seed0/training.npz,"excluded file type, including disguised backups",135656
+project1_toy/learned_four_concepts_20261008/run_v1/p0.35_seed1/risks.npz,"excluded file type, including disguised backups",7268
+project1_toy/learned_four_concepts_20261008/run_v1/p0.35_seed1/training.npz,"excluded file type, including disguised backups",130469
+project1_toy/learned_four_concepts_20261008/run_v1/p0.35_seed2/risks.npz,"excluded file type, including disguised backups",7268
+project1_toy/learned_four_concepts_20261008/run_v1/p0.35_seed2/training.npz,"excluded file type, including disguised backups",133524
+project1_toy/learned_four_concepts_20261008/run_v1/p0.50_seed0/risks.npz,"excluded file type, including disguised backups",7268
+project1_toy/learned_four_concepts_20261008/run_v1/p0.50_seed0/training.npz,"excluded file type, including disguised backups",134889
+project1_toy/learned_four_concepts_20261008/run_v1/p0.50_seed1/risks.npz,"excluded file type, including disguised backups",7268
+project1_toy/learned_four_concepts_20261008/run_v1/p0.50_seed1/training.npz,"excluded file type, including disguised backups",134735
+project1_toy/learned_four_concepts_20261008/run_v1/p0.50_seed2/risks.npz,"excluded file type, including disguised backups",7268
+project1_toy/learned_four_concepts_20261008/run_v1/p0.50_seed2/training.npz,"excluded file type, including disguised backups",134690
+project1_toy/learned_four_concepts_20261008/run_v1/p0.70_seed0/risks.npz,"excluded file type, including disguised backups",7268
+project1_toy/learned_four_concepts_20261008/run_v1/p0.70_seed0/training.npz,"excluded file type, including disguised backups",133240
+project1_toy/learned_four_concepts_20261008/run_v1/p0.70_seed1/risks.npz,"excluded file type, including disguised backups",7268
+project1_toy/learned_four_concepts_20261008/run_v1/p0.70_seed1/training.npz,"excluded file type, including disguised backups",132190
+project1_toy/learned_four_concepts_20261008/run_v1/p0.70_seed2/risks.npz,"excluded file type, including disguised backups",7268
+project1_toy/learned_four_concepts_20261008/run_v1/p0.70_seed2/training.npz,"excluded file type, including disguised backups",132231
+project1_toy/learned_four_concepts_20261008/run_v1/simulation.npz,"excluded file type, including disguised backups",3248287
+project1_toy/learned_frequency_boundary_20261009/recovery_section.tex,"excluded file type, including disguised backups",4544
+project1_toy/learned_frequency_boundary_20261009/recovery_v2/evaluation.npz,"excluded file type, including disguised backups",21992
+project1_toy/learned_frequency_boundary_20261009/recovery_v2/mono_p0.10.npz,"excluded file type, including disguised backups",788
+project1_toy/learned_frequency_boundary_20261009/recovery_v2/mono_p0.20.npz,"excluded file type, including disguised backups",788
+project1_toy/learned_frequency_boundary_20261009/recovery_v2/mono_p0.35.npz,"excluded file type, including disguised backups",788
+project1_toy/learned_frequency_boundary_20261009/recovery_v2/mono_p0.50.npz,"excluded file type, including disguised backups",783
+project1_toy/learned_frequency_boundary_20261009/recovery_v2/mono_p0.65.npz,"excluded file type, including disguised backups",789
+project1_toy/learned_frequency_boundary_20261009/recovery_v2/mono_p0.80.npz,"excluded file type, including disguised backups",789
+project1_toy/learned_frequency_boundary_20261009/recovery_v2/p0.10_start0.npz,"excluded file type, including disguised backups",1805
+project1_toy/learned_frequency_boundary_20261009/recovery_v2/p0.10_start1.npz,"excluded file type, including disguised backups",2367
+project1_toy/learned_frequency_boundary_20261009/recovery_v2/p0.10_start2.npz,"excluded file type, including disguised backups",2598
+project1_toy/learned_frequency_boundary_20261009/recovery_v2/p0.20_start0.npz,"excluded file type, including disguised backups",1801
+project1_toy/learned_frequency_boundary_20261009/recovery_v2/p0.20_start1.npz,"excluded file type, including disguised backups",2738
+project1_toy/learned_frequency_boundary_20261009/recovery_v2/p0.20_start2.npz,"excluded file type, including disguised backups",2551
+project1_toy/learned_frequency_boundary_20261009/recovery_v2/p0.35_start0.npz,"excluded file type, including disguised backups",1789
+project1_toy/learned_frequency_boundary_20261009/recovery_v2/p0.35_start1.npz,"excluded file type, including disguised backups",3125
+project1_toy/learned_frequency_boundary_20261009/recovery_v2/p0.35_start2.npz,"excluded file type, including disguised backups",2973
+project1_toy/learned_frequency_boundary_20261009/recovery_v2/p0.50_start0.npz,"excluded file type, including disguised backups",1810
+project1_toy/learned_frequency_boundary_20261009/recovery_v2/p0.50_start1.npz,"excluded file type, including disguised backups",2369
+project1_toy/learned_frequency_boundary_20261009/recovery_v2/p0.50_start2.npz,"excluded file type, including disguised backups",2639
+project1_toy/learned_frequency_boundary_20261009/recovery_v2/p0.65_start0.npz,"excluded file type, including disguised backups",1797
+project1_toy/learned_frequency_boundary_20261009/recovery_v2/p0.65_start1.npz,"excluded file type, including disguised backups",3192
+project1_toy/learned_frequency_boundary_20261009/recovery_v2/p0.65_start2.npz,"excluded file type, including disguised backups",3208
+project1_toy/learned_frequency_boundary_20261009/recovery_v2/p0.80_start0.npz,"excluded file type, including disguised backups",1819
+project1_toy/learned_frequency_boundary_20261009/recovery_v2/p0.80_start1.npz,"excluded file type, including disguised backups",2712
+project1_toy/learned_frequency_boundary_20261009/recovery_v2/p0.80_start2.npz,"excluded file type, including disguised backups",2612
+project1_toy/learned_frequency_boundary_20261009/recovery_v2/prediction.npz,"excluded file type, including disguised backups",8425
+project1_toy/learned_frequency_boundary_20261009/recovery_v2/test_draws_p0.10.npz,"excluded file type, including disguised backups",322941
+project1_toy/learned_frequency_boundary_20261009/recovery_v2/test_draws_p0.20.npz,"excluded file type, including disguised backups",329628
+project1_toy/learned_frequency_boundary_20261009/recovery_v2/test_draws_p0.35.npz,"excluded file type, including disguised backups",335621
+project1_toy/learned_frequency_boundary_20261009/recovery_v2/test_draws_p0.50.npz,"excluded file type, including disguised backups",337871
+project1_toy/learned_frequency_boundary_20261009/recovery_v2/test_draws_p0.65.npz,"excluded file type, including disguised backups",336798
+project1_toy/learned_frequency_boundary_20261009/recovery_v2/test_draws_p0.80.npz,"excluded file type, including disguised backups",332051
+project1_toy/learned_frequency_boundary_20261009/run_v1/evaluation.npz,"excluded file type, including disguised backups",22310
+project1_toy/learned_frequency_boundary_20261009/run_v1/mono_p0.10.npz,"excluded file type, including disguised backups",788
+project1_toy/learned_frequency_boundary_20261009/run_v1/mono_p0.20.npz,"excluded file type, including disguised backups",788
+project1_toy/learned_frequency_boundary_20261009/run_v1/mono_p0.35.npz,"excluded file type, including disguised backups",788
+project1_toy/learned_frequency_boundary_20261009/run_v1/mono_p0.50.npz,"excluded file type, including disguised backups",783
+project1_toy/learned_frequency_boundary_20261009/run_v1/mono_p0.65.npz,"excluded file type, including disguised backups",789
+project1_toy/learned_frequency_boundary_20261009/run_v1/mono_p0.80.npz,"excluded file type, including disguised backups",789
+project1_toy/learned_frequency_boundary_20261009/run_v1/p0.10_start0.npz,"excluded file type, including disguised backups",2130
+project1_toy/learned_frequency_boundary_20261009/run_v1/p0.10_start1.npz,"excluded file type, including disguised backups",2803
+project1_toy/learned_frequency_boundary_20261009/run_v1/p0.10_start2.npz,"excluded file type, including disguised backups",2407
+project1_toy/learned_frequency_boundary_20261009/run_v1/p0.20_start0.npz,"excluded file type, including disguised backups",2113
+project1_toy/learned_frequency_boundary_20261009/run_v1/p0.20_start1.npz,"excluded file type, including disguised backups",2928
+project1_toy/learned_frequency_boundary_20261009/run_v1/p0.20_start2.npz,"excluded file type, including disguised backups",3094
+project1_toy/learned_frequency_boundary_20261009/run_v1/p0.35_start0.npz,"excluded file type, including disguised backups",2118
+project1_toy/learned_frequency_boundary_20261009/run_v1/p0.35_start1.npz,"excluded file type, including disguised backups",2708
+project1_toy/learned_frequency_boundary_20261009/run_v1/p0.35_start2.npz,"excluded file type, including disguised backups",3048
+project1_toy/learned_frequency_boundary_20261009/run_v1/p0.50_start0.npz,"excluded file type, including disguised backups",2136
+project1_toy/learned_frequency_boundary_20261009/run_v1/p0.50_start1.npz,"excluded file type, including disguised backups",2725
+project1_toy/learned_frequency_boundary_20261009/run_v1/p0.50_start2.npz,"excluded file type, including disguised backups",2917
+project1_toy/learned_frequency_boundary_20261009/run_v1/p0.65_start0.npz,"excluded file type, including disguised backups",1955
+project1_toy/learned_frequency_boundary_20261009/run_v1/p0.65_start1.npz,"excluded file type, including disguised backups",3519
+project1_toy/learned_frequency_boundary_20261009/run_v1/p0.65_start2.npz,"excluded file type, including disguised backups",2439
+project1_toy/learned_frequency_boundary_20261009/run_v1/p0.80_start0.npz,"excluded file type, including disguised backups",1957
+project1_toy/learned_frequency_boundary_20261009/run_v1/p0.80_start1.npz,"excluded file type, including disguised backups",2344
+project1_toy/learned_frequency_boundary_20261009/run_v1/p0.80_start2.npz,"excluded file type, including disguised backups",2075
+project1_toy/learned_frequency_boundary_20261009/run_v1/prediction.npz,"excluded file type, including disguised backups",8768
+project1_toy/learned_frequency_boundary_20261009/run_v1/test_draws_p0.10.npz,"excluded file type, including disguised backups",323150
+project1_toy/learned_frequency_boundary_20261009/run_v1/test_draws_p0.20.npz,"excluded file type, including disguised backups",329675
+project1_toy/learned_frequency_boundary_20261009/run_v1/test_draws_p0.35.npz,"excluded file type, including disguised backups",335574
+project1_toy/learned_frequency_boundary_20261009/run_v1/test_draws_p0.50.npz,"excluded file type, including disguised backups",337922
+project1_toy/learned_frequency_boundary_20261009/run_v1/test_draws_p0.65.npz,"excluded file type, including disguised backups",336935
+project1_toy/learned_frequency_boundary_20261009/run_v1/test_draws_p0.80.npz,"excluded file type, including disguised backups",332118
+project1_toy/learned_frequency_boundary_20261009/section.tex,"excluded file type, including disguised backups",6607
+project1_toy/learned_frequency_boundary_20261009/volume2_before.tex,"excluded file type, including disguised backups",445746
+project1_toy/literature_review/__pycache__/fetch_sources.cpython-312.pyc,excluded directory,6017
+project1_toy/literature_review/sources/accessibility2026/paper.pdf,"excluded file type, including disguised backups",3928738
+project1_toy/literature_review/sources/ambrus2014/paper.pdf,"excluded file type, including disguised backups",108240
+project1_toy/literature_review/sources/benhaim2009/paper.pdf,"excluded file type, including disguised backups",204410
+project1_toy/literature_review/sources/bereska2025/paper.pdf,"excluded file type, including disguised backups",5119726
+project1_toy/literature_review/sources/candes2005/paper.pdf,"excluded file type, including disguised backups",473886
+project1_toy/literature_review/sources/cdma1999/paper.pdf,"excluded file type, including disguised backups",348258
+project1_toy/literature_review/sources/denoising2026/page.html,over 1 MB,1212421
+project1_toy/literature_review/sources/donoho2006/paper.pdf,"excluded file type, including disguised backups",528338
+project1_toy/literature_review/sources/elhang2022/paper.pdf,"excluded file type, including disguised backups",4919189
+project1_toy/literature_review/sources/elimadi2026/paper.pdf,"excluded file type, including disguised backups",518310
+project1_toy/literature_review/sources/elude2026_arxiv/paper.pdf,"excluded file type, including disguised backups",12019451
+project1_toy/literature_review/sources/etmann2019/paper.pdf,"excluded file type, including disguised backups",7367582
+project1_toy/literature_review/sources/fletcher2008/paper.pdf,"excluded file type, including disguised backups",224587
+project1_toy/literature_review/sources/garg2026/paper.pdf,"excluded file type, including disguised backups",411772
+project1_toy/literature_review/sources/gong2025/paper.pdf,"excluded file type, including disguised backups",8529663
+project1_toy/literature_review/sources/gorton2025/paper.pdf,"excluded file type, including disguised backups",3659334
+project1_toy/literature_review/sources/hanni2024/paper.pdf,"excluded file type, including disguised backups",1335316
+project1_toy/literature_review/sources/hd2020/paper.pdf,"excluded file type, including disguised backups",303774
+project1_toy/literature_review/sources/ilyas2019/paper.pdf,"excluded file type, including disguised backups",2593952
+project1_toy/literature_review/sources/jermyn2022/paper.pdf,"excluded file type, including disguised backups",5061904
+project1_toy/literature_review/sources/lecomte2023/paper.pdf,"excluded file type, including disguised backups",910705
+project1_toy/literature_review/sources/liu2025/paper.pdf,"excluded file type, including disguised backups",2569878
+project1_toy/literature_review/sources/lu2026/paper.pdf,"excluded file type, including disguised backups",17533899
+project1_toy/literature_review/sources/marshall2024/paper.pdf,"excluded file type, including disguised backups",21462401
+project1_toy/literature_review/sources/mencattini2026/paper.pdf,"excluded file type, including disguised backups",1016601
+project1_toy/literature_review/sources/papyan2016/paper.pdf,"excluded file type, including disguised backups",2444905
+project1_toy/literature_review/sources/pertl2025/paper.pdf,"excluded file type, including disguised backups",1410343
+project1_toy/literature_review/sources/prieto2026/paper.pdf,"excluded file type, including disguised backups",20795719
+project1_toy/literature_review/sources/romano2018/paper.pdf,"excluded file type, including disguised backups",834046
+project1_toy/literature_review/sources/scherlis2022/paper.pdf,"excluded file type, including disguised backups",3166657
+project1_toy/literature_review/sources/schmidt2018/paper.pdf,"excluded file type, including disguised backups",893685
+project1_toy/literature_review/sources/soni2026/page.html,over 1 MB,1443137
+project1_toy/literature_review/sources/sparc2014/paper.pdf,"excluded file type, including disguised backups",529619
+project1_toy/literature_review/sources/stevinson2025/paper.pdf,"excluded file type, including disguised backups",13958569
+project1_toy/literature_review/sources/sulam2020/paper.pdf,"excluded file type, including disguised backups",720932
+project1_toy/literature_review/sources/survey2026/paper.pdf,"excluded file type, including disguised backups",592239
+project1_toy/literature_review/sources/trades2019/paper.pdf,"excluded file type, including disguised backups",2079794
+project1_toy/literature_review/sources/tsipras2018/paper.pdf,"excluded file type, including disguised backups",6191702
+project1_toy/literature_review/sources/wainwright2007/paper.pdf,"excluded file type, including disguised backups",201812
+project1_toy/literature_review/sources/zhang2024/paper.pdf,"excluded file type, including disguised backups",1467677
+project1_toy/literature_review/sources/zhang_iclr2025/paper.pdf,"excluded file type, including disguised backups",1338111
+project1_toy/mentor_meeting_20261014/boundary_v1/p0.10_equal_fitted_dictionary_energy.npz,"excluded file type, including disguised backups",5417
+project1_toy/mentor_meeting_20261014/boundary_v1/p0.10_equal_readout_concept_amplitude.npz,"excluded file type, including disguised backups",5426
+project1_toy/mentor_meeting_20261014/boundary_v1/p0.10_mono_geometry.npz,"excluded file type, including disguised backups",110138
+project1_toy/mentor_meeting_20261014/boundary_v1/p0.10_shared_geometry.npz,"excluded file type, including disguised backups",112229
+project1_toy/mentor_meeting_20261014/boundary_v1/p0.20_equal_fitted_dictionary_energy.npz,"excluded file type, including disguised backups",5410
+project1_toy/mentor_meeting_20261014/boundary_v1/p0.20_equal_readout_concept_amplitude.npz,"excluded file type, including disguised backups",5420
+project1_toy/mentor_meeting_20261014/boundary_v1/p0.20_mono_geometry.npz,"excluded file type, including disguised backups",110642
+project1_toy/mentor_meeting_20261014/boundary_v1/p0.20_shared_geometry.npz,"excluded file type, including disguised backups",112010
+project1_toy/mentor_meeting_20261014/boundary_v1/p0.40_equal_fitted_dictionary_energy.npz,"excluded file type, including disguised backups",5373
+project1_toy/mentor_meeting_20261014/boundary_v1/p0.40_equal_readout_concept_amplitude.npz,"excluded file type, including disguised backups",5366
+project1_toy/mentor_meeting_20261014/boundary_v1/p0.40_mono_geometry.npz,"excluded file type, including disguised backups",109492
+project1_toy/mentor_meeting_20261014/boundary_v1/p0.40_shared_geometry.npz,"excluded file type, including disguised backups",111015
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/pixel_results.npz,"excluded file type, including disguised backups",11635
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_code_noise.npz,"excluded file type, including disguised backups",511764
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_mono.pt,"excluded file type, including disguised backups",142219
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_mono_development.npz,"excluded file type, including disguised backups",47170
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_mono_pixel_l0_d0.npz,"excluded file type, including disguised backups",62668
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_mono_pixel_l1_d0.npz,"excluded file type, including disguised backups",62690
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_mono_pixel_l1_d1.npz,"excluded file type, including disguised backups",62692
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_mono_pixel_l1_d2.npz,"excluded file type, including disguised backups",62711
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_mono_pixel_l1_d3.npz,"excluded file type, including disguised backups",62724
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_mono_pixel_l2_d0.npz,"excluded file type, including disguised backups",62722
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_mono_pixel_l2_d1.npz,"excluded file type, including disguised backups",62692
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_mono_pixel_l2_d2.npz,"excluded file type, including disguised backups",62740
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_mono_pixel_l2_d3.npz,"excluded file type, including disguised backups",62724
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_mono_pixel_l3_d0.npz,"excluded file type, including disguised backups",62780
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_mono_pixel_l3_d1.npz,"excluded file type, including disguised backups",62753
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_mono_pixel_l3_d2.npz,"excluded file type, including disguised backups",62781
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_mono_pixel_l3_d3.npz,"excluded file type, including disguised backups",62775
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_mono_pixel_l4_d0.npz,"excluded file type, including disguised backups",62903
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_mono_pixel_l4_d1.npz,"excluded file type, including disguised backups",62897
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_mono_pixel_l4_d2.npz,"excluded file type, including disguised backups",62903
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_mono_pixel_l4_d3.npz,"excluded file type, including disguised backups",62896
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_mono_pixel_l5_d0.npz,"excluded file type, including disguised backups",62944
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_mono_pixel_l5_d1.npz,"excluded file type, including disguised backups",62982
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_mono_pixel_l5_d2.npz,"excluded file type, including disguised backups",62939
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_mono_pixel_l5_d3.npz,"excluded file type, including disguised backups",62963
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_mono_pixel_l6_d0.npz,"excluded file type, including disguised backups",63114
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_mono_pixel_l6_d1.npz,"excluded file type, including disguised backups",63103
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_mono_pixel_l6_d2.npz,"excluded file type, including disguised backups",63130
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_mono_pixel_l6_d3.npz,"excluded file type, including disguised backups",63107
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_mono_pixel_l7_d0.npz,"excluded file type, including disguised backups",63206
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_mono_pixel_l7_d1.npz,"excluded file type, including disguised backups",63163
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_mono_pixel_l7_d2.npz,"excluded file type, including disguised backups",63200
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_mono_pixel_l7_d3.npz,"excluded file type, including disguised backups",63227
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_mono_pixel_l8_d0.npz,"excluded file type, including disguised backups",63173
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_mono_pixel_l8_d1.npz,"excluded file type, including disguised backups",63148
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_mono_pixel_l8_d2.npz,"excluded file type, including disguised backups",63167
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_mono_pixel_l8_d3.npz,"excluded file type, including disguised backups",63108
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_mono_spec.npz,"excluded file type, including disguised backups",991
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_mono_test_codes.npz,"excluded file type, including disguised backups",62668
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_shared.pt,"excluded file type, including disguised backups",142247
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_shared_development.npz,"excluded file type, including disguised backups",47829
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_shared_pixel_l0_d0.npz,"excluded file type, including disguised backups",63418
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_shared_pixel_l1_d0.npz,"excluded file type, including disguised backups",63375
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_shared_pixel_l1_d1.npz,"excluded file type, including disguised backups",63394
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_shared_pixel_l1_d2.npz,"excluded file type, including disguised backups",63409
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_shared_pixel_l1_d3.npz,"excluded file type, including disguised backups",63369
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_shared_pixel_l2_d0.npz,"excluded file type, including disguised backups",63388
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_shared_pixel_l2_d1.npz,"excluded file type, including disguised backups",63399
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_shared_pixel_l2_d2.npz,"excluded file type, including disguised backups",63410
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_shared_pixel_l2_d3.npz,"excluded file type, including disguised backups",63427
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_shared_pixel_l3_d0.npz,"excluded file type, including disguised backups",63406
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_shared_pixel_l3_d1.npz,"excluded file type, including disguised backups",63371
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_shared_pixel_l3_d2.npz,"excluded file type, including disguised backups",63424
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_shared_pixel_l3_d3.npz,"excluded file type, including disguised backups",63393
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_shared_pixel_l4_d0.npz,"excluded file type, including disguised backups",63409
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_shared_pixel_l4_d1.npz,"excluded file type, including disguised backups",63398
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_shared_pixel_l4_d2.npz,"excluded file type, including disguised backups",63383
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_shared_pixel_l4_d3.npz,"excluded file type, including disguised backups",63409
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_shared_pixel_l5_d0.npz,"excluded file type, including disguised backups",63390
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_shared_pixel_l5_d1.npz,"excluded file type, including disguised backups",63374
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_shared_pixel_l5_d2.npz,"excluded file type, including disguised backups",63417
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_shared_pixel_l5_d3.npz,"excluded file type, including disguised backups",63362
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_shared_pixel_l6_d0.npz,"excluded file type, including disguised backups",63263
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_shared_pixel_l6_d1.npz,"excluded file type, including disguised backups",63251
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_shared_pixel_l6_d2.npz,"excluded file type, including disguised backups",63279
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_shared_pixel_l6_d3.npz,"excluded file type, including disguised backups",63239
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_shared_pixel_l7_d0.npz,"excluded file type, including disguised backups",63060
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_shared_pixel_l7_d1.npz,"excluded file type, including disguised backups",63098
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_shared_pixel_l7_d2.npz,"excluded file type, including disguised backups",63063
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_shared_pixel_l7_d3.npz,"excluded file type, including disguised backups",63066
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_shared_pixel_l8_d0.npz,"excluded file type, including disguised backups",62974
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_shared_pixel_l8_d1.npz,"excluded file type, including disguised backups",62972
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_shared_pixel_l8_d2.npz,"excluded file type, including disguised backups",62996
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_shared_pixel_l8_d3.npz,"excluded file type, including disguised backups",63003
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_shared_spec.npz,"excluded file type, including disguised backups",1058
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101420_shared_test_codes.npz,"excluded file type, including disguised backups",63418
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_code_noise.npz,"excluded file type, including disguised backups",516091
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_mono.pt,"excluded file type, including disguised backups",142219
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_mono_development.npz,"excluded file type, including disguised backups",47027
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_mono_pixel_l0_d0.npz,"excluded file type, including disguised backups",62650
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_mono_pixel_l1_d0.npz,"excluded file type, including disguised backups",62660
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_mono_pixel_l1_d1.npz,"excluded file type, including disguised backups",62677
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_mono_pixel_l1_d2.npz,"excluded file type, including disguised backups",62631
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_mono_pixel_l1_d3.npz,"excluded file type, including disguised backups",62676
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_mono_pixel_l2_d0.npz,"excluded file type, including disguised backups",62659
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_mono_pixel_l2_d1.npz,"excluded file type, including disguised backups",62683
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_mono_pixel_l2_d2.npz,"excluded file type, including disguised backups",62690
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_mono_pixel_l2_d3.npz,"excluded file type, including disguised backups",62672
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_mono_pixel_l3_d0.npz,"excluded file type, including disguised backups",62743
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_mono_pixel_l3_d1.npz,"excluded file type, including disguised backups",62773
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_mono_pixel_l3_d2.npz,"excluded file type, including disguised backups",62763
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_mono_pixel_l3_d3.npz,"excluded file type, including disguised backups",62747
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_mono_pixel_l4_d0.npz,"excluded file type, including disguised backups",62871
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_mono_pixel_l4_d1.npz,"excluded file type, including disguised backups",62820
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_mono_pixel_l4_d2.npz,"excluded file type, including disguised backups",62809
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_mono_pixel_l4_d3.npz,"excluded file type, including disguised backups",62815
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_mono_pixel_l5_d0.npz,"excluded file type, including disguised backups",62938
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_mono_pixel_l5_d1.npz,"excluded file type, including disguised backups",62921
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_mono_pixel_l5_d2.npz,"excluded file type, including disguised backups",62920
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_mono_pixel_l5_d3.npz,"excluded file type, including disguised backups",62915
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_mono_pixel_l6_d0.npz,"excluded file type, including disguised backups",63069
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_mono_pixel_l6_d1.npz,"excluded file type, including disguised backups",63076
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_mono_pixel_l6_d2.npz,"excluded file type, including disguised backups",63068
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_mono_pixel_l6_d3.npz,"excluded file type, including disguised backups",63058
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_mono_pixel_l7_d0.npz,"excluded file type, including disguised backups",63144
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_mono_pixel_l7_d1.npz,"excluded file type, including disguised backups",63119
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_mono_pixel_l7_d2.npz,"excluded file type, including disguised backups",63139
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_mono_pixel_l7_d3.npz,"excluded file type, including disguised backups",63150
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_mono_pixel_l8_d0.npz,"excluded file type, including disguised backups",63095
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_mono_pixel_l8_d1.npz,"excluded file type, including disguised backups",63070
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_mono_pixel_l8_d2.npz,"excluded file type, including disguised backups",63063
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_mono_pixel_l8_d3.npz,"excluded file type, including disguised backups",63076
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_mono_spec.npz,"excluded file type, including disguised backups",992
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_mono_test_codes.npz,"excluded file type, including disguised backups",62650
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_shared.pt,"excluded file type, including disguised backups",142247
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_shared_development.npz,"excluded file type, including disguised backups",47776
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_shared_pixel_l0_d0.npz,"excluded file type, including disguised backups",63366
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_shared_pixel_l1_d0.npz,"excluded file type, including disguised backups",63372
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_shared_pixel_l1_d1.npz,"excluded file type, including disguised backups",63336
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_shared_pixel_l1_d2.npz,"excluded file type, including disguised backups",63348
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_shared_pixel_l1_d3.npz,"excluded file type, including disguised backups",63377
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_shared_pixel_l2_d0.npz,"excluded file type, including disguised backups",63362
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_shared_pixel_l2_d1.npz,"excluded file type, including disguised backups",63381
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_shared_pixel_l2_d2.npz,"excluded file type, including disguised backups",63357
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_shared_pixel_l2_d3.npz,"excluded file type, including disguised backups",63343
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_shared_pixel_l3_d0.npz,"excluded file type, including disguised backups",63352
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_shared_pixel_l3_d1.npz,"excluded file type, including disguised backups",63367
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_shared_pixel_l3_d2.npz,"excluded file type, including disguised backups",63349
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_shared_pixel_l3_d3.npz,"excluded file type, including disguised backups",63353
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_shared_pixel_l4_d0.npz,"excluded file type, including disguised backups",63360
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_shared_pixel_l4_d1.npz,"excluded file type, including disguised backups",63371
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_shared_pixel_l4_d2.npz,"excluded file type, including disguised backups",63358
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_shared_pixel_l4_d3.npz,"excluded file type, including disguised backups",63370
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_shared_pixel_l5_d0.npz,"excluded file type, including disguised backups",63342
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_shared_pixel_l5_d1.npz,"excluded file type, including disguised backups",63363
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_shared_pixel_l5_d2.npz,"excluded file type, including disguised backups",63362
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_shared_pixel_l5_d3.npz,"excluded file type, including disguised backups",63391
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_shared_pixel_l6_d0.npz,"excluded file type, including disguised backups",63366
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_shared_pixel_l6_d1.npz,"excluded file type, including disguised backups",63354
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_shared_pixel_l6_d2.npz,"excluded file type, including disguised backups",63370
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_shared_pixel_l6_d3.npz,"excluded file type, including disguised backups",63328
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_shared_pixel_l7_d0.npz,"excluded file type, including disguised backups",63294
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_shared_pixel_l7_d1.npz,"excluded file type, including disguised backups",63291
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_shared_pixel_l7_d2.npz,"excluded file type, including disguised backups",63273
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_shared_pixel_l7_d3.npz,"excluded file type, including disguised backups",63279
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_shared_pixel_l8_d0.npz,"excluded file type, including disguised backups",63183
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_shared_pixel_l8_d1.npz,"excluded file type, including disguised backups",63203
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_shared_pixel_l8_d2.npz,"excluded file type, including disguised backups",63191
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_shared_pixel_l8_d3.npz,"excluded file type, including disguised backups",63199
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_shared_spec.npz,"excluded file type, including disguised backups",1057
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s2026101430_shared_test_codes.npz,"excluded file type, including disguised backups",63366
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_code_noise.npz,"excluded file type, including disguised backups",507593
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_mono.pt,"excluded file type, including disguised backups",142191
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_mono_development.npz,"excluded file type, including disguised backups",47214
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_mono_pixel_l0_d0.npz,"excluded file type, including disguised backups",62680
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_mono_pixel_l1_d0.npz,"excluded file type, including disguised backups",62654
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_mono_pixel_l1_d1.npz,"excluded file type, including disguised backups",62634
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_mono_pixel_l1_d2.npz,"excluded file type, including disguised backups",62685
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_mono_pixel_l1_d3.npz,"excluded file type, including disguised backups",62675
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_mono_pixel_l2_d0.npz,"excluded file type, including disguised backups",62695
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_mono_pixel_l2_d1.npz,"excluded file type, including disguised backups",62678
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_mono_pixel_l2_d2.npz,"excluded file type, including disguised backups",62699
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_mono_pixel_l2_d3.npz,"excluded file type, including disguised backups",62709
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_mono_pixel_l3_d0.npz,"excluded file type, including disguised backups",62766
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_mono_pixel_l3_d1.npz,"excluded file type, including disguised backups",62714
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_mono_pixel_l3_d2.npz,"excluded file type, including disguised backups",62740
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_mono_pixel_l3_d3.npz,"excluded file type, including disguised backups",62756
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_mono_pixel_l4_d0.npz,"excluded file type, including disguised backups",62881
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_mono_pixel_l4_d1.npz,"excluded file type, including disguised backups",62814
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_mono_pixel_l4_d2.npz,"excluded file type, including disguised backups",62876
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_mono_pixel_l4_d3.npz,"excluded file type, including disguised backups",62855
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_mono_pixel_l5_d0.npz,"excluded file type, including disguised backups",62975
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_mono_pixel_l5_d1.npz,"excluded file type, including disguised backups",62974
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_mono_pixel_l5_d2.npz,"excluded file type, including disguised backups",62924
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_mono_pixel_l5_d3.npz,"excluded file type, including disguised backups",62949
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_mono_pixel_l6_d0.npz,"excluded file type, including disguised backups",63089
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_mono_pixel_l6_d1.npz,"excluded file type, including disguised backups",63106
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_mono_pixel_l6_d2.npz,"excluded file type, including disguised backups",63126
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_mono_pixel_l6_d3.npz,"excluded file type, including disguised backups",63133
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_mono_pixel_l7_d0.npz,"excluded file type, including disguised backups",63171
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_mono_pixel_l7_d1.npz,"excluded file type, including disguised backups",63146
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_mono_pixel_l7_d2.npz,"excluded file type, including disguised backups",63174
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_mono_pixel_l7_d3.npz,"excluded file type, including disguised backups",63153
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_mono_pixel_l8_d0.npz,"excluded file type, including disguised backups",63079
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_mono_pixel_l8_d1.npz,"excluded file type, including disguised backups",63069
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_mono_pixel_l8_d2.npz,"excluded file type, including disguised backups",63054
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_mono_pixel_l8_d3.npz,"excluded file type, including disguised backups",63047
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_mono_spec.npz,"excluded file type, including disguised backups",992
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_mono_test_codes.npz,"excluded file type, including disguised backups",62680
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_shared.pt,"excluded file type, including disguised backups",142219
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_shared_development.npz,"excluded file type, including disguised backups",47815
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_shared_pixel_l0_d0.npz,"excluded file type, including disguised backups",63445
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_shared_pixel_l1_d0.npz,"excluded file type, including disguised backups",63444
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_shared_pixel_l1_d1.npz,"excluded file type, including disguised backups",63425
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_shared_pixel_l1_d2.npz,"excluded file type, including disguised backups",63454
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_shared_pixel_l1_d3.npz,"excluded file type, including disguised backups",63457
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_shared_pixel_l2_d0.npz,"excluded file type, including disguised backups",63435
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_shared_pixel_l2_d1.npz,"excluded file type, including disguised backups",63447
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_shared_pixel_l2_d2.npz,"excluded file type, including disguised backups",63440
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_shared_pixel_l2_d3.npz,"excluded file type, including disguised backups",63432
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_shared_pixel_l3_d0.npz,"excluded file type, including disguised backups",63454
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_shared_pixel_l3_d1.npz,"excluded file type, including disguised backups",63422
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_shared_pixel_l3_d2.npz,"excluded file type, including disguised backups",63445
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_shared_pixel_l3_d3.npz,"excluded file type, including disguised backups",63427
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_shared_pixel_l4_d0.npz,"excluded file type, including disguised backups",63406
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_shared_pixel_l4_d1.npz,"excluded file type, including disguised backups",63411
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_shared_pixel_l4_d2.npz,"excluded file type, including disguised backups",63423
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_shared_pixel_l4_d3.npz,"excluded file type, including disguised backups",63385
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_shared_pixel_l5_d0.npz,"excluded file type, including disguised backups",63389
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_shared_pixel_l5_d1.npz,"excluded file type, including disguised backups",63389
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_shared_pixel_l5_d2.npz,"excluded file type, including disguised backups",63382
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_shared_pixel_l5_d3.npz,"excluded file type, including disguised backups",63360
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_shared_pixel_l6_d0.npz,"excluded file type, including disguised backups",63296
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_shared_pixel_l6_d1.npz,"excluded file type, including disguised backups",63269
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_shared_pixel_l6_d2.npz,"excluded file type, including disguised backups",63299
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_shared_pixel_l6_d3.npz,"excluded file type, including disguised backups",63280
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_shared_pixel_l7_d0.npz,"excluded file type, including disguised backups",63179
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_shared_pixel_l7_d1.npz,"excluded file type, including disguised backups",63153
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_shared_pixel_l7_d2.npz,"excluded file type, including disguised backups",63162
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_shared_pixel_l7_d3.npz,"excluded file type, including disguised backups",63170
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_shared_pixel_l8_d0.npz,"excluded file type, including disguised backups",63110
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_shared_pixel_l8_d1.npz,"excluded file type, including disguised backups",63039
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_shared_pixel_l8_d2.npz,"excluded file type, including disguised backups",63050
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_shared_pixel_l8_d3.npz,"excluded file type, including disguised backups",63077
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_shared_spec.npz,"excluded file type, including disguised backups",1055
+project1_toy/mentor_meeting_20261014/cnn_replication_v1/s20261110_shared_test_codes.npz,"excluded file type, including disguised backups",63445
+project1_toy/mentor_meeting_20261014/monosemanticity_notes_before_meeting.tex,"excluded file type, including disguised backups",267726
+project1_toy/mentor_meeting_20261014/research_notes_before_meeting.tex,"excluded file type, including disguised backups",482777
+project1_toy/mentor_meeting_20261014/scale_v1/data.npz,"excluded file type, including disguised backups",49260
+project1_toy/mentor_meeting_20261014/scale_v1/l1_penalty_c1_lambda0.025_s2026101402.npz,"excluded file type, including disguised backups",74264
+project1_toy/mentor_meeting_20261014/scale_v1/l1_penalty_c1_lambda0.025_s2026101402.pt,"excluded file type, including disguised backups",2709
+project1_toy/mentor_meeting_20261014/scale_v1/l1_penalty_c1_lambda0.025_s2026101403.npz,"excluded file type, including disguised backups",69863
+project1_toy/mentor_meeting_20261014/scale_v1/l1_penalty_c1_lambda0.025_s2026101403.pt,"excluded file type, including disguised backups",2709
+project1_toy/mentor_meeting_20261014/scale_v1/l1_penalty_c1_lambda0.025_s2026101404.npz,"excluded file type, including disguised backups",73800
+project1_toy/mentor_meeting_20261014/scale_v1/l1_penalty_c1_lambda0.025_s2026101404.pt,"excluded file type, including disguised backups",2709
+project1_toy/mentor_meeting_20261014/scale_v1/l1_penalty_c1_lambda0.05_s2026101402.npz,"excluded file type, including disguised backups",67155
+project1_toy/mentor_meeting_20261014/scale_v1/l1_penalty_c1_lambda0.05_s2026101402.pt,"excluded file type, including disguised backups",2701
+project1_toy/mentor_meeting_20261014/scale_v1/l1_penalty_c1_lambda0.05_s2026101403.npz,"excluded file type, including disguised backups",67384
+project1_toy/mentor_meeting_20261014/scale_v1/l1_penalty_c1_lambda0.05_s2026101403.pt,"excluded file type, including disguised backups",2701
+project1_toy/mentor_meeting_20261014/scale_v1/l1_penalty_c1_lambda0.05_s2026101404.npz,"excluded file type, including disguised backups",67553
+project1_toy/mentor_meeting_20261014/scale_v1/l1_penalty_c1_lambda0.05_s2026101404.pt,"excluded file type, including disguised backups",2701
+project1_toy/mentor_meeting_20261014/scale_v1/l1_penalty_c1_lambda0.1_s2026101402.npz,"excluded file type, including disguised backups",66363
+project1_toy/mentor_meeting_20261014/scale_v1/l1_penalty_c1_lambda0.1_s2026101402.pt,"excluded file type, including disguised backups",2693
+project1_toy/mentor_meeting_20261014/scale_v1/l1_penalty_c1_lambda0.1_s2026101403.npz,"excluded file type, including disguised backups",66369
+project1_toy/mentor_meeting_20261014/scale_v1/l1_penalty_c1_lambda0.1_s2026101403.pt,"excluded file type, including disguised backups",2693
+project1_toy/mentor_meeting_20261014/scale_v1/l1_penalty_c1_lambda0.1_s2026101404.npz,"excluded file type, including disguised backups",66657
+project1_toy/mentor_meeting_20261014/scale_v1/l1_penalty_c1_lambda0.1_s2026101404.pt,"excluded file type, including disguised backups",2693
+project1_toy/mentor_meeting_20261014/scale_v1/l1_penalty_c1_lambda0.2_s2026101402.npz,"excluded file type, including disguised backups",64661
+project1_toy/mentor_meeting_20261014/scale_v1/l1_penalty_c1_lambda0.2_s2026101402.pt,"excluded file type, including disguised backups",2693
+project1_toy/mentor_meeting_20261014/scale_v1/l1_penalty_c1_lambda0.2_s2026101403.npz,"excluded file type, including disguised backups",64654
+project1_toy/mentor_meeting_20261014/scale_v1/l1_penalty_c1_lambda0.2_s2026101403.pt,"excluded file type, including disguised backups",2693
+project1_toy/mentor_meeting_20261014/scale_v1/l1_penalty_c1_lambda0.2_s2026101404.npz,"excluded file type, including disguised backups",64465
+project1_toy/mentor_meeting_20261014/scale_v1/l1_penalty_c1_lambda0.2_s2026101404.pt,"excluded file type, including disguised backups",2693
+project1_toy/mentor_meeting_20261014/scale_v1/l1_scaled_c0.5_lambda0.1_s2026101402.npz,"excluded file type, including disguised backups",64395
+project1_toy/mentor_meeting_20261014/scale_v1/l1_scaled_c0.5_lambda0.1_s2026101402.pt,"excluded file type, including disguised backups",2701
+project1_toy/mentor_meeting_20261014/scale_v1/l1_scaled_c0.5_lambda0.1_s2026101403.npz,"excluded file type, including disguised backups",64519
+project1_toy/mentor_meeting_20261014/scale_v1/l1_scaled_c0.5_lambda0.1_s2026101403.pt,"excluded file type, including disguised backups",2701
+project1_toy/mentor_meeting_20261014/scale_v1/l1_scaled_c0.5_lambda0.1_s2026101404.npz,"excluded file type, including disguised backups",64087
+project1_toy/mentor_meeting_20261014/scale_v1/l1_scaled_c0.5_lambda0.1_s2026101404.pt,"excluded file type, including disguised backups",2701
+project1_toy/mentor_meeting_20261014/scale_v1/l1_scaled_c1_lambda0.1_s2026101402.npz,"excluded file type, including disguised backups",66363
+project1_toy/mentor_meeting_20261014/scale_v1/l1_scaled_c1_lambda0.1_s2026101402.pt,"excluded file type, including disguised backups",2685
+project1_toy/mentor_meeting_20261014/scale_v1/l1_scaled_c1_lambda0.1_s2026101403.npz,"excluded file type, including disguised backups",66369
+project1_toy/mentor_meeting_20261014/scale_v1/l1_scaled_c1_lambda0.1_s2026101403.pt,"excluded file type, including disguised backups",2685
+project1_toy/mentor_meeting_20261014/scale_v1/l1_scaled_c1_lambda0.1_s2026101404.npz,"excluded file type, including disguised backups",66657
+project1_toy/mentor_meeting_20261014/scale_v1/l1_scaled_c1_lambda0.1_s2026101404.pt,"excluded file type, including disguised backups",2685
+project1_toy/mentor_meeting_20261014/scale_v1/l1_scaled_c2_lambda0.1_s2026101402.npz,"excluded file type, including disguised backups",67621
+project1_toy/mentor_meeting_20261014/scale_v1/l1_scaled_c2_lambda0.1_s2026101402.pt,"excluded file type, including disguised backups",2685
+project1_toy/mentor_meeting_20261014/scale_v1/l1_scaled_c2_lambda0.1_s2026101403.npz,"excluded file type, including disguised backups",67232
+project1_toy/mentor_meeting_20261014/scale_v1/l1_scaled_c2_lambda0.1_s2026101403.pt,"excluded file type, including disguised backups",2685
+project1_toy/mentor_meeting_20261014/scale_v1/l1_scaled_c2_lambda0.1_s2026101404.npz,"excluded file type, including disguised backups",67594
+project1_toy/mentor_meeting_20261014/scale_v1/l1_scaled_c2_lambda0.1_s2026101404.pt,"excluded file type, including disguised backups",2685
+project1_toy/mentor_meeting_20261014/scale_v1/l1_scaled_c4_lambda0.1_s2026101402.npz,"excluded file type, including disguised backups",76155
+project1_toy/mentor_meeting_20261014/scale_v1/l1_scaled_c4_lambda0.1_s2026101402.pt,"excluded file type, including disguised backups",2685
+project1_toy/mentor_meeting_20261014/scale_v1/l1_scaled_c4_lambda0.1_s2026101403.npz,"excluded file type, including disguised backups",70255
+project1_toy/mentor_meeting_20261014/scale_v1/l1_scaled_c4_lambda0.1_s2026101403.pt,"excluded file type, including disguised backups",2685
+project1_toy/mentor_meeting_20261014/scale_v1/l1_scaled_c4_lambda0.1_s2026101404.npz,"excluded file type, including disguised backups",75173
+project1_toy/mentor_meeting_20261014/scale_v1/l1_scaled_c4_lambda0.1_s2026101404.pt,"excluded file type, including disguised backups",2685
+project1_toy/mentor_meeting_20261014/scale_v1/topk_prototype_c0.5_lambda0_s2026101402.npz,"excluded file type, including disguised backups",78836
+project1_toy/mentor_meeting_20261014/scale_v1/topk_prototype_c0.5_lambda0_s2026101402.pt,"excluded file type, including disguised backups",2725
+project1_toy/mentor_meeting_20261014/scale_v1/topk_prototype_c0.5_lambda0_s2026101403.npz,"excluded file type, including disguised backups",78251
+project1_toy/mentor_meeting_20261014/scale_v1/topk_prototype_c0.5_lambda0_s2026101403.pt,"excluded file type, including disguised backups",2725
+project1_toy/mentor_meeting_20261014/scale_v1/topk_prototype_c0.5_lambda0_s2026101404.npz,"excluded file type, including disguised backups",78356
+project1_toy/mentor_meeting_20261014/scale_v1/topk_prototype_c0.5_lambda0_s2026101404.pt,"excluded file type, including disguised backups",2725
+project1_toy/mentor_meeting_20261014/scale_v1/topk_prototype_c1_lambda0_s2026101402.npz,"excluded file type, including disguised backups",78606
+project1_toy/mentor_meeting_20261014/scale_v1/topk_prototype_c1_lambda0_s2026101402.pt,"excluded file type, including disguised backups",2709
+project1_toy/mentor_meeting_20261014/scale_v1/topk_prototype_c1_lambda0_s2026101403.npz,"excluded file type, including disguised backups",78800
+project1_toy/mentor_meeting_20261014/scale_v1/topk_prototype_c1_lambda0_s2026101403.pt,"excluded file type, including disguised backups",2709
+project1_toy/mentor_meeting_20261014/scale_v1/topk_prototype_c1_lambda0_s2026101404.npz,"excluded file type, including disguised backups",78263
+project1_toy/mentor_meeting_20261014/scale_v1/topk_prototype_c1_lambda0_s2026101404.pt,"excluded file type, including disguised backups",2709
+project1_toy/mentor_meeting_20261014/scale_v1/topk_prototype_c2_lambda0_s2026101402.npz,"excluded file type, including disguised backups",78926
+project1_toy/mentor_meeting_20261014/scale_v1/topk_prototype_c2_lambda0_s2026101402.pt,"excluded file type, including disguised backups",2709
+project1_toy/mentor_meeting_20261014/scale_v1/topk_prototype_c2_lambda0_s2026101403.npz,"excluded file type, including disguised backups",78798
+project1_toy/mentor_meeting_20261014/scale_v1/topk_prototype_c2_lambda0_s2026101403.pt,"excluded file type, including disguised backups",2709
+project1_toy/mentor_meeting_20261014/scale_v1/topk_prototype_c2_lambda0_s2026101404.npz,"excluded file type, including disguised backups",77578
+project1_toy/mentor_meeting_20261014/scale_v1/topk_prototype_c2_lambda0_s2026101404.pt,"excluded file type, including disguised backups",2709
+project1_toy/mentor_meeting_20261014/scale_v1/topk_prototype_c4_lambda0_s2026101402.npz,"excluded file type, including disguised backups",79498
+project1_toy/mentor_meeting_20261014/scale_v1/topk_prototype_c4_lambda0_s2026101402.pt,"excluded file type, including disguised backups",2709
+project1_toy/mentor_meeting_20261014/scale_v1/topk_prototype_c4_lambda0_s2026101403.npz,"excluded file type, including disguised backups",79454
+project1_toy/mentor_meeting_20261014/scale_v1/topk_prototype_c4_lambda0_s2026101403.pt,"excluded file type, including disguised backups",2709
+project1_toy/mentor_meeting_20261014/scale_v1/topk_prototype_c4_lambda0_s2026101404.npz,"excluded file type, including disguised backups",79297
+project1_toy/mentor_meeting_20261014/scale_v1/topk_prototype_c4_lambda0_s2026101404.pt,"excluded file type, including disguised backups",2709
+project1_toy/mentor_meeting_20261014/section.tex,"excluded file type, including disguised backups",15223
+project1_toy/paper_assembly_20261006/notebook_source_archive/official.ipynb,over 1 MB,4448596
+project1_toy/paper_assembly_20261006/notebook_source_archive/primary_article.html,over 1 MB,8254697
+project1_toy/paper_decision_2026-10-06/__pycache__/bridge_math_snapshot.cpython-312.pyc,excluded directory,11169
+project1_toy/paper_decision_2026-10-06/__pycache__/toy_math_snapshot.cpython-312.pyc,excluded directory,13956
+project1_toy/paper_decision_2026-10-06/calibration_derivation.tex,"excluded file type, including disguised backups",14049
+project1_toy/paper_decision_2026-10-06/run_v1/mono_retain_0/sigma_0.00/outputs.npz,"excluded file type, including disguised backups",1417
+project1_toy/paper_decision_2026-10-06/run_v1/mono_retain_0/sigma_0.30/outputs.npz,"excluded file type, including disguised backups",1455
+project1_toy/paper_decision_2026-10-06/run_v1/mono_retain_0/sigma_0.60/outputs.npz,"excluded file type, including disguised backups",1456
+project1_toy/paper_decision_2026-10-06/run_v1/shared_opposite_sign/sigma_0.00/outputs.npz,"excluded file type, including disguised backups",1495
+project1_toy/paper_decision_2026-10-06/run_v1/shared_opposite_sign/sigma_0.30/outputs.npz,"excluded file type, including disguised backups",1495
+project1_toy/paper_decision_2026-10-06/run_v1/shared_opposite_sign/sigma_0.60/outputs.npz,"excluded file type, including disguised backups",1495
+project1_toy/paper_decision_2026-10-06/run_v1/shared_same_sign/sigma_0.00/outputs.npz,"excluded file type, including disguised backups",1489
+project1_toy/paper_decision_2026-10-06/run_v1/shared_same_sign/sigma_0.30/outputs.npz,"excluded file type, including disguised backups",1492
+project1_toy/paper_decision_2026-10-06/run_v1/shared_same_sign/sigma_0.60/outputs.npz,"excluded file type, including disguised backups",1492
+project1_toy/professor_bridge_review_20261007/controlled_vision_coupling.tex,"excluded file type, including disguised backups",5596
+project1_toy/real_network_ncl_20261008/__pycache__/remote.cpython-312.pyc,excluded directory,2364
+project1_toy/real_network_ncl_20261008/__pycache__/run_clean_gate.cpython-312.pyc,excluded directory,16291
+project1_toy/real_network_ncl_20261008/__pycache__/run_conditional.cpython-312.pyc,excluded directory,1436
+project1_toy/real_network_ncl_20261008/__pycache__/run_prediction.cpython-312.pyc,excluded directory,15677
+project1_toy/real_network_ncl_20261008/__pycache__/run_test.cpython-312.pyc,excluded directory,9678
+project1_toy/real_network_ncl_20261008/__pycache__/verify_saved_outputs.cpython-312.pyc,excluded directory,6765
+project1_toy/real_network_ncl_20261008/classification_prediction.tex,"excluded file type, including disguised backups",5569
+project1_toy/real_network_ncl_20261008/clean_outcome.tex,"excluded file type, including disguised backups",5413
+project1_toy/real_network_ncl_20261008/outputs/clean_run_v1/bootstrap_draws.npz,"excluded file type, including disguised backups",18162
+project1_toy/real_network_ncl_20261008/outputs/clean_run_v1/CL/probe.pt,"excluded file type, including disguised backups",211072
+project1_toy/real_network_ncl_20261008/outputs/clean_run_v1/CL/validation_predictions.npz,"excluded file type, including disguised backups",2045754
+project1_toy/real_network_ncl_20261008/outputs/clean_run_v1/NCL/probe.pt,"excluded file type, including disguised backups",211072
+project1_toy/real_network_ncl_20261008/outputs/clean_run_v1/NCL/validation_predictions.npz,"excluded file type, including disguised backups",2045754
+project1_toy/real_network_ncl_20261008/outputs/clean_run_v1/split_indices.npz,"excluded file type, including disguised backups",400512
+project1_toy/real_network_ncl_20261008/outputs/logs/clean-11212169.out,"excluded file type, including disguised backups",2449
+project1_toy/real_network_ncl_20261008/retrieved_outputs.tar,"excluded file type, including disguised backups",4986880
+project1_toy/real_projected_ncl_20261008/__pycache__/run_clean_gate.cpython-312.pyc,excluded directory,19160
+project1_toy/real_projected_ncl_20261008/__pycache__/run_prediction.cpython-312.pyc,excluded directory,15679
+project1_toy/real_projected_ncl_20261008/__pycache__/run_test.cpython-312.pyc,excluded directory,9680
+project1_toy/real_projected_ncl_20261008/diagnostic_notes.tex,"excluded file type, including disguised backups",4137
+project1_toy/real_projected_ncl_20261008/native_outcome.tex,"excluded file type, including disguised backups",7362
+project1_toy/real_projected_ncl_20261008/outputs/clean_run_v1/bootstrap_draws.npz,"excluded file type, including disguised backups",18162
+project1_toy/real_projected_ncl_20261008/outputs/clean_run_v1/CL/probe.pt,"excluded file type, including disguised backups",106624
+project1_toy/real_projected_ncl_20261008/outputs/clean_run_v1/CL/validation_predictions.npz,"excluded file type, including disguised backups",2045754
+project1_toy/real_projected_ncl_20261008/outputs/clean_run_v1/NCL/probe.pt,"excluded file type, including disguised backups",106624
+project1_toy/real_projected_ncl_20261008/outputs/clean_run_v1/NCL/validation_predictions.npz,"excluded file type, including disguised backups",2045754
+project1_toy/real_projected_ncl_20261008/outputs/clean_run_v1/split_indices.npz,"excluded file type, including disguised backups",400512
+project1_toy/real_projected_ncl_20261008/outputs/gate_diagnostic_v1/CL_logits.npz,"excluded file type, including disguised backups",18032522
+project1_toy/real_projected_ncl_20261008/outputs/gate_diagnostic_v1/NCL_logits.npz,"excluded file type, including disguised backups",17969741
+project1_toy/real_projected_ncl_20261008/outputs/logs/clean-11212390.out,"excluded file type, including disguised backups",2206
+project1_toy/real_projected_ncl_20261008/outputs/logs/conditional-11212391.out,"excluded file type, including disguised backups",4791
+project1_toy/real_projected_ncl_20261008/outputs/logs/gate_diagnostic_11212585.log,"excluded file type, including disguised backups",1051
+project1_toy/real_projected_ncl_20261008/outputs/logs/prevalence_11212722.log,"excluded file type, including disguised backups",914
+project1_toy/real_projected_ncl_20261008/outputs/logs/probe_replication_11212673.log,"excluded file type, including disguised backups",3936
+project1_toy/real_projected_ncl_20261008/outputs/logs/within-network-11215821.out,"excluded file type, including disguised backups",2551
+project1_toy/real_projected_ncl_20261008/outputs/prediction_run_v1/bootstrap_curves.npz,"excluded file type, including disguised backups",128266
+project1_toy/real_projected_ncl_20261008/outputs/prediction_run_v1/CL_validation.npz,"excluded file type, including disguised backups",170046
+project1_toy/real_projected_ncl_20261008/outputs/prediction_run_v1/NCL_validation.npz,"excluded file type, including disguised backups",170046
+project1_toy/real_projected_ncl_20261008/outputs/prevalence_check_v1/bootstrap.npz,"excluded file type, including disguised backups",1864
+project1_toy/real_projected_ncl_20261008/outputs/prevalence_check_v1/CL_selection.npz,"excluded file type, including disguised backups",114110
+project1_toy/real_projected_ncl_20261008/outputs/prevalence_check_v1/NCL_selection.npz,"excluded file type, including disguised backups",176539
+project1_toy/real_projected_ncl_20261008/outputs/probe_replication_v1/20261018/CL/probe.pt,"excluded file type, including disguised backups",106624
+project1_toy/real_projected_ncl_20261008/outputs/probe_replication_v1/20261018/CL/test_scores.npz,"excluded file type, including disguised backups",178073
+project1_toy/real_projected_ncl_20261008/outputs/probe_replication_v1/20261018/CL/validation.npz,"excluded file type, including disguised backups",2086012
+project1_toy/real_projected_ncl_20261008/outputs/probe_replication_v1/20261018/NCL/probe.pt,"excluded file type, including disguised backups",106624
+project1_toy/real_projected_ncl_20261008/outputs/probe_replication_v1/20261018/NCL/test_scores.npz,"excluded file type, including disguised backups",179285
+project1_toy/real_projected_ncl_20261008/outputs/probe_replication_v1/20261018/NCL/validation.npz,"excluded file type, including disguised backups",2086012
+project1_toy/real_projected_ncl_20261008/outputs/probe_replication_v1/20261019/CL/probe.pt,"excluded file type, including disguised backups",106624
+project1_toy/real_projected_ncl_20261008/outputs/probe_replication_v1/20261019/CL/test_scores.npz,"excluded file type, including disguised backups",178057
+project1_toy/real_projected_ncl_20261008/outputs/probe_replication_v1/20261019/CL/validation.npz,"excluded file type, including disguised backups",2086012
+project1_toy/real_projected_ncl_20261008/outputs/probe_replication_v1/20261019/NCL/probe.pt,"excluded file type, including disguised backups",106624
+project1_toy/real_projected_ncl_20261008/outputs/probe_replication_v1/20261019/NCL/test_scores.npz,"excluded file type, including disguised backups",179257
+project1_toy/real_projected_ncl_20261008/outputs/probe_replication_v1/20261019/NCL/validation.npz,"excluded file type, including disguised backups",2086012
+project1_toy/real_projected_ncl_20261008/outputs/probe_replication_v1/bootstrap.npz,"excluded file type, including disguised backups",22074
+project1_toy/real_projected_ncl_20261008/outputs/test_run_v1/bootstrap_curves.npz,"excluded file type, including disguised backups",53912
+project1_toy/real_projected_ncl_20261008/outputs/test_run_v1/CL_test_scores.npz,"excluded file type, including disguised backups",859649
+project1_toy/real_projected_ncl_20261008/outputs/test_run_v1/NCL_test_scores.npz,"excluded file type, including disguised backups",864213
+project1_toy/real_projected_ncl_20261008/outputs/within_network_v1/bootstrap.npz,"excluded file type, including disguised backups",64264
+project1_toy/real_projected_ncl_20261008/outputs/within_network_v1/logits.npz,"excluded file type, including disguised backups",120930296
+project1_toy/real_projected_ncl_20261008/outputs/within_network_v1/native_features.npz,"excluded file type, including disguised backups",12638200
+project1_toy/real_projected_ncl_20261008/outputs/within_network_v1/selection.npz,"excluded file type, including disguised backups",407042
+project1_toy/real_projected_ncl_20261008/outputs/within_network_v1/selective/probe.pt,"excluded file type, including disguised backups",28288
+project1_toy/real_projected_ncl_20261008/outputs/within_network_v1/shared/probe.pt,"excluded file type, including disguised backups",28288
+project1_toy/real_projected_ncl_20261008/prevalence_notes.tex,"excluded file type, including disguised backups",2626
+project1_toy/real_projected_ncl_20261008/probe_replication_notes.tex,"excluded file type, including disguised backups",2860
+project1_toy/real_projected_ncl_20261008/retrieved_outputs.tar,"excluded file type, including disguised backups",7024640
+project1_toy/real_projected_ncl_20261008/transition_notes.tex,"excluded file type, including disguised backups",2981
+project1_toy/runs/protocol_v1_2026-10-05/pair/p0.05_inputs.npz,"excluded file type, including disguised backups",781766
+project1_toy/runs/protocol_v1_2026-10-05/pair/p0.05_predictions.npz,"excluded file type, including disguised backups",172426
+project1_toy/runs/protocol_v1_2026-10-05/pair/p0.20_inputs.npz,"excluded file type, including disguised backups",795862
+project1_toy/runs/protocol_v1_2026-10-05/pair/p0.20_predictions.npz,"excluded file type, including disguised backups",245866
+project1_toy/runs/protocol_v1_2026-10-05/pair/p0.50_inputs.npz,"excluded file type, including disguised backups",801215
+project1_toy/runs/protocol_v1_2026-10-05/pair/p0.50_predictions.npz,"excluded file type, including disguised backups",276213
+project1_toy/runs/protocol_v1_2026-10-05/run.log,"excluded file type, including disguised backups",2579
+project1_toy/runs/protocol_v1_2026-10-05/source/__pycache__/toy_math.cpython-312.pyc,excluded directory,13956
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.05_seed0/learned_model.npz,"excluded file type, including disguised backups",2567
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.05_seed0/mono_model.npz,"excluded file type, including disguised backups",1636
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.05_seed0/test_inputs.npz,"excluded file type, including disguised backups",1563321
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.05_seed0/test_predictions.npz,"excluded file type, including disguised backups",375232
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.05_seed0/training_checkpoints.npz,"excluded file type, including disguised backups",14363
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.05_seed1/learned_model.npz,"excluded file type, including disguised backups",2574
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.05_seed1/mono_model.npz,"excluded file type, including disguised backups",1636
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.05_seed1/test_inputs.npz,"excluded file type, including disguised backups",1563380
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.05_seed1/test_predictions.npz,"excluded file type, including disguised backups",375447
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.05_seed1/training_checkpoints.npz,"excluded file type, including disguised backups",14445
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.05_seed2/learned_model.npz,"excluded file type, including disguised backups",2565
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.05_seed2/mono_model.npz,"excluded file type, including disguised backups",1636
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.05_seed2/test_inputs.npz,"excluded file type, including disguised backups",1563435
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.05_seed2/test_predictions.npz,"excluded file type, including disguised backups",376699
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.05_seed2/training_checkpoints.npz,"excluded file type, including disguised backups",14284
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.15_seed0/learned_model.npz,"excluded file type, including disguised backups",2576
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.15_seed0/mono_model.npz,"excluded file type, including disguised backups",1634
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.15_seed0/test_inputs.npz,"excluded file type, including disguised backups",1585893
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.15_seed0/test_predictions.npz,"excluded file type, including disguised backups",552423
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.15_seed0/training_checkpoints.npz,"excluded file type, including disguised backups",14551
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.15_seed1/learned_model.npz,"excluded file type, including disguised backups",2573
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.15_seed1/mono_model.npz,"excluded file type, including disguised backups",1634
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.15_seed1/test_inputs.npz,"excluded file type, including disguised backups",1585791
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.15_seed1/test_predictions.npz,"excluded file type, including disguised backups",551751
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.15_seed1/training_checkpoints.npz,"excluded file type, including disguised backups",14453
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.15_seed2/learned_model.npz,"excluded file type, including disguised backups",2571
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.15_seed2/mono_model.npz,"excluded file type, including disguised backups",1634
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.15_seed2/test_inputs.npz,"excluded file type, including disguised backups",1585939
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.15_seed2/test_predictions.npz,"excluded file type, including disguised backups",552611
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.15_seed2/training_checkpoints.npz,"excluded file type, including disguised backups",14366
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.30_seed0/learned_model.npz,"excluded file type, including disguised backups",2578
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.30_seed0/mono_model.npz,"excluded file type, including disguised backups",1634
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.30_seed0/test_inputs.npz,"excluded file type, including disguised backups",1599975
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.30_seed0/test_predictions.npz,"excluded file type, including disguised backups",653361
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.30_seed0/training_checkpoints.npz,"excluded file type, including disguised backups",14652
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.30_seed1/learned_model.npz,"excluded file type, including disguised backups",2575
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.30_seed1/mono_model.npz,"excluded file type, including disguised backups",1634
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.30_seed1/test_inputs.npz,"excluded file type, including disguised backups",1600075
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.30_seed1/test_predictions.npz,"excluded file type, including disguised backups",653197
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.30_seed1/training_checkpoints.npz,"excluded file type, including disguised backups",14617
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.30_seed2/learned_model.npz,"excluded file type, including disguised backups",2560
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.30_seed2/mono_model.npz,"excluded file type, including disguised backups",1634
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.30_seed2/test_inputs.npz,"excluded file type, including disguised backups",1599711
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.30_seed2/test_predictions.npz,"excluded file type, including disguised backups",652621
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.30_seed2/training_checkpoints.npz,"excluded file type, including disguised backups",14514
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.50_seed0/learned_model.npz,"excluded file type, including disguised backups",2600
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.50_seed0/mono_model.npz,"excluded file type, including disguised backups",1632
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.50_seed0/test_inputs.npz,"excluded file type, including disguised backups",1602112
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.50_seed0/test_predictions.npz,"excluded file type, including disguised backups",686843
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.50_seed0/training_checkpoints.npz,"excluded file type, including disguised backups",14744
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.50_seed1/learned_model.npz,"excluded file type, including disguised backups",2592
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.50_seed1/mono_model.npz,"excluded file type, including disguised backups",1632
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.50_seed1/test_inputs.npz,"excluded file type, including disguised backups",1602150
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.50_seed1/test_predictions.npz,"excluded file type, including disguised backups",682720
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.50_seed1/training_checkpoints.npz,"excluded file type, including disguised backups",14734
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.50_seed2/learned_model.npz,"excluded file type, including disguised backups",2593
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.50_seed2/mono_model.npz,"excluded file type, including disguised backups",1632
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.50_seed2/test_inputs.npz,"excluded file type, including disguised backups",1602263
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.50_seed2/test_predictions.npz,"excluded file type, including disguised backups",683347
+project1_toy/runs/protocol_v1_2026-10-05/trained/p0.50_seed2/training_checkpoints.npz,"excluded file type, including disguised backups",14724
+project1_toy/task_learned_visual_20261009/run_v1/development_images.npz,"excluded file type, including disguised backups",596403
+project1_toy/task_learned_visual_20261009/run_v1/mono_development_codes.npz,"excluded file type, including disguised backups",47482
+project1_toy/task_learned_visual_20261009/run_v1/mono_model.pt,"excluded file type, including disguised backups",142135
+project1_toy/task_learned_visual_20261009/run_v1/mono_spec.npz,"excluded file type, including disguised backups",992
+project1_toy/task_learned_visual_20261009/run_v1/mono_test_codes.npz,"excluded file type, including disguised backups",62909
+project1_toy/task_learned_visual_20261009/run_v1/prediction.npz,"excluded file type, including disguised backups",60086
+project1_toy/task_learned_visual_20261009/run_v1/shared_development_codes.npz,"excluded file type, including disguised backups",48083
+project1_toy/task_learned_visual_20261009/run_v1/shared_model.pt,"excluded file type, including disguised backups",142163
+project1_toy/task_learned_visual_20261009/run_v1/shared_spec.npz,"excluded file type, including disguised backups",1055
+project1_toy/task_learned_visual_20261009/run_v1/shared_test_codes.npz,"excluded file type, including disguised backups",63687
+project1_toy/task_learned_visual_20261009/run_v1/split_ids.npz,"excluded file type, including disguised backups",1339
+project1_toy/task_learned_visual_20261009/run_v1/test_images.npz,"excluded file type, including disguised backups",789960
+project1_toy/task_learned_visual_20261009/run_v1/test_noise.npz,"excluded file type, including disguised backups",1007579
+project1_toy/task_learned_visual_20261009/run_v1/test_results.npz,"excluded file type, including disguised backups",661208
+project1_toy/task_learned_visual_20261009/section.tex,"excluded file type, including disguised backups",8740
+project1_toy/task_learned_visual_20261009/volume2_before.tex,"excluded file type, including disguised backups",462509
+project1_toy/task_training_frequency_20261009/frequency_shift_heatmaps_20261011/heatmap_values.npz,"excluded file type, including disguised backups",256174
+project1_toy/task_training_frequency_20261009/monosemanticity_notes_before_matched.tex,"excluded file type, including disguised backups",258735
+project1_toy/task_training_frequency_20261009/research_notes_before_matched.tex,"excluded file type, including disguised backups",476635
+project1_toy/task_training_frequency_20261009/run_v1/development_images.npz,"excluded file type, including disguised backups",596403
+project1_toy/task_training_frequency_20261009/run_v1/p0.10_mono_affine.npz,"excluded file type, including disguised backups",1039
+project1_toy/task_training_frequency_20261009/run_v1/p0.10_mono_development_codes.npz,"excluded file type, including disguised backups",47258
+project1_toy/task_training_frequency_20261009/run_v1/p0.10_mono_model.pt,"excluded file type, including disguised backups",142219
+project1_toy/task_training_frequency_20261009/run_v1/p0.10_mono_spec.npz,"excluded file type, including disguised backups",992
+project1_toy/task_training_frequency_20261009/run_v1/p0.10_mono_test_codes.npz,"excluded file type, including disguised backups",62668
+project1_toy/task_training_frequency_20261009/run_v1/p0.10_shared_affine.npz,"excluded file type, including disguised backups",1053
+project1_toy/task_training_frequency_20261009/run_v1/p0.10_shared_development_codes.npz,"excluded file type, including disguised backups",48188
+project1_toy/task_training_frequency_20261009/run_v1/p0.10_shared_model.pt,"excluded file type, including disguised backups",142247
+project1_toy/task_training_frequency_20261009/run_v1/p0.10_shared_spec.npz,"excluded file type, including disguised backups",1057
+project1_toy/task_training_frequency_20261009/run_v1/p0.10_shared_test_codes.npz,"excluded file type, including disguised backups",63826
+project1_toy/task_training_frequency_20261009/run_v1/p0.20_mono_affine.npz,"excluded file type, including disguised backups",1045
+project1_toy/task_training_frequency_20261009/run_v1/p0.20_mono_development_codes.npz,"excluded file type, including disguised backups",47482
+project1_toy/task_training_frequency_20261009/run_v1/p0.20_mono_model.pt,"excluded file type, including disguised backups",142135
+project1_toy/task_training_frequency_20261009/run_v1/p0.20_mono_spec.npz,"excluded file type, including disguised backups",992
+project1_toy/task_training_frequency_20261009/run_v1/p0.20_mono_test_codes.npz,"excluded file type, including disguised backups",62948
+project1_toy/task_training_frequency_20261009/run_v1/p0.20_shared_affine.npz,"excluded file type, including disguised backups",1048
+project1_toy/task_training_frequency_20261009/run_v1/p0.20_shared_development_codes.npz,"excluded file type, including disguised backups",48083
+project1_toy/task_training_frequency_20261009/run_v1/p0.20_shared_model.pt,"excluded file type, including disguised backups",142163
+project1_toy/task_training_frequency_20261009/run_v1/p0.20_shared_spec.npz,"excluded file type, including disguised backups",1055
+project1_toy/task_training_frequency_20261009/run_v1/p0.20_shared_test_codes.npz,"excluded file type, including disguised backups",63713
+project1_toy/task_training_frequency_20261009/run_v1/p0.40_mono_affine.npz,"excluded file type, including disguised backups",1039
+project1_toy/task_training_frequency_20261009/run_v1/p0.40_mono_development_codes.npz,"excluded file type, including disguised backups",46841
+project1_toy/task_training_frequency_20261009/run_v1/p0.40_mono_model.pt,"excluded file type, including disguised backups",142219
+project1_toy/task_training_frequency_20261009/run_v1/p0.40_mono_spec.npz,"excluded file type, including disguised backups",992
+project1_toy/task_training_frequency_20261009/run_v1/p0.40_mono_test_codes.npz,"excluded file type, including disguised backups",62434
+project1_toy/task_training_frequency_20261009/run_v1/p0.40_shared_affine.npz,"excluded file type, including disguised backups",1055
+project1_toy/task_training_frequency_20261009/run_v1/p0.40_shared_development_codes.npz,"excluded file type, including disguised backups",47651
+project1_toy/task_training_frequency_20261009/run_v1/p0.40_shared_model.pt,"excluded file type, including disguised backups",142247
+project1_toy/task_training_frequency_20261009/run_v1/p0.40_shared_spec.npz,"excluded file type, including disguised backups",1057
+project1_toy/task_training_frequency_20261009/run_v1/p0.40_shared_test_codes.npz,"excluded file type, including disguised backups",63152
+project1_toy/task_training_frequency_20261009/run_v1/prediction.npz,"excluded file type, including disguised backups",7190
+project1_toy/task_training_frequency_20261009/run_v1/split_ids.npz,"excluded file type, including disguised backups",1345
+project1_toy/task_training_frequency_20261009/run_v1/test_images.npz,"excluded file type, including disguised backups",790808
+project1_toy/task_training_frequency_20261009/run_v1/test_noise.npz,"excluded file type, including disguised backups",1007559
+project1_toy/task_training_frequency_20261009/run_v1/test_results.npz,"excluded file type, including disguised backups",1637418
+project1_toy/task_training_frequency_20261009/section.tex,"excluded file type, including disguised backups",6046
+project1_toy/vision_transfer_20261006/__pycache__/audit_vision_outputs.cpython-312.pyc,excluded directory,21900
+project1_toy/vision_transfer_20261006/__pycache__/vision_extract.cpython-312.pyc,excluded directory,13704
+project1_toy/vision_transfer_20261006/extraction_run_v1/features_raw.npy,"excluded file type, including disguised backups",2097280
+project1_toy/vision_transfer_20261006/extraction_run_v1/image_indices.npy,"excluded file type, including disguised backups",8320
+project1_toy/vision_transfer_20261006/extraction_run_v1/labels_for_audit_only.npy,"excluded file type, including disguised backups",8320
+project1_toy/vision_transfer_20261006/extraction_run_v1/selected_features.npz,"excluded file type, including disguised backups",26648
+project1_toy/vision_transfer_20261006/extraction_run_v1/vision_activations.npz,"excluded file type, including disguised backups",2117820
+project1_toy/vision_transfer_20261006/mechanism_audit_v1/raw_arrays.npz,"excluded file type, including disguised backups",52053
+project1_toy/vision_transfer_20261006/vision_run_v1/bootstrap_indices.npy,"excluded file type, including disguised backups",8192128
+project1_toy/vision_transfer_20261006/vision_run_v1/bootstrap_statistics.npz,"excluded file type, including disguised backups",339303
+project1_toy/vision_transfer_20261006/vision_run_v1/normalized_targets.npz,"excluded file type, including disguised backups",10657
+project1_toy/vision_transfer_20261006/vision_run_v1/per_image_losses.npz,"excluded file type, including disguised backups",174337
+project1_toy/visual_boundary_seed_20261031/run_v1/development_images.npz,"excluded file type, including disguised backups",595681
+project1_toy/visual_boundary_seed_20261031/run_v1/mono_calibration.npz,"excluded file type, including disguised backups",9082
+project1_toy/visual_boundary_seed_20261031/run_v1/mono_model.pt,"excluded file type, including disguised backups",142135
+project1_toy/visual_boundary_seed_20261031/run_v1/mono_test_codes.npz,"excluded file type, including disguised backups",34709
+project1_toy/visual_boundary_seed_20261031/run_v1/prediction.npz,"excluded file type, including disguised backups",29590
+project1_toy/visual_boundary_seed_20261031/run_v1/sharing_calibration.npz,"excluded file type, including disguised backups",9600
+project1_toy/visual_boundary_seed_20261031/run_v1/sharing_model.pt,"excluded file type, including disguised backups",142177
+project1_toy/visual_boundary_seed_20261031/run_v1/sharing_test_codes.npz,"excluded file type, including disguised backups",36167
+project1_toy/visual_boundary_seed_20261031/run_v1/split_ids.npz,"excluded file type, including disguised backups",1330
+project1_toy/visual_boundary_seed_20261031/run_v1/test_images.npz,"excluded file type, including disguised backups",794511
+project1_toy/visual_boundary_seed_20261031/run_v1/test_noise.npz,"excluded file type, including disguised backups",1007573
+project1_toy/visual_boundary_seed_20261031/run_v1/test_results.npz,"excluded file type, including disguised backups",312723
+project1_toy/visual_boundary_seed_20261032/run_v1/development_images.npz,"excluded file type, including disguised backups",595681
+project1_toy/visual_boundary_seed_20261032/run_v1/mono_calibration.npz,"excluded file type, including disguised backups",8848
+project1_toy/visual_boundary_seed_20261032/run_v1/mono_model.pt,"excluded file type, including disguised backups",142135
+project1_toy/visual_boundary_seed_20261032/run_v1/mono_test_codes.npz,"excluded file type, including disguised backups",34056
+project1_toy/visual_boundary_seed_20261032/run_v1/prediction.npz,"excluded file type, including disguised backups",29564
+project1_toy/visual_boundary_seed_20261032/run_v1/sharing_calibration.npz,"excluded file type, including disguised backups",9650
+project1_toy/visual_boundary_seed_20261032/run_v1/sharing_model.pt,"excluded file type, including disguised backups",142177
+project1_toy/visual_boundary_seed_20261032/run_v1/sharing_test_codes.npz,"excluded file type, including disguised backups",36253
+project1_toy/visual_boundary_seed_20261032/run_v1/split_ids.npz,"excluded file type, including disguised backups",1330
+project1_toy/visual_boundary_seed_20261032/run_v1/test_images.npz,"excluded file type, including disguised backups",794511
+project1_toy/visual_boundary_seed_20261032/run_v1/test_noise.npz,"excluded file type, including disguised backups",1007573
+project1_toy/visual_boundary_seed_20261032/run_v1/test_results.npz,"excluded file type, including disguised backups",311357
+project1_toy/visual_boundary_seed_20261033/run_v1/development_images.npz,"excluded file type, including disguised backups",595681
+project1_toy/visual_boundary_seed_20261033/run_v1/mono_calibration.npz,"excluded file type, including disguised backups",8884
+project1_toy/visual_boundary_seed_20261033/run_v1/mono_model.pt,"excluded file type, including disguised backups",142135
+project1_toy/visual_boundary_seed_20261033/run_v1/mono_test_codes.npz,"excluded file type, including disguised backups",34161
+project1_toy/visual_boundary_seed_20261033/run_v1/prediction.npz,"excluded file type, including disguised backups",29595
+project1_toy/visual_boundary_seed_20261033/run_v1/sharing_calibration.npz,"excluded file type, including disguised backups",9559
+project1_toy/visual_boundary_seed_20261033/run_v1/sharing_model.pt,"excluded file type, including disguised backups",142177
+project1_toy/visual_boundary_seed_20261033/run_v1/sharing_test_codes.npz,"excluded file type, including disguised backups",36016
+project1_toy/visual_boundary_seed_20261033/run_v1/split_ids.npz,"excluded file type, including disguised backups",1330
+project1_toy/visual_boundary_seed_20261033/run_v1/test_images.npz,"excluded file type, including disguised backups",794511
+project1_toy/visual_boundary_seed_20261033/run_v1/test_noise.npz,"excluded file type, including disguised backups",1007573
+project1_toy/visual_boundary_seed_20261033/run_v1/test_results.npz,"excluded file type, including disguised backups",308080
+project1_toy/visual_detection_boundary_20261008/run_v1/development_images.npz,"excluded file type, including disguised backups",595681
+project1_toy/visual_detection_boundary_20261008/run_v1/mono_calibration.npz,"excluded file type, including disguised backups",9118
+project1_toy/visual_detection_boundary_20261008/run_v1/mono_model.pt,"excluded file type, including disguised backups",142135
+project1_toy/visual_detection_boundary_20261008/run_v1/mono_test_codes.npz,"excluded file type, including disguised backups",34909
+project1_toy/visual_detection_boundary_20261008/run_v1/prediction.npz,"excluded file type, including disguised backups",29579
+project1_toy/visual_detection_boundary_20261008/run_v1/sharing_calibration.npz,"excluded file type, including disguised backups",9663
+project1_toy/visual_detection_boundary_20261008/run_v1/sharing_model.pt,"excluded file type, including disguised backups",142177
+project1_toy/visual_detection_boundary_20261008/run_v1/sharing_test_codes.npz,"excluded file type, including disguised backups",36363
+project1_toy/visual_detection_boundary_20261008/run_v1/split_ids.npz,"excluded file type, including disguised backups",1330
+project1_toy/visual_detection_boundary_20261008/run_v1/test_images.npz,"excluded file type, including disguised backups",794511
+project1_toy/visual_detection_boundary_20261008/run_v1/test_noise.npz,"excluded file type, including disguised backups",1007573
+project1_toy/visual_detection_boundary_20261008/run_v1/test_results.npz,"excluded file type, including disguised backups",311746
+project1_toy/visual_learned_boundaries_20261009/manuscript_before.tex,"excluded file type, including disguised backups",24000
+project1_toy/visual_learned_boundaries_20261009/run_v1/development_images.npz,"excluded file type, including disguised backups",602464
+project1_toy/visual_learned_boundaries_20261009/run_v1/mono_calibration.npz,"excluded file type, including disguised backups",8969
+project1_toy/visual_learned_boundaries_20261009/run_v1/mono_model.pt,"excluded file type, including disguised backups",142135
+project1_toy/visual_learned_boundaries_20261009/run_v1/mono_spec.npz,"excluded file type, including disguised backups",788
+project1_toy/visual_learned_boundaries_20261009/run_v1/mono_test_codes.npz,"excluded file type, including disguised backups",34437
+project1_toy/visual_learned_boundaries_20261009/run_v1/prediction.npz,"excluded file type, including disguised backups",177568
+project1_toy/visual_learned_boundaries_20261009/run_v1/sharing0_calibration.npz,"excluded file type, including disguised backups",9595
+project1_toy/visual_learned_boundaries_20261009/run_v1/sharing0_model.pt,"excluded file type, including disguised backups",142191
+project1_toy/visual_learned_boundaries_20261009/run_v1/sharing0_spec.npz,"excluded file type, including disguised backups",884
+project1_toy/visual_learned_boundaries_20261009/run_v1/sharing0_test_codes.npz,"excluded file type, including disguised backups",36104
+project1_toy/visual_learned_boundaries_20261009/run_v1/sharing1_calibration.npz,"excluded file type, including disguised backups",9687
+project1_toy/visual_learned_boundaries_20261009/run_v1/sharing1_model.pt,"excluded file type, including disguised backups",142191
+project1_toy/visual_learned_boundaries_20261009/run_v1/sharing1_spec.npz,"excluded file type, including disguised backups",966
+project1_toy/visual_learned_boundaries_20261009/run_v1/sharing1_test_codes.npz,"excluded file type, including disguised backups",36245
+project1_toy/visual_learned_boundaries_20261009/run_v1/sharing2_calibration.npz,"excluded file type, including disguised backups",9737
+project1_toy/visual_learned_boundaries_20261009/run_v1/sharing2_model.pt,"excluded file type, including disguised backups",142191
+project1_toy/visual_learned_boundaries_20261009/run_v1/sharing2_spec.npz,"excluded file type, including disguised backups",968
+project1_toy/visual_learned_boundaries_20261009/run_v1/sharing2_test_codes.npz,"excluded file type, including disguised backups",36394
+project1_toy/visual_learned_boundaries_20261009/run_v1/split_ids.npz,"excluded file type, including disguised backups",1318
+project1_toy/visual_learned_boundaries_20261009/run_v1/test_images.npz,"excluded file type, including disguised backups",792159
+project1_toy/visual_learned_boundaries_20261009/run_v1/test_noise.npz,"excluded file type, including disguised backups",1007505
+project1_toy/visual_learned_boundaries_20261009/run_v1/test_results.npz,"excluded file type, including disguised backups",1853456
+project1_toy/visual_learned_boundaries_20261009/section.tex,"excluded file type, including disguised backups",5603
+project1_toy/visual_learned_boundaries_20261009/volume2_before.tex,"excluded file type, including disguised backups",456901
+project1_toy/wide_learned_geometry_20261008/run_v1/draws_00.npz,"excluded file type, including disguised backups",466700
+project1_toy/wide_learned_geometry_20261008/run_v1/draws_01.npz,"excluded file type, including disguised backups",468215
+project1_toy/wide_learned_geometry_20261008/run_v1/draws_02.npz,"excluded file type, including disguised backups",469188
+project1_toy/wide_learned_geometry_20261008/run_v1/draws_03.npz,"excluded file type, including disguised backups",470135
+project1_toy/wide_learned_geometry_20261008/run_v1/draws_04.npz,"excluded file type, including disguised backups",471054
+project1_toy/wide_learned_geometry_20261008/run_v1/draws_05.npz,"excluded file type, including disguised backups",471726
+project1_toy/wide_learned_geometry_20261008/run_v1/draws_06.npz,"excluded file type, including disguised backups",472586
+project1_toy/wide_learned_geometry_20261008/run_v1/draws_07.npz,"excluded file type, including disguised backups",473045
+project1_toy/wide_learned_geometry_20261008/run_v1/draws_08.npz,"excluded file type, including disguised backups",473712
+project1_toy/wide_learned_geometry_20261008/run_v1/draws_09.npz,"excluded file type, including disguised backups",474305
+project1_toy/wide_learned_geometry_20261008/run_v1/draws_10.npz,"excluded file type, including disguised backups",474729
+project1_toy/wide_learned_geometry_20261008/run_v1/draws_11.npz,"excluded file type, including disguised backups",475250
+project1_toy/wide_learned_geometry_20261008/run_v1/draws_12.npz,"excluded file type, including disguised backups",475449
+project1_toy/wide_learned_geometry_20261008/run_v1/draws_13.npz,"excluded file type, including disguised backups",475853
+project1_toy/wide_learned_geometry_20261008/run_v1/draws_14.npz,"excluded file type, including disguised backups",476050
+project1_toy/wide_learned_geometry_20261008/run_v1/draws_15.npz,"excluded file type, including disguised backups",476266
+project1_toy/wide_learned_geometry_20261008/run_v1/draws_16.npz,"excluded file type, including disguised backups",476510
+project1_toy/wide_learned_geometry_20261008/run_v1/draws_17.npz,"excluded file type, including disguised backups",476454
+project1_toy/wide_learned_geometry_20261008/run_v1/draws_18.npz,"excluded file type, including disguised backups",476509
+project1_toy/wide_learned_geometry_20261008/run_v1/draws_19.npz,"excluded file type, including disguised backups",476662
+project1_toy/wide_learned_geometry_20261008/run_v1/draws_20.npz,"excluded file type, including disguised backups",476501
+project1_toy/wide_learned_geometry_20261008/run_v1/draws_21.npz,"excluded file type, including disguised backups",476618
+project1_toy/wide_learned_geometry_20261008/run_v1/draws_22.npz,"excluded file type, including disguised backups",476455
+project1_toy/wide_learned_geometry_20261008/run_v1/draws_23.npz,"excluded file type, including disguised backups",476445
+project1_toy/wide_learned_geometry_20261008/run_v1/draws_24.npz,"excluded file type, including disguised backups",476135
+project1_toy/wide_learned_geometry_20261008/run_v1/draws_25.npz,"excluded file type, including disguised backups",475979
+project1_toy/wide_learned_geometry_20261008/run_v1/draws_26.npz,"excluded file type, including disguised backups",475706
+project1_toy/wide_learned_geometry_20261008/run_v1/draws_27.npz,"excluded file type, including disguised backups",475272
+project1_toy/wide_learned_geometry_20261008/run_v1/draws_28.npz,"excluded file type, including disguised backups",474880
+project1_toy/wide_learned_geometry_20261008/run_v1/draws_29.npz,"excluded file type, including disguised backups",474218
+project1_toy/wide_learned_geometry_20261008/run_v1/draws_30.npz,"excluded file type, including disguised backups",473733
+project1_toy/wide_learned_geometry_20261008/run_v1/grids.npz,"excluded file type, including disguised backups",173849
+project1_toy/wide_learned_geometry_20261008/run_v1/m5_seed20261050.npz,"excluded file type, including disguised backups",2475
+project1_toy/wide_learned_geometry_20261008/run_v1/m5_seed20261051.npz,"excluded file type, including disguised backups",2321
+project1_toy/wide_learned_geometry_20261008/run_v1/m5_seed20261052.npz,"excluded file type, including disguised backups",2336
+project1_toy/wide_learned_geometry_20261008/run_v1/m6_seed20261050.npz,"excluded file type, including disguised backups",2513
+project1_toy/wide_learned_geometry_20261008/run_v1/m6_seed20261051.npz,"excluded file type, including disguised backups",2528
+project1_toy/wide_learned_geometry_20261008/run_v1/m6_seed20261052.npz,"excluded file type, including disguised backups",2497
+project1_toy/wide_learned_thresholds_20261008/run_v1/draws_00.npz,"excluded file type, including disguised backups",466700
+project1_toy/wide_learned_thresholds_20261008/run_v1/draws_01.npz,"excluded file type, including disguised backups",468215
+project1_toy/wide_learned_thresholds_20261008/run_v1/draws_02.npz,"excluded file type, including disguised backups",469188
+project1_toy/wide_learned_thresholds_20261008/run_v1/draws_03.npz,"excluded file type, including disguised backups",470135
+project1_toy/wide_learned_thresholds_20261008/run_v1/draws_04.npz,"excluded file type, including disguised backups",471054
+project1_toy/wide_learned_thresholds_20261008/run_v1/draws_05.npz,"excluded file type, including disguised backups",471726
+project1_toy/wide_learned_thresholds_20261008/run_v1/draws_06.npz,"excluded file type, including disguised backups",472586
+project1_toy/wide_learned_thresholds_20261008/run_v1/draws_07.npz,"excluded file type, including disguised backups",473045
+project1_toy/wide_learned_thresholds_20261008/run_v1/draws_08.npz,"excluded file type, including disguised backups",473712
+project1_toy/wide_learned_thresholds_20261008/run_v1/draws_09.npz,"excluded file type, including disguised backups",474305
+project1_toy/wide_learned_thresholds_20261008/run_v1/draws_10.npz,"excluded file type, including disguised backups",474729
+project1_toy/wide_learned_thresholds_20261008/run_v1/draws_11.npz,"excluded file type, including disguised backups",475250
+project1_toy/wide_learned_thresholds_20261008/run_v1/draws_12.npz,"excluded file type, including disguised backups",475449
+project1_toy/wide_learned_thresholds_20261008/run_v1/draws_13.npz,"excluded file type, including disguised backups",475853
+project1_toy/wide_learned_thresholds_20261008/run_v1/draws_14.npz,"excluded file type, including disguised backups",476050
+project1_toy/wide_learned_thresholds_20261008/run_v1/draws_15.npz,"excluded file type, including disguised backups",476266
+project1_toy/wide_learned_thresholds_20261008/run_v1/draws_16.npz,"excluded file type, including disguised backups",476510
+project1_toy/wide_learned_thresholds_20261008/run_v1/draws_17.npz,"excluded file type, including disguised backups",476454
+project1_toy/wide_learned_thresholds_20261008/run_v1/draws_18.npz,"excluded file type, including disguised backups",476509
+project1_toy/wide_learned_thresholds_20261008/run_v1/draws_19.npz,"excluded file type, including disguised backups",476662
+project1_toy/wide_learned_thresholds_20261008/run_v1/draws_20.npz,"excluded file type, including disguised backups",476501
+project1_toy/wide_learned_thresholds_20261008/run_v1/draws_21.npz,"excluded file type, including disguised backups",476618
+project1_toy/wide_learned_thresholds_20261008/run_v1/draws_22.npz,"excluded file type, including disguised backups",476455
+project1_toy/wide_learned_thresholds_20261008/run_v1/draws_23.npz,"excluded file type, including disguised backups",476445
+project1_toy/wide_learned_thresholds_20261008/run_v1/draws_24.npz,"excluded file type, including disguised backups",476135
+project1_toy/wide_learned_thresholds_20261008/run_v1/draws_25.npz,"excluded file type, including disguised backups",475979
+project1_toy/wide_learned_thresholds_20261008/run_v1/draws_26.npz,"excluded file type, including disguised backups",475706
+project1_toy/wide_learned_thresholds_20261008/run_v1/draws_27.npz,"excluded file type, including disguised backups",475272
+project1_toy/wide_learned_thresholds_20261008/run_v1/draws_28.npz,"excluded file type, including disguised backups",474880
+project1_toy/wide_learned_thresholds_20261008/run_v1/draws_29.npz,"excluded file type, including disguised backups",474218
+project1_toy/wide_learned_thresholds_20261008/run_v1/draws_30.npz,"excluded file type, including disguised backups",473733
+project1_toy/wide_learned_thresholds_20261008/run_v1/grids.npz,"excluded file type, including disguised backups",156106
+project1_toy/wide_learned_thresholds_20261008/run_v1/m5_seed20261050.npz,"excluded file type, including disguised backups",3094
+project1_toy/wide_learned_thresholds_20261008/run_v1/m5_seed20261051.npz,"excluded file type, including disguised backups",2877
+project1_toy/wide_learned_thresholds_20261008/run_v1/m5_seed20261052.npz,"excluded file type, including disguised backups",2903
+project1_toy/wide_learned_thresholds_20261008/run_v1/m6_seed20261050.npz,"excluded file type, including disguised backups",3086
+project1_toy/wide_learned_thresholds_20261008/run_v1/m6_seed20261051.npz,"excluded file type, including disguised backups",3090
+project1_toy/wide_learned_thresholds_20261008/run_v1/m6_seed20261052.npz,"excluded file type, including disguised backups",3104
+project1_toy/wide_learned_thresholds_20261008/run_v1/orthogonal.npz,"excluded file type, including disguised backups",411
+project1_toy/wide_regime_n5_m5_m6_20261008/fixed_run/draws_00.npz,"excluded file type, including disguised backups",933075
+project1_toy/wide_regime_n5_m5_m6_20261008/fixed_run/draws_01.npz,"excluded file type, including disguised backups",935843
+project1_toy/wide_regime_n5_m5_m6_20261008/fixed_run/draws_02.npz,"excluded file type, including disguised backups",937832
+project1_toy/wide_regime_n5_m5_m6_20261008/fixed_run/draws_03.npz,"excluded file type, including disguised backups",939792
+project1_toy/wide_regime_n5_m5_m6_20261008/fixed_run/draws_04.npz,"excluded file type, including disguised backups",941463
+project1_toy/wide_regime_n5_m5_m6_20261008/fixed_run/draws_05.npz,"excluded file type, including disguised backups",943158
+project1_toy/wide_regime_n5_m5_m6_20261008/fixed_run/draws_06.npz,"excluded file type, including disguised backups",944405
+project1_toy/wide_regime_n5_m5_m6_20261008/fixed_run/draws_07.npz,"excluded file type, including disguised backups",946056
+project1_toy/wide_regime_n5_m5_m6_20261008/fixed_run/draws_08.npz,"excluded file type, including disguised backups",947115
+project1_toy/wide_regime_n5_m5_m6_20261008/fixed_run/draws_09.npz,"excluded file type, including disguised backups",948158
+project1_toy/wide_regime_n5_m5_m6_20261008/fixed_run/draws_10.npz,"excluded file type, including disguised backups",948956
+project1_toy/wide_regime_n5_m5_m6_20261008/fixed_run/draws_11.npz,"excluded file type, including disguised backups",949749
+project1_toy/wide_regime_n5_m5_m6_20261008/fixed_run/draws_12.npz,"excluded file type, including disguised backups",950398
+project1_toy/wide_regime_n5_m5_m6_20261008/fixed_run/draws_13.npz,"excluded file type, including disguised backups",950994
+project1_toy/wide_regime_n5_m5_m6_20261008/fixed_run/draws_14.npz,"excluded file type, including disguised backups",951773
+project1_toy/wide_regime_n5_m5_m6_20261008/fixed_run/draws_15.npz,"excluded file type, including disguised backups",952088
+project1_toy/wide_regime_n5_m5_m6_20261008/fixed_run/draws_16.npz,"excluded file type, including disguised backups",952364
+project1_toy/wide_regime_n5_m5_m6_20261008/fixed_run/draws_17.npz,"excluded file type, including disguised backups",952547
+project1_toy/wide_regime_n5_m5_m6_20261008/fixed_run/draws_18.npz,"excluded file type, including disguised backups",952674
+project1_toy/wide_regime_n5_m5_m6_20261008/fixed_run/draws_19.npz,"excluded file type, including disguised backups",952707
+project1_toy/wide_regime_n5_m5_m6_20261008/fixed_run/draws_20.npz,"excluded file type, including disguised backups",952834
+project1_toy/wide_regime_n5_m5_m6_20261008/fixed_run/draws_21.npz,"excluded file type, including disguised backups",952696
+project1_toy/wide_regime_n5_m5_m6_20261008/fixed_run/draws_22.npz,"excluded file type, including disguised backups",952412
+project1_toy/wide_regime_n5_m5_m6_20261008/fixed_run/draws_23.npz,"excluded file type, including disguised backups",952265
+project1_toy/wide_regime_n5_m5_m6_20261008/fixed_run/draws_24.npz,"excluded file type, including disguised backups",951734
+project1_toy/wide_regime_n5_m5_m6_20261008/fixed_run/draws_25.npz,"excluded file type, including disguised backups",951390
+project1_toy/wide_regime_n5_m5_m6_20261008/fixed_run/draws_26.npz,"excluded file type, including disguised backups",950442
+project1_toy/wide_regime_n5_m5_m6_20261008/fixed_run/draws_27.npz,"excluded file type, including disguised backups",950002
+project1_toy/wide_regime_n5_m5_m6_20261008/fixed_run/draws_28.npz,"excluded file type, including disguised backups",949171
+project1_toy/wide_regime_n5_m5_m6_20261008/fixed_run/draws_29.npz,"excluded file type, including disguised backups",948203
+project1_toy/wide_regime_n5_m5_m6_20261008/fixed_run/draws_30.npz,"excluded file type, including disguised backups",947121
+project1_toy/wide_regime_n5_m5_m6_20261008/fixed_run/grids.npz,"excluded file type, including disguised backups",94614
+project1_toy/wide_regime_n5_m5_m6_20261008/visual_seed_20261030/run_v1/development_images.npz,"excluded file type, including disguised backups",595681
+project1_toy/wide_regime_n5_m5_m6_20261008/visual_seed_20261030/run_v1/mono_calibration.npz,"excluded file type, including disguised backups",21970
+project1_toy/wide_regime_n5_m5_m6_20261008/visual_seed_20261030/run_v1/mono_model.pt,"excluded file type, including disguised backups",142519
+project1_toy/wide_regime_n5_m5_m6_20261008/visual_seed_20261030/run_v1/mono_test_codes.npz,"excluded file type, including disguised backups",85249
+project1_toy/wide_regime_n5_m5_m6_20261008/visual_seed_20261030/run_v1/prediction.npz,"excluded file type, including disguised backups",29637
+project1_toy/wide_regime_n5_m5_m6_20261008/visual_seed_20261030/run_v1/sharing_calibration.npz,"excluded file type, including disguised backups",22736
+project1_toy/wide_regime_n5_m5_m6_20261008/visual_seed_20261030/run_v1/sharing_model.pt,"excluded file type, including disguised backups",142561
+project1_toy/wide_regime_n5_m5_m6_20261008/visual_seed_20261030/run_v1/sharing_test_codes.npz,"excluded file type, including disguised backups",88012
+project1_toy/wide_regime_n5_m5_m6_20261008/visual_seed_20261030/run_v1/split_ids.npz,"excluded file type, including disguised backups",1330
+project1_toy/wide_regime_n5_m5_m6_20261008/visual_seed_20261030/run_v1/test_images.npz,"excluded file type, including disguised backups",794511
+project1_toy/wide_regime_n5_m5_m6_20261008/visual_seed_20261030/run_v1/test_noise.npz,"excluded file type, including disguised backups",2518407
+project1_toy/wide_regime_n5_m5_m6_20261008/visual_seed_20261030/run_v1/test_results.npz,"excluded file type, including disguised backups",290901
+project1_toy/wide_regime_n5_m5_m6_20261008/visual_seed_20261031/run_v1/development_images.npz,"excluded file type, including disguised backups",595681
+project1_toy/wide_regime_n5_m5_m6_20261008/visual_seed_20261031/run_v1/mono_calibration.npz,"excluded file type, including disguised backups",22113
+project1_toy/wide_regime_n5_m5_m6_20261008/visual_seed_20261031/run_v1/mono_model.pt,"excluded file type, including disguised backups",142519
+project1_toy/wide_regime_n5_m5_m6_20261008/visual_seed_20261031/run_v1/mono_test_codes.npz,"excluded file type, including disguised backups",86238
+project1_toy/wide_regime_n5_m5_m6_20261008/visual_seed_20261031/run_v1/prediction.npz,"excluded file type, including disguised backups",29625
+project1_toy/wide_regime_n5_m5_m6_20261008/visual_seed_20261031/run_v1/sharing_calibration.npz,"excluded file type, including disguised backups",22592
+project1_toy/wide_regime_n5_m5_m6_20261008/visual_seed_20261031/run_v1/sharing_model.pt,"excluded file type, including disguised backups",142561
+project1_toy/wide_regime_n5_m5_m6_20261008/visual_seed_20261031/run_v1/sharing_test_codes.npz,"excluded file type, including disguised backups",87627
+project1_toy/wide_regime_n5_m5_m6_20261008/visual_seed_20261031/run_v1/split_ids.npz,"excluded file type, including disguised backups",1330
+project1_toy/wide_regime_n5_m5_m6_20261008/visual_seed_20261031/run_v1/test_images.npz,"excluded file type, including disguised backups",794511
+project1_toy/wide_regime_n5_m5_m6_20261008/visual_seed_20261031/run_v1/test_noise.npz,"excluded file type, including disguised backups",2518407
+project1_toy/wide_regime_n5_m5_m6_20261008/visual_seed_20261031/run_v1/test_results.npz,"excluded file type, including disguised backups",289568
+project1_toy/wide_regime_n5_m5_m6_20261008/visual_seed_20261032/run_v1/development_images.npz,"excluded file type, including disguised backups",595681
+project1_toy/wide_regime_n5_m5_m6_20261008/visual_seed_20261032/run_v1/mono_calibration.npz,"excluded file type, including disguised backups",22299
+project1_toy/wide_regime_n5_m5_m6_20261008/visual_seed_20261032/run_v1/mono_model.pt,"excluded file type, including disguised backups",142519
+project1_toy/wide_regime_n5_m5_m6_20261008/visual_seed_20261032/run_v1/mono_test_codes.npz,"excluded file type, including disguised backups",86949
+project1_toy/wide_regime_n5_m5_m6_20261008/visual_seed_20261032/run_v1/prediction.npz,"excluded file type, including disguised backups",29623
+project1_toy/wide_regime_n5_m5_m6_20261008/visual_seed_20261032/run_v1/sharing_calibration.npz,"excluded file type, including disguised backups",22757
+project1_toy/wide_regime_n5_m5_m6_20261008/visual_seed_20261032/run_v1/sharing_model.pt,"excluded file type, including disguised backups",142561
+project1_toy/wide_regime_n5_m5_m6_20261008/visual_seed_20261032/run_v1/sharing_test_codes.npz,"excluded file type, including disguised backups",88210
+project1_toy/wide_regime_n5_m5_m6_20261008/visual_seed_20261032/run_v1/split_ids.npz,"excluded file type, including disguised backups",1330
+project1_toy/wide_regime_n5_m5_m6_20261008/visual_seed_20261032/run_v1/test_images.npz,"excluded file type, including disguised backups",794511
+project1_toy/wide_regime_n5_m5_m6_20261008/visual_seed_20261032/run_v1/test_noise.npz,"excluded file type, including disguised backups",2518407
+project1_toy/wide_regime_n5_m5_m6_20261008/visual_seed_20261032/run_v1/test_results.npz,"excluded file type, including disguised backups",291552
+research_notes/__pycache__/build_derivations_update.cpython-312.pyc,excluded directory,8569
+research_notes/__pycache__/finalize_derivation_delivery.cpython-312.pyc,excluded directory,8290
+research_notes/joint_phase_derivations_20261006.tex,"excluded file type, including disguised backups",13234
+research_notes/notebook_archive/archive.json,excluded directory,23033040
+research_notes/notebook_archive/build_archive.py,excluded directory,9360
+research_notes/notebook_archive/check_pdf.py,excluded directory,1923
+research_notes/notebook_archive/complete_discussion.txt,excluded directory,656180
+research_notes/notebook_archive/equations.json,excluded directory,239841
+research_notes/notebook_archive/manifest.json,excluded directory,967
+research_notes/notebook_archive/note_10.json,excluded directory,210759
+research_notes/notebook_archive/note_11.json,excluded directory,211786
+research_notes/notebook_archive/note_12.json,excluded directory,211341
+research_notes/notebook_archive/note_13.json,excluded directory,211544
+research_notes/notebook_archive/note_14.json,excluded directory,202054
+research_notes/notebook_archive/note_15.json,excluded directory,211954
+research_notes/notebook_archive/note_16.json,excluded directory,211167
+research_notes/notebook_archive/note_17.json,excluded directory,210946
+research_notes/notebook_archive/note_18.json,excluded directory,210678
+research_notes/notebook_archive/note_19.json,excluded directory,211599
+research_notes/notebook_archive/note_20.json,excluded directory,211077
+research_notes/notebook_archive/note_21.json,excluded directory,211080
+research_notes/notebook_archive/note_22.json,excluded directory,179355
+research_notes/notebook_archive/note_23.json,excluded directory,110712
+research_notes/notebook_archive/note_24.json,excluded directory,90692
+research_notes/notebook_archive/note_25.json,excluded directory,205816
+research_notes/notebook_archive/note_26.json,excluded directory,137101
+research_notes/notebook_archive/note_27.json,excluded directory,169094
+research_notes/notebook_archive/note_28.json,excluded directory,211122
+research_notes/notebook_archive/note_29.json,excluded directory,108142
+research_notes/notebook_archive/note_30.json,excluded directory,108455
+research_notes/notebook_archive/note_31.json,excluded directory,212212
+research_notes/notebook_archive/note_7.json,excluded directory,137102
+research_notes/notebook_archive/note_8.json,excluded directory,137114
+research_notes/notebook_archive/note_9.json,excluded directory,211400
+research_notes/notebook_archive/package_archive.py,excluded directory,4179
+research_notes/notebook_archive/portable_tex.py,excluded directory,2471
+research_notes/notebook_archive/README.md,excluded directory,2380
+research_notes/notebook_archive/relu_viewer.png,excluded directory,79761
+research_notes/notebook_archive/rendered_records.json,excluded directory,904894
+research_notes/preamble.tex,"excluded file type, including disguised backups",2488
+research_notes/project1_broader_clean_findings_20261006.tex,"excluded file type, including disguised backups",1961
+research_notes/project1_calibrated_finite_results_20261006.tex,"excluded file type, including disguised backups",2622
+research_notes/project1_clean_update_20261006.tex,"excluded file type, including disguised backups",28409
+research_notes/project1_covariance_applicability_20261007.tex,"excluded file type, including disguised backups",10586
+research_notes/project1_endpoint_validation_20261006.tex,"excluded file type, including disguised backups",3614
+research_notes/project1_finite_validation_20261006.tex,"excluded file type, including disguised backups",4780
+research_notes/project1_head_results_20261007.tex,"excluded file type, including disguised backups",8176
+research_notes/project1_importance_validation_20261006.tex,"excluded file type, including disguised backups",4238
+research_notes/project1_noise_update_20261006.tex,"excluded file type, including disguised backups",126750
+research_notes/project1_vision_results_20261006.tex,"excluded file type, including disguised backups",10640
+research_notes/Superposition_Recursive_Training_Derivations.log,"excluded file type, including disguised backups",737
+research_notes/texput.log,"excluded file type, including disguised backups",732
+research_notes/volume1.tex,"excluded file type, including disguised backups",62389
+research_notes/volume2.aux,"excluded file type, including disguised backups",91772
+research_notes/volume2.log,"excluded file type, including disguised backups",48025
+research_notes/volume2.out,"excluded file type, including disguised backups",79880
+research_notes/volume2.pdf,"excluded file type, including disguised backups",4868535
+research_notes/volume2.tex,"excluded file type, including disguised backups",512016
+research_notes/volume2.toc,"excluded file type, including disguised backups",34491

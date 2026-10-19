@@ -1,0 +1,113 @@
+{
+  "fixed": {
+    "orthogonal": {
+      "rank": 5,
+      "energy": 2.0,
+      "clean_risk_p02": 0.0,
+      "roots_p02": [],
+      "gap_at_05": 0.0,
+      "max_mc_difference": 0.0,
+      "max_formula_gap": 0.0
+    },
+    "overlap": {
+      "rank": 5,
+      "energy": 1.9999999999999962,
+      "clean_risk_p02": 0.24480000000000007,
+      "roots_p02": [
+        0.3857360569171105
+      ],
+      "gap_at_05": -0.05988025882848946,
+      "max_mc_difference": 0.026384569486697963,
+      "max_formula_gap": 2.6437177014548183
+    },
+    "pentagon_embedded": {
+      "rank": 2,
+      "energy": 2.0,
+      "clean_risk_p02": 0.3932800000000002,
+      "roots_p02": [
+        0.4425562065587955
+      ],
+      "gap_at_05": -0.03800850884069318,
+      "max_mc_difference": 0.02291922597315521,
+      "max_formula_gap": 2.8514876737978883
+    },
+    "orthogonal_rotated": {
+      "rank": 5,
+      "energy": 2.000000000000001,
+      "clean_risk_p02": 0.0,
+      "roots_p02": [],
+      "gap_at_05": 0.0,
+      "max_mc_difference": 0.03045,
+      "max_formula_gap": 8.881784197001252e-16
+    }
+  },
+  "verification": {
+    "status": "verified",
+    "max_formula_difference": 1.3322676295501878e-15,
+    "max_simulation_replay_difference": 0.0,
+    "m6_padding_disagreements": 0,
+    "near_exact_clean_threshold_ties": {
+      "orthogonal": 0,
+      "overlap": 0,
+      "pentagon_embedded": 20,
+      "orthogonal_rotated": 0
+    },
+    "simulation_z": {
+      "orthogonal": {
+        "max_standardized": 0.0008881784197001252,
+        "fraction_3se": 1.0
+      },
+      "overlap": {
+        "max_standardized": 4.51798686674112,
+        "fraction_3se": 0.9973118279569892
+      },
+      "pentagon_embedded": {
+        "max_standardized": 3.106142374648703,
+        "fraction_3se": 0.9989247311827957
+      },
+      "orthogonal_rotated": {
+        "max_standardized": 3.237048640949936,
+        "fraction_3se": 0.9973118279569892
+      }
+    },
+    "limitation": "Grid cells reuse draws; fractions within 3SE are diagnostics, not simultaneous confidence statements. Pentagon clean threshold ties must be handled explicitly."
+  },
+  "visual": [
+    {
+      "seed": 20261030,
+      "clean_gap": 0.25046250000000014,
+      "predicted_root": 0.4058403017260878,
+      "bin": [
+        0.375,
+        0.4
+      ],
+      "max_prediction_error": 0.02125851038813706,
+      "passed": true,
+      "formula_error": 8.881784197001252e-16
+    },
+    {
+      "seed": 20261031,
+      "clean_gap": 0.24975500000000012,
+      "predicted_root": 0.38364958035629443,
+      "bin": [
+        0.375,
+        0.4
+      ],
+      "max_prediction_error": 0.01588742041724281,
+      "passed": true,
+      "formula_error": 4.440892098500626e-16
+    },
+    {
+      "seed": 20261032,
+      "clean_gap": 0.25866750000000005,
+      "predicted_root": 0.3738076616508967,
+      "bin": [
+        0.35000000000000003,
+        0.375
+      ],
+      "max_prediction_error": 0.019261611365147036,
+      "passed": true,
+      "formula_error": 4.440892098500626e-16
+    }
+  ]
+}
