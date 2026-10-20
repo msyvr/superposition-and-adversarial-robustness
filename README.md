@@ -39,16 +39,16 @@ uv run pytest
 
 ## Working conventions
 
-1. Code lands by pull request, reviewed by one other team member before it merges; self approval is fine when a review would be delayed, or for code that others will not run or use. Before opening a pull request, run `uv run ruff check` and `uv run pytest`. There is no CI; the checks run locally.
+1. Code is merged by pull request, reviewed by one other team member before it merges; self approval is fine when a review would be delayed, or for code that others will not run or use. Reviewers: Ashlesha reviews Indranil's pull requests, Mahesh reviews Ashlesha's, and Indranil reviews Mahesh's; Track D's are reviewed by Ashlesha. The author requests the review and merges after approval. The reviewer checks the pull request against these conventions and the repo layout below. Before opening a pull request, run `uv run ruff check` and `uv run pytest`. There is no CI; the checks run locally.
 2. Every task ends with its code and its results committed: the script or notebook that ran, and the small files recording what it produced. A result that exists only in Slack, on Kaggle or on a laptop is not done.
-3. No file under `results/`, `states/`, or `checkpoints/`, and no weights, activations, or large arrays, is committed (gitignored). Large run outputs go to a private Kaggle dataset per track; small summary files (JSON, CSV, and figures) are committed beside the script that produced them.
+3. No file under `results/`, `states/`, or `checkpoints/`, and no weights, activations, or large arrays, is committed (gitignored). Large run outputs go to a private Kaggle dataset per track, and model checkpoints to the team's private Hugging Face repository; small summary files are committed beside the script that produced them. Every result has a machine-readable file (JSON or CSV); a figure or screenshot can sit beside it and does not replace it. A pull request contains only files its task produced.
 4. Values the code runs on are kept in `config.toml`, read by every script through `iuha.config.load()`; it changes only by pull request, reviewed against the research doc.
 5. `docs/prereg.md` is the preregistration. It is committed before the sweeps run, because the commit timestamp is the evidence of what was registered and when, and it is not edited after the freeze; a later change is a new dated section.
 
 ## Repo layout
 
 - `src/iuha/`: shared code (risk formulas, measures, config loader)
-- `scripts/`: runnable entry points. `scripts/monosemanticity_experiment/` is Indranil's code and small result files, imported from [niluiuc/monosemanticity_experiment](https://github.com/niluiuc/monosemanticity_experiment) (branch `nil-research`, commit `ec7349b1`); arrays, archives, and files over 1 MB stay in that repository and are listed in its `IMPORT_MANIFEST.md`
+- `scripts/`: runnable entry points, one folder per track or model set: `scripts/exact/` (Track A), `scripts/toy/` (Track B), `scripts/set_b/` (Track C), `scripts/set_a/` and `scripts/set_c/` (Track D). Within a folder, one subfolder per task, named by week and task (for example `scripts/set_b/week1_c2/`). `scripts/monosemanticity_experiment/` is Indranil's earlier code and small result files, imported from [niluiuc/monosemanticity_experiment](https://github.com/niluiuc/monosemanticity_experiment) (branch `nil-research`, commit `ec7349b1`); arrays, archives, and files over 1 MB stay in that repository and are listed in its `IMPORT_MANIFEST.md`
 - `tests/`: `uv run pytest`; `test_reference_boundaries.py` recomputes the Overleaf's two-concept and five-concept crossings
 - `docs/`: `github-from-zero.md`, `lit-review-how-to.md`, `prereg.md`
 - `config.toml`: the one file of values
