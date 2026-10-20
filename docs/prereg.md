@@ -1,21 +1,191 @@
 # Preregistration
 
-Committed before any sweep runs. Not edited after the freeze; a later change is a new dated section below.
+**Superposition and Robustness Under Controlled Scale**
 
-## Status
+## Status and how to fill this file
 
-Not yet frozen. The predictions, the primary comparison, the decision rule and every numbered convention are
-filled in from the chosen plan's design (the boundary plan or the dispute plan, posted in the research doc) once
-the team has chosen, and this file is then committed as the freeze.
+Outline drafted by the mentor on 18 October 2026 from the research proposal (`proposal-v1`, as of 18 October). The team fills every **TO FILL** slot by Saturday 24 October, and Indranil commits the result on `main` by Sunday 25 October, 23:59. That commit is the freeze: its timestamp is the evidence of what was registered and when.
 
-## Predictions
+- The copied sections below are the proposal's text, quoted. Do not edit them here. If one needs to change, raise it with the mentor before the freeze; the proposal changes first, and the copy here is updated to match.
+- Each slot names its owner. Write the value, where it came from, and the commit or file that holds the evidence.
+- Search this file for "TO FILL" before committing; none may remain.
+- After the freeze, this file is not to be edited. Additions, such as the extension's predictions (due Sunday 22 November), go in dated sections under "Changes after the freeze".
 
-_To fill._
+## 1. The research question
 
-## Primary comparison
+Under which perturbation model, resource convention, and measure does superposition reduce robustness, and does that analysis explain why adversarial-training studies disagree? Operationally: for each published measure, whether its response to adversarial training is reproduced, and whether that response remains under a control that changes scale without changing geometry.
 
-_To fill._
+## 2. Terms
 
-## Decision rule and conventions
+Copied from the proposal (Methods, "The terms").
 
-_To fill._
+- **Code and Gram matrix.** In the toy, the hidden activation is h = Wx, where column w_i of W stores feature i. The Gram matrix G = WᵀW holds each feature's squared norm on its diagonal and the overlaps between features off it.
+- **Features per dimension (FPD).** ‖W‖²_F divided by the hidden width m. Gorton and Lewis's Equation 1 prints the input count in the denominator; both reproductions divide by m, as the name requires, and so does this project.
+- **Squared-dot-product interference.** The mean of (w_i · w_j)² over pairs i ≠ j, Gorton and Lewis's Section 3.3.2 statistic. It scales with the fourth power of the weights.
+- **Fixed-energy interference.** The same mean divided by the square of the mean squared column norm. It does not change when W is multiplied by a constant, so it responds to arrangement alone.
+- **Stored count.** The number of columns with norm at least 0.5 (a convention), read from the toy's weights; the ground truth the measures are checked against.
+- **Effective feature count.** Bereska et al.'s measure: train a ReLU sparse autoencoder with an ℓ1 penalty on the activations, take each dictionary feature's share of total mean absolute activation, and report the exponential of the entropy of those shares.
+- **Normalized TopK error.** The mean squared reconstruction error of a TopK sparse autoencoder with k active latents, divided by the total variance of the vectors it reconstructs (the fraction of variance unexplained). Gorton and Lewis's real-network measure, normalized so that it does not depend on a global scale. Dividing by the variance puts centered inputs, such as standardized ones, and uncentered inputs on the same footing, since a decoder bias reconstructs the mean at no cost.
+- **Input conditions.** Every autoencoder measure is computed on the activations in one of three conditions. *Raw.* *Global rescale:* every activation of a model multiplied by one number, chosen so that the model's mean activation norm on the measurement inputs equals the mean over its set's reference models (the ε = 0 models in sets (a) and (b), all six models in set (c), the standard arm at the same sparsity in the toy), separately for clean and adversarial inputs. It leaves every angle unchanged, leaves the reference models at the scale the measure was designed for, and removes only the differences in norm between models; it is the scale control. Rescaling every model to unit norm instead would change the effective penalty of every autoencoder, the reference models' included. *Per-channel standardization:* zero mean and unit variance per channel over the measurement inputs, Gorton and Lewis's choice, which changes angles (two orthogonal vectors (1, 1) and (1, −1), with channel standard deviations 2 and 0.5, have cosine −0.88 after standardization).
+- **Response to adversarial training.** On a model set, the least-squares slope, across training ε, of the measure divided by its mean over the ε = 0 models: Bereska et al.'s normalization.
+- **Resource conventions.** What two compared codes are given equal amounts of: amplitude per concept, or total energy ‖W‖²_F.
+- **Omission comparator.** A code of the same width that stores one concept per dimension and drops the rest.
+
+## 3. The decision rule
+
+Copied from the proposal (Methods, "The decision rule, per measure").
+
+**Activation measures** (Bereska et al.'s count; Gorton and Lewis's TopK error). For a measure on a model set at one stage, let P be its authors' input condition (raw for the count, per-channel standardized for the TopK error) and G the global rescale. R_P and R_G are its responses to adversarial training in the two conditions, each with a 95 percent t interval from the least-squares fit across model runs (degrees of freedom: runs minus two). Δ is the slope of the per-model difference between the two normalized values, with its t interval, so the comparison is paired by model.
+
+- **Not reproduced.** R_P's interval includes zero or lies on the side opposite the published sign. Reported; it counts toward no explanation.
+- **Changes under the control.** R_P reproduces the published sign; R_G's interval includes zero or lies on the opposite side; and Δ's interval excludes zero. For the count this outcome is a scale artifact. For the TopK error it means the published sign depends on per-channel standardization, since a global scale cannot change that measure.
+- **Remains.** R_P reproduces the published sign and R_G's interval excludes zero on the same side. The share Δ / R_P is reported beside it.
+- **Inconclusive.** R_P reproduces the published sign, R_G's interval includes zero, and Δ's interval includes zero: the control did not measurably change the response, and the controlled response cannot be told from zero.
+
+The published signs: the count rises with ε at the deepest stage of set (b) (Bereska et al.); the TopK error falls with ε (Gorton and Lewis, on set (a); on sets (b) and (c) the same sign is tested on models they did not measure). Beside every outcome the paper reports the ratio of mean activation norms between the largest-ε and the ε = 0 models: a result under the control is evidence about scale only where that ratio differs from 1.
+
+**Weight measures in the toy** (FPD and squared-dot interference). They cannot be rescaled as activations are, so their control is the weight-penalty arm, which has the adversarial arm's FPD by construction. Each weight measure is judged on its own. Differences between arms are computed on restart values averaged over the superposition range, less any sparsities the tuning excludes, with Welch t intervals across the ten restarts.
+
+- **Not reproduced.** The measure's own adversarial-minus-standard difference has an interval that includes zero or lies above it.
+- **Scale artifact.** Reproduced; the adversarial-minus-penalty difference in vulnerability has an interval that includes zero; and the penalty-minus-standard difference in vulnerability has an interval that excludes zero on the side of lower vulnerability, so matching the norm alone reproduces the gain.
+- **Remains.** Reproduced, and the adversarial-minus-penalty difference in vulnerability excludes zero on the side of lower vulnerability: adversarial training lowers vulnerability beyond what matching the norm does.
+- **Inconclusive.** Otherwise.
+
+The adversarial-minus-penalty difference in fixed-energy interference is reported beside every outcome: it says whether adversarial training changes the arrangement of features beyond what the norm change does.
+
+**The count in the toy** has no published sign there, so it is read against the stored count: its adversarial-minus-standard difference in each input condition, beside the same difference in stored count and in fixed-energy interference, and Δ between the raw and globally rescaled conditions.
+
+## 4. Preconditions and checks
+
+Copied from the proposal (Methods, "Preconditions and checks").
+
+- **P1, week 1.** Bereska et al.'s pipeline completes its testing mode (one epoch, ε in {0, 0.01}) on a free GPU, with wall time per epoch recorded for standard and for PGD training. The compute request uses this timing.
+- **P2, weeks 1 and 3.** Week 1: the released architecture that matches Gorton and Lewis's stated stage widths (ResNet-50, found on 17 October; their text names ResNet-18). Week 3: on that architecture, the per-channel standardized TopK error falls from ε = 0 to ε = 5 at the deepest stage, as in their Figure 5. If it does not, the check is repeated on the released ResNet-18 models, about one more T4-hour, and set (a) uses whichever architecture reproduces the figure. If neither does, set (a) is reported as not reproducing their result, and its other readouts are reported without that claim. An answer from the authors about which models they measured decides the architecture in place of this check.
+- **P3, week 2.** The effective count tracks the stored count on the toy's standard arm, raw condition, with a Spearman correlation of at least 0.9 across sparsities and restarts (a convention near Bereska et al.'s 0.94). If it does not, the count is reported as not validated at this size, and its real-network results are read as reproduction only.
+- **P4, week 2.** The standard arm's FPD follows Gorton and Lewis's Figure 2: near 1 at S = 0 and rising with S, within 10 percent (a convention) of the fpernice reproduction's saved values at each sparsity.
+- **P5, week 3: the count's response to activation scale.** The explanation for the count rests on one property: an ℓ1 autoencoder trained on activations multiplied by c at penalty λ has the same minimizers as one trained on the original activations at λ / c. Training does not always find minimizers, and Bereska et al.'s stability check shows only that the count ranks toy models sharing one scale correctly, so the response is measured. On one ε = 0 model of set (b), at the deepest stage, on clean inputs: the effective count at λ = 0.1 on activations multiplied by c in {0.5, 1, 2, 4}, and on unscaled activations at λ in {0.2, 0.1, 0.05, 0.025}, the matching penalties; the normalized TopK error at the same c; five autoencoder seeds each. The grid of c is a convention spanning a factor of eight. Registered predictions: the count rises with c; the count at scale c equals the count at penalty λ / c within 5 percent (a convention); the normalized TopK error does not change with c. If the count's change from c = 0.5 to c = 4 has an interval that includes zero (Welch t across the five seeds at each end), the count does not respond to scale over a factor of eight, the scale explanation for the count is dropped in week 3, and the paper is written as the comparison of what each measure tracks. It needs one standard model and hours of compute on a free tier.
+- **Calibration, week 4.** The ratio of mean activation norms between set (b)'s ε = 0.03 and ε = 0 models, read on P5's curve (interpolated in log c), predicts the change in the clean-input count from ε = 0 to 0.03 that scale alone produces. If the ratio lies outside P5's grid, P5 is rerun at that ratio. If the predicted change is less than half the observed change (a convention), scale accounts at most for the sign of the published result, and the paper says so.
+- **Manipulation check, week 4.** In set (b), PGD accuracy at ε = 0.03 of the ε = 0.03 models exceeds that of the ε = 0 models by at least 20 points (a convention). If it does not, adversarial training did not take, and the set is retrained before any measure is read.
+- **Dry runs.** Every pipeline check uses restart 0 in the toy and, in set (b), week 1's testing-mode run. These runs are outside the grid, and their values enter no result.
+
+Values measured in week 2:
+
+- **TO FILL (B, Mahesh):** P4: the standard arm's mean FPD at each of fpernice's sparsities, the gap at each, and which of B2's three outcomes holds.
+- **TO FILL (B, Mahesh):** P3: the Spearman correlation of the raw count with the stored count, across all sparsities and restarts, and pass or fail.
+- **TO FILL (D, or Ashlesha if Track D has no owner):** P2, week-1 part: the released architecture whose stage widths match Gorton and Lewis's (ResNet-18 or ResNet-50).
+
+## 5. Primary, secondaries, predictions, falsification
+
+Copied from the proposal (Methods, "Primary, secondaries, falsification").
+
+**Primary, registered before any measure is computed on a set (b) model trained with ε > 0.** Each activation measure's outcome by the rule above on set (b) at the deepest stage: the count (raw against global rescale) and the TopK error (standardized against global rescale). Two tests, one per measure; no correction is applied across the two, and the paper says so. It is computed at three runs per ε in week 4 and at five runs per ε in week 9 (extension X2); both are reported, and the five-run result is the registered one if X2 completes.
+
+**Secondary, ranked.** (1) The toy outcomes for FPD and squared-dot interference, and the fixed-energy interference difference between the adversarial and penalty arms. (2) The count against the stored count in the toy. (3) Set (a) at the deepest stage. (4) Set (c): both measures, robust against non-robust training data, in all conditions. (5) The other stages of every set. (6) The constructed cases against their table. (7) The robustness readouts beside each measure, and the matched-detector error and worst-case cosine in the toy.
+
+**Predictions, registered.** FPD and squared-dot interference: scale artifact. The count on set (b): changes under the control (a scale artifact). The TopK error on sets (a) and (b): remains, so that on real networks the disagreement comes from the count alone. No directional prediction for set (c) or for the fixed-energy interference difference.
+
+**Falsification.** The scale explanation fails for the count if P5 finds that the count does not change with activation scale, or if, on set (b), its published sign is reproduced and remains under the global rescale. It fails for FPD if the adversarial arm's vulnerability is lower than the penalty arm's. The paper's explanation of the published disagreement fails if no measure's outcome is "changes under the control" or "scale artifact", in the toy or on the primary; the paper is then the comparison of what each measure tracks.
+
+**The constructed cases' predictions**, copied from the proposal (Methods, "Exact analysis"). The rows for FPD and interference follow from the definitions; the autoencoder columns are predictions.
+
+| Change to a fixed code | FPD | Squared-dot interference | Fixed-energy interference | Effective count (autoencoder retrained at fixed penalty) | Normalized TopK error |
+|---|---|---|---|---|---|
+| Multiply weights by t < 1 | × t² | × t⁴ | unchanged | falls, since the fixed penalty acts as λ/t | unchanged |
+| Rotate to reduce overlap at fixed norms | unchanged | falls | falls | changes; direction measured | falls |
+| Drop a feature | falls | falls | falls | falls | falls |
+
+- **TO FILL (A, Indranil):** any prediction for the constructed cases beyond this table, from the week-2 exact entries (week 2, A1); otherwise write "none".
+
+## 6. Sizing and resolution
+
+Copied from the proposal (Methods, "Sizing and resolution").
+
+Three runs per ε is Bereska et al.'s number; with twelve models, the slopes' t intervals have ten degrees of freedom. The three ε = 0 models of set (b) (seeds 42, 43, and 44) train first, on a free tier, at a few T4-hours each. In week 2, σ, the standard deviation across them of the count normalized by its mean under the global rescale, gives the projected half-width of R_G's interval. Three models estimate σ poorly, so the projection uses σ's upper 80 percent bound, 2.12σ (a convention): about 122σ at three runs per ε and 89σ at five. If the three-run projection exceeds a quarter of the published response (a convention; Bereska et al.'s Figure 8b, read at layer 4 in its 1× panel, gives a normalized slope of about 100 per unit ε ⚠️, so about 25), the primary is registered at five runs per ε from the start and X2's runs move into weeks 3 to 5; if the five-run projection also exceeds it, the mentor decides before the freeze. The preregistration records the values. Ten toy restarts and two autoencoder seeds are conventions.
+
+Values measured in week 2 (week 2, C4):
+
+- **TO FILL (C, Ashlesha):** σ under the global rescale and σ raw, each the n − 1 standard deviation of the three ε = 0 models' counts divided by their mean.
+- **TO FILL (C, Ashlesha):** the values read from Bereska et al.'s Figure 8b, 1× panel, layer 4, clean and adversarial lines at ε = 0, 0.01, 0.02, 0.03; their average per ε; and the least-squares slope (the published response).
+- **TO FILL (C, Ashlesha):** the projected half-widths with the 2.12σ bound: three runs, five runs, and the six-model endpoint fallback.
+- **TO FILL (C, Ashlesha):** the decision: primary registered at three runs per ε (five through X2), or at five runs from the start.
+
+## 7. The measures, as implemented
+
+**The effective count.** `src/iuha/measures/count.py`, with the contract in week 2's task C3: the model in evaluation mode; Bereska et al.'s autoencoder (tied, ReLU, ℓ1 at λ = 0.1, expansion 4, 200 atoms in the toy, Adam at 10⁻³, batch 128, up to 800 epochs, patience 50, best state kept by deep copy); 10,000 rows drawn by the autoencoder's seed from the 10,000 measurement images; the count over all images, summed over positions; clean inputs at seeds s1 and s2 and adversarial inputs at s1 and s2 (s3 and s4 at ε = 0), the model's count the mean of the clean mean and the adversarial mean. The mean activation norm is the mean, over all image × position rows of the 10,000 measurement images, of each row's ℓ2 norm, clean and adversarial separately.
+
+**The normalized TopK error.** `src/iuha/measures/topk.py`: x̂ = W_dec · TopK_k(W_enc(x − b_pre) + b_enc) + b_pre, with b_pre initialized to the per-channel mean of the training rows; error = Σ‖x − x̂‖² / Σ‖x − x̄‖², x̄ the per-channel mean over the same rows; clean inputs, all positions of the 10,000 images; expansion 8, batch 4096, Adam at 5 × 10⁻⁴, until the loss changes by less than 1 percent between epochs, at most 50 epochs.
+
+**The decision rule's code.** `src/iuha/decision.py`, as specified in week 2's task B5.
+
+- **TO FILL (each owner):** the merge commit of `decision.py` (B), `count.py` (C), and `topk.py` (D or C). If `topk.py` is not merged by Sunday, write "not merged; the formula above governs".
+
+## 8. Set (b)'s settings
+
+Copied from the proposal (Methods, "Real network: three model sets").
+
+**Where Bereska et al.'s paper and released code differ.** Training batch size (128 in the paper's Appendix B.5.2, 256 in the code), the count autoencoder's samples (10,000 test images in Appendix B.6, training images in the code), and early-stopping patience (50 and 10). The code also sets three defaults the paper does not state, which this project keeps: a training loss half clean and half adversarial, ε raised from 0.33ε to 0.66ε to ε at 20 and 50 percent of the epochs, run seeds of 42 plus the run index, and a kept model that is the epoch with the best accuracy on the CIFAR-10 test set (under attack when ε > 0) rather than the last epoch. The code's default configuration also trains on classes 0 and 1 only; this project uses all ten, and the message to the authors asks which their figure used. The paper's stated values govern, since the published figures are what is reproduced, and the code's defaults govern everything the paper does not state. The set (b) owner writes to the authors in week 1 to confirm the settings behind their Figure 8b and the architecture of their width sweep (X4). An answer received before set (b)'s adversarial runs start replaces these choices, and the preregistration records the final values.
+
+- **TO FILL (C, Ashlesha):** the settings used: training batch size; the autoencoder's sample source (test images); patience; number of classes (ten). State whether Bereska et al. replied, and if so, what they said and what changed.
+
+## 9. Other values set in week 2
+
+- **TO FILL (B, Mahesh):** the sparsity grid, copied from Gorton and Lewis's Section 3.1 (and the attack radius definition, with the quoted sentence).
+- **TO FILL (B, Mahesh):** the superposition range: the sparsities where the standard arm's mean FPD exceeds 1.1.
+- **TO FILL (B, Mahesh):** the tuning and inclusion rule as implemented (week 2, B4): bracket, step limit, tuning seeds, the 2 and 5 percent tolerances, and the S = 0.9 test result.
+- **TO FILL (D, or Ashlesha):** set (a)'s preprocessing and the ImageNet subset's seed, with the commit holding the list of image IDs.
+- **TO FILL (A, Indranil):** the pentagon's perturbation (size and seed) and the toy base code (restart and sparsity) for the constructed cases.
+
+## 10. Seeds
+
+| What | Seeds | Owner |
+|---|---|---|
+| Toy restarts (grid) | 1 to 10; restart 0 is a dry run outside the grid | B |
+| Toy tuning | 101 to 103 | B |
+| Set (b) runs | 42, 43, 44 (45, 46 in X2) | C |
+| Set (c) runs | TO FILL (C or D) | C or D |
+| Autoencoder seeds s1 to s4 | TO FILL (C) | C |
+| ImageNet subset | TO FILL (D or C) | D or C |
+| Pentagon perturbation, column removal, and other constructions | TO FILL (A) | A |
+
+## 11. Measurement decisions
+
+Copied from the proposal (Appendix A).
+
+| Decision | Value | Derivation |
+|---|---|---|
+| Toy model | Elhage's ReLU autoencoder, n = 100, m = 20, uniform importance, amplitudes uniform on [0, 1] | Gorton and Lewis Section 3.1, inherited |
+| Toy training | Adam 10⁻³, 150,000 steps; sparsity grid from their Section 3.1 | Inherited; grid copied in week 1 |
+| Toy attack | One-step gradient ℓ2 at 10 percent of the mean input norm; adversarial arm on an equal clean and attacked mixture | Inherited (open item 1) |
+| Weight-penalty arm | Plain ℓ2 penalty; coefficient by bisection on its log over [10⁻⁵, 10⁻¹], at most 20 steps, to the mean FPD of seeds 101 to 103 within 2 percent of the adversarial arm's; a sparsity kept if the ten-restart means are within 5 percent | The fpernice arm; bracket, steps, 2 and 5 percent conventions |
+| Restarts | 10 per cell | Convention; minutes per batched run |
+| Superposition range | Standard arm's mean FPD above 1.1 | Convention; fixed before other arms are read |
+| Stored count | Columns with norm at least 0.5 | Convention |
+| Toy autoencoder | ℓ1, 200 atoms, λ = 0.1 | Twice the true count, the ratio Bereska et al. validated |
+| Count validation (P3) | Spearman at least 0.9 with stored count | Convention near their 0.94 |
+| Toy detection error | Simulation, 10⁵ samples, codes at the standard arm's mean total energy, σ in {0.05, 0.1, 0.2, 0.4} × mean code norm | Uniform amplitudes rule out the binary formulas; equal-energy convention; grid a convention |
+| Worst-case readout | M_i = G_ii / √(Σ_j G_ij²) | Section 14 of Indranil's write-up; scale-free |
+| Set (a) | Salman et al. ImageNet models, ℓ2 ε in {0, 1, 3, 5}; architecture by P2; 10,000 validation images by seed | Gorton and Lewis's models; subset size a convention |
+| Set (b) | Bereska et al.'s CIFAR-10 recipe: ResNet-18 without max-pooling, batch 128, 200 epochs, PGD-10 at 2/255, ℓ∞ ε in {0, 0.01, 0.02, 0.03}, 3 runs (seeds 42 to 44; 45 and 46 in X2), loss half clean and half adversarial, ε ramped as in the code | Inherited; the paper's values where paper and code differ, pending the authors' answer |
+| Set (c) | Same code, standard training on `robust_CIFAR` and `non_robust_CIFAR`, 3 seeds | Ilyas et al.'s datasets; seeds a convention |
+| Stage | Deepest residual stage first, then the others | Both papers report there |
+| Count autoencoder | Tied, ReLU, ℓ1 λ = 0.1, expansion 4, Adam 10⁻³, batch 128, up to 800 epochs, patience 50, 10,000 test images, fit on 10,000 rows drawn by seed | Bereska et al.'s Appendix B.6; the row count from their code |
+| Count inputs | Separate autoencoders on clean and on own-attack adversarial inputs; model's count is their mean | Their code fits both; the mean keeps the model as the unit |
+| TopK autoencoder | x̂ = W_dec · TopK_k(W_enc(x − b_pre) + b_enc) + b_pre, b_pre initialized to the per-channel mean; k = 16 (8, 32 secondary), expansion 8, batch 4096, Adam 5 × 10⁻⁴, clean inputs, stop at under 1 percent loss change per epoch or 50 epochs; error Σ‖x − x̂‖² / Σ‖x − x̄‖², x̄ the per-channel mean | Gorton and Lewis Appendix B; k and stopping rule conventions; the variance denominator puts centered and uncentered inputs on one footing |
+| Autoencoder seeds | 2 per measure per model, averaged | Convention; their spread is the autoencoder noise |
+| Input conditions | Raw; global rescale to the mean activation norm of the set's reference models; per-channel standardization | Global rescale preserves angles, keeps the reference models at their own scale, and is the control |
+| Published conditions | Raw for the count; standardized for the TopK error | Each measure's authors |
+| Response | Least-squares slope across ε of the measure normalized by its ε = 0 mean | Bereska et al.'s normalization |
+| Intervals | 95 percent t intervals across model runs; Δ paired by model; Welch t across restarts in the toy | Model run and restart are the units |
+| Outcomes | Not reproduced; changes under the control (scale artifact for the count and weight measures; standardization-dependent for the TopK error); remains; inconclusive | Rule in Methods |
+| Primary | Both activation measures on set (b), deepest stage; 3 runs in week 4, 5 runs registered (X2) | One set with model seeds; both papers report at that stage |
+| Resolution | σ from the three ε = 0 runs under the global rescale; upper 80 percent bound 2.12σ; half-width about 122σ at three runs, 89σ at five; five runs from the start if the three-run value exceeds a quarter of the published response (about 25, ⚠️ read from Figure 8b) | Conventions for the bound and the quarter |
+| Manipulation check | ε = 0.03 models at least 20 points above ε = 0 models in PGD accuracy at 0.03 | Convention |
+| Robustness readouts | PGD-20 at each set's threat model and largest radius; Gaussian noise of norm σ in {0.05, 0.1, 0.2, 0.4} × mean input norm | Conventions |
+| Cross-set comparisons | Reported; every claim is within one set | Sets differ in data, threat model, and recipe |
+| P5 and calibration | c in {0.5, 1, 2, 4}; λ in {0.2, 0.1, 0.05, 0.025}; 5 seeds; 5 percent equivalence; fails if the change from c = 0.5 to 4 has an interval including zero; calibration: predicted change below half the observed means sign only | Conventions |
+| X3 | Dictionary × 2; nearest equal-norm tight frame; 25 percent of columns removed | Conventions |
+| X4 | Widths {0.25, 1, 2}, ε {0, 0.03}, 2 seeds; set (b) serves as width 1 only if their 1× is the standard ResNet-18 | Bereska et al.'s width comparison, reduced to the end points of ε; architecture from the authors or the week-4 match |
+
+## Changes after the freeze
+
+Dated sections only, newest last. Each states what changed, why, and whether any data had been seen.
