@@ -53,6 +53,8 @@ uv run pytest
 - `docs/`: `github-from-zero.md`, `lit-review-how-to.md`, `prereg.md`
 - `config.toml`: the one file of values
 
+**Where new work goes, and why.** Each task gets its own folder, named by week and task, inside its track's folder: `scripts/exact/` (Track A), `scripts/toy/` (Track B), `scripts/set_b/` (Track C), and `scripts/set_a/` and `scripts/set_c/` (Track D); for example `scripts/exact/week1_a1/` and `scripts/set_b/week1_c2/`. By week 10 there would be 60 to 80 task folders in one directory; grouping them by track keeps each part of the project together across all ten weeks, so any number in the paper can be traced to its script. New work never goes under `scripts/monosemanticity_experiment/`, for two reasons. It is the import of Indranil's earlier repository, and its manifest (`IMPORT_MANIFEST.md`) records exactly what came over, so new work there would blur what is archive and what is this project. And its `project1_toy` folder names Indranil's earlier toy-model project, which would describe this project's real-network work wrongly.
+
 ## Verification scripts
 
 `scripts/verify_toy_derivations.py` recomputes every number in Sections 7 to 10 of the Overleaf (the source paper's two-feature theory), and `scripts/verify_project1_numbers.py` recomputes the pair and pentagon boundaries of Sections 13 to 21. Both were run on 9 October 2026 and every number matched.
