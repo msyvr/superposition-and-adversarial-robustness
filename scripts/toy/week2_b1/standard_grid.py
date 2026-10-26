@@ -24,7 +24,6 @@ import math
 import os
 import platform
 import statistics
-import subprocess
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor, as_completed
@@ -34,6 +33,7 @@ from pathlib import Path
 import torch
 
 from iuha.config import ROOT, load
+from iuha.provenance import code_version
 from iuha.toy.readouts import readouts
 from iuha.toy.settings import ToySettings
 from iuha.toy.sweep import (
@@ -133,19 +133,6 @@ def read_grid(jobs, settings, checkpoints):
     return rows
 
 
-def code_version():
-    """The commit the readouts ran from, and whether the toy code, config, or this task's scripts differed from it."""
-    def git(*args):
-        return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True, check=True).stdout
-
-    try:
-        head = git("rev-parse", "HEAD").strip()
-        changed = git("status", "--porcelain", "--", "src", "config.toml", "scripts/toy").strip()
-    except (OSError, subprocess.CalledProcessError):
-        return {"git_head": None, "uncommitted_changes": None}
-    return {"git_head": head, "uncommitted_changes": bool(changed)}
-
-
 def mean_and_sd(values):
     """Both NaN if any restart's value is NaN (the cosine of a model that stores nothing); the sd NaN for one value."""
     if any(math.isnan(v) for v in values):
@@ -212,7 +199,7 @@ def main():
         "seeds": "each model's training seed is its restart; its measuring seed is measure_seed_offset + restart",
         "checkpoints": f"W and b per model, {display(args.checkpoints)}/{ARM}/s{{sparsity_index}}_r{{restart}}.npz, "
         "kept in the track's private Kaggle dataset; weights_sha256 is each file's digest",
-        "code": code_version(),
+        "code": code_version(("src", "config.toml", "scripts/toy")),
         "environment": {
             "python": platform.python_version(),
             "torch": torch.__version__,
