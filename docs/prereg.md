@@ -117,7 +117,7 @@ Values measured in week 2 (week 2, C4):
 
 **The decision rule's code.** `src/iuha/decision.py`, as specified in week 2's task B5.
 
-- **TO FILL (B, Mahesh):** the merge commits of `decision.py`, `count.py`, and `topk.py`. If `topk.py` is not merged by the freeze, write "not merged; the formula above governs".
+- **TO FILL (each module's owner):** the merge commits of `decision.py` (B, Mahesh), `count.py`, and `topk.py`. If `topk.py` is not merged by the freeze, write "not merged; the formula above governs".
 
 ## 8. Set (b)'s settings
 
@@ -142,7 +142,7 @@ Copied from the proposal (Methods, "Real network: three model sets").
 | Toy restarts (grid) | 1 to 10; restart 0 is a dry run outside the grid | B |
 | Toy tuning | 101 to 103 | B |
 | Set (b) runs | 42, 43, 44 (45, 46 in X2) | C |
-| Set (c) runs | TO FILL (B) | B |
+| Set (c) runs | TO FILL (set (c)'s owner) | set (c)'s owner |
 | Autoencoder seeds s1 to s4 | TO FILL (C) | C |
 | ImageNet subset | TO FILL (C) | C |
 | Pentagon perturbation, column removal, and other constructions | TO FILL (A) | A |
