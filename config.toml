@@ -54,6 +54,10 @@ batch_size = 1024
 measure_batches = 100
 measure_seed_offset = 1000000
 
+# Not from the paper: the stored count, the ground truth the measures are checked against, is the number of
+# columns w[:, i] with norm at least stored_norm (the proposal's "The terms" and Appendix A; a convention).
+stored_norm = 0.5
+
 # Restart 0 is the dry run (task B3), outside the grid: its numbers check the code and enter no result.
 # The sweep's restarts are 1 to restarts.
 restarts = 10

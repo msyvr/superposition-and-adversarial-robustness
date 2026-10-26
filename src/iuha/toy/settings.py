@@ -25,6 +25,7 @@ class ToySettings:
     batch_size: int
     measure_batches: int
     measure_seed_offset: int
+    stored_norm: float
     restarts: int
     dry_run_sparsity: float
 
@@ -51,7 +52,7 @@ class ToySettings:
             raise ValueError("[toy] dry_run_sparsity must be in [0, 1)")
         if not 0 <= self.adversarial_mix <= 1:
             raise ValueError("[toy] adversarial_mix must be in [0, 1]")
-        for name in ("attack_radius", "learning_rate", "init_std"):
+        for name in ("attack_radius", "learning_rate", "init_std", "stored_norm"):
             if not getattr(self, name) > 0:
                 raise ValueError(f"[toy] {name} must be positive")
         if self.attack_noise < 0:
