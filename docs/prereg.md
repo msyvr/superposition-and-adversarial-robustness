@@ -4,12 +4,12 @@
 
 ## Status and how to fill this file
 
-Outline drafted by the mentor on 18 October 2026 from the research proposal (`proposal-v1`, as of 18 October). The team fills every **TO FILL** slot by Saturday 24 October, and Indranil commits the result on `main` by Sunday 25 October, 23:59. That commit is the freeze: its timestamp is the evidence of what was registered and when.
+Outline drafted by the mentor on October 18, 2026 from the research proposal (`proposal-v1`, as of October 18). The team fills every **TO FILL** slot by Tuesday, October 27, and Indranil commits the result on `main` by Wednesday, October 28, 23:59 (moved from Sunday, October 25, when week 2 ran short). That commit is the freeze: its timestamp is the evidence of what was registered and when.
 
 - The copied sections below are the proposal's text, quoted. Do not edit them here. If one needs to change, raise it with the mentor before the freeze; the proposal changes first, and the copy here is updated to match.
 - Each slot names its owner. Write the value, where it came from, and the commit or file that holds the evidence.
 - Search this file for "TO FILL" before committing; none may remain.
-- After the freeze, this file is not to be edited. Additions, such as the extension's predictions (due Sunday 22 November), go in dated sections under "Changes after the freeze".
+- After the freeze, this file is not to be edited. Additions, such as the extension's predictions (due Sunday, November 22), go in dated sections under "Changes after the freeze".
 
 ## 1. The research question
 
@@ -72,7 +72,7 @@ Values measured in week 2:
 
 - **TO FILL (B, Mahesh):** P4: the standard arm's mean FPD at each of fpernice's sparsities, the gap at each, and which of B2's three outcomes holds.
 - **TO FILL (B, Mahesh):** P3: the Spearman correlation of the raw count with the stored count, across all sparsities and restarts, and pass or fail.
-- **TO FILL (D, or Ashlesha if Track D has no owner):** P2, week-1 part: the released architecture whose stage widths match Gorton and Lewis's (ResNet-18 or ResNet-50).
+- **TO FILL (C, Ashlesha):** P2, week-1 part: the released architecture whose stage widths match Gorton and Lewis's (ResNet-18 or ResNet-50).
 
 ## 5. Primary, secondaries, predictions, falsification
 
@@ -117,7 +117,7 @@ Values measured in week 2 (week 2, C4):
 
 **The decision rule's code.** `src/iuha/decision.py`, as specified in week 2's task B5.
 
-- **TO FILL (each owner):** the merge commit of `decision.py` (B), `count.py` (C), and `topk.py` (D or C). If `topk.py` is not merged by Sunday, write "not merged; the formula above governs".
+- **TO FILL (B, Mahesh):** the merge commits of `decision.py`, `count.py`, and `topk.py`. If `topk.py` is not merged by the freeze, write "not merged; the formula above governs".
 
 ## 8. Set (b)'s settings
 
@@ -132,7 +132,7 @@ Copied from the proposal (Methods, "Real network: three model sets").
 - **TO FILL (B, Mahesh):** the sparsity grid, copied from Gorton and Lewis's Section 3.1 (and the attack radius definition, with the quoted sentence).
 - **TO FILL (B, Mahesh):** the superposition range: the sparsities where the standard arm's mean FPD exceeds 1.1.
 - **TO FILL (B, Mahesh):** the tuning and inclusion rule as implemented (week 2, B4): bracket, step limit, tuning seeds, the 2 and 5 percent tolerances, and the S = 0.9 test result.
-- **TO FILL (D, or Ashlesha):** set (a)'s preprocessing and the ImageNet subset's seed, with the commit holding the list of image IDs.
+- **TO FILL (C, Ashlesha):** set (a)'s preprocessing and the ImageNet subset's seed, with the commit holding the list of image IDs.
 - **TO FILL (A, Indranil):** the pentagon's perturbation (size and seed) and the toy base code (restart and sparsity) for the constructed cases.
 
 ## 10. Seeds
@@ -142,9 +142,9 @@ Copied from the proposal (Methods, "Real network: three model sets").
 | Toy restarts (grid) | 1 to 10; restart 0 is a dry run outside the grid | B |
 | Toy tuning | 101 to 103 | B |
 | Set (b) runs | 42, 43, 44 (45, 46 in X2) | C |
-| Set (c) runs | TO FILL (C or D) | C or D |
+| Set (c) runs | TO FILL (B) | B |
 | Autoencoder seeds s1 to s4 | TO FILL (C) | C |
-| ImageNet subset | TO FILL (D or C) | D or C |
+| ImageNet subset | TO FILL (C) | C |
 | Pentagon perturbation, column removal, and other constructions | TO FILL (A) | A |
 
 ## 11. Measurement decisions
