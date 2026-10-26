@@ -144,6 +144,7 @@ Copied from the proposal (Methods, "Real network: three model sets").
 | Set (b) runs | 42, 43, 44 (45, 46 in X2) | C |
 | Set (c) runs | TO FILL (set (c)'s owner) | set (c)'s owner |
 | Autoencoder seeds s1 to s4 | TO FILL (C) | C |
+| Order of the 10,000 CIFAR-10 test images used for every activation extraction on sets (b) and (c) (week 2, C2) | TO FILL (C) | C |
 | ImageNet subset | TO FILL (C) | C |
 | Pentagon perturbation, column removal, and other constructions | TO FILL (A) | A |
 
