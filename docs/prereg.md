@@ -158,7 +158,7 @@ Copied from the proposal (Appendix A).
 |---|---|---|
 | Toy model | Elhage's ReLU autoencoder, n = 100, m = 20, uniform importance, amplitudes uniform on [0, 1] | Gorton and Lewis Section 3.1, inherited |
 | Toy training | Adam 10⁻³, 150,000 steps; sparsity grid from their Section 3.1 | Inherited; grid copied in week 1 |
-| Toy attack | One-step gradient ℓ2 at 10 percent of the mean input norm; adversarial arm on an equal clean and attacked mixture | Inherited (open item 1) |
+| Toy attack | One-step gradient ℓ2 at 10 percent of each input's own norm in adversarial training, and of the mean input norm when measuring vulnerability; adversarial arm on an equal clean and attacked mixture | Gorton and Lewis, Sections 3.1.4 and 3.1.3 (open item 1, settled in week 2) |
 | Weight-penalty arm | Plain ℓ2 penalty; coefficient by bisection on its log over [10⁻⁵, 10⁻¹], at most 20 steps, to the mean FPD of seeds 101 to 103 within 2 percent of the adversarial arm's; a sparsity kept if the ten-restart means are within 5 percent | The fpernice arm; bracket, steps, 2 and 5 percent conventions |
 | Restarts | 10 per cell | Convention; minutes per batched run |
 | Superposition range | Standard arm's mean FPD above 1.1 | Convention; fixed before other arms are read |
