@@ -4,7 +4,7 @@
 
 ## Status and how to fill this file
 
-Outline drafted by the mentor on October 18, 2026 from the research proposal (`proposal-v1`, as of October 18). The team fills every **TO FILL** slot by Tuesday, October 27, and Indranil commits the result on `main` by Wednesday, October 28, 23:59 (moved from Sunday, October 25, when week 2 ran short). That commit is the freeze: its timestamp is the evidence of what was registered and when.
+Outline drafted by the mentor on October 18, 2026 from the research proposal (`proposal-v1`, as of October 18). The team fills every **TO FILL** slot by Tuesday, October 27, and Indranil commits the result on `main` by the end of Wednesday, October 28, anywhere on earth (23:59 UTC−12; moved from Sunday, October 25, when week 2 ran short). That commit is the freeze: its timestamp is the evidence of what was registered and when.
 
 - The copied sections below are the proposal's text, quoted. Do not edit them here. If one needs to change, raise it with the mentor before the freeze; the proposal changes first, and the copy here is updated to match.
 - Each slot names its owner. Write the value, where it came from, and the commit or file that holds the evidence.
