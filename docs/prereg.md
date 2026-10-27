@@ -144,7 +144,7 @@ Copied from the proposal (Methods, "Real network: three model sets").
 | Toy restarts (grid) | 1 to 10; restart 0 is a dry run outside the grid | B |
 | Toy tuning | 101 to 103 | B |
 | Set (b) runs | 42, 43, 44 (45, 46 in X2) | C |
-| Set (c) runs | TO FILL (set (c)'s owner) | set (c)'s owner |
+| Set (c) runs | TO FILL (B) | B |
 | Autoencoder seeds s1 to s4 | TO FILL (C) | C |
 | Order of the 10,000 CIFAR-10 test images used for every activation extraction on sets (b) and (c) (week 2, C2) | TO FILL (C) | C |
 | ImageNet subset | TO FILL (C) | C |
