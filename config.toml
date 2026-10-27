@@ -7,3 +7,10 @@ restarts = 3
 [real_network]
 sae_seeds = 2
 imagenet_subset = 10000
+
+[exact.week2_a2_a3.source_commits]
+main = "8b64b3fefbf74eb4e9355ca715be0667004a5e5f"
+B = "4307b52774733b71d5c7b5e09c17806d2a58965e"
+B_prereg = "d58af87e772d5ff0edd05912bca821905eb46038"
+B5 = "20c5af72bc88bc9d008e4efe0601b3302fafe8e0"
+C3 = "e3c3e634e73008c6bd4c302702722d94dba38578"

@@ -1,0 +1,89 @@
+{
+  "source_commits": {
+    "main": "8b64b3fefbf74eb4e9355ca715be0667004a5e5f",
+    "B": "4307b52774733b71d5c7b5e09c17806d2a58965e",
+    "B_prereg": "d58af87e772d5ff0edd05912bca821905eb46038",
+    "B5": "20c5af72bc88bc9d008e4efe0601b3302fafe8e0",
+    "C3": "e3c3e634e73008c6bd4c302702722d94dba38578"
+  },
+  "scope": "Independent arithmetic on saved outputs, no training reruns",
+  "P3": {
+    "raw": 0.5505087962024465,
+    "rescale": 0.5556239447313571,
+    "standardize": -0.5260822392118091,
+    "outcome": "fail"
+  },
+  "P4": {
+    "comparisons": 10,
+    "max_absolute_gap": 0.05097236965816154,
+    "outcome": "pass",
+    "limits": "Recomputed saved gaps; source reference weights and original training not rerun"
+  },
+  "C3_baselines": {
+    "raw": {
+      "counts": [
+        54.159112734620045,
+        54.863888829050794,
+        53.816946860320996
+      ],
+      "mean": 54.27998280799728,
+      "normalized_sample_sd": 0.009834827968752778
+    },
+    "rescale": {
+      "counts": [
+        54.03045651215618,
+        55.173292220853725,
+        53.56620838786428
+      ],
+      "mean": 54.256652373624725,
+      "normalized_sample_sd": 0.015243752660421689
+    },
+    "standardize": {
+      "counts": [
+        199.40759425865025,
+        199.77539897017124,
+        190.62642868612107
+      ],
+      "mean": 196.60314063831416,
+      "normalized_sample_sd": 0.026343680743215837
+    }
+  },
+  "C4_partial": {
+    "three_run_approx_halfwidth": 1.859737824571446,
+    "five_run_approx_halfwidth": 1.3566939867775303,
+    "status": "Provisional arithmetic using registered rounded factors; not owner C4 or a final sizing decision",
+    "missing": "Published Figure 8b digitization/slope, exact endpoint projection, owner decision"
+  },
+  "prereg": {
+    "owner_slots_original": 20,
+    "filled": 13,
+    "remaining_owner_slots": 7,
+    "non_owner_text_preserved_exactly": true,
+    "ready_to_freeze": false,
+    "remaining": [
+      "- **TO FILL (C, Ashlesha):** the values read from Bereska et al.'s Figure 8b, 1× panel, layer 4, clean and adversarial lines at ε = 0, 0.01, 0.02, 0.03; their average per ε; and the least-squares slope (the published response).",
+      "- **TO FILL (C, Ashlesha):** the projected half-widths with the 2.12σ bound: three runs, five runs, and the six-model endpoint fallback.",
+      "- **TO FILL (C, Ashlesha):** the decision: primary registered at three runs per ε (five through X2), or at five runs from the start.",
+      "- **TO FILL (each module's owner):** the merge commits of `decision.py` (B, Mahesh), `count.py`, and `topk.py`. If `topk.py` is not merged by the freeze, write \"not merged; the formula above governs\".",
+      "- **TO FILL (C, Ashlesha):** set (a)'s preprocessing and the ImageNet subset's seed, with the commit holding the list of image IDs.",
+      "| Set (c) runs | TO FILL (B) | B |",
+      "| ImageNet subset | TO FILL (C) | C |"
+    ]
+  },
+  "source_sha256": {
+    "p3.json": "55894ec98b37c6211e8f2cedd8e600665ca6196af43798a838b1c8f3ff7eb08b",
+    "p4.json": "8afc9c0af364b9e35f1b49a18307af5f3f5b8440b3dd307f102214939a579574",
+    "prereg_main.md": "a5a1b52c9853dff73fec7bddb25178004cde504b74a2631c9109fe62bcba402a",
+    "prereg_track_b.md": "88f82736b4fb8e80a8380d8a2fba05edcda56e64e1358c18e18eca35a6fd8662",
+    "raw_run_0.json": "6caacfc7478dc944f56a92bfb3b255d6eda411435b9b67dc5d0d5454c2d32450",
+    "raw_run_1.json": "4c81326b62b63d21aacc4fcb763d79e1afc4afbb558650d439e97dcd0a00320c",
+    "raw_run_2.json": "ceb66b5723d75e22bbce219d7d550118478088542364d7231675a514df2723ef",
+    "rescale_run_0.json": "cb5d87980555488a7f5d94a1ebfd2e477c3958a81ac6a35a1a82103686253335",
+    "rescale_run_1.json": "fc5751dc69d8250df835f06b281af56ef85cb77e1b15930a3149dbede8d2bb68",
+    "rescale_run_2.json": "7d505fb18573a5530620941a90809908a718c9541274142e71967f807f58898b",
+    "standardize_run_0.json": "f80b20866c19f4e3b973db5293c09d0fb031a759a08faf14a85f18d30e9ad256",
+    "standardize_run_1.json": "da2235e40eb38614643ddd4ce70b11700abc7a3e2c767612ee99abd402a6c77f",
+    "standardize_run_2.json": "3318f0bb4a0ea84710d547792f56770c563c93d8b9cb09f5ee775c11012f31e2",
+    "tuning_s09.json": "c4c985f09a72f123ca1715a9c604d91f3048dadf580dbf0de149a471da56e1cc"
+  }
+}

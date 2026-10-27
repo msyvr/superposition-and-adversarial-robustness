@@ -70,9 +70,22 @@ Copied from the proposal (Methods, "Preconditions and checks").
 
 Values measured in week 2:
 
-- **TO FILL (B, Mahesh):** P4: the standard arm's mean FPD at each of fpernice's sparsities, the gap at each, and which of B2's three outcomes holds.
-- **TO FILL (B, Mahesh):** P3: the Spearman correlation of the raw count with the stored count, across all sparsities and restarts, and pass or fail.
-- **TO FILL (C, Ashlesha):** P2, week-1 part: the released architecture whose stage widths match Gorton and Lewis's (ResNet-18 or ResNet-50).
+- **P4 (B, Mahesh): pass.** All ten compared sparsities are within 10 percent of the fpernice reproduction's saved FPD, with gaps of both signs; the largest is −5.1 percent at S = 0.7142. The team's value is the standard arm's mean FPD over restarts 1 to 10, interpolated linearly in log(1 − S) to fpernice's sparsities; the gap is team / fpernice − 1. fpernice's five sparsities above S = 0.9 (0.9183 to 0.9700) lie beyond the grid's end and are not compared. Nothing was tuned toward fpernice's values. Reference: `data/metrics.npz` of fpernice-google/superposition-adversarial-toy at commit `89d6c1d`, sha256 `4c828664d7cbbb1c5c9cdfe6ad5e5fe28f7a6d5d0a1bddc4da77c314eb743ff5`. Evidence: `scripts/toy/week2_b2/p4.json` (commit `87df79a`, computed by the code at `af8c054`), read from `scripts/toy/week2_b1/standard_grid.json` (commit `ddcd9c6`), both on branch `toy-week2-b1`.
+
+| S | fpernice FPD | Team mean FPD | Gap |
+| --: | --: | --: | --: |
+| 0.0000 | 1.004 | 1.011 | +0.7% |
+| 0.2216 | 1.080 | 1.088 | +0.7% |
+| 0.3940 | 1.367 | 1.397 | +2.2% |
+| 0.5283 | 1.882 | 1.924 | +2.2% |
+| 0.6328 | 1.972 | 2.023 | +2.6% |
+| 0.7142 | 2.160 | 2.050 | −5.1% |
+| 0.7775 | 2.597 | 2.621 | +0.9% |
+| 0.8268 | 3.244 | 3.180 | −2.0% |
+| 0.8652 | 3.906 | 3.913 | +0.2% |
+| 0.8950 | 4.727 | 4.719 | −0.2% |
+- **P3 (B, Mahesh): fail.** The Spearman correlation of the raw count with the stored count, across all 300 standard-arm models (30 sparsities, restarts 1 to 10), is 0.551, against 0.9. By the rule above, the count is reported as not validated at this size, and its real-network results are read as reproduction only. The count is count.py's (task C3): 200 atoms, fitted to each model's 10,000 hidden codes at autoencoder seeds 1001 and 1002, the model's count the mean over the two. count.py's loss and count were checked against Bereska et al.'s code (commit `acd8e776`, `experiments/adversarial/sae.py:163` and `evaluation.py:85,122-143`) and match. What decided the correlation: up to S = 0.2721 the raw count rises with the stored count (11.4 to 23.7 against 16.5 to 28.6); from S = 0.3277 on, 480 of 500 raw fits have exactly 40 of the 200 atoms firing, twice the hidden width, and the mean raw count stays between 34.8 and 40.0 while the stored count rises from 31.8 to 95.6. Recorded beside it: the global rescale's correlation is 0.556 and the per-channel standardized count's −0.526 (39.7 to 40.0 at every sparsity). Nothing was tuned toward a pass. Evidence: `scripts/toy/week2_b3/p3.json` and its README (commit `1ef72a1`, computed by the code at `4c4cbaa`), branch `toy-week2-b1`.
+- **P2 (C, Ashlesha):** ResNet-50 matches the stated stage widths (256, 512, 1024, 2048). Evidence: PR #7, branch `ashlesha/d1-architecture-from-stage-widths`, commit `6c7bb13`; this is width matching, not the week-3 reproduction.
 
 ## 5. Primary, secondaries, predictions, falsification
 
@@ -96,7 +109,7 @@ Copied from the proposal (Methods, "Primary, secondaries, falsification").
 
 In the drop row the code keeps all n concepts, and the dropped one is missed whenever present. Squared-dot interference falls unless the dropped feature overlaps no other. Fixed-energy interference falls exactly when 2A/Q > 2q/E − (q/E)², where q is the dropped feature's squared norm, E the total squared norm, A the dropped feature's summed squared overlap with the others, and Q the ordered off-diagonal sum; a feature that is weak but overlaps little raises it (week 2's A1 has a case where it rises by 39 percent).
 
-- **TO FILL (A, Indranil):** any prediction for the constructed cases beyond this table, from the week-2 exact entries (week 2, A1); otherwise write "none".
+- **Additional constructed-case predictions (A, Indranil):** none. The prescribed calculation is already complete (PR #9, `e7cf576`), and no observed result is relabelled as a prospective prediction. The corrected table above governs.
 
 ## 6. Sizing and resolution
 
@@ -106,7 +119,7 @@ Three runs per ε is Bereska et al.'s number; with twelve models, the slopes' t 
 
 Values measured in week 2 (week 2, C4):
 
-- **TO FILL (C, Ashlesha):** σ under the global rescale and σ raw, each the n − 1 standard deviation of the three ε = 0 models' counts divided by their mean.
+- **Baseline count dispersion (C data, independently recomputed by A):** global-rescale sigma = 0.0152437526604; raw sigma = 0.00983482796875, using sample SD (ddof=1) divided by the mean across three model-level counts. Evidence: `e3c3e63`, `src/iuha/measure/{raw,rescale}_run_{0,1,2}.json`; C4 owner review remains pending.
 - **TO FILL (C, Ashlesha):** the values read from Bereska et al.'s Figure 8b, 1× panel, layer 4, clean and adversarial lines at ε = 0, 0.01, 0.02, 0.03; their average per ε; and the least-squares slope (the published response).
 - **TO FILL (C, Ashlesha):** the projected half-widths with the 2.12σ bound: three runs, five runs, and the six-model endpoint fallback.
 - **TO FILL (C, Ashlesha):** the decision: primary registered at three runs per ε (five through X2), or at five runs from the start.
@@ -127,15 +140,15 @@ Copied from the proposal (Methods, "Real network: three model sets").
 
 **Where Bereska et al.'s paper and released code differ.** Training batch size (128 in the paper's Appendix B.5.2, 256 in the code), the count autoencoder's samples (10,000 test images in Appendix B.6, training images in the code), and early-stopping patience (50 and 10). The code also sets three defaults the paper does not state, which this project keeps: a training loss half clean and half adversarial, ε raised from 0.33ε to 0.66ε to ε at 20 and 50 percent of the epochs, run seeds of 42 plus the run index, and a kept model that is the epoch with the best accuracy on the CIFAR-10 test set (under attack when ε > 0) rather than the last epoch. The code's default configuration also trains on classes 0 and 1 only; this project uses all ten, and the message to the authors asks which their figure used. The paper's stated values govern, since the published figures are what is reproduced, and the code's defaults govern everything the paper does not state. The set (b) owner writes to the authors in week 1 to confirm the settings behind their Figure 8b and the architecture of their width sweep (X4). An answer received before set (b)'s adversarial runs start replaces these choices, and the preregistration records the final values.
 
-- **TO FILL (C, Ashlesha):** the settings used: training batch size; the autoencoder's sample source (test images); patience; number of classes (ten). State whether Bereska et al. replied, and if so, what they said and what changed.
+- **Actual set-(b) baseline settings (C, Ashlesha):** batch 128; all ten classes; 200 epochs; training seeds 42,43,44. Count fits use test-image activations, lambda 0.1, expansion 4, batch 128, patience 50 and best-state deep copy, as recorded in C3 JSON. Authors had not replied as reported 26 October. C2/C3 use final-epoch `model.pt`, whereas the quoted recipe above specifies best-epoch selection: this discrepancy requires a mentor decision before freeze. Evidence: PRs #10–12 and their pinned README/notebook/JSON artifacts.
 
 ## 9. Other values set in week 2
 
-- **TO FILL (B, Mahesh):** the sparsity grid, copied from Gorton and Lewis's Section 3.1 (and the attack radius definition, with the quoted sentence).
-- **TO FILL (B, Mahesh):** the superposition range: the sparsities where the standard arm's mean FPD exceeds 1.1.
-- **TO FILL (B, Mahesh):** the tuning and inclusion rule as implemented (week 2, B4): bracket, step limit, tuning seeds, the 2 and 5 percent tolerances, and the S = 0.9 test result.
+- **The sparsity grid and the attack radius (B, Mahesh).** The grid is stated in Gorton and Lewis's Section 3.2, not 3.1: "we vary the feature density (1 − sparsity) exponentially from 1.0 to 0.1, training 30 models simultaneously with different sparsity levels"; Section 3.1.4 trains the adversarial arm "over the same range of feature densities". Implemented as S = 1 − 10^(−k/29), k = 0 to 29: 0.0000, 0.0763, 0.1468, 0.2120, 0.2721, 0.3277, 0.3790, 0.4264, 0.4702, 0.5106, 0.5480, 0.5825, 0.6143, 0.6438, 0.6710, 0.6961, 0.7193, 0.7407, 0.7605, 0.7788, 0.7957, 0.8113, 0.8257, 0.8390, 0.8513, 0.8626, 0.8731, 0.8828, 0.8917, 0.9000. The attack radius: Section 3 gives two, one per use. The attack that measures vulnerability, Section 3.1.3: "We set ϵ to 10% of the average input norm", one radius for every input in a batch. The attack inside adversarial training, Section 3.1.4: "We use L2 attack with ϵ = 0.1∥x∥2", each input's own norm. Both are the attack of Section 3.1.3: "We add a small amount of noise to avoid gradient issues, and then do a one-step gradient L2 attack"; the noise's standard deviation, 10⁻⁴, is Brokttv's value, since the paper gives none. Evidence: `config.toml`, section `[toy]` (`density_max`, `density_min`, `grid_points`, `attack_radius`, `attack_norm_measure`, `attack_norm_train`, `attack_noise`), and `ToySettings.sparsity_grid` in `src/iuha/toy/settings.py`, branch `toy-week2-b1` at `87df79a`.
+- **The superposition range (B, Mahesh).** Grid indices 4 to 29, S = 0.2721 to 0.9000: 26 of the 30 sparsities, contiguous. At each, the standard arm's mean FPD over restarts 1 to 10 exceeds 1.1. The boundary is clear of noise: the mean FPD is 1.081 (restart standard deviation 0.002) at S = 0.2120, the last sparsity below, and 1.126 (0.003) at S = 0.2721, the first inside, each more than six standard deviations from 1.1. The range is neither empty nor every sparsity, so it needed no decision by the mentor. Evidence: `scripts/toy/week2_b2/p4.json`, field `superposition_range` (commit `87df79a`, branch `toy-week2-b1`).
+- **The weight-penalty arm's tuning and inclusion rule (B, Mahesh).** The penalty arm adds a coefficient times ‖W‖²_F to the standard loss (the bias is not penalized) and is seeded as the other arms, so the three arms at one seed start from the same weights and inputs. *Tuning:* at each sparsity, bisection on the log of the coefficient over [10⁻⁵, 10⁻¹], at most 20 steps, until the mean FPD over tuning seeds 101 to 103 is within 2 percent (relative) of the adversarial arm's ten-restart mean FPD; a mean above the target raises the coefficient. If no step is within 2 percent, the closest step is reported, marked not converged, and posted. *Inclusion:* a sparsity is kept if the penalty arm's ten-restart mean FPD is within 5 percent (relative) of the adversarial arm's; it is checked and posted before any other readout is computed on a penalty-arm grid model, and the excluded sparsities are dropped from every arm. *The S = 0.9 test:* against the restart-0 adversarial model retrained on the corrected code (FPD 3.764247, identical to the dry run's), the tuning converged in three steps (coefficients 10⁻³, 10⁻⁴, 3.162 × 10⁻⁵) at 3.162 × 10⁻⁵, with mean FPD 3.8185, +1.44 percent. Only FPD was recorded on the tuning models. The inclusion rule waits for week 3's ten-restart means and is tested on constructed values. Evidence: `config.toml`, section `[toy_penalty]`, and `src/iuha/toy/penalty.py` (commit `f02a682`); `scripts/toy/week2_b4/tuning_s09.json` and its README (commit `72cd9d3`), branch `toy-week2-b1`.
 - **TO FILL (C, Ashlesha):** set (a)'s preprocessing and the ImageNet subset's seed, with the commit holding the list of image IDs.
-- **TO FILL (A, Indranil):** the pentagon's perturbation (size and seed) and the toy base code (restart and sparsity) for the constructed cases.
+- **Constructed bases (A, Indranil):** pentagon total energy 2; independent uniform angular perturbations in [-10,+10] degrees, seed 2026102601, presence 0.2. Corrected standard toy S=0.9, restart 1, checkpoint SHA256 `65293342321babcf6baff0c31bf4c7eaf4083f56b80667ac2fd9a17b3ec6599e`. Both conventions confirmed in Monica’s PR #9 review; complete tables/code at `e7cf576`.
 
 ## 10. Seeds
 
@@ -145,10 +158,10 @@ Copied from the proposal (Methods, "Real network: three model sets").
 | Toy tuning | 101 to 103 | B |
 | Set (b) runs | 42, 43, 44 (45, 46 in X2) | C |
 | Set (c) runs | TO FILL (B) | B |
-| Autoencoder seeds s1 to s4 | TO FILL (C) | C |
-| Order of the 10,000 CIFAR-10 test images used for every activation extraction on sets (b) and (c) (week 2, C2) | TO FILL (C) | C |
+| Autoencoder seeds s1 to s4 | 1001, 1002, 1003, 1004; recorded in C3 JSON (`e3c3e63`), approved by mentor | C |
+| Order of the 10,000 CIFAR-10 test images used for every activation extraction on sets (b) and (c) (week 2, C2) | 42; C3 fingerprint a903dedb0eb5cfd3 (`e3c3e63`); mentor approved | C |
 | ImageNet subset | TO FILL (C) | C |
-| Pentagon perturbation, column removal, and other constructions | TO FILL (A) | A |
+| Pentagon perturbation, column removal, and other constructions | 2026102601; weakest base-stored norm removed, first index within 1e-12 on ties; toy sample seed 2026102602; rotation deterministic. PR #9, config.toml | A |
 
 ## 11. Measurement decisions
 
