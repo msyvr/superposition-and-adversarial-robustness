@@ -69,10 +69,10 @@ Fill in from `timing.csv`.
 
 | Batch size | ε = 0, standard (s/epoch) | ε = 0.01, PGD-10 (s/epoch) |
 | --- | --- | --- |
-| 256 | | |
-| 128 | | |
+| 256 | 41 | 590 |
+| 128 | 47 | 600 |
 
-GPU: ______ · PyTorch: ______ · Mixed precision: off
+GPU: ___T4 Tesla___ · PyTorch: ___2.11.0+cu128___ · Mixed precision: off
 
 
 ## Reading the numbers
