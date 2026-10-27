@@ -1,0 +1,160 @@
+"""The weight-penalty arm and its rules (the proposal's Toy sweep and decision rule; week 2, task B4).
+
+Written by team iuha. The penalty arm is the standard arm with a plain penalty, a coefficient times ||W||_F^2, added to
+its loss. The coefficient is tuned at each sparsity so the arm's FPD matches the adversarial arm's; the arm is then the
+control for the weight measures, which cannot be rescaled as activations are. Two rules, registered before the arms'
+grids run: the tuning (tune) and the inclusion of a sparsity (inclusion).
+"""
+
+import dataclasses
+import math
+import time
+from dataclasses import dataclass
+
+from torch import nn
+
+from .data import fresh_batches
+from .experiment import make_optimizer, wait_for
+from .model import Model
+from .utils import set_seed
+
+
+@dataclass(frozen=True)
+class PenaltySettings:
+    bracket: tuple[float, float]
+    max_steps: int
+    tuning_seeds: tuple[int, ...]
+    tuning_tolerance: float
+    inclusion_tolerance: float
+
+    @classmethod
+    def from_config(cls, section: dict) -> "PenaltySettings":
+        names = {f.name for f in dataclasses.fields(cls)}
+        missing, extra = names - section.keys(), section.keys() - names
+        if missing or extra:
+            raise ValueError(f"[toy_penalty] keys missing: {sorted(missing)}, unexpected: {sorted(extra)}")
+        return cls(**{**section, "bracket": tuple(section["bracket"]), "tuning_seeds": tuple(section["tuning_seeds"])})
+
+    def __post_init__(self) -> None:
+        if len(self.bracket) != 2 or not 0 < self.bracket[0] < self.bracket[1]:
+            raise ValueError("[toy_penalty] bracket must be two coefficients, 0 < low < high")
+        if not self.max_steps > 0:
+            raise ValueError("[toy_penalty] max_steps must be positive")
+        if not self.tuning_seeds or len(set(self.tuning_seeds)) != len(self.tuning_seeds):
+            raise ValueError("[toy_penalty] tuning_seeds must be distinct, and at least one")
+        for name in ("tuning_tolerance", "inclusion_tolerance"):
+            if not 0 < getattr(self, name) < 1:
+                raise ValueError(f"[toy_penalty] {name} must be in (0, 1)")
+
+
+def within(value, target, tolerance) -> bool:
+    """Whether value is within tolerance of target, relative to target (the gap is value / target - 1, as in P4)."""
+    return abs(value / target - 1) <= tolerance
+
+
+# --- the penalty ----------------------------------------------------------------------------------------------------
+
+
+def penalized_loss(model, x, y, criterion, coefficient):
+    """The standard loss plus coefficient times ||W||_F^2; the bias is not penalized."""
+    return criterion(model(x), y) + coefficient * (model.w**2).sum()
+
+
+def penalty_train(batches, criterion, optimizer, model, device, coefficient):
+    """train.clean_train's loop, on the penalized loss."""
+    model.train()
+    for x, y in batches:
+        x, y = x.to(device), y.to(device)
+        loss = penalized_loss(model, x, y, criterion, coefficient)
+        optimizer.zero_grad()
+        loss.backward()
+        optimizer.step()
+
+
+def train_penalty_model(sparsity, seed, coefficient, settings, device):
+    """Trains one penalty-arm model as experiment.train_model trains the other arms: seeded by its seed, so the three
+    arms at one seed start from the same weights and see the same inputs. Returns the model and its wall time."""
+    if not coefficient >= 0:
+        raise ValueError(f"the penalty coefficient must be non-negative, got {coefficient}")
+    set_seed(seed)
+    model = Model(settings.n_features, settings.n_hidden, settings.init_std).to(device)
+    optimizer = make_optimizer(model, settings.learning_rate)
+    batches = fresh_batches(sparsity, settings.batch_size, settings.steps, settings.n_features)
+    start = time.perf_counter()
+    penalty_train(batches, nn.MSELoss(), optimizer, model, device, coefficient)
+    wait_for(device)
+    return model, time.perf_counter() - start
+
+
+# --- tuning ---------------------------------------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class TuningStep:
+    coefficient: float
+    mean_fpd: float
+    gap: float  # mean_fpd / target - 1
+
+
+@dataclass(frozen=True)
+class TuningResult:
+    target_fpd: float
+    coefficient: float
+    mean_fpd: float
+    converged: bool
+    steps: tuple[TuningStep, ...]
+
+
+def tune(target_fpd, mean_fpd_at, settings: PenaltySettings) -> TuningResult:
+    """Bisection on the log of the coefficient over settings.bracket, at most settings.max_steps steps, until
+    mean_fpd_at(coefficient), the mean FPD over the tuning seeds, is within settings.tuning_tolerance of target_fpd. A
+    larger penalty gives a smaller norm, so an FPD above the target raises the coefficient and one below lowers it. If
+    no step is within the tolerance, the result is the closest step, marked not converged, to be posted."""
+    if not target_fpd > 0:
+        raise ValueError(f"the target FPD must be positive, got {target_fpd}")
+    low, high = (math.log10(c) for c in settings.bracket)
+    steps = []
+    for _ in range(settings.max_steps):
+        middle = (low + high) / 2
+        coefficient = 10**middle
+        fpd = mean_fpd_at(coefficient)
+        steps.append(TuningStep(coefficient, fpd, fpd / target_fpd - 1))
+        if within(fpd, target_fpd, settings.tuning_tolerance):
+            return TuningResult(target_fpd, coefficient, fpd, True, tuple(steps))
+        if fpd > target_fpd:
+            low = middle
+        else:
+            high = middle
+    closest = min(steps, key=lambda s: abs(s.gap))
+    return TuningResult(target_fpd, closest.coefficient, closest.mean_fpd, False, tuple(steps))
+
+
+# --- inclusion ------------------------------------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class Excluded:
+    index: int
+    sparsity: float
+    gap: float  # the penalty arm's mean FPD / the adversarial arm's - 1
+
+
+@dataclass(frozen=True)
+class InclusionResult:
+    tolerance: float
+    kept: tuple[int, ...]
+    excluded: tuple[Excluded, ...]
+
+
+def inclusion(sparsities, penalty_mean_fpd, adversarial_mean_fpd, tolerance) -> InclusionResult:
+    """Which sparsities are kept: those where the penalty arm's ten-restart mean FPD is within tolerance of the
+    adversarial arm's. The excluded ones are listed with their gaps, and the same set is dropped from every arm."""
+    if not len(sparsities) == len(penalty_mean_fpd) == len(adversarial_mean_fpd):
+        raise ValueError("one penalty and one adversarial mean FPD per sparsity")
+    kept, excluded = [], []
+    for k, (s, pen, adv) in enumerate(zip(sparsities, penalty_mean_fpd, adversarial_mean_fpd, strict=True)):
+        if within(pen, adv, tolerance):
+            kept.append(k)
+        else:
+            excluded.append(Excluded(k, s, pen / adv - 1))
+    return InclusionResult(tolerance, tuple(kept), tuple(excluded))
