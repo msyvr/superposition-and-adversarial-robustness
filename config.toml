@@ -7,3 +7,24 @@ restarts = 3
 [real_network]
 sae_seeds = 2
 imagenet_subset = 10000
+
+[exact.week2_a1]
+pentagon_features = 5
+pentagon_hidden = 2
+pentagon_energy = 2.0
+pentagon_presence = 0.2
+angle_perturbation_degrees = 10.0
+perturbation_seed = 2026102601
+scale_factor = 0.5
+stored_norm = 0.5
+drop_tie_tolerance = 1e-12
+noise_multipliers = [0.05, 0.1, 0.2, 0.4]
+threshold_fraction = 0.5
+toy_sparsity = 0.9
+toy_restart = 1
+toy_sample_count = 100000
+toy_data_noise_seed = 2026102602
+toy_base_mean_code_norm = 1.6828432474005643
+toy_checkpoint_sha256 = "65293342321babcf6baff0c31bf4c7eaf4083f56b80667ac2fd9a17b3ec6599e"
+rotation_max_iterations = 1000
+rotation_relative_gap_tolerance = 1e-9
