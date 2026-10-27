@@ -52,7 +52,10 @@ class Interval:
     df: float
 
     def side(self) -> int:
-        """1 if the interval lies above zero, -1 if below, 0 if it includes zero (an end at zero includes it)."""
+        """1 if the interval lies above zero, -1 if below, 0 if it includes zero (an end at zero includes it). An end
+        that is not a number raises, since it would otherwise read silently as including zero."""
+        if math.isnan(self.low) or math.isnan(self.high):
+            raise ValueError(f"an end of {self} is not a number, so its side is undefined")
         if self.low > 0:
             return 1
         if self.high < 0:
@@ -117,7 +120,9 @@ def _check_keys(mapping, expected, what, name) -> None:
 
 
 def slope_interval(x, y) -> Interval:
-    """The least-squares slope of y on x, with its 95 percent t interval on len(x) - 2 degrees of freedom."""
+    """The least-squares slope of y on x, with its 95 percent t interval on len(x) - 2 degrees of freedom. The
+    standard error is sqrt(SSR / df / Sxx), from the residuals, as scipy.stats.linregress computes it but without its
+    rounding on a near-perfect fit."""
     x, y = _finite(x, "x"), _finite(y, "y")
     if x.size != y.size:
         raise ValueError(f"{x.size} x values against {y.size} y values")
@@ -125,23 +130,27 @@ def slope_interval(x, y) -> Interval:
         raise ValueError("a slope's interval needs at least three points")
     if np.ptp(x) == 0:
         raise ValueError("x never varies, so no slope is defined")
-    fit = stats.linregress(x, y)
+    dx = x - x.mean()
+    sxx = float(dx @ dx)
+    slope = float(dx @ (y - y.mean()) / sxx)
+    residuals = y - y.mean() - slope * dx
     df = x.size - 2
-    half = _t_quantile(df) * fit.stderr
-    return Interval(float(fit.slope), float(fit.slope - half), float(fit.slope + half), df)
+    half = _t_quantile(df) * math.sqrt(float(residuals @ residuals) / df / sxx)
+    return Interval(slope, slope - half, slope + half, df)
 
 
 def welch_interval(a, b) -> Interval:
     """mean(a) - mean(b), with Welch's 95 percent t interval (unequal variances, Welch-Satterthwaite degrees of
-    freedom)."""
+    freedom). If both sides are constant the difference is known exactly: the interval is that one point, with no
+    degrees of freedom (a readout reported beside an outcome, such as a stored count, can be constant)."""
     a, b = _finite(a, "a"), _finite(b, "b")
     if a.size < 2 or b.size < 2:
         raise ValueError("Welch's interval needs at least two values on each side")
     va, vb = a.var(ddof=1) / a.size, b.var(ddof=1) / b.size
-    if va + vb == 0:
-        raise ValueError("both sides are constant, so Welch's interval is undefined")
-    df = (va + vb) ** 2 / (va**2 / (a.size - 1) + vb**2 / (b.size - 1))
     difference = float(a.mean() - b.mean())
+    if va + vb == 0:
+        return Interval(difference, difference, difference, math.nan)
+    df = (va + vb) ** 2 / (va**2 / (a.size - 1) + vb**2 / (b.size - 1))
     half = _t_quantile(df) * math.sqrt(va + vb)
     return Interval(difference, difference - half, difference + half, float(df))
 

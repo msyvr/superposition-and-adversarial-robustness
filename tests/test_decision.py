@@ -82,7 +82,6 @@ def test_welch_interval_matches_scipy():
         lambda: slope_interval([0.0, 1.0], [1.0, 2.0]),  # fewer than three points
         lambda: slope_interval([0.01, 0.01, 0.01], [1.0, 2.0, 3.0]),  # ε never varies
         lambda: welch_interval([1.0], [1.0, 2.0]),  # one value on a side
-        lambda: welch_interval([1.0, 1.0], [2.0, 2.0]),  # both sides constant
         lambda: activation_outcome(line(100), line(80, B), EPS, 1, [0.0] * 3 + NORMS[3:]),  # ε = 0 norms zero
         lambda: toy_count_differences(
             {arm: {"raw": NOISE, "rescale": NOISE[:-1], "standardize": NOISE} for arm in ("standard", "adversarial")},
@@ -98,6 +97,31 @@ def test_interval_side():
     assert Interval(1.0, 0.5, 1.5, 10).side() == 1
     assert Interval(-1.0, -1.5, -0.5, 10).side() == -1
     assert Interval(0.1, -0.5, 0.7, 10).side() == 0
+
+
+def test_an_interval_ending_at_zero_includes_it():
+    assert Interval(1.0, 0.0, 2.0, 10).side() == 0
+    assert Interval(-1.0, -2.0, 0.0, 10).side() == 0
+
+
+def test_an_interval_with_an_undefined_end_refuses_to_say_which_side_it_is_on():
+    with pytest.raises(ValueError, match="not a number"):
+        Interval(1.0, float("nan"), 2.0, 10).side()
+
+
+def test_welch_interval_of_two_constant_samples_is_their_exact_difference():
+    """A reported readout can be constant: B1's standard arm stores exactly 40 features at every restart for S from
+    0.51 to 0.70. The difference is then known exactly, and the outcome beside it must still be decided."""
+    interval = welch_interval([40.0] * 10, [38.0] * 10)
+    assert (interval.estimate, interval.low, interval.high) == (2.0, 2.0, 2.0)
+    assert interval.side() == 1
+
+
+def test_slope_interval_is_exact_on_a_perfect_fit():
+    """The standard error comes from the residuals, so a fit with none has a zero-width interval."""
+    interval = slope_interval([0.0, 0.01, 0.02, 0.03], [1.0, 2.0, 3.0, 4.0])
+    assert interval.estimate == pytest.approx(100.0)
+    assert interval.high - interval.low == pytest.approx(0.0, abs=1e-9)
 
 
 # --- activation measures --------------------------------------------------------------------------------------------
@@ -138,10 +162,14 @@ def test_inconclusive():
 
 
 def test_a_falling_published_sign_mirrors_a_rising_one():
-    """The TopK error's published sign is negative."""
+    """The TopK error's published sign is negative, and the primary reads the TopK error: every outcome at -1."""
     falling = activation_outcome(line(-100), line(-80, B), EPS, published_sign=-1, clean_norms=NORMS)
     assert falling.outcome == REMAINS
     assert activation_outcome(line(-100), line(-80, B), EPS, 1, NORMS).outcome == NOT_REPRODUCED
+    assert activation_outcome(line(-100), line(0, B), EPS, -1, NORMS).outcome == CHANGES
+    assert activation_outcome(line(-100), line(50, B), EPS, -1, NORMS).outcome == CHANGES
+    assert activation_outcome(line(-100), line(-100, B, scale=3.0), EPS, -1, NORMS).outcome == INCONCLUSIVE
+    assert activation_outcome(line(0), line(-80, B), EPS, -1, NORMS).outcome == NOT_REPRODUCED
 
 
 def test_delta_is_r_p_minus_r_g():
@@ -163,6 +191,12 @@ def test_each_condition_is_normalized_by_its_own_eps_zero_mean():
 def test_norm_ratio_is_the_largest_eps_models_over_the_eps_zero_models():
     result = activation_outcome(line(100), line(80, B), EPS, 1, NORMS)
     assert result.norm_ratio == pytest.approx(7.0 / 5.0)
+
+
+def test_norm_ratio_reads_the_eps_ends_not_the_smallest_and_largest_norms():
+    """Norms that do not rise with ε: the ratio is still the largest-ε models' over the ε = 0 models'."""
+    norms = [5.0] * 3 + [3.0] * 3 + [9.0] * 3 + [4.0] * 3
+    assert activation_outcome(line(100), line(80, B), EPS, 1, norms).norm_ratio == pytest.approx(4.0 / 5.0)
 
 
 def test_the_uncovered_combination_raises_with_its_values():
@@ -219,6 +253,24 @@ def test_weight_measure_not_reproduced():
 def test_weight_measure_inconclusive():
     """Reproduced, but the penalty arm is no more robust than the standard arm and no less than the adversarial."""
     assert weight(arms(5.0, 4.0, 4.0), arms(1.3, 1.3, 1.3)).outcome == INCONCLUSIVE
+
+
+def test_an_adversarial_arm_more_vulnerable_than_the_penalty_arm_is_inconclusive_not_remains():
+    """Remains needs adversarial-minus-penalty below zero; above zero falls to 'otherwise'."""
+    assert weight(arms(5.0, 4.0, 4.0), arms(1.0, 1.3, 1.1)).outcome == INCONCLUSIVE
+
+
+def test_a_penalty_arm_more_vulnerable_than_the_standard_arm_is_inconclusive_not_a_scale_artifact():
+    """Scale artifact needs penalty-minus-standard below zero (matching the norm reproduces the gain), not merely
+    away from zero."""
+    assert weight(arms(5.0, 4.0, 4.0), arms(1.0, 1.2, 1.2)).outcome == INCONCLUSIVE
+
+
+def test_a_constant_reported_readout_does_not_block_the_outcome():
+    result = weight_measure_outcome(arms(5.0, 4.0, 4.0), arms(1.3, 1.1, 1.1), arms(0.5, 0.45, 0.48),
+                                    stored_count={arm: [40.0] * 10 for arm in ("standard", "adversarial", "penalty")})
+    assert result.outcome == SCALE_ARTIFACT
+    assert result.stored_count_adv_minus_pen.estimate == 0.0
 
 
 def test_weight_measure_reports_its_intervals_beside_the_outcome():
