@@ -1,0 +1,4 @@
+run,seed,status,final_val_acc,best_val_acc,best_epoch,acc_eps_0.01,acc_eps_0.02,acc_eps_0.03
+0,42,done,88.57,88.68,146,1.29,0.03,0.0
+1,43,done,88.93,89.05,183,1.78,0.09,0.02
+2,44,done,89.36,89.45,190,2.02,0.13,0.01
