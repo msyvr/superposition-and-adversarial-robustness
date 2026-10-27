@@ -1,0 +1,5 @@
+date,gpu,torch,bereska_commit,classes,batch_size,epsilon,training,seconds_per_epoch
+2026-10-27,Tesla T4,2.11.0+cu128,acd8e77,10,256,0.0,standard,40.8
+2026-10-27,Tesla T4,2.11.0+cu128,acd8e77,10,256,0.01,PGD-10,573.8
+2026-10-27,Tesla T4,2.11.0+cu128,acd8e77,10,128,0.0,standard,45.3
+2026-10-27,Tesla T4,2.11.0+cu128,acd8e77,10,128,0.01,PGD-10,584.0
