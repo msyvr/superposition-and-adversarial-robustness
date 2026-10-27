@@ -65,7 +65,6 @@ training runs in full 32-bit precision.
 
 ## Results
 
-Fill in from `timing.csv`.
 
 | Batch size | ε = 0, standard (s/epoch) | ε = 0.01, PGD-10 (s/epoch) |
 | --- | --- | --- |
