@@ -86,13 +86,15 @@ Copied from the proposal (Methods, "Primary, secondaries, falsification").
 
 **Falsification.** The scale explanation fails for the count if P5 finds that the count does not change with activation scale, or if, on set (b), its published sign is reproduced and remains under the global rescale. It fails for FPD if the adversarial arm's vulnerability is lower than the penalty arm's. The paper's explanation of the published disagreement fails if no measure's outcome is "changes under the control" or "scale artifact", in the toy or on the primary; the paper is then the comparison of what each measure tracks.
 
-**The constructed cases' predictions**, copied from the proposal (Methods, "Exact analysis"). The rows for FPD and interference follow from the definitions; the autoencoder columns are predictions.
+**The constructed cases' predictions**, copied from the proposal (Methods, "Exact analysis"). The FPD and interference entries follow from the definitions, the drop row's under the condition below the table; the autoencoder columns are predictions.
 
 | Change to a fixed code | FPD | Squared-dot interference | Fixed-energy interference | Effective count (autoencoder retrained at fixed penalty) | Normalized TopK error |
 |---|---|---|---|---|---|
 | Multiply weights by t < 1 | × t² | × t⁴ | unchanged | falls, since the fixed penalty acts as λ/t | unchanged |
 | Rotate to reduce overlap at fixed norms | unchanged | falls | falls | changes; direction measured | falls |
-| Drop a feature | falls | falls | falls | falls | falls |
+| Drop a feature | falls | does not rise | depends on the dropped feature (below) | falls | falls |
+
+In the drop row the code keeps all n concepts, and the dropped one is missed whenever present. Squared-dot interference falls unless the dropped feature overlaps no other. Fixed-energy interference falls exactly when 2A/Q > 2q/E − (q/E)², where q is the dropped feature's squared norm, E the total squared norm, A the dropped feature's summed squared overlap with the others, and Q the ordered off-diagonal sum; a feature that is weak but overlaps little raises it (week 2's A1 has a case where it rises by 39 percent).
 
 - **TO FILL (A, Indranil):** any prediction for the constructed cases beyond this table, from the week-2 exact entries (week 2, A1); otherwise write "none".
 
