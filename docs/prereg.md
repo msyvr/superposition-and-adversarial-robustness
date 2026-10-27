@@ -22,7 +22,7 @@ Copied from the proposal (Methods, "The terms").
 - **Code and Gram matrix.** In the toy, the hidden activation is h = Wx, where column w_i of W stores feature i. The Gram matrix G = WᵀW holds each feature's squared norm on its diagonal and the overlaps between features off it.
 - **Features per dimension (FPD).** ‖W‖²_F divided by the hidden width m. Gorton and Lewis's Equation 1 prints the input count in the denominator; both reproductions divide by m, as the name requires, and so does this project.
 - **Squared-dot-product interference.** The mean of (w_i · w_j)² over pairs i ≠ j, Gorton and Lewis's Section 3.3.2 statistic. It scales with the fourth power of the weights.
-- **Fixed-energy interference.** The same mean divided by the square of the mean squared column norm. It does not change when W is multiplied by a constant, so it responds to arrangement alone.
+- **Fixed-energy interference.** The same mean divided by the square of the mean squared column norm. It does not change when W is multiplied by a constant. It responds to the arrangement of the stored features and to which features are stored: dropping one can raise or lower it, by the condition under the constructed-cases table.
 - **Stored count.** The number of columns with norm at least 0.5 (a convention), read from the toy's weights; the ground truth the measures are checked against.
 - **Effective feature count.** Bereska et al.'s measure: train a ReLU sparse autoencoder with an ℓ1 penalty on the activations, take each dictionary feature's share of total mean absolute activation, and report the exponential of the entropy of those shares.
 - **Normalized TopK error.** The mean squared reconstruction error of a TopK sparse autoencoder with k active latents, divided by the total variance of the vectors it reconstructs (the fraction of variance unexplained). Gorton and Lewis's real-network measure, normalized so that it does not depend on a global scale. Dividing by the variance puts centered inputs, such as standardized ones, and uncentered inputs on the same footing, since a decoder bias reconstructs the mean at no cost.
@@ -51,7 +51,7 @@ The published signs: the count rises with ε at the deepest stage of set (b) (Be
 - **Remains.** Reproduced, and the adversarial-minus-penalty difference in vulnerability excludes zero on the side of lower vulnerability: adversarial training lowers vulnerability beyond what matching the norm does.
 - **Inconclusive.** Otherwise.
 
-The adversarial-minus-penalty difference in fixed-energy interference is reported beside every outcome: it says whether adversarial training changes the arrangement of features beyond what the norm change does.
+The adversarial-minus-penalty difference in fixed-energy interference is reported beside every outcome, with the same difference in stored count. Where the arms' stored counts agree, the fixed-energy difference says whether adversarial training changes the arrangement of features beyond what the norm change does; where they differ, a dropped feature can move it in either direction, and the paper reports the two together.
 
 **The count in the toy** has no published sign there, so it is read against the stored count: its adversarial-minus-standard difference in each input condition, beside the same difference in stored count and in fixed-energy interference, and Δ between the raw and globally rescaled conditions.
 
