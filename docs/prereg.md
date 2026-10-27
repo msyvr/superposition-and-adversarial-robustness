@@ -70,7 +70,21 @@ Copied from the proposal (Methods, "Preconditions and checks").
 
 Values measured in week 2:
 
-- **TO FILL (B, Mahesh):** P4: the standard arm's mean FPD at each of fpernice's sparsities, the gap at each, and which of B2's three outcomes holds.
+- **P4 (B, Mahesh): pass.** All ten compared sparsities are within 10 percent of the fpernice reproduction's saved FPD, with gaps of both signs; the largest is −5.1 percent at S = 0.7142. The team's value is the standard arm's mean FPD over restarts 1 to 10, interpolated linearly in log(1 − S) to fpernice's sparsities; the gap is team / fpernice − 1. fpernice's five sparsities above S = 0.9 (0.9183 to 0.9700) lie beyond the grid's end and are not compared. Nothing was tuned toward fpernice's values. Reference: `data/metrics.npz` of fpernice-google/superposition-adversarial-toy at commit `89d6c1d`, sha256 `4c828664d7cbbb1c5c9cdfe6ad5e5fe28f7a6d5d0a1bddc4da77c314eb743ff5`. Evidence: `scripts/toy/week2_b2/p4.json` (commit `87df79a`, computed by the code at `af8c054`), read from `scripts/toy/week2_b1/standard_grid.json` (commit `ddcd9c6`), both on branch `toy-week2-b1`.
+
+| S | fpernice FPD | Team mean FPD | Gap |
+| --: | --: | --: | --: |
+| 0.0000 | 1.004 | 1.011 | +0.7% |
+| 0.2216 | 1.080 | 1.088 | +0.7% |
+| 0.3940 | 1.367 | 1.397 | +2.2% |
+| 0.5283 | 1.882 | 1.924 | +2.2% |
+| 0.6328 | 1.972 | 2.023 | +2.6% |
+| 0.7142 | 2.160 | 2.050 | −5.1% |
+| 0.7775 | 2.597 | 2.621 | +0.9% |
+| 0.8268 | 3.244 | 3.180 | −2.0% |
+| 0.8652 | 3.906 | 3.913 | +0.2% |
+| 0.8950 | 4.727 | 4.719 | −0.2% |
+
 - **TO FILL (B, Mahesh):** P3: the Spearman correlation of the raw count with the stored count, across all sparsities and restarts, and pass or fail.
 - **TO FILL (C, Ashlesha):** P2, week-1 part: the released architecture whose stage widths match Gorton and Lewis's (ResNet-18 or ResNet-50).
 
@@ -131,8 +145,8 @@ Copied from the proposal (Methods, "Real network: three model sets").
 
 ## 9. Other values set in week 2
 
-- **TO FILL (B, Mahesh):** the sparsity grid, copied from Gorton and Lewis's Section 3.1 (and the attack radius definition, with the quoted sentence).
-- **TO FILL (B, Mahesh):** the superposition range: the sparsities where the standard arm's mean FPD exceeds 1.1.
+- **The sparsity grid and the attack radius (B, Mahesh).** The grid is stated in Gorton and Lewis's Section 3.2, not 3.1: "we vary the feature density (1 − sparsity) exponentially from 1.0 to 0.1, training 30 models simultaneously with different sparsity levels"; Section 3.1.4 trains the adversarial arm "over the same range of feature densities". Implemented as S = 1 − 10^(−k/29), k = 0 to 29: 0.0000, 0.0763, 0.1468, 0.2120, 0.2721, 0.3277, 0.3790, 0.4264, 0.4702, 0.5106, 0.5480, 0.5825, 0.6143, 0.6438, 0.6710, 0.6961, 0.7193, 0.7407, 0.7605, 0.7788, 0.7957, 0.8113, 0.8257, 0.8390, 0.8513, 0.8626, 0.8731, 0.8828, 0.8917, 0.9000. The attack radius: Section 3 gives two, one per use. The attack that measures vulnerability, Section 3.1.3: "We set ϵ to 10% of the average input norm", one radius for every input in a batch. The attack inside adversarial training, Section 3.1.4: "We use L2 attack with ϵ = 0.1∥x∥2", each input's own norm. Both are the attack of Section 3.1.3: "We add a small amount of noise to avoid gradient issues, and then do a one-step gradient L2 attack"; the noise's standard deviation, 10⁻⁴, is Brokttv's value, since the paper gives none. Evidence: `config.toml`, section `[toy]` (`density_max`, `density_min`, `grid_points`, `attack_radius`, `attack_norm_measure`, `attack_norm_train`, `attack_noise`), and `ToySettings.sparsity_grid` in `src/iuha/toy/settings.py`, branch `toy-week2-b1` at `87df79a`.
+- **The superposition range (B, Mahesh).** Grid indices 4 to 29, S = 0.2721 to 0.9000: 26 of the 30 sparsities, contiguous. At each, the standard arm's mean FPD over restarts 1 to 10 exceeds 1.1. The boundary is clear of noise: the mean FPD is 1.081 (restart standard deviation 0.002) at S = 0.2120, the last sparsity below, and 1.126 (0.003) at S = 0.2721, the first inside, each more than six standard deviations from 1.1. The range is neither empty nor every sparsity, so it needed no decision by the mentor. Evidence: `scripts/toy/week2_b2/p4.json`, field `superposition_range` (commit `87df79a`, branch `toy-week2-b1`).
 - **TO FILL (B, Mahesh):** the tuning and inclusion rule as implemented (week 2, B4): bracket, step limit, tuning seeds, the 2 and 5 percent tolerances, and the S = 0.9 test result.
 - **TO FILL (C, Ashlesha):** set (a)'s preprocessing and the ImageNet subset's seed, with the commit holding the list of image IDs.
 - **TO FILL (A, Indranil):** the pentagon's perturbation (size and seed) and the toy base code (restart and sparsity) for the constructed cases.
