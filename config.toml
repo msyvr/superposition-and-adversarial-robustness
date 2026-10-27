@@ -85,6 +85,23 @@ p4_gap_limit = 0.20
 # proposal's Toy sweep and Appendix A; a convention). Fixed from the standard arm before the other arms are read.
 superposition_fpd = 1.1
 
+[toy_penalty]
+# The weight-penalty arm (the proposal's Toy sweep and decision rule; task B4): the standard loss plus a coefficient
+# times ||W||_F^2, the coefficient tuned at each sparsity so the arm's FPD matches the adversarial arm's. It is the
+# control for the weight measures. Read by iuha.toy.penalty.PenaltySettings. Every value is a convention (task B4).
+
+# Tuning: bisection on the log of the coefficient over the bracket, at most max_steps steps, until the mean FPD over
+# the tuning seeds is within tuning_tolerance (relative) of the adversarial arm's ten-restart mean FPD.
+bracket = [1e-5, 1e-1]
+max_steps = 20
+tuning_seeds = [101, 102, 103]
+tuning_tolerance = 0.02
+
+# Inclusion: a sparsity is kept if the penalty arm's ten-restart mean FPD is within inclusion_tolerance (relative) of
+# the adversarial arm's, wider than the tuning target because ten other seeds spread. Checked and posted before any
+# other readout is computed on a penalty-arm grid model; excluded sparsities are dropped from every arm.
+inclusion_tolerance = 0.05
+
 [real_network]
 sae_seeds = 2
 imagenet_subset = 10000
