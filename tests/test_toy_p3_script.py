@@ -88,8 +88,8 @@ def tiny(tmp_path):
 def test_measure_and_save_fits_once_then_reuses_the_saved_fits(tiny, monkeypatch):
     settings, job, tmp_path, b1_model = tiny
     p3 = P3Settings.from_config(SMALL)
-    run = dict(settings=settings, p3=p3, cfg=QUICK, checkpoints=tmp_path / "checkpoints", states=tmp_path / "states",
-               b1_model=b1_model, reference_norm=1.5)
+    run = {"settings": settings, "p3": p3, "cfg": QUICK, "checkpoints": tmp_path / "checkpoints",
+           "states": tmp_path / "states", "b1_model": b1_model, "reference_norm": 1.5}
     first = p3_script.measure_and_save(job, **run)
     assert [(f["condition"], f["seed"]) for f in first["fits"]] == [(c, s) for c in CONDITIONS for s in p3.count_seeds]
     monkeypatch.setattr(p3_script, "count_fits", lambda *a, **k: pytest.fail("refitted a saved model"))
@@ -98,8 +98,8 @@ def test_measure_and_save_fits_once_then_reuses_the_saved_fits(tiny, monkeypatch
 
 def test_saved_fits_made_with_other_settings_are_refused(tiny):
     settings, job, tmp_path, b1_model = tiny
-    run = dict(settings=settings, cfg=QUICK, checkpoints=tmp_path / "checkpoints", states=tmp_path / "states",
-               b1_model=b1_model, reference_norm=1.5)
+    run = {"settings": settings, "cfg": QUICK, "checkpoints": tmp_path / "checkpoints", "states": tmp_path / "states",
+           "b1_model": b1_model, "reference_norm": 1.5}
     p3_script.measure_and_save(job, p3=P3Settings.from_config(SMALL), **run)
     other = P3Settings.from_config({**SMALL, "count_seeds": [1001]})
     with pytest.raises(ValueError, match="p3_settings"):

@@ -35,7 +35,14 @@ import iuha.measure.count as count_module
 from iuha.config import ROOT, load
 from iuha.measure.count import CONDITIONS, VERSION, AEConfig
 from iuha.provenance import code_version
-from iuha.toy.p3 import P3Settings, condition_means, count_fits, hidden_codes, p3_outcome, spearman
+from iuha.toy.p3 import (
+    P3Settings,
+    condition_means,
+    count_fits,
+    hidden_codes,
+    p3_outcome,
+    spearman,
+)
 from iuha.toy.settings import ToySettings
 from iuha.toy.sweep import grid_jobs, load_model, single_thread, weights_path
 

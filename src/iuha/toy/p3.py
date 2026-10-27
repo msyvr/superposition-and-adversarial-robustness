@@ -21,6 +21,7 @@ from .utils import set_seed
 PASS = "pass"
 FAIL = "fail"
 CPU = torch.device("cpu")
+CONTRACT = AEConfig()  # count.py's autoencoder as its contract sets it; frozen, so one shared default is safe
 
 
 @dataclass(frozen=True)
@@ -62,7 +63,7 @@ def _silent(*_args, **_kwargs):
     """count.py logs every fit; 1,800 fits on eight processes would bury the progress lines."""
 
 
-def count_fits(codes, reference_norm, p3, cfg=AEConfig(), device=CPU):
+def count_fits(codes, reference_norm, p3, cfg=CONTRACT, device=CPU):
     """count.py's count of one model's codes in each of its three conditions, at each seed. A toy code has one
     position (count.py's contract). The global rescale scales the codes to reference_norm, the standard arm's mean
     code norm at the model's sparsity (task B3)."""

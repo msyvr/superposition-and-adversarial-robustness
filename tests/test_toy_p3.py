@@ -10,7 +10,15 @@ from iuha.config import load
 from iuha.measure.count import CONDITIONS, AEConfig
 from iuha.toy.data import fresh_batches
 from iuha.toy.model import Model
-from iuha.toy.p3 import FAIL, PASS, P3Settings, condition_means, count_fits, hidden_codes, p3_outcome
+from iuha.toy.p3 import (
+    FAIL,
+    PASS,
+    P3Settings,
+    condition_means,
+    count_fits,
+    hidden_codes,
+    p3_outcome,
+)
 from iuha.toy.settings import ToySettings
 from iuha.toy.utils import set_seed
 
