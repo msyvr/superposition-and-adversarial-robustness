@@ -1,0 +1,196 @@
+{
+ "count": 54.03045651215618,
+ "clean_mean": 53.04603248189312,
+ "adversarial_mean": 55.014880542419235,
+ "fit_counts": [
+  52.837324453843465,
+  53.25474050994277,
+  55.181480467069,
+  54.84828061776946
+ ],
+ "condition": "rescale",
+ "epsilon": 0.0,
+ "seeds": [
+  1001,
+  1002,
+  1003,
+  1004
+ ],
+ "adversarial_equals_clean": true,
+ "mean_activation_norm": {
+  "clean": 5.011674312817638,
+  "adversarial": 5.011674312817638
+ },
+ "fits": [
+  {
+   "count": 52.837324453843465,
+   "entropy": 3.9672178435092196,
+   "atoms_firing": 1012,
+   "images": 10000,
+   "channels": 512,
+   "positions": 16,
+   "transform": {
+    "condition": "rescale",
+    "mean_activation_norm": 5.011674312817638,
+    "reference_norm": 5.006533234712719,
+    "scale": 0.9989741795288313
+   },
+   "fit": {
+    "seed": 1001,
+    "dictionary_size": 2048,
+    "fit_rows": 10000,
+    "epochs_run": 487,
+    "best_epoch": 437,
+    "stopped_early": true,
+    "best_epoch_mean_loss": 0.0007296464821512375,
+    "fit_reconstruction_loss": 0.00020751342526637018,
+    "fit_sparsity_loss": 0.0005212913383729756,
+    "best_state_checksum": 26462.87610221108,
+    "loaded_state_checksum": 26462.87610221108,
+    "seconds": 60.89356355399991
+   },
+   "ae_config": {
+    "l1_lambda": 0.1,
+    "expansion": 4.0,
+    "learning_rate": 0.001,
+    "batch_size": 128,
+    "max_epochs": 800,
+    "patience": 50,
+    "n_fit_rows": 10000
+   },
+   "version": "count.py 2026-10-24 v1",
+   "input": "clean"
+  },
+  {
+   "count": 53.25474050994277,
+   "entropy": 3.9750868242880606,
+   "atoms_firing": 1027,
+   "images": 10000,
+   "channels": 512,
+   "positions": 16,
+   "transform": {
+    "condition": "rescale",
+    "mean_activation_norm": 5.011674312817638,
+    "reference_norm": 5.006533234712719,
+    "scale": 0.9989741795288313
+   },
+   "fit": {
+    "seed": 1002,
+    "dictionary_size": 2048,
+    "fit_rows": 10000,
+    "epochs_run": 468,
+    "best_epoch": 418,
+    "stopped_early": true,
+    "best_epoch_mean_loss": 0.0007264849566265091,
+    "fit_reconstruction_loss": 0.0002091398200718686,
+    "fit_sparsity_loss": 0.0005214401171542704,
+    "best_state_checksum": 26396.975970081246,
+    "loaded_state_checksum": 26396.975970081246,
+    "seconds": 58.992936986999894
+   },
+   "ae_config": {
+    "l1_lambda": 0.1,
+    "expansion": 4.0,
+    "learning_rate": 0.001,
+    "batch_size": 128,
+    "max_epochs": 800,
+    "patience": 50,
+    "n_fit_rows": 10000
+   },
+   "version": "count.py 2026-10-24 v1",
+   "input": "clean"
+  },
+  {
+   "count": 55.181480467069,
+   "entropy": 4.010627398205759,
+   "atoms_firing": 1051,
+   "images": 10000,
+   "channels": 512,
+   "positions": 16,
+   "transform": {
+    "condition": "rescale",
+    "mean_activation_norm": 5.011674312817638,
+    "reference_norm": 5.006533234712719,
+    "scale": 0.9989741795288313
+   },
+   "fit": {
+    "seed": 1003,
+    "dictionary_size": 2048,
+    "fit_rows": 10000,
+    "epochs_run": 557,
+    "best_epoch": 507,
+    "stopped_early": true,
+    "best_epoch_mean_loss": 0.0007387380177579537,
+    "fit_reconstruction_loss": 0.00020146818133071065,
+    "fit_sparsity_loss": 0.0005394889740273356,
+    "best_state_checksum": 26237.189496713676,
+    "loaded_state_checksum": 26237.189496713676,
+    "seconds": 69.41154812200011
+   },
+   "ae_config": {
+    "l1_lambda": 0.1,
+    "expansion": 4.0,
+    "learning_rate": 0.001,
+    "batch_size": 128,
+    "max_epochs": 800,
+    "patience": 50,
+    "n_fit_rows": 10000
+   },
+   "version": "count.py 2026-10-24 v1",
+   "input": "adversarial"
+  },
+  {
+   "count": 54.84828061776946,
+   "entropy": 4.004570839243029,
+   "atoms_firing": 1044,
+   "images": 10000,
+   "channels": 512,
+   "positions": 16,
+   "transform": {
+    "condition": "rescale",
+    "mean_activation_norm": 5.011674312817638,
+    "reference_norm": 5.006533234712719,
+    "scale": 0.9989741795288313
+   },
+   "fit": {
+    "seed": 1004,
+    "dictionary_size": 2048,
+    "fit_rows": 10000,
+    "epochs_run": 489,
+    "best_epoch": 439,
+    "stopped_early": true,
+    "best_epoch_mean_loss": 0.0007419371800615063,
+    "fit_reconstruction_loss": 0.00020617623522412032,
+    "fit_sparsity_loss": 0.0005364599637687206,
+    "best_state_checksum": 26371.986144895283,
+    "loaded_state_checksum": 26371.986144895283,
+    "seconds": 61.61936169600017
+   },
+   "ae_config": {
+    "l1_lambda": 0.1,
+    "expansion": 4.0,
+    "learning_rate": 0.001,
+    "batch_size": 128,
+    "max_epochs": 800,
+    "patience": 50,
+    "n_fit_rows": 10000
+   },
+   "version": "count.py 2026-10-24 v1",
+   "input": "adversarial"
+  }
+ ],
+ "version": "count.py 2026-10-24 v1",
+ "model": "algoverse-iua/week2-c1-checkpoints/week2_c1/cifar10_resnet18/batch128/eps_0.0/run_0/model.pt",
+ "run": 0,
+ "training_seed": 42,
+ "layer": "layer4.1",
+ "reference_norm": 5.006533234712719,
+ "images": {
+  "split": "test",
+  "n": 10000,
+  "seed": 42,
+  "index_fingerprint": "a903dedb0eb5cfd3"
+ },
+ "authors_commit": "acd8e776a7a484488726378724f4b1b047837947",
+ "torch": "2.11.0+cu128"
+}
