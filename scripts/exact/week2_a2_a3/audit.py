@@ -133,6 +133,8 @@ def main():
     assert c0["seeds"]["autoencoder"] == [1001, 1002, 1003, 1004]
 
     assert c0["seeds"]["image_order"] == 42
+    assert c0["seeds"]["imagenet_subset"] == 2001
+    assert c0["real_network"]["imagenet_subset"] == 10000
 
     epsilon = np.asarray(c4["figure_8b"]["epsilon"], float)
 
@@ -289,14 +291,18 @@ def main():
 
         elif old.startswith("| Autoencoder seeds"):
             repl[old] = (
-                "| Autoencoder seeds s1 to s4 | 1001, 1002, 1003, 1004; `config.toml` `[seeds].autoencoder` at C0 commit `389dcd5` (PR #15, not yet merged) | C |"
+                f"| Autoencoder seeds s1 to s4 | 1001, 1002, 1003, 1004; `config.toml` `[seeds].autoencoder` at C0 commit `{refs['C0'][:7]}` (PR #15, not yet merged) | C |"
             )
 
         elif old.startswith("| Order of the 10,000"):
             repl[old] = (
-                "| Order of the 10,000 CIFAR-10 test images used for every activation extraction on sets (b) and (c) (week 2, C2) | 42; `config.toml` `[seeds].image_order` at C0 commit `389dcd5` (PR #15, not yet merged); C3 fingerprint a903dedb0eb5cfd3 | C |"
+                f"| Order of the 10,000 CIFAR-10 test images used for every activation extraction on sets (b) and (c) (week 2, C2) | 42; `config.toml` `[seeds].image_order` at C0 commit `{refs['C0'][:7]}` (PR #15, not yet merged); C3 fingerprint a903dedb0eb5cfd3 | C |"
             )
 
+        elif old.startswith("| ImageNet subset"):
+            repl[old] = (
+                f"| ImageNet subset | 2001; `config.toml` `[seeds].imagenet_subset` at C0 commit `{refs['C0'][:7]}` (PR #15, not yet merged). Subset size is separately `[real_network].imagenet_subset = 10000`; the image-ID list follows under week-3 C5 before set-(a) measurement. | C |"
+            )
         elif old.startswith("| Pentagon perturbation"):
             repl[old] = (
                 "| Pentagon perturbation, column removal, and other constructions | 2026102601; weakest base-stored norm removed, first index within 1e-12 on ties; toy sample seed 2026102602; rotation deterministic. PR #9, config.toml | A |"

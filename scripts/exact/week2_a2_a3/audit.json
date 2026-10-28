@@ -6,7 +6,7 @@
     "B5": "20c5af72bc88bc9d008e4efe0601b3302fafe8e0",
     "C3": "e3c3e634e73008c6bd4c302702722d94dba38578",
     "C4": "6ce88d0c08c81db6d74b9a32bc942e672dad63f6",
-    "C0": "389dcd5e6b8e01b3759a5f959ebca1d5013829d2",
+    "C0": "6666b4b1d3f7ca1edaefc3452488d4ec56e77139",
     "C3_review": "bc5edb1c8e94de590debb81b3130eacc471f9de7"
   },
   "scope": "Independent arithmetic on saved outputs, no training reruns",
@@ -65,19 +65,18 @@
   },
   "prereg": {
     "owner_slots_original": 20,
-    "filled": 16,
-    "remaining_owner_slots": 4,
+    "filled": 17,
+    "remaining_owner_slots": 3,
     "non_owner_text_preserved_exactly": true,
     "ready_to_freeze": false,
     "remaining": [
       "- **TO FILL (each module's owner):** the merge commits of `decision.py` (B, Mahesh), `count.py`, and `topk.py`. If `topk.py` is not merged by the freeze, write \"not merged; the formula above governs\".",
       "- **TO FILL (C, Ashlesha):** set (a)'s preprocessing and the ImageNet subset's seed, with the commit holding the list of image IDs.",
-      "| Set (c) runs | TO FILL (B) | B |",
-      "| ImageNet subset | TO FILL (C) | C |"
+      "| Set (c) runs | TO FILL (B) | B |"
     ]
   },
   "source_sha256": {
-    "c0_config.toml": "954447fdf30890b0c97b88fc0a032f94be490cce2e1c8d6a6b72c0b4dceed7b8",
+    "c0_config.toml": "8333c038f8062594a97f9d46887e8ab2e9a88c24741ed8c4a5966977d298b37b",
     "c4_resolution.json": "3dd66a387bf647bb9ecb6b512b7ebad25bba084efa234acb45a8e7f8b20d38ca",
     "p3.json": "55894ec98b37c6211e8f2cedd8e600665ca6196af43798a838b1c8f3ff7eb08b",
     "p4.json": "8afc9c0af364b9e35f1b49a18307af5f3f5b8440b3dd307f102214939a579574",

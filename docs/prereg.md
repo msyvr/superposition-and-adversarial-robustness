@@ -169,9 +169,9 @@ Copied from the proposal (Methods, "Real network: three model sets").
 | Toy tuning | 101 to 103 | B |
 | Set (b) runs | 42, 43, 44 (45, 46 in X2) | C |
 | Set (c) runs | TO FILL (B) | B |
-| Autoencoder seeds s1 to s4 | 1001, 1002, 1003, 1004; `config.toml` `[seeds].autoencoder` at C0 commit `389dcd5` (PR #15, not yet merged) | C |
-| Order of the 10,000 CIFAR-10 test images used for every activation extraction on sets (b) and (c) (week 2, C2) | 42; `config.toml` `[seeds].image_order` at C0 commit `389dcd5` (PR #15, not yet merged); C3 fingerprint a903dedb0eb5cfd3 | C |
-| ImageNet subset | TO FILL (C) | C |
+| Autoencoder seeds s1 to s4 | 1001, 1002, 1003, 1004; `config.toml` `[seeds].autoencoder` at C0 commit `6666b4b` (PR #15, not yet merged) | C |
+| Order of the 10,000 CIFAR-10 test images used for every activation extraction on sets (b) and (c) (week 2, C2) | 42; `config.toml` `[seeds].image_order` at C0 commit `6666b4b` (PR #15, not yet merged); C3 fingerprint a903dedb0eb5cfd3 | C |
+| ImageNet subset | 2001; `config.toml` `[seeds].imagenet_subset` at C0 commit `6666b4b` (PR #15, not yet merged). Subset size is separately `[real_network].imagenet_subset = 10000`; the image-ID list follows under week-3 C5 before set-(a) measurement. | C |
 | Pentagon perturbation, column removal, and other constructions | 2026102601; weakest base-stored norm removed, first index within 1e-12 on ties; toy sample seed 2026102602; rotation deterministic. PR #9, config.toml | A |
 
 ## 11. Measurement decisions
