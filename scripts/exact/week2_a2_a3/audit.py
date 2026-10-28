@@ -279,6 +279,14 @@ def main():
                 f"- **Sizing decision (C, Ashlesha):** three runs per epsilon, five through X2. Three-run projected half-width {halfwidths[0]:.6g} is below the threshold {slope / 4:.6g}; owner decision supplied in PR #16 and confirmed 28 October."
             )
 
+        elif "the merge commits of" in old:
+            repl[old] = (
+                "- **Module status (owners B/C):** `count.py`, `decision.py`, and `topk.py`: not merged; the specification above governs. Status checked on 28 October against pinned main. Approved fallback: Monica’s 28 October PR #13 review/Slack clarification. Replace with actual merge SHAs if available before freeze; otherwise add each merge reference in a dated section after freeze. Approval of a PR is not recorded as a merge."
+            )
+        elif "set (a)'s preprocessing" in old:
+            repl[old] = (
+                f"- **Set-(a) preprocessing and subset (C, Ashlesha):** the preprocessing of Salman et al.’s released evaluation code; its settings/version are recorded with C5’s image-ID commit before set-(a) measurement. The subset is 10,000 ImageNet validation images drawn with seed 2001 (`config.toml` `[seeds].imagenet_subset` at `{refs['C0'][:7]}`); `[real_network].imagenet_subset = 10000` is the size, not the seed. The image-ID commit is pending under week-3 C5. This records the rule Monica explicitly permitted on PR #13 on 28 October, not a completed image-ID list."
+            )
         elif "the settings used: training" in old:
             repl[old] = (
                 "- **Actual set-(b) baseline settings (C, Ashlesha):** batch 128; all ten classes; 200 epochs; training seeds 42,43,44. Count fits use test-image activations, lambda 0.1, expansion 4, batch 128, patience 50 and best-state deep copy, as recorded in C3 JSON. Authors had not replied as last reported 26 October. C2/C3 use epoch-200 `model.pt`, matching the corrected recipe above; no checkpoint recomputation is required (Monica’s PR #13 review and main `13b7860`). Evidence: PRs #10–12 and their pinned README/notebook/JSON artifacts."

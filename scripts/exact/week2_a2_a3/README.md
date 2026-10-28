@@ -2,7 +2,7 @@
 
 ## Current status
 
-This is an **unfrozen draft**. The audit fills 17 of the original 20 owner fields from pinned Git artifacts and preserves all other text from the mentor's current main-branch preregistration exactly. It performs arithmetic on saved results; it does not train networks or run week-3 comparisons.
+This is an **unfrozen draft**. The audit fills 19 of the original 20 owner fields from pinned Git artifacts and preserves all other text from the mentor's current main-branch preregistration exactly. It performs arithmetic on saved results; it does not train networks or run week-3 comparisons.
 
 ### Completed and checked
 
@@ -19,11 +19,13 @@ This is an **unfrozen draft**. The audit fills 17 of the original 20 owner field
 - The redundant `docs/week2_prereg_review.md` is removed; this README is the task's single review note.
 - The P4 table and following P3 bullet have a blank line between them.
 
-### Three remaining fields, grouped by owner
+### Remaining owner field and approved fallbacks
 
-1. **Module owners:** merge references for `decision.py`, `count.py`, and `topk.py`. Decision and count implementations are on branches, not merged main. For TopK the mentor explicitly permits "not merged; the formula above governs" at the freeze. Do not invent merge SHAs or extend that fallback to other modules without agreement.
-2. **Ashlesha:** set-(a) preprocessing and committed image IDs (one section-9 field). The ImageNet seed is now supplied: `[seeds].imagenet_subset = 2001`, distinct from the size `[real_network].imagenet_subset = 10000`. The seed-table entry is filled; the ID list is due under week-3 C5 before measurement.
-3. **Mahesh:** set-(c) training seeds.
+- **Mahesh:** set-(c) training seeds remain unfilled. No seed values are invented or inferred from set (b).
+- **Modules:** Monica explicitly extended the formula fallback to every unmerged module on PR #13 on 28 October: "not merged; the specification above governs". The draft now uses that wording for count/decision/TopK, checked against pinned main. Replace it with actual merge references if available before freeze; otherwise add those references in dated sections later. This fallback does not mean the implementations exist or P5 is ready to run.
+- **Set (a):** Monica explicitly permits registering Salman et al.'s released evaluation preprocessing as the rule, with its settings/version and image IDs recorded under week-3 C5 before measurement. Seed 2001 and size 10000 are supplied. The image-ID artifact is still pending, not fabricated.
+- **C0:** PR #15's seed rows must not conflict with this draft. Monica asked its owner to keep the configuration edit and remove its `docs/prereg.md` edit. Once that merges, update this draft's citations to the real merge commit. This assembly does not edit Ashlesha's branch.
+- **Timing:** Monica says the freeze follows tonight's meeting and incorporation of its outcomes into the proposal. This branch stays unfrozen, regardless of how many placeholders remain.
 
 The original sizing prose still quotes provisional slope/threshold estimates of about 100/25, marked as estimates. The supplied owner entries now give 59.16/14.79; the mentor should update the proposal and copied prose so they agree before the freeze. The audit does not silently rewrite that quotation.
 

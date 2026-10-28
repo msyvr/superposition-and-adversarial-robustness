@@ -65,13 +65,11 @@
   },
   "prereg": {
     "owner_slots_original": 20,
-    "filled": 17,
-    "remaining_owner_slots": 3,
+    "filled": 19,
+    "remaining_owner_slots": 1,
     "non_owner_text_preserved_exactly": true,
     "ready_to_freeze": false,
     "remaining": [
-      "- **TO FILL (each module's owner):** the merge commits of `decision.py` (B, Mahesh), `count.py`, and `topk.py`. If `topk.py` is not merged by the freeze, write \"not merged; the formula above governs\".",
-      "- **TO FILL (C, Ashlesha):** set (a)'s preprocessing and the ImageNet subset's seed, with the commit holding the list of image IDs.",
       "| Set (c) runs | TO FILL (B) | B |"
     ]
   },
