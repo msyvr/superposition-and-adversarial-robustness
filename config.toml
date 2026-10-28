@@ -15,3 +15,5 @@ image_order = 42
 # Autoencoder seeds s1, s2, s3, s4 for the count (iuha.measures.count). Each input condition uses
 # s1 and s2; at epsilon = 0, where adversarial inputs equal clean ones, the adversarial fits use s3 and s4.
 autoencoder = [1001, 1002, 1003, 1004]
+# Seed that draws the ImageNet validation subset for set (a) (week 3, C5); its size is [real_network] imagenet_subset.
+imagenet_subset = 2001

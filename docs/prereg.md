@@ -147,7 +147,7 @@ Copied from the proposal (Methods, "Real network: three model sets").
 | Set (c) runs | TO FILL (B) | B |
 | Autoencoder seeds s1 to s4 | 1001, 1002, 1003, 1004 (s1 and s2 for each input condition; s3 and s4 for the adversarial fits at ε = 0);`config.toml` `[seeds] autoencoder`  | C |
 | Order of the 10,000 CIFAR-10 test images used for every activation extraction on sets (b) and (c) (week 2, C2) | 42; `config.toml` `[seeds] image_order` | C |
-| ImageNet subset | TO FILL (C) | C |
+| ImageNet subset | 2001; `config.toml` `[seeds] imagenet_subset` | C |
 | Pentagon perturbation, column removal, and other constructions | TO FILL (A) | A |
 
 ## 11. Measurement decisions
