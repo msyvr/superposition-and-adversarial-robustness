@@ -7,3 +7,26 @@ restarts = 3
 [real_network]
 sae_seeds = 2
 imagenet_subset = 10000
+
+[exact.week2_p3_count_diagnostic]
+source_commit = "e3c3e63"
+source_path = "src/iuha/measure/count.py"
+source_sha256 = "92e7e69bda16e076607148562be555393457e9361d3c000a7cde428275f8f512"
+sae_seeds = [1001, 1002]
+dictionary_size = 200
+fit_rows = 10000
+batch_size = 1024
+input_seed_offset = 1000000
+holdout_seed_offset = 2000000
+stored_norm = 0.5
+opposite_cosine = -0.95
+torch_threads = 1
+cases = [
+  { index = 0, restart = 1, sparsity = 0.0, filename = "s00_r01.npz", sha256 = "481d83f86a7ed54b4f75cc718c3c31fd94a3fb62e375feda173e14eadb9a594f" },
+  { index = 4, restart = 1, sparsity = 0.27210461560168486, filename = "s04_r01.npz", sha256 = "193835958df52edb9f86711d9ef90b63534bf16bd5c18f2b1b25b0ea30b8d71f" },
+  { index = 5, restart = 1, sparsity = 0.3276642463500663, filename = "s05_r01.npz", sha256 = "c7be5c1a61840d156bb90376d353307542126f4600eb349ef5cc669c673d5edf" },
+  { index = 6, restart = 1, sparsity = 0.37898305810843835, filename = "s06_r01.npz", sha256 = "9f5fd00d4cc994944697b711127021c78e1d4222efcb070bf4b756ad39d6b93a" },
+  { index = 7, restart = 1, sparsity = 0.426384748955132, filename = "s07_r01.npz", sha256 = "3928dab0ca935aee9c41117d032d011488a511ba0c734f7968ea965677921c47" },
+  { index = 29, restart = 1, sparsity = 0.9, filename = "s29_r01.npz", sha256 = "65293342321babcf6baff0c31bf4c7eaf4083f56b80667ac2fd9a17b3ec6599e" },
+  { index = 7, restart = 6, sparsity = 0.426384748955132, filename = "s07_r06.npz", sha256 = "77f8cef007060fc6e44f8c373aebb97d788faeac696584a0de8fb93d5ec4c84f" },
+]

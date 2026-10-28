@@ -30,3 +30,6 @@ dev = [
     "pytest>=9.1.1",
     "ruff>=0.17.0",
 ]
+p3-diagnostic = [
+    "torch==2.13.0",
+]
