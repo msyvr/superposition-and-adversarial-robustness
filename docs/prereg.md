@@ -84,7 +84,9 @@ Values measured in week 2:
 | 0.8268 | 3.244 | 3.180 | −2.0% |
 | 0.8652 | 3.906 | 3.913 | +0.2% |
 | 0.8950 | 4.727 | 4.719 | −0.2% |
+
 - **P3 (B, Mahesh): fail.** The Spearman correlation of the raw count with the stored count, across all 300 standard-arm models (30 sparsities, restarts 1 to 10), is 0.551, against 0.9. By the rule above, the count is reported as not validated at this size, and its real-network results are read as reproduction only. The count is count.py's (task C3): 200 atoms, fitted to each model's 10,000 hidden codes at autoencoder seeds 1001 and 1002, the model's count the mean over the two. count.py's loss and count were checked against Bereska et al.'s code (commit `acd8e776`, `experiments/adversarial/sae.py:163` and `evaluation.py:85,122-143`) and match. What decided the correlation: up to S = 0.2721 the raw count rises with the stored count (11.4 to 23.7 against 16.5 to 28.6); from S = 0.3277 on, 480 of 500 raw fits have exactly 40 of the 200 atoms firing, twice the hidden width, and the mean raw count stays between 34.8 and 40.0 while the stored count rises from 31.8 to 95.6. Recorded beside it: the global rescale's correlation is 0.556 and the per-channel standardized count's −0.526 (39.7 to 40.0 at every sparsity). Nothing was tuned toward a pass. Evidence: `scripts/toy/week2_b3/p3.json` and its README (commit `1ef72a1`, computed by the code at `4c4cbaa`), branch `toy-week2-b1`.
+
 - **P2 (C, Ashlesha):** ResNet-50 matches the stated stage widths (256, 512, 1024, 2048). Evidence: PR #7, branch `ashlesha/d1-architecture-from-stage-widths`, commit `6c7bb13`; this is width matching, not the week-3 reproduction.
 
 ## 5. Primary, secondaries, predictions, falsification
@@ -119,10 +121,19 @@ Three runs per ε is Bereska et al.'s number; with twelve models, the slopes' t 
 
 Values measured in week 2 (week 2, C4):
 
-- **Baseline count dispersion (C data, independently recomputed by A):** global-rescale sigma = 0.0152437526604; raw sigma = 0.00983482796875, using sample SD (ddof=1) divided by the mean across three model-level counts. Evidence: `e3c3e63`, `src/iuha/measure/{raw,rescale}_run_{0,1,2}.json`; C4 owner review remains pending.
-- **TO FILL (C, Ashlesha):** the values read from Bereska et al.'s Figure 8b, 1× panel, layer 4, clean and adversarial lines at ε = 0, 0.01, 0.02, 0.03; their average per ε; and the least-squares slope (the published response).
-- **TO FILL (C, Ashlesha):** the projected half-widths with the 2.12σ bound: three runs, five runs, and the six-model endpoint fallback.
-- **TO FILL (C, Ashlesha):** the decision: primary registered at three runs per ε (five through X2), or at five runs from the start.
+- **Baseline count dispersion (C data, independently recomputed by A):** global-rescale sigma = 0.0152437526604; raw sigma = 0.00983482796875, using sample SD (ddof=1) divided by the mean across three model-level counts. Evidence: `bc5edb1`, `scripts/set_b/week2_c3/{raw,rescale}_run_{0,1,2}.json`; C4 owner calculation is supplied and independently checked below.
+- **Published response (C, Ashlesha):** Figure 8b, 1x, layer 4; owner readings from PR #16, `6ce88d0`, `scripts/set_b/week2_c4/fig8b_1x_layer4_read_values.csv`. These are figure readings, not new experiments.
+
+  | epsilon | clean | adversarial | mean |
+  |---:|---:|---:|---:|
+  | 0.00 | 1.0000 | 1.0000 | 1.00000 |
+  | 0.01 | 2.1308 | 2.1431 | 2.13695 |
+  | 0.02 | 2.6684 | 2.6504 | 2.65940 |
+  | 0.03 | 2.7971 | 2.7986 | 2.79785 |
+
+  Least-squares slope = 59.16 per unit epsilon; quarter-response threshold = 14.79. Independently recomputed from the supplied readings.
+- **Resolution projections (C, Ashlesha):** using the registered upper-sigma factor 2.12, half-widths are 1.859076715 (three runs per epsilon), 1.357950072 (five), and 2.441632696 (six-model endpoint fallback). Evidence: PR #16, `6ce88d0`, `scripts/set_b/week2_c4/c4_resolution.json`; independent arithmetic in the A2/A3 audit. These are projections from three baseline models, not guaranteed realized precision.
+- **Sizing decision (C, Ashlesha):** three runs per epsilon, five through X2. Three-run projected half-width 1.85908 is below the threshold 14.79; owner decision supplied in PR #16 and confirmed 28 October.
 
 ## 7. The measures, as implemented
 
@@ -140,7 +151,7 @@ Copied from the proposal (Methods, "Real network: three model sets").
 
 **Where Bereska et al.'s paper and released code differ.** Training batch size (128 in the paper's Appendix B.5.2, 256 in the code), the count autoencoder's samples (10,000 test images in Appendix B.6, training images in the code), and early-stopping patience (50 and 10). The code also sets four defaults the paper does not state, which this project keeps: a training loss half clean and half adversarial, ε raised from 0.33ε to 0.66ε to ε at 20 and 50 percent of the epochs, run seeds of 42 plus the run index, and the model after the last of the 200 epochs, since their CIFAR-10 configuration turns early stopping off (`use_early_stopping: False`) and the best-epoch copy their training loop keeps is shallow, so it holds the final weights in any case. The code's default configuration also trains on classes 0 and 1 only; this project uses all ten, and the message to the authors asks which their figure used. The paper's stated values govern, since the published figures are what is reproduced, and the code's defaults govern everything the paper does not state. The set (b) owner writes to the authors in week 1 to confirm the settings behind their Figure 8b and the architecture of their width sweep (X4). An answer received before set (b)'s adversarial runs start replaces these choices, and the preregistration records the final values.
 
-- **Actual set-(b) baseline settings (C, Ashlesha):** batch 128; all ten classes; 200 epochs; training seeds 42,43,44. Count fits use test-image activations, lambda 0.1, expansion 4, batch 128, patience 50 and best-state deep copy, as recorded in C3 JSON. Authors had not replied as reported 26 October. C2/C3 use final-epoch `model.pt`, whereas the quoted recipe above specifies best-epoch selection: this discrepancy requires a mentor decision before freeze. Evidence: PRs #10–12 and their pinned README/notebook/JSON artifacts.
+- **Actual set-(b) baseline settings (C, Ashlesha):** batch 128; all ten classes; 200 epochs; training seeds 42,43,44. Count fits use test-image activations, lambda 0.1, expansion 4, batch 128, patience 50 and best-state deep copy, as recorded in C3 JSON. Authors had not replied as last reported 26 October. C2/C3 use epoch-200 `model.pt`, matching the corrected recipe above; no checkpoint recomputation is required (Monica’s PR #13 review and main `13b7860`). Evidence: PRs #10–12 and their pinned README/notebook/JSON artifacts.
 
 ## 9. Other values set in week 2
 
@@ -158,8 +169,8 @@ Copied from the proposal (Methods, "Real network: three model sets").
 | Toy tuning | 101 to 103 | B |
 | Set (b) runs | 42, 43, 44 (45, 46 in X2) | C |
 | Set (c) runs | TO FILL (B) | B |
-| Autoencoder seeds s1 to s4 | 1001, 1002, 1003, 1004; recorded in C3 JSON (`e3c3e63`), approved by mentor | C |
-| Order of the 10,000 CIFAR-10 test images used for every activation extraction on sets (b) and (c) (week 2, C2) | 42; C3 fingerprint a903dedb0eb5cfd3 (`e3c3e63`); mentor approved | C |
+| Autoencoder seeds s1 to s4 | 1001, 1002, 1003, 1004; `config.toml` `[seeds].autoencoder` at C0 commit `389dcd5` (PR #15, not yet merged) | C |
+| Order of the 10,000 CIFAR-10 test images used for every activation extraction on sets (b) and (c) (week 2, C2) | 42; `config.toml` `[seeds].image_order` at C0 commit `389dcd5` (PR #15, not yet merged); C3 fingerprint a903dedb0eb5cfd3 | C |
 | ImageNet subset | TO FILL (C) | C |
 | Pentagon perturbation, column removal, and other constructions | 2026102601; weakest base-stored norm removed, first index within 1e-12 on ties; toy sample seed 2026102602; rotation deterministic. PR #9, config.toml | A |
 

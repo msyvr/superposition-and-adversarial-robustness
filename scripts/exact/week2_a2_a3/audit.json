@@ -1,10 +1,13 @@
 {
   "source_commits": {
-    "main": "8b64b3fefbf74eb4e9355ca715be0667004a5e5f",
+    "main": "ff6500f40361d9129c4eb673252eacf18b659687",
     "B": "4307b52774733b71d5c7b5e09c17806d2a58965e",
     "B_prereg": "d58af87e772d5ff0edd05912bca821905eb46038",
     "B5": "20c5af72bc88bc9d008e4efe0601b3302fafe8e0",
-    "C3": "e3c3e634e73008c6bd4c302702722d94dba38578"
+    "C3": "e3c3e634e73008c6bd4c302702722d94dba38578",
+    "C4": "6ce88d0c08c81db6d74b9a32bc942e672dad63f6",
+    "C0": "389dcd5e6b8e01b3759a5f959ebca1d5013829d2",
+    "C3_review": "bc5edb1c8e94de590debb81b3130eacc471f9de7"
   },
   "scope": "Independent arithmetic on saved outputs, no training reruns",
   "P3": {
@@ -48,22 +51,25 @@
       "normalized_sample_sd": 0.026343680743215837
     }
   },
-  "C4_partial": {
-    "three_run_approx_halfwidth": 1.859737824571446,
-    "five_run_approx_halfwidth": 1.3566939867775303,
-    "status": "Provisional arithmetic using registered rounded factors; not owner C4 or a final sizing decision",
-    "missing": "Published Figure 8b digitization/slope, exact endpoint projection, owner decision"
+  "C4": {
+    "published_slope": 59.160000000000004,
+    "quarter_response_threshold": 14.790000000000001,
+    "global_rescale_sigma": 0.015243752660421689,
+    "half_widths_three_five_endpoint": [
+      1.8590767150247733,
+      1.357950071996749,
+      2.441632695713146
+    ],
+    "decision": "three runs per epsilon (five through X2)",
+    "scope": "Independent arithmetic on owner-supplied figure readings and unchanged saved C3 counts; not an independent digitization or future precision guarantee."
   },
   "prereg": {
     "owner_slots_original": 20,
-    "filled": 13,
-    "remaining_owner_slots": 7,
+    "filled": 16,
+    "remaining_owner_slots": 4,
     "non_owner_text_preserved_exactly": true,
     "ready_to_freeze": false,
     "remaining": [
-      "- **TO FILL (C, Ashlesha):** the values read from Bereska et al.'s Figure 8b, 1× panel, layer 4, clean and adversarial lines at ε = 0, 0.01, 0.02, 0.03; their average per ε; and the least-squares slope (the published response).",
-      "- **TO FILL (C, Ashlesha):** the projected half-widths with the 2.12σ bound: three runs, five runs, and the six-model endpoint fallback.",
-      "- **TO FILL (C, Ashlesha):** the decision: primary registered at three runs per ε (five through X2), or at five runs from the start.",
       "- **TO FILL (each module's owner):** the merge commits of `decision.py` (B, Mahesh), `count.py`, and `topk.py`. If `topk.py` is not merged by the freeze, write \"not merged; the formula above governs\".",
       "- **TO FILL (C, Ashlesha):** set (a)'s preprocessing and the ImageNet subset's seed, with the commit holding the list of image IDs.",
       "| Set (c) runs | TO FILL (B) | B |",
@@ -71,9 +77,11 @@
     ]
   },
   "source_sha256": {
+    "c0_config.toml": "954447fdf30890b0c97b88fc0a032f94be490cce2e1c8d6a6b72c0b4dceed7b8",
+    "c4_resolution.json": "3dd66a387bf647bb9ecb6b512b7ebad25bba084efa234acb45a8e7f8b20d38ca",
     "p3.json": "55894ec98b37c6211e8f2cedd8e600665ca6196af43798a838b1c8f3ff7eb08b",
     "p4.json": "8afc9c0af364b9e35f1b49a18307af5f3f5b8440b3dd307f102214939a579574",
-    "prereg_main.md": "a5a1b52c9853dff73fec7bddb25178004cde504b74a2631c9109fe62bcba402a",
+    "prereg_main.md": "4b6f288ea2e9fb13231e0b1ca46cf4a8958f3ef4f69d5bfa0d33bbb22a55bb18",
     "prereg_track_b.md": "88f82736b4fb8e80a8380d8a2fba05edcda56e64e1358c18e18eca35a6fd8662",
     "raw_run_0.json": "6caacfc7478dc944f56a92bfb3b255d6eda411435b9b67dc5d0d5454c2d32450",
     "raw_run_1.json": "4c81326b62b63d21aacc4fcb763d79e1afc4afbb558650d439e97dcd0a00320c",
@@ -84,6 +92,12 @@
     "standardize_run_0.json": "f80b20866c19f4e3b973db5293c09d0fb031a759a08faf14a85f18d30e9ad256",
     "standardize_run_1.json": "da2235e40eb38614643ddd4ce70b11700abc7a3e2c767612ee99abd402a6c77f",
     "standardize_run_2.json": "3318f0bb4a0ea84710d547792f56770c563c93d8b9cb09f5ee775c11012f31e2",
-    "tuning_s09.json": "c4c985f09a72f123ca1715a9c604d91f3048dadf580dbf0de149a471da56e1cc"
+    "tuning_s09.json": "c4c985f09a72f123ca1715a9c604d91f3048dadf580dbf0de149a471da56e1cc",
+    "updated_raw_run_0.json": "6caacfc7478dc944f56a92bfb3b255d6eda411435b9b67dc5d0d5454c2d32450",
+    "updated_raw_run_1.json": "4c81326b62b63d21aacc4fcb763d79e1afc4afbb558650d439e97dcd0a00320c",
+    "updated_raw_run_2.json": "ceb66b5723d75e22bbce219d7d550118478088542364d7231675a514df2723ef",
+    "updated_rescale_run_0.json": "cb5d87980555488a7f5d94a1ebfd2e477c3958a81ac6a35a1a82103686253335",
+    "updated_rescale_run_1.json": "fc5751dc69d8250df835f06b281af56ef85cb77e1b15930a3149dbede8d2bb68",
+    "updated_rescale_run_2.json": "7d505fb18573a5530620941a90809908a718c9541274142e71967f807f58898b"
   }
 }

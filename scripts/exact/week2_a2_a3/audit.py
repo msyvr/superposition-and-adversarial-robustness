@@ -4,6 +4,7 @@ import hashlib
 import json
 import re
 import subprocess
+import tomllib
 
 import numpy as np
 from scipy.stats import spearmanr
@@ -12,36 +13,51 @@ from iuha.config import ROOT as REPO
 from iuha.config import load
 
 HERE = REPO / "results/week2_a2_a3"
+
 SOURCES = HERE / "sources"
+
 SOURCES.mkdir(parents=True, exist_ok=True)
 
 
 def show(ref, path):
+
     return subprocess.check_output(["git", "show", f"{ref}:{path}"], cwd=REPO).decode(
         "utf-8"
     )
 
 
 def snap(ref, path, name):
+
     text = show(ref, path)
+
     (SOURCES / name).write_text(text, encoding="utf-8", newline="\n")
+
     return text
 
 
 def main():
+
     refs = load()["exact"]["week2_a2_a3"]["source_commits"]
+
     original = snap(refs["main"], "docs/prereg.md", "prereg_main.md")
+
     b_draft = snap(refs["B_prereg"], "docs/prereg.md", "prereg_track_b.md")
+
     p3 = json.loads(snap(refs["B"], "scripts/toy/week2_b3/p3.json", "p3.json"))
+
     p4 = json.loads(snap(refs["B"], "scripts/toy/week2_b2/p4.json", "p4.json"))
+
     json.loads(
         snap(refs["B"], "scripts/toy/week2_b4/tuning_s09.json", "tuning_s09.json")
     )
+
     checks = {
         "source_commits": refs,
         "scope": "Independent arithmetic on saved outputs, no training reruns",
     }
+
     checks["P3"] = {}
+
     for cond in ["raw", "rescale", "standardize"]:
         rho = float(
             spearmanr(
@@ -49,15 +65,22 @@ def main():
                 [r["count_" + cond] for r in p3["models"]],
             ).statistic
         )
+
         recorded = p3["correlations_recorded"]["by_condition"][cond]
+
         assert abs(rho - recorded) < 1e-12
+
         checks["P3"][cond] = rho
+
     checks["P3"]["outcome"] = (
         "fail" if checks["P3"]["raw"] < p3["p3"]["threshold"] else "pass"
     )
+
     gaps = []
+
     for row in p4["compared"]:
         gaps.append(float(row["team_mean_fpd"] / row["fpernice_fpd"] - 1))
+
     checks["P4"] = {
         "comparisons": len(gaps),
         "max_absolute_gap": max(map(abs, gaps)),
@@ -66,10 +89,14 @@ def main():
         else "fail",
         "limits": "Recomputed saved gaps; source reference weights and original training not rerun",
     }
+
     assert checks["P4"]["outcome"] == p4["p4"]
+
     records = {}
+
     for cond in ["raw", "rescale", "standardize"]:
         rows = []
+
         for run in range(3):
             r = json.loads(
                 snap(
@@ -78,89 +105,223 @@ def main():
                     f"{cond}_run_{run}.json",
                 )
             )
+
             assert abs(float(np.mean(r["fit_counts"])) - r["count"]) < 1e-12
+
             rows.append(r["count"])
+
         records[cond] = {
             "counts": rows,
             "mean": float(np.mean(rows)),
             "normalized_sample_sd": float(np.std(rows, ddof=1) / np.mean(rows)),
         }
+
     checks["C3_baselines"] = records
+
     sigma = records["rescale"]["normalized_sample_sd"]
-    checks["C4_partial"] = {
-        "three_run_approx_halfwidth": 122 * sigma,
-        "five_run_approx_halfwidth": 89 * sigma,
-        "status": "Provisional arithmetic using registered rounded factors; not owner C4 or a final sizing decision",
-        "missing": "Published Figure 8b digitization/slope, exact endpoint projection, owner decision",
+
+    c4 = json.loads(
+        snap(
+            refs["C4"],
+            "scripts/set_b/week2_c4/c4_resolution.json",
+            "c4_resolution.json",
+        )
+    )
+
+    c0 = tomllib.loads(snap(refs["C0"], "config.toml", "c0_config.toml"))
+
+    assert c0["seeds"]["autoencoder"] == [1001, 1002, 1003, 1004]
+
+    assert c0["seeds"]["image_order"] == 42
+
+    epsilon = np.asarray(c4["figure_8b"]["epsilon"], float)
+
+    clean = np.asarray(c4["figure_8b"]["clean"], float)
+
+    adversarial = np.asarray(c4["figure_8b"]["adversarial"], float)
+
+    average = (clean + adversarial) / 2
+
+    slope = float(
+        np.dot(epsilon - epsilon.mean(), average - average.mean())
+        / np.sum((epsilon - epsilon.mean()) ** 2)
+    )
+
+    assert np.allclose(average, c4["figure_8b"]["average"], rtol=0, atol=1e-12)
+
+    assert abs(slope - c4["slope"]) < 1e-10
+
+    for condition in ["raw", "rescale"]:
+        assert np.allclose(
+            records[condition]["counts"], c4["counts"][condition], rtol=0, atol=1e-12
+        )
+
+        assert (
+            abs(records[condition]["normalized_sample_sd"] - c4["sigma"][condition])
+            < 1e-12
+        )
+
+        for run in range(3):
+            updated = json.loads(
+                snap(
+                    refs["C3_review"],
+                    f"scripts/set_b/week2_c3/{condition}_run_{run}.json",
+                    f"updated_{condition}_run_{run}.json",
+                )
+            )
+
+            assert updated["count"] == records[condition]["counts"][run]
+
+    cfg = load()["exact"]["week2_a2_a3"]["c4_verification"]
+
+    sxx = float(np.sum((epsilon - epsilon.mean()) ** 2))
+
+    design_sxx = [n * sxx for n in cfg["models_per_epsilon"]]
+
+    design_sxx.append(cfg["endpoint_models"] * ((epsilon[-1] - epsilon[0]) / 2) ** 2)
+
+    halfwidths = [
+        float(t * cfg["upper_sigma_factor"] * sigma / np.sqrt(x))
+        for t, x in zip(cfg["t_critical"], design_sxx, strict=True)
+    ]
+
+    assert np.allclose(halfwidths, list(c4["half_widths"].values()), rtol=0, atol=1e-10)
+
+    assert abs(slope / 4 - c4["threshold"]) < 1e-10
+
+    assert halfwidths[0] < slope / 4
+
+    checks["C4"] = {
+        "published_slope": slope,
+        "quarter_response_threshold": slope / 4,
+        "global_rescale_sigma": sigma,
+        "half_widths_three_five_endpoint": halfwidths,
+        "decision": c4["decision"],
+        "scope": "Independent arithmetic on owner-supplied figure readings and unchanged saved C3 counts; not an independent digitization or future precision guarantee.",
     }
 
     # Replace only owner slots. All proposal quotations and other lines remain exact.
+
     slots = [
         line
         for line in original.splitlines()
         if "TO FILL" in line and line.startswith(("- **TO FILL", "|"))
     ]
+
     repl = {}
+
     for oldkey, newkey in [("P4:", "P4 (B, Mahesh):"), ("P3:", "P3 (B, Mahesh):")]:
         old = next(x for x in slots if oldkey in x)
+
         pat = r"(?ms)^- \*\*" + re.escape(newkey) + r".*?(?=^- \*\*|^## |\Z)"
-        repl[old] = re.search(pat, b_draft).group().rstrip()
+
+        repl[old] = re.search(pat, b_draft).group().rstrip() + "\n"
+
     for oldpart, newprefix in [
         ("the sparsity grid,", "The sparsity grid and the attack radius"),
         ("the superposition range:", "The superposition range"),
         ("the tuning and inclusion rule", "The weight-penalty arm"),
     ]:
         old = next(x for x in slots if oldpart in x)
+
         repl[old] = next(
             x for x in b_draft.splitlines() if x.startswith("- **" + newprefix)
         )
+
     for old in slots:
         if "P2, week-1 part" in old:
             repl[old] = (
                 "- **P2 (C, Ashlesha):** ResNet-50 matches the stated stage widths (256, 512, 1024, 2048). Evidence: PR #7, branch `ashlesha/d1-architecture-from-stage-widths`, commit `6c7bb13`; this is width matching, not the week-3 reproduction."
             )
+
         elif "any prediction for the constructed" in old:
             repl[old] = (
                 "- **Additional constructed-case predictions (A, Indranil):** none. The prescribed calculation is already complete (PR #9, `e7cf576`), and no observed result is relabelled as a prospective prediction. The corrected table above governs."
             )
+
         elif "σ under the global rescale" in old:
             repl[old] = (
                 f"- **Baseline count dispersion (C data, independently recomputed by A):** "
                 f"global-rescale sigma = {sigma:.12g}; raw sigma = "
                 f"{records['raw']['normalized_sample_sd']:.12g}, using sample SD (ddof=1) divided by the mean across three model-level counts. "
-                f"Evidence: `{refs['C3'][:7]}`, `src/iuha/measure/{{raw,rescale}}_run_{{0,1,2}}.json`; C4 owner review remains pending."
+                f"Evidence: `{refs['C3_review'][:7]}`, `scripts/set_b/week2_c3/{{raw,rescale}}_run_{{0,1,2}}.json`; C4 owner calculation is supplied and independently checked below."
             )
+
+        elif "the values read from Bereska" in old:
+            table = [
+                "- **Published response (C, Ashlesha):** Figure 8b, 1x, layer 4; owner readings from PR #16, `"
+                + refs["C4"][:7]
+                + "`, `scripts/set_b/week2_c4/fig8b_1x_layer4_read_values.csv`. These are figure readings, not new experiments.",
+                "",
+                "  | epsilon | clean | adversarial | mean |",
+                "  |---:|---:|---:|---:|",
+            ]
+
+            for e, c, a, v in zip(epsilon, clean, adversarial, average, strict=True):
+                table.append(f"  | {e:.2f} | {c:.4f} | {a:.4f} | {v:.5f} |")
+
+            table += [
+                "",
+                f"  Least-squares slope = {slope:.8g} per unit epsilon; quarter-response threshold = {slope / 4:.8g}. Independently recomputed from the supplied readings.",
+            ]
+
+            repl[old] = "\n".join(table)
+
+        elif "the projected half-widths" in old:
+            repl[old] = (
+                f"- **Resolution projections (C, Ashlesha):** using the registered upper-sigma factor 2.12, half-widths are {halfwidths[0]:.10g} (three runs per epsilon), {halfwidths[1]:.10g} (five), and {halfwidths[2]:.10g} (six-model endpoint fallback). Evidence: PR #16, `{refs['C4'][:7]}`, `scripts/set_b/week2_c4/c4_resolution.json`; independent arithmetic in the A2/A3 audit. These are projections from three baseline models, not guaranteed realized precision."
+            )
+
+        elif "the decision: primary registered" in old:
+            repl[old] = (
+                f"- **Sizing decision (C, Ashlesha):** three runs per epsilon, five through X2. Three-run projected half-width {halfwidths[0]:.6g} is below the threshold {slope / 4:.6g}; owner decision supplied in PR #16 and confirmed 28 October."
+            )
+
         elif "the settings used: training" in old:
             repl[old] = (
-                "- **Actual set-(b) baseline settings (C, Ashlesha):** batch 128; all ten classes; 200 epochs; training seeds 42,43,44. Count fits use test-image activations, lambda 0.1, expansion 4, batch 128, patience 50 and best-state deep copy, as recorded in C3 JSON. Authors had not replied as reported 26 October. C2/C3 use final-epoch `model.pt`, whereas the quoted recipe above specifies best-epoch selection: this discrepancy requires a mentor decision before freeze. Evidence: PRs #10–12 and their pinned README/notebook/JSON artifacts."
+                "- **Actual set-(b) baseline settings (C, Ashlesha):** batch 128; all ten classes; 200 epochs; training seeds 42,43,44. Count fits use test-image activations, lambda 0.1, expansion 4, batch 128, patience 50 and best-state deep copy, as recorded in C3 JSON. Authors had not replied as last reported 26 October. C2/C3 use epoch-200 `model.pt`, matching the corrected recipe above; no checkpoint recomputation is required (Monica’s PR #13 review and main `13b7860`). Evidence: PRs #10–12 and their pinned README/notebook/JSON artifacts."
             )
+
         elif "the pentagon's perturbation" in old:
             repl[old] = (
                 "- **Constructed bases (A, Indranil):** pentagon total energy 2; independent uniform angular perturbations in [-10,+10] degrees, seed 2026102601, presence 0.2. Corrected standard toy S=0.9, restart 1, checkpoint SHA256 `65293342321babcf6baff0c31bf4c7eaf4083f56b80667ac2fd9a17b3ec6599e`. Both conventions confirmed in Monica’s PR #9 review; complete tables/code at `e7cf576`."
             )
+
         elif old.startswith("| Autoencoder seeds"):
             repl[old] = (
-                "| Autoencoder seeds s1 to s4 | 1001, 1002, 1003, 1004; recorded in C3 JSON (`e3c3e63`), approved by mentor | C |"
+                "| Autoencoder seeds s1 to s4 | 1001, 1002, 1003, 1004; `config.toml` `[seeds].autoencoder` at C0 commit `389dcd5` (PR #15, not yet merged) | C |"
             )
+
         elif old.startswith("| Order of the 10,000"):
             repl[old] = (
-                "| Order of the 10,000 CIFAR-10 test images used for every activation extraction on sets (b) and (c) (week 2, C2) | 42; C3 fingerprint a903dedb0eb5cfd3 (`e3c3e63`); mentor approved | C |"
+                "| Order of the 10,000 CIFAR-10 test images used for every activation extraction on sets (b) and (c) (week 2, C2) | 42; `config.toml` `[seeds].image_order` at C0 commit `389dcd5` (PR #15, not yet merged); C3 fingerprint a903dedb0eb5cfd3 | C |"
             )
+
         elif old.startswith("| Pentagon perturbation"):
             repl[old] = (
                 "| Pentagon perturbation, column removal, and other constructions | 2026102601; weakest base-stored norm removed, first index within 1e-12 on ties; toy sample seed 2026102602; rotation deterministic. PR #9, config.toml | A |"
             )
+
     proposed = original
+
     for old, new in repl.items():
         assert proposed.count(old) == 1
+
         proposed = proposed.replace(old, new, 1)
+
     # Undo all replacements and require exact recovery, including copied sections.
+
     restored = proposed
+
     for old, new in reversed(list(repl.items())):
         assert restored.count(new) == 1
+
         restored = restored.replace(new, old, 1)
+
     assert restored == original
+
     (HERE / "proposed_prereg.md").write_text(proposed, encoding="utf-8", newline="\n")
+
     checks["prereg"] = {
         "owner_slots_original": len(slots),
         "filled": len(repl),
@@ -169,17 +330,20 @@ def main():
         "ready_to_freeze": False,
         "remaining": [x for x in slots if x not in repl],
     }
+
     checks["source_sha256"] = {
         p.name: hashlib.sha256(p.read_bytes()).hexdigest()
         for p in SOURCES.iterdir()
         if p.is_file()
     }
+
     (HERE / "audit.json").write_text(
         json.dumps(checks, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
+
     print(
         json.dumps(
-            {k: checks[k] for k in ["P3", "P4", "C4_partial", "prereg"]},
+            {k: checks[k] for k in ["P3", "P4", "C4", "prereg"]},
             indent=2,
             ensure_ascii=True,
         )

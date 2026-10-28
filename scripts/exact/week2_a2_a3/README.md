@@ -1,40 +1,58 @@
-# Week 2 A2/A3 — 27 October evidence update
+# Week 2 A2/A3 — preregistration assembly, updated 28 October
 
-## Completed work
+## Current status
 
-`audit.py` reads pinned Git artifacts, independently recomputes the saved P3 correlations, P4 gaps and C3 baseline dispersions, and prepares `proposed_prereg.md`. It fills 13 of the 20 owner fields. A reversal check reconstructs main byte-for-byte after undoing those replacements: no quoted prediction, decision rule or other non-owner text is rewritten.
+This is an **unfrozen draft**. The audit fills 16 of the original 20 owner fields from pinned Git artifacts and preserves all other text from the mentor's current main-branch preregistration exactly. It performs arithmetic on saved results; it does not train networks or run week-3 comparisons.
 
-- A1 is approved by Monica in PR9; both conventions are confirmed and the drop-condition amendment is already on main.
-- A2 adds no prospective predictions from already observed A1 results. The amended proposal table governs.
-- P3 fails: raw correlation 0.5505087962 versus 0.9; this is retained as failure.
-- P4 passes: ten comparable reference points, maximum absolute gap 5.09723697%; five out-of-grid points are excluded.
-- B4's saved tuning calculation has a +1.44192643% gap within its 2% tuning criterion. This is a dry-run tuning check, not an arm comparison or a successful grid inclusion test.
-- Independent review checks 1800 saved toy SAE fit means; it does not retrain 1800 SAEs.
-- C3 baseline JSON is now available in PR12. Model-level global-rescale dispersion is independently recomputed. The resulting 122*sigma and 89*sigma projections are provisional uses of the rounded preregistration factors, not completed owner C4.
+### Completed and checked
 
-## Review and freeze blockers
+- A1 is approved in PR #9; the proposal/main copy already includes the exact feature-drop condition.
+- A2 adds no prospective claims from already observed constructed-case outcomes.
+- P3 remains failed: raw Spearman 0.5505087962 against 0.9. The registered fallback is preserved. The selected-fit mechanism is documented separately in PR #14.
+- P4 passes on ten comparable reference points; maximum absolute gap 5.09723697%. The source comparison excludes reference points outside the team's grid.
+- Saved penalty tuning at S=0.9 has a +1.44% FPD gap within the 2% tuning criterion. It is a dry-run tuning check, not the week-3 arm-comparison result.
+- C4 supplied: Figure 8b readings give slope 59.16 and quarter-response threshold 14.79. Independent arithmetic gives global-rescale sigma 0.0152437526604; half-widths 1.8590767150 (three runs), 1.3579500720 (five), 2.4416326957 (endpoint fallback). The owner's decision is **three runs per epsilon, five through X2**. This verifies arithmetic on the supplied figure readings, not a separate digitization or guaranteed future precision.
+- The updated C3 result files give the same model-level raw and rescaled counts as the original pinned files. No baseline recomputation is necessary.
+- SAE seeds 1001–1004 and image-order seed 42 are recorded in C0's `config.toml`, pinned to PR #15's commit. The draft cites that commit and explicitly notes it is not merged yet; it does not call branch configuration merged main configuration.
+- Epoch-200 `model.pt` is correct under the mentor's corrected recipe on main. The former best-versus-final checkpoint blocker is removed.
+- Main's toy attack correction is retained: each input's own norm for training, mean norm for vulnerability measurement.
+- The redundant `docs/week2_prereg_review.md` is removed; this README is the task's single review note.
+- The P4 table and following P3 bullet have a blank line between them.
 
-1. C3 tests use `from count import ...`, while the submitted file is `src/iuha/measure/count.py`. Unchanged tests fail collection. Adding that directory to the path diagnostically makes all 15 pass; the submitted package/import paths need a proper owner fix. The contract uses plural `measures/`.
-2. C1 separately saves final `model.pt` and best `best_model.pt`; C2 and C3 load final `model.pt`. Preregistration section 8 specifies the best-test-accuracy epoch. Monica must choose whether to amend the recipe or align extraction with it. No assumption that final and best weights coincide is made.
-3. C4 still needs the Figure 8b digitization/slope, complete resolution projections and final three-versus-five decision from its owner.
-4. The count and decision modules exist on branches but have not merged; merge commit references cannot yet be supplied. TopK's documented formula fallback is available, but implementation ownership remains unconfirmed.
-5. Set-(a) ImageNet subset seed/image IDs and set-(c) seeds remain owner inputs.
-6. The quoted Appendix A says the toy training attack uses the mean norm, while corrected code and owner evidence distinguish own-norm training from mean-norm measurement. This copied-text mismatch requires mentor reconciliation; the quotation was not silently changed.
+### Four remaining fields, grouped by owner
 
-## Midpoint-detector reference for A2
+1. **Module owners:** merge references for `decision.py`, `count.py`, and `topk.py`. Decision and count implementations are on branches, not merged main. For TopK the mentor explicitly permits "not merged; the formula above governs" at the freeze. Do not invent merge SHAs or extend that fallback to other modules without agreement.
+2. **Ashlesha:** set-(a) preprocessing, ImageNet subset seed and committed image IDs. This supplies both the section-9 entry and the seed-table entry (two fields).
+3. **Mahesh:** set-(c) training seeds.
 
-For an interference-free stored feature, presence probability 0.1 and Uniform[0,1] active amplitude, a midpoint detector misses the half of present amplitudes below 0.5. The noiseless reference is 0.05 errors per feature or 5 per 100 stored features. It is a hypothetical no-overlap readout reference, not a realizable 100-orthogonal-directions construction in width 20, and not a universal additive component or lower bound. Interference and noise can rescue as well as create errors. Do not subtract five from every risk and attribute the remainder entirely to geometry.
+The original sizing prose still quotes provisional slope/threshold estimates of about 100/25, marked as estimates. The supplied owner entries now give 59.16/14.79; the mentor should update the proposal and copied prose so they agree before the freeze. The audit does not silently rewrite that quotation.
+
+The new comparison statistic and judgment calls are **mentor-owned proposal changes**, not open owner placeholders. The original main copy is preserved until the proposal/main wording is updated. Slack indicates conditional acceptance of the preferences and a request for input on the comparison's agreement test; that discussion is not silently converted into frozen Methods text here.
+
+## Interpretation note for A2
+
+For a hypothetical interference-free stored feature with presence probability 0.1, Uniform[0,1] active amplitude and midpoint threshold 0.5, half of present amplitudes are missed in the noiseless case. The resulting five expected errors per 100 features are a reference calculation, **not** a fixed additive error contribution or universal lower bound in trained codes. Interference and noise can rescue errors as well as create them. Do not subtract five from every arm's measured risk.
+
+## C3 integration status
+
+Ashlesha moved the implementation to `src/iuha/measures/count.py`, added package initialization and changed tests to `from iuha.measures import count as C` on PR #12. These path/import changes are visible at the pinned review commit. Her changes include new early-stopping/deep-copy and adversarial-seeding tests. This assembly audit verifies the unchanged saved numerical count values; it does not claim to have rerun PR #12's full test suite or declare that PR merged.
 
 ## Optional X5
 
-Monica's 27 October message confirms no P5 scales have run and asks Ashlesha to fit c=1 first and provide activations and SAE weights. Prospective timing is therefore confirmed as of that message; numeric forecasts still await those actual artifacts. The prior orthogonal formula/approximation interface remains unchanged. No P5 outcome was inspected or fabricated.
+The conditional derivation/code are prepared. Numerical P5 forecasts still require the actual c=1 activations and SAE weights/biases. They must be committed before the other scales run to count as prospective predictions. This assembly does not inspect P5 outcomes or claim X5 has been completed.
 
-## Reproduce
+## Reproduction
 
-From the workspace root, use the existing D-drive storage wrapper:
+From the repository root:
 
-    uv run python scripts/exact/week2_a2_a3/audit.py
+```sh
+uv run --locked python scripts/exact/week2_a2_a3/audit.py
+uv run --locked ruff check
+uv run --locked pytest
+```
 
-`audit.json` records exact source commits, hashes, arithmetic and unresolved fields. `review/` contains independent test results, source excerpts and arithmetic checks. This is an unfrozen draft, not completion of A3.
+The audit obtains the pinned artifacts with `git show`, recomputes P3/P4/C4 arithmetic and writes `results/week2_a2_a3/proposed_prereg.md` and `audit.json`. Outputs and source snapshots remain in ignored `results/`. The small checked `audit.json` is committed beside this script. Fetch source branches if the pinned objects are absent in a shallow clone.
 
-The executable reads pinned source commits through iuha.config.load(). Generated snapshots and the proposed draft go to ignored results/week2_a2_a3/. The committed summary is arithmetic on existing artifacts, not new training. The draft in docs/prereg.md is not a main-branch freeze.
+All source commits and C4 verification conventions are in root `config.toml`, under `[exact.week2_a2_a3]`. Undoing the owner-field replacements must recover the pinned main text byte-for-byte; the executable checks this. The audit does **not** copy its generated draft into `docs/` automatically or merge/freeze anything.
+
+The scope is intentionally limited: assemble the advance record from available evidence, preserve failures, and expose unresolved fields rather than invent values or launch more experiments.
