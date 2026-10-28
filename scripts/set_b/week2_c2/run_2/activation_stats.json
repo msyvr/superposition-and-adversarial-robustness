@@ -16,7 +16,9 @@
  "accuracy_on_images": 89.36,
  "code": {
   "authors_commit": "acd8e776a7a484488726378724f4b1b047837947",
-  "activations_py": "2026-10-24 v1",
+  "activations_py": "2026-10-26 v3",
+  "activations_py_sha256": "fd337440063b3cb88b4bdd7b8c71bd164ab0e4353e8ea0a1be79d3a9b05672e3",
+  "repo_commit": null,
   "torch": "2.11.0+cu128"
  },
  "stages": {

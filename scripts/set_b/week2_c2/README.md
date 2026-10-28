@@ -27,12 +27,18 @@ the statistics. Its `VERSION` is recorded in every JSON.
 **Cell 2**, for each run 0, 1, 2:
 
 1. clones the authors' code (pinned to `acd8e776a7a484488726378724f4b1b047837947`) and installs `nnsight`;
-2. records the commit of this repository that the notebook came from, and a hash of `activations.py`;
+2. records a sha256 of `activations.py`, and this repository's commit when run inside a checkout of it
+   (`null` on Kaggle);
 3. reads CIFAR-10 from the attached dataset and selects the 10,000 test images in an order fixed by
    `IMAGE_SEED = 42`;
 4. downloads the run's `model.pt` (final epoch) from Hugging Face and puts the model in evaluation mode;
 5. computes the statistics in one pass over the images (batches of 500), checks the model's accuracy on the
    images against `robustness.json`'s clean accuracy, and writes `activation_stats.json`.
+
+Statistics produced by `week2-c2.ipynb` at commit `2fa3c90` on Kaggle; each JSON records the sha256 of
+`activations.py` (`fd337440063b…`), which matches cell 1 of that commit. Kaggle has no checkout of this
+repository, so each JSON's `repo_commit` is `null`.
+
 
 ## Choices
 
