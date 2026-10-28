@@ -43,14 +43,14 @@ from __future__ import annotations
 import copy
 import math
 import time
+from collections.abc import Callable, Sequence
 from dataclasses import asdict, dataclass
-from typing import Callable, Optional, Sequence
 
 import torch
-import torch.nn as nn
 import torch.nn.functional as F
+from torch import nn
 
-VERSION = "count.py 2026-10-24 v1"
+VERSION = "count.py 2026-10-28 v2"
 CONDITIONS = ("raw", "rescale", "standardize")
 
 
@@ -104,7 +104,7 @@ def load_for_measurement(model: nn.Module) -> nn.Module:
 
 @torch.no_grad()
 def extract_activations(model: nn.Module, images: torch.Tensor, module_name: str,
-                        batch_size: int = 500, device: Optional[torch.device] = None) -> torch.Tensor:
+                        batch_size: int = 500, device: torch.device | None = None) -> torch.Tensor:
     """Output of `module_name` for every image, as a CPU tensor [N, C, positions].
 
     Asserts evaluation mode first; batching is then equivalent to one image at a time.
@@ -155,7 +155,7 @@ def channel_stats(acts: torch.Tensor, chunk: int = 1000):
     return mean, std
 
 
-def apply_condition(acts: torch.Tensor, condition: str, reference_norm: Optional[float] = None):
+def apply_condition(acts: torch.Tensor, condition: str, reference_norm: float | None = None):
     """Returns (transformed activations [N, C, P] float32, info dict)."""
     _check(acts)
     if condition not in CONDITIONS:
@@ -172,8 +172,10 @@ def apply_condition(acts: torch.Tensor, condition: str, reference_norm: Optional
         return (acts.double() * scale).float(), info
     # standardize
     mean, std = channel_stats(acts)
-    constant = std == 0
-    safe_std = torch.where(constant, torch.ones_like(std), std)   # constant channels become 0, not NaN
+    # Dead or constant channels (e.g. ReLU channels that never fire) have zero spread: dividing by it
+    # would give NaN or inf. They become 0 after centering. The tolerance catches float round-off.
+    constant = std <= 1e-12 * max(float(std.max()), 1.0)
+    safe_std = torch.where(constant, torch.ones_like(std), std)
     out = (acts.double() - mean[None, :, None]) / safe_std[None, :, None]
     info.update(constant_channels=int(constant.sum().item()))
     return out.float(), info
@@ -230,7 +232,7 @@ def fit_autoencoder(rows: torch.Tensor, dictionary_size: int, seed: int, cfg: AE
     n = x_all.shape[0]
 
     best_loss, best_epoch, best_state, best_sum = math.inf, 0, None, None
-    epochs_run, stopped_early = 0, False
+    epochs_run, stopped_early, epoch_loss = 0, False, math.nan
     for epoch in range(cfg.max_epochs):
         sae.train()
         perm = torch.randperm(n).to(device)          # global generator, seeded above
@@ -253,6 +255,10 @@ def fit_autoencoder(rows: torch.Tensor, dictionary_size: int, seed: int, cfg: AE
             stopped_early = True
             break
 
+    if best_state is None:
+        raise ValueError(f"seed {seed}: no epoch improved on the initial loss "
+                         f"(last epoch loss {epoch_loss}); a NaN loss is the usual cause")
+    final_sum = _checksum(sae.state_dict())          # before loading the best state back
     sae.load_state_dict(best_state)
     sae.eval()
     with torch.no_grad():
@@ -262,7 +268,8 @@ def fit_autoencoder(rows: torch.Tensor, dictionary_size: int, seed: int, cfg: AE
         "epochs_run": epochs_run, "best_epoch": best_epoch + 1, "stopped_early": stopped_early,
         "best_epoch_mean_loss": best_loss,
         "fit_reconstruction_loss": rec.item(), "fit_sparsity_loss": spa.item(),
-        "best_state_checksum": best_sum, "loaded_state_checksum": _checksum(sae.state_dict()),
+        "best_state_checksum": best_sum, "final_state_checksum": final_sum,
+        "loaded_state_checksum": _checksum(sae.state_dict()),
         "seconds": time.perf_counter() - t0,
     }
     log(f"\tseed {seed}: {epochs_run} epochs (best {best_epoch + 1}), "
@@ -296,7 +303,7 @@ def atom_totals(sae: TiedSAE, acts: torch.Tensor, device: torch.device, chunk: i
     Their code takes, per atom, the mean over images of z summed over positions;
     the mean and the sum give the same p.
     """
-    n, c, p = acts.shape
+    n, _, p = acts.shape
     totals = torch.zeros(sae.dictionary_size, dtype=torch.float64)
     for i in range(0, n, chunk):
         x = to_rows(acts[i:i + chunk]).to(device).float()       # [b*P, C]
@@ -306,11 +313,12 @@ def atom_totals(sae: TiedSAE, acts: torch.Tensor, device: torch.device, chunk: i
 
 
 def measure_count(acts: torch.Tensor, seed: int, condition: str = "raw",
-                  reference_norm: Optional[float] = None, dictionary_size: Optional[int] = None,
-                  cfg: AEConfig = AEConfig(), device: Optional[torch.device] = None,
+                  reference_norm: float | None = None, dictionary_size: int | None = None,
+                  cfg: AEConfig | None = None, device: torch.device | None = None,
                   log: Callable = print) -> dict:
     """One fit: transform by `condition`, fit on 10,000 rows drawn by `seed`, count over all images."""
     _check(acts)
+    cfg = cfg or AEConfig()
     device = device or torch.device("cuda" if torch.cuda.is_available() else "cpu")
     x, info = apply_condition(acts, condition, reference_norm)
     dictionary_size = dictionary_size or int(acts.shape[1] * cfg.expansion)
@@ -325,9 +333,9 @@ def measure_count(acts: torch.Tensor, seed: int, condition: str = "raw",
 
 
 def model_count(clean: torch.Tensor, seeds: Sequence[int], condition: str = "raw",
-                adversarial: Optional[torch.Tensor] = None, epsilon: float = 0.0,
-                reference_norm: Optional[float] = None, dictionary_size: Optional[int] = None,
-                cfg: AEConfig = AEConfig(), device: Optional[torch.device] = None,
+                adversarial: torch.Tensor | None = None, epsilon: float = 0.0,
+                reference_norm: float | None = None, dictionary_size: int | None = None,
+                cfg: AEConfig | None = None, device: torch.device | None = None,
                 log: Callable = print) -> dict:
     """Four fits for one model and condition; model count = mean(clean mean, adversarial mean).
 
