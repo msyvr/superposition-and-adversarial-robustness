@@ -1,0 +1,55 @@
+{
+ "counts": {
+  "rescale": [
+   54.03045651215618,
+   55.173292220853725,
+   53.56620838786428
+  ],
+  "raw": [
+   54.159112734620045,
+   54.863888829050794,
+   53.816946860320996
+  ]
+ },
+ "sigma": {
+  "rescale": 0.015243752660421689,
+  "raw": 0.009834827968752778
+ },
+ "sigma_upper_80": 0.03231675564009398,
+ "half_widths": {
+  "three runs per eps (12 models)": 1.8590767150247733,
+  "five runs per eps (20 models)": 1.357950071996749,
+  "six-model endpoint fallback": 2.441632695713146
+ },
+ "figure_8b": {
+  "epsilon": [
+   0.0,
+   0.01,
+   0.02,
+   0.03
+  ],
+  "clean": [
+   1.0,
+   2.1308,
+   2.6684,
+   2.7971
+  ],
+  "adversarial": [
+   1.0,
+   2.1431,
+   2.6504,
+   2.7986
+  ],
+  "average": [
+   1.0,
+   2.1369499999999997,
+   2.6593999999999998,
+   2.79785
+  ]
+ },
+ "slope": 59.160000000000004,
+ "slope_source": "decision.py's slope_interval (origin/mahesh/week2-b5:src/iuha/decision.py)",
+ "slope_ols": 59.160000000000004,
+ "threshold": 14.790000000000001,
+ "decision": "three runs per epsilon (five through X2)"
+}
