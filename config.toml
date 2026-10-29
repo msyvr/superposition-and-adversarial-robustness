@@ -7,3 +7,37 @@ restarts = 3
 [real_network]
 sae_seeds = 2
 imagenet_subset = 10000
+
+[exact.week3_a2]
+# Week-3 A2 settings from the task list; MC seed/batch are implementation conventions for review.
+n_features = 100
+n_hidden = 20
+samples = 100000
+batch_size = 2000
+noise_multipliers = [0.05, 0.1, 0.2, 0.4]
+threshold_fraction = 0.5
+stored_norm = 0.5
+seed = 2026102801
+allowed_arms = ["standard", "adversarial", "penalty"]
+noise_reference = "each model's clean mean code norm after energy matching"
+
+[exact.week3_a2.validation]
+seed = 2026102802
+samples = 100000
+batch_size = 2000
+presence = 0.2
+absolute_sigma = 0.25
+z_tolerance = 5.0
+absolute_tolerance = 0.00001
+
+[exact.week3_a1]
+# Preparation only. The actual A1 sweep waits for the shared implementations.
+sae_seeds = [1001, 1002, 1003, 1004, 1005]
+count_atoms_per_concept = 2
+topk_expansion = 8
+topk_k = 16
+source_a1_commit = "e7cf576"
+source_a1_path = "scripts/exact/week2_a1/run.py"
+changes = ["scale", "rotation", "drop"]
+input_rows = 10000
+input_seed = 2026102803
