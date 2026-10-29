@@ -6,8 +6,9 @@
     "B5": "20c5af72bc88bc9d008e4efe0601b3302fafe8e0",
     "C3": "e3c3e634e73008c6bd4c302702722d94dba38578",
     "C4": "6ce88d0c08c81db6d74b9a32bc942e672dad63f6",
-    "C0": "6666b4b1d3f7ca1edaefc3452488d4ec56e77139",
-    "C3_review": "bc5edb1c8e94de590debb81b3130eacc471f9de7"
+    "C0": "315fad57c794b17a80eecc614b238bc6af7f6156",
+    "C3_review": "bc5edb1c8e94de590debb81b3130eacc471f9de7",
+    "C5": "cbd9359c126e45d18d4522395cd55c74c75036e6"
   },
   "scope": "Independent arithmetic on saved outputs, no training reruns",
   "P3": {
@@ -63,11 +64,27 @@
     "decision": "three runs per epsilon (five through X2)",
     "scope": "Independent arithmetic on owner-supplied figure readings and unchanged saved C3 counts; not an independent digitization or future precision guarantee."
   },
+  "C5": {
+    "subset_commit": "cbd9359c126e45d18d4522395cd55c74c75036e6",
+    "rows": 10000,
+    "unique_images": 10000,
+    "classes": 1000,
+    "images_per_class": 10,
+    "seed": 2001,
+    "dataset_revision": "49e2ee26f3810fb5a7536bbf732a7b07389a47b5",
+    "csv_sha256": "2b5064264686992617c6bfa4fd815e1aee0a5edcb2637195aa980c9195e75b76",
+    "scope": "Verified committed CSV hash, uniqueness, ordering, labels and class balance; no full ImageNet listing or image data downloaded; sampling from the full listing not independently rerun."
+  },
   "prereg": {
     "owner_slots_original": 20,
     "filled": 19,
     "remaining_owner_slots": 1,
-    "non_owner_text_preserved_exactly": true,
+    "non_owner_text_preserved_except_authorized_deadline": true,
+    "authorized_deadline_change": {
+      "old": "2026-10-28 AOE",
+      "new": "2026-10-30 AOE",
+      "source": "Monica, October 28 Slack 7:50 PM; meeting moved to November 1"
+    },
     "ready_to_freeze": false,
     "remaining": [
       "| Set (c) runs | TO FILL (B) | B |"
@@ -76,6 +93,7 @@
   "source_sha256": {
     "c0_config.toml": "8333c038f8062594a97f9d46887e8ab2e9a88c24741ed8c4a5966977d298b37b",
     "c4_resolution.json": "3dd66a387bf647bb9ecb6b512b7ebad25bba084efa234acb45a8e7f8b20d38ca",
+    "imagenet_val_subset.json": "8ab34c8c6b0f5ccc79448e12f7b08ba93de37c04f5223a4adf77d96ee2c0d775",
     "p3.json": "55894ec98b37c6211e8f2cedd8e600665ca6196af43798a838b1c8f3ff7eb08b",
     "p4.json": "8afc9c0af364b9e35f1b49a18307af5f3f5b8440b3dd307f102214939a579574",
     "prereg_main.md": "4b6f288ea2e9fb13231e0b1ca46cf4a8958f3ef4f69d5bfa0d33bbb22a55bb18",

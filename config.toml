@@ -15,8 +15,10 @@ B_prereg = "d58af87e772d5ff0edd05912bca821905eb46038"
 B5 = "20c5af72bc88bc9d008e4efe0601b3302fafe8e0"
 C3 = "e3c3e634e73008c6bd4c302702722d94dba38578"
 C4 = "6ce88d0c08c81db6d74b9a32bc942e672dad63f6"
-C0 = "6666b4b1d3f7ca1edaefc3452488d4ec56e77139"
+C0 = "315fad57c794b17a80eecc614b238bc6af7f6156"
 C3_review = "bc5edb1c8e94de590debb81b3130eacc471f9de7"
+
+C5 = "cbd9359c126e45d18d4522395cd55c74c75036e6"
 
 [exact.week2_a2_a3.c4_verification]
 upper_sigma_factor = 2.12

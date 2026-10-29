@@ -1,6 +1,8 @@
 """Audit existing artifacts; prepare an unfrozen draft without changing quotes."""
 
+import csv
 import hashlib
+import io
 import json
 import re
 import subprocess
@@ -202,6 +204,40 @@ def main():
         "scope": "Independent arithmetic on owner-supplied figure readings and unchanged saved C3 counts; not an independent digitization or future precision guarantee.",
     }
 
+    c5 = json.loads(
+        snap(
+            refs["C5"],
+            "scripts/set_a/week3_c5/imagenet_val_subset.json",
+            "imagenet_val_subset.json",
+        )
+    )
+    csv_path = "scripts/set_a/week3_c5/imagenet_val_subset.csv"
+    csv_bytes = subprocess.check_output(
+        ["git", "show", f"{refs['C5']}:{csv_path}"], cwd=REPO
+    )
+    assert hashlib.sha256(csv_bytes).hexdigest() == c5["subset_csv_sha256"]
+    subset = list(csv.DictReader(io.StringIO(csv_bytes.decode("utf-8"))))
+    assert len(subset) == c0["real_network"]["imagenet_subset"] == c5["size"] == 10000
+    ids = [r["image_id"] for r in subset]
+    assert len(set(ids)) == len(ids) and ids == sorted(ids)
+    synsets = sorted({r["synset"] for r in subset})
+    assert len(synsets) == 1000
+    for label, synset in enumerate(synsets):
+        rows = [r for r in subset if r["synset"] == synset]
+        assert len(rows) == 10 and {int(r["label"]) for r in rows} == {label}
+    assert c5["seed"] == c0["seeds"]["imagenet_subset"] == 2001
+    checks["C5"] = {
+        "subset_commit": refs["C5"],
+        "rows": len(subset),
+        "unique_images": len(set(ids)),
+        "classes": len(synsets),
+        "images_per_class": 10,
+        "seed": c5["seed"],
+        "dataset_revision": c5["revision"],
+        "csv_sha256": c5["subset_csv_sha256"],
+        "scope": "Verified committed CSV hash, uniqueness, ordering, labels and class balance; no full ImageNet listing or image data downloaded; sampling from the full listing not independently rerun.",
+    }
+
     # Replace only owner slots. All proposal quotations and other lines remain exact.
 
     slots = [
@@ -285,7 +321,7 @@ def main():
             )
         elif "set (a)'s preprocessing" in old:
             repl[old] = (
-                f"- **Set-(a) preprocessing and subset (C, Ashlesha):** the preprocessing of Salman et al.’s released evaluation code; its settings/version are recorded with C5’s image-ID commit before set-(a) measurement. The subset is 10,000 ImageNet validation images drawn with seed 2001 (`config.toml` `[seeds].imagenet_subset` at `{refs['C0'][:7]}`); `[real_network].imagenet_subset = 10000` is the size, not the seed. The image-ID commit is pending under week-3 C5. This records the rule Monica explicitly permitted on PR #13 on 28 October, not a completed image-ID list."
+                f"- **Set-(a) preprocessing and subset (C, Ashlesha):** the preprocessing of Salman et al.’s released evaluation code; its settings/version are recorded with C5’s image-ID commit before set-(a) measurement. The subset is 10,000 ImageNet validation images drawn with seed 2001 (`config.toml` `[seeds].imagenet_subset` at `{refs['C0'][:7]}`); `[real_network].imagenet_subset = 10000` is the size, not the seed. The image-ID list is supplied in PR #18 at `{refs['C5'][:7]}`, `scripts/set_a/week3_c5/imagenet_val_subset.csv`, SHA256 `{c5['subset_csv_sha256']}`; 10,000 unique sorted IDs, ten in each of 1,000 classes, checked here. Dataset revision `{c5['revision']}`. The exact preprocessing settings/version remain governed by Monica’s Salman-code fallback, rather than being inferred from a subset-generation script."
             )
         elif "the settings used: training" in old:
             repl[old] = (
@@ -309,14 +345,29 @@ def main():
 
         elif old.startswith("| ImageNet subset"):
             repl[old] = (
-                f"| ImageNet subset | 2001; `config.toml` `[seeds].imagenet_subset` at C0 commit `{refs['C0'][:7]}` (PR #15, not yet merged). Subset size is separately `[real_network].imagenet_subset = 10000`; the image-ID list follows under week-3 C5 before set-(a) measurement. | C |"
+                f"| ImageNet subset | 2001; `config.toml` `[seeds].imagenet_subset` at C0 commit `{refs['C0'][:7]}` (PR #15, not yet merged). Subset size is separately `[real_network].imagenet_subset = 10000`; the image-ID CSV is committed in PR #18 at `{refs['C5'][:7]}`. | C |"
             )
         elif old.startswith("| Pentagon perturbation"):
             repl[old] = (
                 "| Pentagon perturbation, column removal, and other constructions | 2026102601; weakest base-stored norm removed, first index within 1e-12 on ties; toy sample seed 2026102602; rotation deterministic. PR #9, config.toml | A |"
             )
 
-    proposed = original
+    deadline_old = next(
+        line for line in original.splitlines() if line.startswith("Outline drafted")
+    )
+    deadline_new = (
+        deadline_old.replace(
+            "The team fills every **TO FILL** slot by Tuesday, October 27, and",
+            "The team fills every **TO FILL** slot before the freeze, and",
+        )
+        .replace("Wednesday, October 28", "Friday, October 30")
+        .replace(
+            "moved from Sunday, October 25, when week 2 ran short",
+            "moved from Wednesday, October 28 by Monica’s October 28 Slack update; meeting postponed to Sunday, November 1",
+        )
+    )
+    assert deadline_new != deadline_old
+    proposed = original.replace(deadline_old, deadline_new, 1)
 
     for old, new in repl.items():
         assert proposed.count(old) == 1
@@ -332,6 +383,7 @@ def main():
 
         restored = restored.replace(new, old, 1)
 
+    restored = restored.replace(deadline_new, deadline_old, 1)
     assert restored == original
 
     (HERE / "proposed_prereg.md").write_text(proposed, encoding="utf-8", newline="\n")
@@ -340,7 +392,12 @@ def main():
         "owner_slots_original": len(slots),
         "filled": len(repl),
         "remaining_owner_slots": len(slots) - len(repl),
-        "non_owner_text_preserved_exactly": True,
+        "non_owner_text_preserved_except_authorized_deadline": True,
+        "authorized_deadline_change": {
+            "old": "2026-10-28 AOE",
+            "new": "2026-10-30 AOE",
+            "source": "Monica, October 28 Slack 7:50 PM; meeting moved to November 1",
+        },
         "ready_to_freeze": False,
         "remaining": [x for x in slots if x not in repl],
     }
@@ -357,7 +414,7 @@ def main():
 
     print(
         json.dumps(
-            {k: checks[k] for k in ["P3", "P4", "C4", "prereg"]},
+            {k: checks[k] for k in ["P3", "P4", "C4", "C5", "prereg"]},
             indent=2,
             ensure_ascii=True,
         )
