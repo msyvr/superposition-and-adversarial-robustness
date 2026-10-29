@@ -6,11 +6,20 @@ Reads, without checking anything out:
   * decision.py's least-squares slope function, from a git ref or a file.
 Writes c4_resolution.md and c4_resolution.json next to this script (or to --out).
 
-Example (from the repo root):
+Run from the repository root. Before #12 (C3) and decision.py are on main, from their branches:
   uv run python scripts/set_b/week2_c4/c4_resolution.py \
       --c3-ref origin/ashlesha/week2-c3 \
-      --decision-ref origin/<mahesh-branch>:src/iuha/measures/decision.py \
-      --slope-func <function name>
+      --decision-ref origin/mahesh/week2-b5:src/iuha/decision.py \
+      --slope-func slope_interval
+Once both are on main, from the checked-out files:
+  uv run python scripts/set_b/week2_c4/c4_resolution.py \
+      --c3-dir scripts/set_b/week2_c3 \
+      --decision-file src/iuha/decision.py \
+      --slope-func slope_interval
+slope_interval returns an Interval; its `estimate` field is the slope.
+
+Figure 8b's values (fig8b_1x_layer4_read_values.csv) were read once, by the method in FIG8B_METHOD below,
+and are an input here; the report records that method.
 """
 
 import argparse
@@ -65,6 +74,16 @@ def load_slope(ref_spec: str | None, path: str | None, func_name: str | None):
     return getattr(mod, func_name), f"decision.py's {func_name} ({ref_spec or path})"
 
 
+FIG8B_METHOD = (
+    "Read from the vector graphics of Figure 8b, not from a raster image: the one-page figure PDF "
+    "(title \"measup\", 958.8 x 340.9 pt, sha256 894d86aa3cf7c292cc03c41ab6e4fe870090021394622f391acde06bacbd27a9) "
+    "was converted to SVG with pdftocairo 24.02 (Poppler), and each marker of the 1x panel's layer-4 clean and "
+    "adversarial series was located by its path coordinates. Those coordinates were converted to values through "
+    "the y axis's tick marks, on its logarithmic scale, and the x positions matched to epsilon = 0, 0.01, 0.02, "
+    "0.03. Values to four decimals; the average is (clean + adversarial) / 2."
+)
+
+
 POINT_NAMES = ("slope", "estimate", "point", "value", "center", "mid", "est")
 
 
@@ -90,9 +109,9 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--c3-ref", help="git ref holding C3's results, e.g. origin/ashlesha/week2-c3")
     ap.add_argument("--c3-dir", type=Path, help="or: a folder with C3's {cond}_run_{N}.json files")
-    ap.add_argument("--decision-ref", help="ref:path of decision.py, e.g. origin/<branch>:src/iuha/measures/decision.py")
+    ap.add_argument("--decision-ref", help="ref:path of decision.py, e.g. origin/mahesh/week2-b5:src/iuha/decision.py")
     ap.add_argument("--decision-file", help="or: a local path to decision.py")
-    ap.add_argument("--slope-func", help="name of decision.py's least-squares slope function")
+    ap.add_argument("--slope-func", help="name of decision.py's least-squares slope function: slope_interval")
     ap.add_argument("--slope-field", help="the field of the returned interval that holds the slope")
     ap.add_argument("--fig8b", type=Path, default=HERE / "fig8b_1x_layer4_read_values.csv")
     ap.add_argument("--out", type=Path, default=HERE)
@@ -144,8 +163,10 @@ def main() -> None:
         "| --- | --- | --- | --- |",
         *[f"| {e:.2f} | {c:.4f} | {d:.4f} | {m:.4f} |" for e, c, d, m in zip(eps, clean, adv, mean, strict=True)],
         "",
+        f"How the values were read: {FIG8B_METHOD}",
+        "",
         (f"Least-squares slope of the average: {slope:.2f} per unit epsilon ({slope_source}; "
-        f"ordinary least squares gives {ols:.2f}). Threshold = slope / 4 = {threshold:.2f}."),
+         f"ordinary least squares gives {ols:.2f}). Threshold = slope / 4 = {threshold:.2f}."),
         "",
         "## sigma from the three epsilon = 0 models (layer4.1)",
         "",
@@ -175,7 +196,7 @@ def main() -> None:
     (a.out / "c4_resolution.json").write_text(json.dumps({
         "counts": counts, "sigma": sigma, "sigma_upper_80": UPPER_80 * s,
         "half_widths": {name: hw for name, hw, _, _ in half},
-        "figure_8b": {"epsilon": eps, "clean": clean, "adversarial": adv, "average": mean},
+        "figure_8b": {"read_method": FIG8B_METHOD, "epsilon": eps, "clean": clean, "adversarial": adv, "average": mean},
         "slope": slope, "slope_source": slope_source, "slope_ols": ols, "threshold": threshold,
         "decision": decision,
     }, indent=1) + "\n", encoding="utf-8")
