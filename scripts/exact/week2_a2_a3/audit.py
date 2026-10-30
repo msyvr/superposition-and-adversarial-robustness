@@ -315,10 +315,17 @@ def main():
                 f"- **Sizing decision (C, Ashlesha):** three runs per epsilon, five through X2. Three-run projected half-width {halfwidths[0]:.6g} is below the threshold {slope / 4:.6g}; owner decision supplied in PR #16 and confirmed 28 October."
             )
 
+        elif old.startswith("| Set (c) runs"):
+            set_c = load()["exact"]["week2_a2_a3"]["set_c"]
+            assert set_c["seeds"] == [42, 43, 44]
+            repl[old] = (
+                "| Set (c) runs | 42, 43, 44 for each of robust_CIFAR and non_robust_CIFAR, using set-(b)'s 42 plus run-index rule; confirmed by Monica's Slack reply supplied 30 October; configuration `[exact.week2_a2_a3.set_c]` | B |"
+            )
         elif "the merge commits of" in old:
             repl[old] = (
-                "- **Module status (owners B/C):** `count.py`, `decision.py`, and `topk.py`: not merged; the specification above governs. Status checked on 28 October against pinned main. Approved fallback: Monica’s 28 October PR #13 review/Slack clarification. Replace with actual merge SHAs if available before freeze; otherwise add each merge reference in a dated section after freeze. Approval of a PR is not recorded as a merge."
+                f"- **Module status (owners B/C):** `count.py` merged in PR #12, commit `{refs['C3_review']}` (`src/iuha/measures/count.py`). `decision.py` and `topk.py`: not merged; the specification above governs. Status checked 30 October against pinned main. Monica's approved PR #13 fallback governs unmerged modules; add their actual merge references in dated sections after freeze if still unmerged at that time."
             )
+
         elif "set (a)'s preprocessing" in old:
             repl[old] = (
                 f"- **Set-(a) preprocessing and subset (C, Ashlesha):** the preprocessing of Salman et al.’s released evaluation code; its settings/version are recorded with C5’s image-ID commit before set-(a) measurement. The subset is 10,000 ImageNet validation images drawn with seed 2001 (`config.toml` `[seeds].imagenet_subset` at `{refs['C0'][:7]}`); `[real_network].imagenet_subset = 10000` is the size, not the seed. The image-ID list is supplied in PR #18 at `{refs['C5'][:7]}`, `scripts/set_a/week3_c5/imagenet_val_subset.csv`, SHA256 `{c5['subset_csv_sha256']}`; 10,000 unique sorted IDs, ten in each of 1,000 classes, checked here. Dataset revision `{c5['revision']}`. The exact preprocessing settings/version remain governed by Monica’s Salman-code fallback, rather than being inferred from a subset-generation script."
@@ -335,17 +342,17 @@ def main():
 
         elif old.startswith("| Autoencoder seeds"):
             repl[old] = (
-                f"| Autoencoder seeds s1 to s4 | 1001, 1002, 1003, 1004; `config.toml` `[seeds].autoencoder` at C0 commit `{refs['C0'][:7]}` (PR #15, not yet merged) | C |"
+                f"| Autoencoder seeds s1 to s4 | 1001, 1002, 1003, 1004; `config.toml` `[seeds].autoencoder` at C0 commit `{refs['C0'][:7]}` (PR #15 merge) | C |"
             )
 
         elif old.startswith("| Order of the 10,000"):
             repl[old] = (
-                f"| Order of the 10,000 CIFAR-10 test images used for every activation extraction on sets (b) and (c) (week 2, C2) | 42; `config.toml` `[seeds].image_order` at C0 commit `{refs['C0'][:7]}` (PR #15, not yet merged); C3 fingerprint a903dedb0eb5cfd3 | C |"
+                f"| Order of the 10,000 CIFAR-10 test images used for every activation extraction on sets (b) and (c) (week 2, C2) | 42; `config.toml` `[seeds].image_order` at C0 commit `{refs['C0'][:7]}` (PR #15 merge); C3 fingerprint a903dedb0eb5cfd3 | C |"
             )
 
         elif old.startswith("| ImageNet subset"):
             repl[old] = (
-                f"| ImageNet subset | 2001; `config.toml` `[seeds].imagenet_subset` at C0 commit `{refs['C0'][:7]}` (PR #15, not yet merged). Subset size is separately `[real_network].imagenet_subset = 10000`; the image-ID CSV is committed in PR #18 at `{refs['C5'][:7]}`. | C |"
+                f"| ImageNet subset | 2001; `config.toml` `[seeds].imagenet_subset` at C0 commit `{refs['C0'][:7]}` (PR #15 merge). Subset size is separately `[real_network].imagenet_subset = 10000`; the image-ID CSV is committed in PR #18 at `{refs['C5'][:7]}`. | C |"
             )
         elif old.startswith("| Pentagon perturbation"):
             repl[old] = (
