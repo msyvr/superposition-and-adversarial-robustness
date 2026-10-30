@@ -1,4 +1,4 @@
-"""Audit existing artifacts; prepare an unfrozen draft without changing quotes."""
+"""Audit artifacts and copy the mentor's final proposal into an unfrozen draft."""
 
 import csv
 import hashlib
@@ -381,9 +381,39 @@ def main():
 
         proposed = proposed.replace(old, new, 1)
 
-    # Undo all replacements and require exact recovery, including copied sections.
+    # The proposal changes first: apply only the seven source-backed updates
+    # explicitly identified by the mentor on October 30. Keep inverse patches.
+    proposal_path = REPO / "scripts/exact/week2_a2_a3/final_proposal_updates.json"
+    proposal = json.loads(proposal_path.read_text(encoding="utf-8"))
+    scientific_patches = []
+    for update in proposal["updates"]:
+        if "start" in update:
+            start = proposed.index(update["start"]) + len(update["start"])
+            end = proposed.index(update["end"], start)
+            old = proposed[start:end]
+            new = update["text"]
+        elif "prefix" in update:
+            matches = [
+                line for line in proposed.splitlines()
+                if line.startswith(update["prefix"])
+            ]
+            assert len(matches) == 1, update["key"]
+            old, new = matches[0], update["text"]
+        else:
+            old = update["insert_before"]
+            new = update["text"] + "\n\n" + old
+        assert proposed.count(old) == 1, update["key"]
+        assert old != new, update["key"]
+        proposed = proposed.replace(old, new, 1)
+        scientific_patches.append((old, new))
+
+    # Undo every authorized change and require exact recovery of pinned main.
 
     restored = proposed
+
+    for old, new in reversed(scientific_patches):
+        assert restored.count(new) == 1
+        restored = restored.replace(new, old, 1)
 
     for old, new in reversed(list(repl.items())):
         assert restored.count(new) == 1
@@ -399,13 +429,24 @@ def main():
         "owner_slots_original": len(slots),
         "filled": len(repl),
         "remaining_owner_slots": len(slots) - len(repl),
-        "non_owner_text_preserved_except_authorized_deadline": True,
+        "non_owner_text_preserved_except_authorized_updates": True,
+        "authorized_proposal_update": {
+            "document_id": proposal["document_id"],
+            "tab_id": proposal["tab_id"],
+            "revision_id": proposal["revision_id"],
+            "source_file": str(proposal_path.relative_to(REPO)),
+            "source_sha256": hashlib.sha256(proposal_path.read_bytes()).hexdigest(),
+            "sections": [u["key"] for u in proposal["updates"]],
+            "inverse_patch_restores_original": True,
+        },
         "authorized_deadline_change": {
             "old": "2026-10-28 AOE",
             "new": "2026-10-30 AOE",
             "source": "Monica, October 28 Slack 7:50 PM; meeting moved to November 1",
         },
         "ready_to_freeze": False,
+        "ready_for_final_review": len(slots) == len(repl),
+        "freeze_status": "Unfrozen branch; final review and main commit still required",
         "remaining": [x for x in slots if x not in repl],
     }
 

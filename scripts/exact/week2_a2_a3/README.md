@@ -2,7 +2,9 @@
 
 ## Current status
 
-This is an **unfrozen draft**. The audit fills all 20 of the original owner fields from pinned Git artifacts and preserves the quoted scientific text from the mentor's pinned main-branch preregistration. The sole additional non-owner change is the freeze deadline explicitly extended in Monica's October 28 Slack message to **Friday, October 30 AOE**; the audit records and reverses that administrative change separately. It performs arithmetic on saved results; it does not train networks or run week-3 comparisons.
+This is an **unfrozen draft, ready for final review**. All 20 owner fields are filled. The seven requested updates from Monica's final proposal have been incorporated: the decision rule, secondaries, sizing, paper/code differences, Appendix A's count-autoencoder and resolution rows, and the new comparison statistic beside the count entry. The final proposal was read directly through the native Google Docs text tool on 30 October; no Google document was edited. `final_proposal_updates.json` records the document, tab, revision, exact source paragraphs and presentation mapping.
+
+The audit generates the same draft from pinned artifacts and the approved proposal excerpts. Reversing all owner fills, the authorized deadline change and the seven proposal updates recovers the pinned main text exactly. This protects against unrelated edits. No training or week-3 comparison was run.
 
 ### Completed and checked
 
@@ -19,17 +21,17 @@ This is an **unfrozen draft**. The audit fills all 20 of the original owner fiel
 - The redundant `docs/week2_prereg_review.md` is removed; this README is the task's single review note.
 - The P4 table and following P3 bullet have a blank line between them.
 
-### Owner fields complete; final proposal wording still pending
+### Owner fields complete; final proposal wording incorporated
 
 - **Set (c):** 42, 43, 44 for each of `robust_CIFAR` and `non_robust_CIFAR`, explicitly confirmed by Monica in the Slack reply supplied on 30 October. This is the same 42-plus-run-index recipe as set (b), not a new seed choice by this audit.
 - **Modules:** Monica explicitly extended the formula fallback to every unmerged module on PR #13 on 28 October: "not merged; the specification above governs". Count is now merged in PR #12 at `7b8ff07`; the draft records that merge. The allowed fallback remains for decision/TopK, which are not merged in the checked main snapshot. Replace it with actual merge references if available before freeze; otherwise add those references in dated sections later. This fallback does not mean the implementations exist or P5 is ready to run.
 - **Set (a):** Monica explicitly permits registering Salman et al.'s released evaluation preprocessing as the rule, with its settings/version and image IDs recorded under week-3 C5 before measurement. Seed 2001 and size 10000 are supplied. PR #18 merged at `b965a46` now supplies `scripts/set_a/week3_c5/imagenet_val_subset.csv`: 10,000 unique sorted image IDs, ten in each of 1,000 classes. The recorded CSV SHA256 is independently verified. Full dataset listing/sampling was not rerun; no image data were downloaded. The subset script does not itself establish the image preprocessing transforms, so those remain governed by the approved Salman-code rule.
 - **C0:** PR #15 changes configuration only and is merged at `076c7b2`. The three seed rows now cite this merge. No teammate branch was edited by this assembly.
-- **Timing:** Monica postponed the meeting to Sunday, November 1 and moved the freeze to **Friday, October 30 AOE**. Input on the four decisions remains open through Thursday, October 29. Incorporate the written approved proposal updates before Friday's freeze; do not wait for Sunday's meeting. This branch stays unfrozen, regardless of how many placeholders remain.
+- **Timing:** Monica postponed the meeting to Sunday, November 1 and moved the freeze to **Friday, October 30 AOE**. The final written proposal updates supplied by Monica after Thursday's input deadline are now incorporated; do not wait for Sunday's meeting. This branch stays unfrozen, regardless of how many placeholders remain.
 
-The original sizing prose still quotes provisional slope/threshold estimates of about 100/25, marked as estimates. The supplied owner entries now give 59.16/14.79; the mentor should update the proposal and copied prose so they agree before the freeze. The audit does not silently rewrite that quotation.
+The sizing prose and Appendix A now agree with the supplied owner entries: slope 59.16, quarter-response threshold 14.79, and three runs per epsilon (five through X2). The code's mean-loss convention at lambda 0.1 and its conversion to the paper's summed-loss convention are explicitly copied from the final proposal.
 
-The new comparison statistic and judgment calls are **mentor-owned proposal changes**, not open owner placeholders. The original main copy is preserved until the proposal/main wording is updated. Monica has agreed to the within-condition Spearman test, averaging SAE seeds per model and showing scatterplots; the final proposal wording still needs to be supplied, and that discussion is not silently converted into frozen Methods text here.
+The new comparison statistic is a **secondary introduced after P3 failed**, not a replacement validation or a prospective explanation of that failure. It uses eigenvectors of the uncentered second moment and separate positive/negative activity totals (2d shares), followed by exp-entropy. Agreement is Spearman correlation within each input condition across models, with autoencoder fits averaged within each model and scatterplots. The mean contributes to the second moment but need not itself be an eigenvector. The proposal wording is copied, not strengthened by this assembly.
 
 ## Interpretation note for A2
 
@@ -55,10 +57,10 @@ uv run --locked pytest
 
 The audit obtains the pinned artifacts with `git show`, recomputes P3/P4/C4 arithmetic and writes `results/week2_a2_a3/proposed_prereg.md` and `audit.json`. Outputs and source snapshots remain in ignored `results/`. The small checked `audit.json` is committed beside this script. Fetch source branches if the pinned objects are absent in a shallow clone.
 
-All source commits and C4 verification conventions are in root `config.toml`, under `[exact.week2_a2_a3]`. Undoing the owner-field replacements and the explicitly authorized administrative deadline change must recover the pinned main text byte-for-byte; the executable checks this. The audit does **not** copy its generated draft into `docs/` automatically or merge/freeze anything.
+All source commits and C4 verification conventions are in root `config.toml`, under `[exact.week2_a2_a3]`. Undoing the owner-field replacements, the explicitly authorized administrative deadline change, and the seven source-backed final-proposal updates must recover the pinned main text byte-for-byte; the executable checks this. The audit does **not** copy its generated draft into `docs/` automatically or merge/freeze anything.
 
 The scope is intentionally limited: assemble the advance record from available evidence, preserve failures, and expose unresolved fields rather than invent values or launch more experiments.
 
 ## Checks on 30 October
 
-The audit reports 20/20 owner fields and no remaining owner placeholders, but deliberately keeps `ready_to_freeze=false`: the final mentor-owned Methods wording has not yet been found in the main-branch/document content available to this check. Lint and all 30 repository tests pass after integrating main. No P5 or registered arm-comparison run was launched. The Friday October 30 AOE deadline remains in effect.
+The audit reports 20/20 owner fields, no remaining owner placeholders, and `ready_for_final_review=true`. It keeps `ready_to_freeze=false` because this branch has not been merged or committed to main as the freeze. The reviewer must check the final proposal copies; the commit on main supplies the freeze timestamp. The Friday October 30 AOE deadline remains in effect. No P5 or registered arm-comparison run was launched.

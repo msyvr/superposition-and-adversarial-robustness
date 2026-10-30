@@ -79,13 +79,32 @@
     "owner_slots_original": 20,
     "filled": 20,
     "remaining_owner_slots": 0,
-    "non_owner_text_preserved_except_authorized_deadline": true,
+    "non_owner_text_preserved_except_authorized_updates": true,
+    "authorized_proposal_update": {
+      "document_id": "1l40HgqjdO-aip3DEtDA4KS8MZklCL_Dn9DM0VPPO2lc",
+      "tab_id": "t.itpz4hcr2hqi",
+      "revision_id": "AHj4eMR9H2DAjkBjf-MsDF30p8iKdXviP5lIwBvlmAaSc3dbCvnXWYkLTnN7gt3ixXg4sUS6YEcLlUP5F1uSs0glt-2c3uXURe-c6FTG2Q",
+      "source_file": "scripts\\exact\\week2_a2_a3\\final_proposal_updates.json",
+      "source_sha256": "cd8808e86a301c80712929f5fd99acd366eb6de5796c9dc16a9ddc14707c3e5d",
+      "sections": [
+        "decision_rule",
+        "secondaries",
+        "sizing",
+        "paper_code_differences",
+        "appendix_count_autoencoder",
+        "appendix_resolution",
+        "comparison_statistic"
+      ],
+      "inverse_patch_restores_original": true
+    },
     "authorized_deadline_change": {
       "old": "2026-10-28 AOE",
       "new": "2026-10-30 AOE",
       "source": "Monica, October 28 Slack 7:50 PM; meeting moved to November 1"
     },
     "ready_to_freeze": false,
+    "ready_for_final_review": true,
+    "freeze_status": "Unfrozen branch; final review and main commit still required",
     "remaining": []
   },
   "source_sha256": {
