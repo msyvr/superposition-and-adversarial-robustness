@@ -1,0 +1,18 @@
+{
+ "script": "imagenet_subset.py 2026-10-28 v3 (parquet shards; a saved listing needs no network)",
+ "dataset": "ILSVRC/imagenet-1k",
+ "files": "data/validation-*.parquet",
+ "synsets_from": "classes.py",
+ "revision": "49e2ee26f3810fb5a7536bbf732a7b07389a47b5",
+ "validation_images": 50000,
+ "classes": 1000,
+ "seed": 2001,
+ "seed_source": "config.toml [seeds] imagenet_subset",
+ "size": 10000,
+ "size_source": "config.toml [real_network] imagenet_subset",
+ "per_class": 10,
+ "method": "random.Random(seed).sample(sorted IDs of the class, per_class) for each class in sorted synset order; label = index of the synset in sorted order",
+ "python": "3.13.16",
+ "subset_csv_sha256": "2b5064264686992617c6bfa4fd815e1aee0a5edcb2637195aa980c9195e75b76",
+ "repo_commit": "315fad57c794b17a80eecc614b238bc6af7f6156"
+}

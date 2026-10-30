@@ -1,0 +1,56 @@
+{
+ "counts": {
+  "rescale": [
+   54.03045651215618,
+   55.173292220853725,
+   53.56620838786428
+  ],
+  "raw": [
+   54.159112734620045,
+   54.863888829050794,
+   53.816946860320996
+  ]
+ },
+ "sigma": {
+  "rescale": 0.015243752660421689,
+  "raw": 0.009834827968752778
+ },
+ "sigma_upper_80": 0.03231675564009398,
+ "half_widths": {
+  "three runs per eps (12 models)": 1.8590767150247733,
+  "five runs per eps (20 models)": 1.357950071996749,
+  "six-model endpoint fallback": 2.441632695713146
+ },
+ "figure_8b": {
+  "read_method": "Read from the vector graphics of Figure 8b, not from a raster image: the one-page figure PDF (title \"measup\", 958.8 x 340.9 pt, sha256 894d86aa3cf7c292cc03c41ab6e4fe870090021394622f391acde06bacbd27a9) was converted to SVG with pdftocairo 24.02 (Poppler), and each marker of the 1x panel's layer-4 clean and adversarial series was located by its path coordinates. Those coordinates were converted to values through the y axis's tick marks, on its logarithmic scale, and the x positions matched to epsilon = 0, 0.01, 0.02, 0.03. Values to four decimals; the average is (clean + adversarial) / 2.",
+  "epsilon": [
+   0.0,
+   0.01,
+   0.02,
+   0.03
+  ],
+  "clean": [
+   1.0,
+   2.1308,
+   2.6684,
+   2.7971
+  ],
+  "adversarial": [
+   1.0,
+   2.1431,
+   2.6504,
+   2.7986
+  ],
+  "average": [
+   1.0,
+   2.1369499999999997,
+   2.6593999999999998,
+   2.79785
+  ]
+ },
+ "slope": 59.160000000000004,
+ "slope_source": "decision.py's slope_interval (origin/mahesh/week2-b5:src/iuha/decision.py)",
+ "slope_ols": 59.160000000000004,
+ "threshold": 14.790000000000001,
+ "decision": "three runs per epsilon (five through X2)"
+}
