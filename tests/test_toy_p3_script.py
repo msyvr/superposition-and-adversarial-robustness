@@ -8,7 +8,7 @@ import pytest
 import torch
 
 from iuha.config import ROOT, load
-from iuha.measure.count import CONDITIONS, AEConfig
+from iuha.measures.count import CONDITIONS, AEConfig
 from iuha.toy.p3 import P3Settings, spearman
 from iuha.toy.settings import ToySettings
 from iuha.toy.sweep import Job, train_and_save

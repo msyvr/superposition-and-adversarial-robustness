@@ -31,9 +31,9 @@ from pathlib import Path
 
 import torch
 
-import iuha.measure.count as count_module
+import iuha.measures.count as count_module
 from iuha.config import ROOT, load
-from iuha.measure.count import CONDITIONS, VERSION, AEConfig
+from iuha.measures.count import CONDITIONS, VERSION, AEConfig
 from iuha.provenance import code_version
 from iuha.toy.p3 import (
     P3Settings,

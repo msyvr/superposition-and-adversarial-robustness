@@ -19,6 +19,8 @@ Each condition is fitted at autoencoder seeds s1 and s2 (1001 and 1002, task C3'
 - `experiments/adversarial/sae.py:163` is `sparsity_loss = l1_lambda * activations.abs().mean()`, the mean over batch and atoms, as in count.py;
 - `experiments/adversarial/evaluation.py:85,122-143` computes the count as count.py does: activations summed over positions, then the mean absolute activation per atom, then the exponential of the entropy, with 1e-10 smoothing.
 
+**count.py on main (2026-10-30).** count.py merged by pull request #12 (commit `7b8ff07`) as `src/iuha/measures/count.py`, version "count.py 2026-10-28 v2", and the code here now imports that module; the copy under `src/iuha/measure/` is gone. `p3.json` was made with v1 and is not rerun. v2 changes no step of the fit or the count: it adds a round-off tolerance to the standardized condition's test for a constant channel, an error when no epoch improves on the initial loss, and the final state's checksum in the fit record. Rechecked on three models (S = 0, restart 1; S = 0.6961, restart 5; S = 0.9, restart 10), all three conditions at both seeds: v2's 18 counts equal `p3.json`'s exactly, with the same epochs run and atoms firing.
+
 ## Result
 
 **P3: fail.** The Spearman correlation of the raw count with the stored count, across all 300 models, is **0.551**, against the registered 0.9.

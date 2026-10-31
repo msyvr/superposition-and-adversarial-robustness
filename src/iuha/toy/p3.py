@@ -13,7 +13,7 @@ from dataclasses import dataclass
 import torch
 from scipy import stats
 
-from iuha.measure.count import CONDITIONS, AEConfig, measure_count
+from iuha.measures.count import CONDITIONS, AEConfig, measure_count
 
 from .data import fresh_batches
 from .utils import set_seed

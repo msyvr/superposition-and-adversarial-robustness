@@ -7,7 +7,7 @@ import torch
 from scipy import stats
 
 from iuha.config import load
-from iuha.measure.count import CONDITIONS, AEConfig
+from iuha.measures.count import CONDITIONS, AEConfig
 from iuha.toy.data import fresh_batches
 from iuha.toy.model import Model
 from iuha.toy.p3 import (
