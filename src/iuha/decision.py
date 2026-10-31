@@ -224,12 +224,13 @@ def activation_outcome(p_values, g_values, epsilons, published_sign, clean_norms
 def classify_weight(reproduction: Interval, vulnerability_adv_minus_pen: Interval,
                     vulnerability_pen_minus_std: Interval) -> str:
     """The outcome of a toy weight measure from its reproduction test and the two vulnerability differences. Lower
-    vulnerability is the negative side."""
+    vulnerability is the negative side. Scale artifact takes an adversarial-minus-penalty interval that includes zero
+    or lies above it, as docs/prereg.md words it."""
     if reproduction.side() != -1:
         return NOT_REPRODUCED
     if vulnerability_adv_minus_pen.side() == -1:
         return REMAINS
-    if vulnerability_adv_minus_pen.side() == 0 and vulnerability_pen_minus_std.side() == -1:
+    if vulnerability_pen_minus_std.side() == -1:
         return SCALE_ARTIFACT
     return INCONCLUSIVE
 
