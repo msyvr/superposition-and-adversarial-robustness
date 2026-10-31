@@ -52,9 +52,9 @@ Found in reading the code against Section 3:
     start from the same weights.
 14. Structure. Brokttv's Model(n=20, m=100) used n for the hidden width, the reverse of the paper's n = 100
     features; it is now Model(n_features, n_hidden). main.py is renamed experiment.py, its run_experiment_32
-    and run_experiment_33 are replaced by run(), and its command line moves to scripts/toy_dry_run.py, whose
-    default device is the CPU (Brokttv's chose CUDA when present; the CPU is fastest for this model). Imports
-    are package-relative and sorted by `ruff check --fix`.
+    and run_experiment_33 are replaced by run(), and its command line moves to
+    scripts/toy/week1_b3/toy_dry_run.py, whose default device is the CPU (Brokttv's chose CUDA when present; the
+    CPU is fastest for this model). Imports are package-relative and sorted by `ruff check --fix`.
 
 Kept from Brokttv, because Section 3 does not set them:
 

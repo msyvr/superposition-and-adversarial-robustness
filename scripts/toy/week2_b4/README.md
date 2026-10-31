@@ -17,7 +17,7 @@ Both rules are in `config.toml`, section `[toy_penalty]`, and every value is a c
 
 ## This week's test, at S = 0.9
 
-**The target** is week 1's restart-0 adversarial model at S = 0.9, retrained on the corrected code. Its FPD, 3.764247, is identical to the committed dry run's (`scripts/toy_dry_run_results.json`). Its weights are `checkpoints/toy/adversarial/s29_r00.npz`, sha256 `cb1a062b…f5ea` in `tuning_s09.json`.
+**The target** is week 1's restart-0 adversarial model at S = 0.9, retrained on the corrected code. Its FPD, 3.764247, is identical to the committed dry run's (`scripts/toy/week1_b3/toy_dry_run_results.json`). Its weights are `checkpoints/toy/adversarial/s29_r00.npz`, sha256 `cb1a062b…f5ea` in `tuning_s09.json`.
 
 | Step | Coefficient | FPD, seeds 101 / 102 / 103 | Mean FPD | Gap |
 | --: | --: | :-- | --: | --: |

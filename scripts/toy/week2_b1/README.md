@@ -13,7 +13,7 @@
 
 Each is tested in `tests/test_toy.py`: `test_amplitude_is_uniform_on_zero_one_independent_of_presence`, `test_fpd_divides_by_hidden_width`, `test_optimizer_is_adam_without_weight_decay`, and `test_training_draws_fresh_inputs_each_step`. `src/iuha/toy/__init__.py` lists these and the ten other changes found in week 1.
 
-**Week 1's restart-0 numbers.** The committed dry run (`scripts/toy_dry_run_results.json`) was computed on the corrected code, in the same commit as the corrections. `rerun_dry_run.py` retrains one of its four models, the standard arm at S = 0.9, on this branch: its FPD, interference, and clean and attacked error match the committed values exactly (`rerun_dry_run.json`). One run of `scripts/toy_dry_run.py` wrote all four rows, so the other three came from the same code. No committed number predates the corrections; any restart-0 number computed before them and posted elsewhere is discarded.
+**Week 1's restart-0 numbers.** The committed dry run (`scripts/toy/week1_b3/toy_dry_run_results.json`) was computed on the corrected code, in the same commit as the corrections. `rerun_dry_run.py` retrains one of its four models, the standard arm at S = 0.9, on this branch: its FPD, interference, and clean and attacked error match the committed values exactly (`rerun_dry_run.json`). One run of `scripts/toy/week1_b3/toy_dry_run.py` wrote all four rows, so the other three came from the same code. No committed number predates the corrections; any restart-0 number computed before them and posted elsewhere is discarded.
 
 ## The grid
 

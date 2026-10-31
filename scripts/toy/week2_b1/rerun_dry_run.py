@@ -1,9 +1,9 @@
 """Week 2, task B1, first step: evidence that week 1's dry-run numbers came from the corrected toy code.
 
 Retrains week 1's restart-0 standard-arm model at S = 0.9 on this commit, measures it as week 1 did, and compares
-each readout with the value committed in scripts/toy_dry_run_results.json. Identical values mean the committed dry
-run ran on the code as corrected in week 1 (B2), so none of its numbers is discarded. Writes rerun_dry_run.json
-beside this script.
+each readout with the value committed in scripts/toy/week1_b3/toy_dry_run_results.json. Identical values mean the
+committed dry run ran on the code as corrected in week 1 (B2), so none of its numbers is discarded. Writes
+rerun_dry_run.json beside this script.
 
     uv run python scripts/toy/week2_b1/rerun_dry_run.py
 """
@@ -21,7 +21,7 @@ from iuha.toy.settings import ToySettings
 
 ARM = "standard"
 RESTART = 0
-WEEK1_RESULTS = ROOT / "scripts" / "toy_dry_run_results.json"
+WEEK1_RESULTS = ROOT / "scripts" / "toy" / "week1_b3" / "toy_dry_run_results.json"
 OUT = Path(__file__).with_name("rerun_dry_run.json")
 COMPARED = ("fpd", "interference", "clean_error", "attacked_error")
 

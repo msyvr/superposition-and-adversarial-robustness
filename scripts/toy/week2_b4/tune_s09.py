@@ -1,9 +1,9 @@
 """Week 2, task B4: the weight-penalty arm's tuning rule, tested at S = 0.9.
 
 The target is week 1's restart-0 adversarial model at S = 0.9, retrained on the corrected code; its FPD is checked
-against the committed dry run's (scripts/toy_dry_run_results.json). The penalty arm's coefficient is tuned to that FPD
-by the registered rule, iuha.toy.penalty.tune: bisection on the log of the coefficient over [1e-5, 1e-1], at most 20
-steps, until the mean FPD over tuning seeds 101 to 103 is within 2 percent. The real targets, the adversarial arm's
+against the committed dry run's (scripts/toy/week1_b3/toy_dry_run_results.json). The penalty arm's coefficient is
+tuned to that FPD by the registered rule, iuha.toy.penalty.tune: bisection on the log of the coefficient over
+[1e-5, 1e-1], at most 20 steps, until the mean FPD over tuning seeds 101 to 103 is within 2 percent. The real targets, the adversarial arm's
 ten-restart means, exist only in week 3.
 
 On tuning models only FPD is recorded: their vulnerability, beside the adversarial model's, would be the comparison the
@@ -46,7 +46,7 @@ from iuha.toy.sweep import (
 from iuha.toy.utils import superposition
 
 CPU = torch.device("cpu")
-DRY_RUN = ROOT / "scripts" / "toy_dry_run_results.json"
+DRY_RUN = ROOT / "scripts" / "toy" / "week1_b3" / "toy_dry_run_results.json"
 CHECKPOINTS = ROOT / "checkpoints" / "toy"
 STATES = ROOT / "states" / "toy" / "b4_tuning"
 RESULTS = Path(__file__).with_name("tuning_s09.json")

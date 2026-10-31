@@ -4,7 +4,7 @@ Writes toy_dry_run_results.json beside this script, with four readouts for each 
 dimension, interference, vulnerability, and wall time with the device it ran on. Restart 0 is outside the grid;
 its numbers check the code and enter no result.
 
-    uv run python scripts/toy_dry_run.py
+    uv run python scripts/toy/week1_b3/toy_dry_run.py
 
 --steps and --out are for quick checks of the script; the committed results use the config's steps.
 """
