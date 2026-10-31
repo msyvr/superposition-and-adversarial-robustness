@@ -255,8 +255,15 @@ def test_weight_measure_inconclusive():
     assert weight(arms(5.0, 4.0, 4.0), arms(1.3, 1.3, 1.3)).outcome == INCONCLUSIVE
 
 
-def test_an_adversarial_arm_more_vulnerable_than_the_penalty_arm_is_inconclusive_not_remains():
-    """Remains needs adversarial-minus-penalty below zero; above zero falls to 'otherwise'."""
+def test_an_adversarial_arm_more_vulnerable_than_the_penalty_arm_is_a_scale_artifact_not_remains():
+    """The frozen rule (docs/prereg.md, a0564d7): adversarial-minus-penalty "includes zero or lies on the side of higher
+    vulnerability". Matching the norm alone then gives at least the adversarial arm's gain."""
+    assert weight(arms(5.0, 4.0, 4.0), arms(1.3, 1.2, 1.1)).outcome == SCALE_ARTIFACT
+
+
+def test_an_adversarial_arm_more_vulnerable_than_the_penalty_arm_is_inconclusive_when_the_penalty_arm_gains_nothing():
+    """Remains needs adversarial-minus-penalty below zero, and scale artifact needs penalty-minus-standard below zero;
+    with neither, the outcome falls to 'otherwise'."""
     assert weight(arms(5.0, 4.0, 4.0), arms(1.0, 1.3, 1.1)).outcome == INCONCLUSIVE
 
 
