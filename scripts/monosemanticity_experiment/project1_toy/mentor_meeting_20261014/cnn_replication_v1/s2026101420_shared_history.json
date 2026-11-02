@@ -1,0 +1,402 @@
+[
+  {
+    "epoch": 1,
+    "loss": 0.9092489033937454,
+    "completed": true
+  },
+  {
+    "epoch": 2,
+    "loss": 0.6398605834692717,
+    "completed": true
+  },
+  {
+    "epoch": 3,
+    "loss": 0.5290406737476587,
+    "completed": true
+  },
+  {
+    "epoch": 4,
+    "loss": 0.4375613443553448,
+    "completed": true
+  },
+  {
+    "epoch": 5,
+    "loss": 0.3561980603262782,
+    "completed": true
+  },
+  {
+    "epoch": 6,
+    "loss": 0.3076356668025255,
+    "completed": true
+  },
+  {
+    "epoch": 7,
+    "loss": 0.2774221571162343,
+    "completed": true
+  },
+  {
+    "epoch": 8,
+    "loss": 0.2719162357971072,
+    "completed": true
+  },
+  {
+    "epoch": 9,
+    "loss": 0.26022795494645834,
+    "completed": true
+  },
+  {
+    "epoch": 10,
+    "loss": 0.2588502625003457,
+    "completed": true
+  },
+  {
+    "epoch": 11,
+    "loss": 0.2585787819698453,
+    "completed": true
+  },
+  {
+    "epoch": 12,
+    "loss": 0.25372807774692774,
+    "completed": true
+  },
+  {
+    "epoch": 13,
+    "loss": 0.25252611842006445,
+    "completed": true
+  },
+  {
+    "epoch": 14,
+    "loss": 0.25639131758362055,
+    "completed": true
+  },
+  {
+    "epoch": 15,
+    "loss": 0.24983357824385166,
+    "completed": true
+  },
+  {
+    "epoch": 16,
+    "loss": 0.24747632909566164,
+    "completed": true
+  },
+  {
+    "epoch": 17,
+    "loss": 0.24374988581985235,
+    "completed": true
+  },
+  {
+    "epoch": 18,
+    "loss": 0.24573607929050922,
+    "completed": true
+  },
+  {
+    "epoch": 19,
+    "loss": 0.24300719052553177,
+    "completed": true
+  },
+  {
+    "epoch": 20,
+    "loss": 0.24555910658091307,
+    "completed": true
+  },
+  {
+    "epoch": 21,
+    "loss": 0.24290032871067524,
+    "completed": true
+  },
+  {
+    "epoch": 22,
+    "loss": 0.23963079880923033,
+    "completed": true
+  },
+  {
+    "epoch": 23,
+    "loss": 0.24041102826595306,
+    "completed": true
+  },
+  {
+    "epoch": 24,
+    "loss": 0.23712254874408245,
+    "completed": true
+  },
+  {
+    "epoch": 25,
+    "loss": 0.24027895461767912,
+    "completed": true
+  },
+  {
+    "epoch": 26,
+    "loss": 0.23849151469767094,
+    "completed": true
+  },
+  {
+    "epoch": 27,
+    "loss": 0.2362379189580679,
+    "completed": true
+  },
+  {
+    "epoch": 28,
+    "loss": 0.23732604924589396,
+    "completed": true
+  },
+  {
+    "epoch": 29,
+    "loss": 0.23666226211935282,
+    "completed": true
+  },
+  {
+    "epoch": 30,
+    "loss": 0.2403982551768422,
+    "completed": true
+  },
+  {
+    "epoch": 31,
+    "loss": 0.2375712413340807,
+    "completed": true
+  },
+  {
+    "epoch": 32,
+    "loss": 0.2347178291529417,
+    "completed": true
+  },
+  {
+    "epoch": 33,
+    "loss": 0.2353402702137828,
+    "completed": true
+  },
+  {
+    "epoch": 34,
+    "loss": 0.23754342272877693,
+    "completed": true
+  },
+  {
+    "epoch": 35,
+    "loss": 0.23729016445577145,
+    "completed": true
+  },
+  {
+    "epoch": 36,
+    "loss": 0.23424585536122322,
+    "completed": true
+  },
+  {
+    "epoch": 37,
+    "loss": 0.23554946947842836,
+    "completed": true
+  },
+  {
+    "epoch": 38,
+    "loss": 0.23780107498168945,
+    "completed": true
+  },
+  {
+    "epoch": 39,
+    "loss": 0.23253011889755726,
+    "completed": true
+  },
+  {
+    "epoch": 40,
+    "loss": 0.2363536460325122,
+    "completed": true
+  },
+  {
+    "epoch": 41,
+    "loss": 0.23531911987811327,
+    "completed": true
+  },
+  {
+    "epoch": 42,
+    "loss": 0.23787736147642136,
+    "completed": true
+  },
+  {
+    "epoch": 43,
+    "loss": 0.23369796387851238,
+    "completed": true
+  },
+  {
+    "epoch": 44,
+    "loss": 0.2353261848911643,
+    "completed": true
+  },
+  {
+    "epoch": 45,
+    "loss": 0.23769083619117737,
+    "completed": true
+  },
+  {
+    "epoch": 46,
+    "loss": 0.2368309088051319,
+    "completed": true
+  },
+  {
+    "epoch": 47,
+    "loss": 0.23723447415977716,
+    "completed": true
+  },
+  {
+    "epoch": 48,
+    "loss": 0.2360728159546852,
+    "completed": true
+  },
+  {
+    "epoch": 49,
+    "loss": 0.23301971051841974,
+    "completed": true
+  },
+  {
+    "epoch": 50,
+    "loss": 0.23651246540248394,
+    "completed": true
+  },
+  {
+    "epoch": 51,
+    "loss": 0.23470499645918608,
+    "completed": true
+  },
+  {
+    "epoch": 52,
+    "loss": 0.2319425381720066,
+    "completed": true
+  },
+  {
+    "epoch": 53,
+    "loss": 0.23354642931371927,
+    "completed": true
+  },
+  {
+    "epoch": 54,
+    "loss": 0.2339463084936142,
+    "completed": true
+  },
+  {
+    "epoch": 55,
+    "loss": 0.23715238831937313,
+    "completed": true
+  },
+  {
+    "epoch": 56,
+    "loss": 0.2370981015264988,
+    "completed": true
+  },
+  {
+    "epoch": 57,
+    "loss": 0.23865050356835127,
+    "completed": true
+  },
+  {
+    "epoch": 58,
+    "loss": 0.2357680443674326,
+    "completed": true
+  },
+  {
+    "epoch": 59,
+    "loss": 0.2346450723707676,
+    "completed": true
+  },
+  {
+    "epoch": 60,
+    "loss": 0.23484583105891943,
+    "completed": true
+  },
+  {
+    "epoch": 61,
+    "loss": 0.23520643543452024,
+    "completed": true
+  },
+  {
+    "epoch": 62,
+    "loss": 0.23396686650812626,
+    "completed": true
+  },
+  {
+    "epoch": 63,
+    "loss": 0.2352994503453374,
+    "completed": true
+  },
+  {
+    "epoch": 64,
+    "loss": 0.23343248199671507,
+    "completed": true
+  },
+  {
+    "epoch": 65,
+    "loss": 0.23463270626962185,
+    "completed": true
+  },
+  {
+    "epoch": 66,
+    "loss": 0.23590173479169607,
+    "completed": true
+  },
+  {
+    "epoch": 67,
+    "loss": 0.23309715278446674,
+    "completed": true
+  },
+  {
+    "epoch": 68,
+    "loss": 0.2344337971881032,
+    "completed": true
+  },
+  {
+    "epoch": 69,
+    "loss": 0.23549017682671547,
+    "completed": true
+  },
+  {
+    "epoch": 70,
+    "loss": 0.23307888768613338,
+    "completed": true
+  },
+  {
+    "epoch": 71,
+    "loss": 0.23191488906741142,
+    "completed": true
+  },
+  {
+    "epoch": 72,
+    "loss": 0.2353400867432356,
+    "completed": true
+  },
+  {
+    "epoch": 73,
+    "loss": 0.2356308251619339,
+    "completed": true
+  },
+  {
+    "epoch": 74,
+    "loss": 0.23436422552913427,
+    "completed": true
+  },
+  {
+    "epoch": 75,
+    "loss": 0.23484970442950726,
+    "completed": true
+  },
+  {
+    "epoch": 76,
+    "loss": 0.23347344528883696,
+    "completed": true
+  },
+  {
+    "epoch": 77,
+    "loss": 0.2351706363260746,
+    "completed": true
+  },
+  {
+    "epoch": 78,
+    "loss": 0.23417037166655064,
+    "completed": true
+  },
+  {
+    "epoch": 79,
+    "loss": 0.23545814119279385,
+    "completed": true
+  },
+  {
+    "epoch": 80,
+    "loss": 0.2362041650339961,
+    "completed": true
+  }
+]
