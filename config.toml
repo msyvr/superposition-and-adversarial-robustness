@@ -118,6 +118,44 @@ tuning_tolerance = 0.02
 # other readout is computed on a penalty-arm grid model; excluded sparsities are dropped from every arm.
 inclusion_tolerance = 0.05
 
+[toy_penalty_tuned]
+# The penalty arm's coefficient at each sparsity of the grid, in grid order: week 3's B6
+# (scripts/toy/week3_b6/tuning.json), by [toy_penalty]'s tuning rule against the adversarial arm's ten-restart mean
+# FPD (B5). All 30 converged. Read by iuha.toy.penalty.tuned_coefficients, which refuses them unless they equal
+# tuning.json's exactly. A separate section, since [toy_penalty] holds the rule and accepts no other key.
+coefficients = [
+    0.0001,                  #  0, S = 0.0000
+    0.0001,                  #  1, S = 0.0763
+    3.1622776601683795e-05,  #  2, S = 0.1468
+    0.0001,                  #  3, S = 0.2120
+    0.0001,                  #  4, S = 0.2721
+    0.0001,                  #  5, S = 0.3277
+    5.623413251903491e-05,   #  6, S = 0.3790
+    0.0001,                  #  7, S = 0.4264
+    0.0001,                  #  8, S = 0.4702
+    7.498942093324559e-05,   #  9, S = 0.5106
+    5.623413251903491e-05,   # 10, S = 0.5480
+    3.1622776601683795e-05,  # 11, S = 0.5825
+    3.1622776601683795e-05,  # 12, S = 0.6143
+    3.1622776601683795e-05,  # 13, S = 0.6438
+    3.1622776601683795e-05,  # 14, S = 0.6710
+    3.1622776601683795e-05,  # 15, S = 0.6961
+    3.1622776601683795e-05,  # 16, S = 0.7193
+    3.1622776601683795e-05,  # 17, S = 0.7407
+    4.216965034285822e-05,   # 18, S = 0.7605
+    6.493816315762113e-05,   # 19, S = 0.7788
+    5.623413251903491e-05,   # 20, S = 0.7957
+    5.623413251903491e-05,   # 21, S = 0.8113
+    5.623413251903491e-05,   # 22, S = 0.8257
+    5.232991146814947e-05,   # 23, S = 0.8390
+    4.869675251658631e-05,   # 24, S = 0.8513
+    4.216965034285822e-05,   # 25, S = 0.8626
+    4.216965034285822e-05,   # 26, S = 0.8731
+    3.651741272548377e-05,   # 27, S = 0.8828
+    3.651741272548377e-05,   # 28, S = 0.8917
+    3.1622776601683795e-05,  # 29, S = 0.9000
+]
+
 [real_network]
 sae_seeds = 2
 imagenet_subset = 10000
