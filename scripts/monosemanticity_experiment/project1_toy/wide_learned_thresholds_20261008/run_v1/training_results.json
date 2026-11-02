@@ -1,0 +1,168 @@
+{
+  "baseline": {
+    "thresholds": [
+      0.33814700405837045,
+      0.33814700405837045,
+      0.33814700405837045,
+      0.33814700405837045,
+      0.33814700405837045
+    ],
+    "analytic_threshold": 0.3381470044597721,
+    "risk": 0.00306677633541411,
+    "analytic_bound": 0.0030667763354141064,
+    "success": true,
+    "gradient_max": 2.664856703360474e-10
+  },
+  "runs": [
+    {
+      "m": 5,
+      "seed": 20261050,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "iterations": 59,
+      "initial_risk": 0.6643736140610619,
+      "risk": 0.003066776335452852,
+      "bound_gap": 3.874548251681098e-14,
+      "clean_risk": 0.0,
+      "max_abs_offdiagonal": 7.070558816005373e-07,
+      "thresholds": [
+        0.33814724910338173,
+        0.3381470442358966,
+        0.33814687777097374,
+        0.33814709058318404,
+        0.33814695145242046
+      ],
+      "max_threshold_error": 2.446436096481541e-07,
+      "gradient_max": 1.1187676186327186e-07,
+      "settled": true,
+      "reaches_bound": true,
+      "rank": 5,
+      "energy": 1.9999999999999998
+    },
+    {
+      "m": 5,
+      "seed": 20261051,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "iterations": 28,
+      "initial_risk": 0.4257814431203474,
+      "risk": 0.003066776335416678,
+      "bound_gap": 2.5717275531356165e-15,
+      "clean_risk": 0.0,
+      "max_abs_offdiagonal": 1.0682551931790098e-07,
+      "thresholds": [
+        0.33814705277201385,
+        0.33814706504323827,
+        0.33814700586588925,
+        0.3381470392431763,
+        0.3381470065453319
+      ],
+      "max_threshold_error": 6.05834661882021e-08,
+      "gradient_max": 2.4687714254970533e-08,
+      "settled": true,
+      "reaches_bound": true,
+      "rank": 5,
+      "energy": 2.0
+    },
+    {
+      "m": 5,
+      "seed": 20261052,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "iterations": 31,
+      "initial_risk": 0.42488255133566966,
+      "risk": 0.0030667763354260053,
+      "bound_gap": 1.1898902002593914e-14,
+      "clean_risk": 0.0,
+      "max_abs_offdiagonal": 2.2604712331702835e-07,
+      "thresholds": [
+        0.3381469032751771,
+        0.3381470138608156,
+        0.33814687234818486,
+        0.33814701656708473,
+        0.3381469624761318
+      ],
+      "max_threshold_error": 1.3211158722548078e-07,
+      "gradient_max": 5.83533181853287e-08,
+      "settled": true,
+      "reaches_bound": true,
+      "rank": 5,
+      "energy": 2.0000000000000004
+    },
+    {
+      "m": 6,
+      "seed": 20261050,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "iterations": 28,
+      "initial_risk": 0.6658348093869206,
+      "risk": 0.003066776335426123,
+      "bound_gap": 1.2016429518091343e-14,
+      "clean_risk": 0.0,
+      "max_abs_offdiagonal": 3.021217635437571e-07,
+      "thresholds": [
+        0.33814710827031663,
+        0.3381470881943432,
+        0.3381469839430521,
+        0.3381469369230486,
+        0.3381469308099128
+      ],
+      "max_threshold_error": 1.0381054454944305e-07,
+      "gradient_max": 4.581778221230285e-08,
+      "settled": true,
+      "reaches_bound": true,
+      "rank": 5,
+      "energy": 2.0
+    },
+    {
+      "m": 6,
+      "seed": 20261051,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "iterations": 29,
+      "initial_risk": 0.3844967727607645,
+      "risk": 0.0030667763354180772,
+      "bound_gap": 3.9707820365109114e-15,
+      "clean_risk": 0.0,
+      "max_abs_offdiagonal": 1.4604729525072244e-07,
+      "thresholds": [
+        0.33814701827952126,
+        0.3381470796888149,
+        0.33814696922675336,
+        0.33814702454244144,
+        0.3381470271721241
+      ],
+      "max_threshold_error": 7.522904282852849e-08,
+      "gradient_max": 2.749159419582973e-08,
+      "settled": true,
+      "reaches_bound": true,
+      "rank": 5,
+      "energy": 2.0
+    },
+    {
+      "m": 6,
+      "seed": 20261052,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "iterations": 31,
+      "initial_risk": 0.4069041301974561,
+      "risk": 0.0030667763354202326,
+      "bound_gap": 6.126175955412094e-15,
+      "clean_risk": 0.0,
+      "max_abs_offdiagonal": 2.2083527001176386e-07,
+      "thresholds": [
+        0.3381469415967408,
+        0.33814703175712646,
+        0.3381470186421634,
+        0.3381470509045437,
+        0.338147024693873
+      ],
+      "max_threshold_error": 6.286303128044679e-08,
+      "gradient_max": 2.5620965313308958e-08,
+      "settled": true,
+      "reaches_bound": true,
+      "rank": 5,
+      "energy": 1.9999999999999998
+    }
+  ]
+}

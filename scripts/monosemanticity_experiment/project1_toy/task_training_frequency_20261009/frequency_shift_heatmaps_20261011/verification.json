@@ -1,0 +1,35 @@
+{
+  "question": "How do three frozen CNN pairs behave under evaluation-frequency shifts?",
+  "test": "Reweight archived 32-state losses and independently recalculate Gaussian calibration curves; no new inference/training/noise draws.",
+  "checks": [
+    {
+      "p_train": 0.1,
+      "matched_slice_max_errors": [
+        2.220446049250313e-16,
+        7.771561172376096e-16,
+        4.440892098500626e-16
+      ]
+    },
+    {
+      "p_train": 0.2,
+      "matched_slice_max_errors": [
+        4.440892098500626e-16,
+        8.881784197001252e-16,
+        9.992007221626409e-16
+      ]
+    },
+    {
+      "p_train": 0.4,
+      "matched_slice_max_errors": [
+        2.220446049250313e-16,
+        1.0547118733938987e-15,
+        7.494005416219807e-16
+      ]
+    }
+  ],
+  "limits": "Post hoc displays from existing held-out data; original success criteria applied only to matched-frequency slices. No dense training sweep, mixed p_i, new replication, pixel noise or causal monosemanticity result.",
+  "source_hashes": {
+    "test_results.npz": "f9e80cc4e6faeb9ccd8d19525bbef7b7d5020f469acfc4f209cebb8b7109c4d1",
+    "prediction.npz": "4a281aab84504b8e0798344bb1a46a5ca4807a4225a6fd8d09ab0c29b2236b8c"
+  }
+}

@@ -1,0 +1,76 @@
+shared {'epoch': 20, 'loss': 0.24100817274302244, 'completed': True, 'seconds': 1.6559999999590218}
+shared {'epoch': 40, 'loss': 0.23177075386047363, 'completed': True, 'seconds': 2.9679999998770654}
+shared {'epoch': 60, 'loss': 0.2292730798944831, 'completed': True, 'seconds': 4.5469999997876585}
+shared {'epoch': 80, 'loss': 0.2292564334347844, 'completed': True, 'seconds': 5.967999999877065}
+mono {'epoch': 20, 'loss': 0.006279469511355273, 'completed': True, 'seconds': 2.3130000000819564}
+mono {'epoch': 40, 'loss': 0.0031208437285386026, 'completed': True, 'seconds': 8.17200000025332}
+mono {'epoch': 60, 'loss': 0.0024418086977675557, 'completed': True, 'seconds': 14.625}
+mono {'epoch': 80, 'loss': 0.0033460162885603495, 'completed': True, 'seconds': 20.17200000025332}
+PREDICTIONS FROZEN {"time_ns": 1791581625002815300, "calibration_roots": [0.32164183898806736], "affine_roots": [0.3095170942962099], "normalizers": {"shared": {"mean": [-0.400292630773671, 0.27791072313942017], "scale": 2.4043069516858475, "raw_centered_energy": 0.34597934441002776}, "mono": {"mean": [-0.13778518042176965, 0.1463954682551325], "scale": 3.8746870015048307, "raw_centered_energy": 0.13321610884471888}}, "affine_fit": {"shared": {"coefficients": [[-0.030315557415697313, 0.010065916251605918], [1.7071386301787779, -0.44283060434689664], [0.4282912572772196, 0.6407578814670933], [-1.9725152147038711, 1.2572816308967285], [-0.8845609254955124, -0.394617689535897], [0.8732240398218708, -1.1109207997390576]], "calibration_residual_energy": 0.06986110634920864, "calibration_residual_ratio": 0.03476550176746387, "calibration_energy": 2.009495125843109, "training_energy": 2.0}, "mono": {"coefficients": [[-0.47346732818703385, -0.49149778058266197], [2.4266934197986805, -0.029778540980692325], [-0.06139982482683459, 2.5499637198533813], [-0.01506478959875679, -0.017327005948116647], [0.01455938393215428, -0.004387324405073334], [0.0025484516299270066, -0.040981945606188674]], "calibration_residual_energy": 0.028779333205330694, "calibration_residual_ratio": 0.014421395730969996, "calibration_energy": 1.9955997146328202, "training_energy": 1.9999999999999998}}, "calibration_clean_gap": -0.2688000000000001}
+{
+  "status": "complete",
+  "clean_shared_risk": 0.33389000000000013,
+  "clean_mono_risk": 0.6000000000000003,
+  "clean_gap": -0.26611000000000007,
+  "observed_bracket": [
+    0.315,
+    0.32
+  ],
+  "calibration_assessment": {
+    "predicted_root": 0.32164183898806736,
+    "absolute_root_error": 0.004141838988067359,
+    "crossing_pass": true,
+    "max_curve_error": 0.00942578167907926,
+    "curve_pass": true
+  },
+  "affine_assessment": {
+    "predicted_root": 0.3095170942962099,
+    "absolute_root_error": 0.007982905703790122,
+    "crossing_pass": true,
+    "max_curve_error": 0.15056672010837452,
+    "curve_pass": false
+  },
+  "bootstrap_resolved": 512,
+  "bootstrap_interval": [
+    0.3125,
+    0.3225
+  ],
+  "head_cosines": [
+    [
+      1.0000000319097353,
+      0.89091461669598,
+      -0.12569078072765194,
+      -0.889168118097416,
+      -0.6330116100595973
+    ],
+    [
+      0.89091461669598,
+      0.9999999892374412,
+      0.33858927624168444,
+      -0.9999926459315915,
+      -0.9155521615399991
+    ],
+    [
+      -0.12569078072765194,
+      0.33858927624168444,
+      0.9999999731931446,
+      -0.342191566563649,
+      -0.6884392466300646
+    ],
+    [
+      -0.889168118097416,
+      -0.9999926459315915,
+      -0.342191566563649,
+      0.9999999797093153,
+      0.9170862884811086
+    ],
+    [
+      -0.6330116100595973,
+      -0.9155521615399991,
+      -0.6884392466300646,
+      0.9170862884811086,
+      1.0000000468506194
+    ]
+  ],
+  "scope": "One initialization; labels train codes; synthetic marks; matched centered training signal energy; frozen unit heads; Gaussian code noise."
+}

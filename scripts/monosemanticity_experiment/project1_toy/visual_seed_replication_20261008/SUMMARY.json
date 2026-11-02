@@ -1,0 +1,106 @@
+{
+  "rows": [
+    {
+      "seed": 20261030,
+      "clean_gap": -0.20505000000000012,
+      "calibration_root": 0.16849807768747224,
+      "observed_bin": [
+        0.15000000000000002,
+        0.17500000000000002
+      ],
+      "passed": true,
+      "verified": "verified",
+      "formula_error": 2.220446049250313e-16,
+      "loss_error": 0.0,
+      "result_sha256": "c9a5c4fde91fdb0e2b3aa31ca72d1abf8adfd7abafd749450ea0d7551f74ed36",
+      "source": "project1_toy\\visual_detection_boundary_20261008",
+      "final_window": {
+        "sharing": {
+          "previous10": 0.0005099268515550648,
+          "final10": 0.0005306410705088638
+        },
+        "mono": {
+          "previous10": 0.0002622004528348043,
+          "final10": 0.00022076121413192596
+        }
+      }
+    },
+    {
+      "seed": 20261031,
+      "clean_gap": -0.20097000000000015,
+      "calibration_root": 0.1675278137694302,
+      "observed_bin": [
+        0.15000000000000002,
+        0.17500000000000002
+      ],
+      "passed": true,
+      "verified": "verified",
+      "formula_error": 2.220446049250313e-16,
+      "loss_error": 0.0,
+      "result_sha256": "cc34a2410632fe0f7a2e98290316d6fb20376538b8426aabe53c67fa68ed40d1",
+      "source": "project1_toy\\visual_boundary_seed_20261031",
+      "final_window": {
+        "sharing": {
+          "previous10": 0.0003653564502201334,
+          "final10": 0.00035120160709993796
+        },
+        "mono": {
+          "previous10": 0.00031020794249343454,
+          "final10": 0.00024803151140986304
+        }
+      }
+    },
+    {
+      "seed": 20261032,
+      "clean_gap": -0.2022100000000001,
+      "calibration_root": 0.16959065867476905,
+      "observed_bin": [
+        0.15000000000000002,
+        0.17500000000000002
+      ],
+      "passed": true,
+      "verified": "verified",
+      "formula_error": 2.220446049250313e-16,
+      "loss_error": 0.0,
+      "result_sha256": "fafdfcd7b831a7e215a32f11288940298a91daa215f09db017f38ff373e10556",
+      "source": "project1_toy\\visual_boundary_seed_20261032",
+      "final_window": {
+        "sharing": {
+          "previous10": 0.0007293903468962526,
+          "final10": 0.0008259640530013712
+        },
+        "mono": {
+          "previous10": 0.000297441884458749,
+          "final10": 0.00019854742274674208
+        }
+      }
+    },
+    {
+      "seed": 20261033,
+      "clean_gap": -0.20904000000000023,
+      "calibration_root": 0.17057271551761655,
+      "observed_bin": [
+        0.15000000000000002,
+        0.17500000000000002
+      ],
+      "passed": true,
+      "verified": "verified",
+      "formula_error": 2.220446049250313e-16,
+      "loss_error": 0.0,
+      "result_sha256": "ec26e6a841003d0a0533f39457494a63142d2789533c7ed180ad37b406e51eb0",
+      "source": "project1_toy\\visual_boundary_seed_20261033",
+      "final_window": {
+        "sharing": {
+          "previous10": 0.000284712350639893,
+          "final10": 0.00019275165345788992
+        },
+        "mono": {
+          "previous10": 0.00018656564629964122,
+          "final10": 0.00011932196293855668
+        }
+      }
+    }
+  ],
+  "all_pass": true,
+  "limitation": "Original plus three additional training seeds, same data and test noise. No independent dataset replication; imposed geometry, bottleneck noise."
+}

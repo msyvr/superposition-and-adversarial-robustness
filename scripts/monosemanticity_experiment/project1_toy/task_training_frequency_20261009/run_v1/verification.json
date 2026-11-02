@@ -1,0 +1,36 @@
+{
+  "hashes": true,
+  "prediction_before_test": true,
+  "split_checks": true,
+  "gaussian_and_prediction_replay": true,
+  "bootstrap_replay": true,
+  "models": [
+    {
+      "p": 0.1,
+      "saved_weight_replay": "exact",
+      "raw_loss_replay": "exact",
+      "energies": {
+        "shared": 2.0000000000000004,
+        "mono": 1.9999999999999996
+      }
+    },
+    {
+      "p": 0.2,
+      "saved_weight_replay": "exact",
+      "raw_loss_replay": "exact",
+      "energies": {
+        "shared": 2.0,
+        "mono": 1.9999999999999998
+      }
+    },
+    {
+      "p": 0.4,
+      "saved_weight_replay": "exact",
+      "raw_loss_replay": "exact",
+      "energies": {
+        "shared": 2.0,
+        "mono": 2.0
+      }
+    }
+  ]
+}

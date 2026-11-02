@@ -1195,3 +1195,74 @@ Checked original plotting code: colours and contour were both analytic, not an e
 ## 2026-10-08: controlled visual bottleneck detection boundary
 
 Exact toy formula already exists. New bounded CNN pair learns the imposed n5/m2 mono/pentagon code directly from semi-synthetic images, keeping fixed midpoint heads and Gaussian bottleneck noise. All new data/cache/tmp on D:. Train/cal/test backgrounds64/32/128, official test split held out;80epochs, same initialisation, no retry. Ideal prediction .17108537; calibration-only .16849808, hashes frozen before test. Held-out clean errors sharing .39495/mono .6; reversal bin .15-.175, both predictions inside; registered transfer criterion passes. Independent output/hash/split checks pass. Bootstrap whole backgrounds gives clean gap interval[-.207669,-.201681]; all root midpoints same bin, not zero uncertainty. This is controlled learned visual encoding of imposed codes, not natural monosemanticity, pixel-noise or diffusion transfer. No novelty claim. Full assumptions/derivation/results in Section8.45 and saved run folder. Bounded test complete.
+
+
+## 2026-10-08: fixed visual training-seed replication and focused novelty check
+
+Original plus three pre-specified additional seeds all pass; all observed p=.2 crossings [.150,.175], ideal .17108537, calibration .16753-.17057. Independent raw replay exact and Gaussian grid difference <=2.22e-16. Same data/noise, imposed geometry, bottleneck corruption; no natural concept/pixel transfer claim. Controlled study complete. Novelty check confirms qualitative reversal/phase changes and Gaussian matched-filter decoding precedents; precise budget-matched comparison plus prospective controlled visual validation is the candidate contribution, not a certified first or established main-track result. Stop extra seed runs; assemble existing scientific claims before expanding. See visual_seed_replication_20261008/README.md and NOVELTY.md.
+
+
+## 2026-10-08: separate n5/m5,m6 wide-regime comparison
+
+See wide_regime_n5_m5_m6_20261008. All-concept mono energy2 vs full-rank overlapping energy2 code. Clean p=.2 risk0 vs.2448; fixed midpoint reversal is mono-to-overlap at sigma.385736, explained by a high-noise prior/threshold effect, not superior optimal robustness. Three prescribed-geometry CNN pairs replicate reversal in [.375,.400],[.375,.400],[.350,.375]; calibration curves pass pre-registered .03 error criterion. Ideal root outside third bin, not exact agreement. Independent replay/formulas pass. m6 is unused-coordinate padding only, exact invariance verified. Pentagon zero-noise tie erratum .4496 under strict rule, raw .40352/.39328 not exact math values; positive-noise contours unchanged. Math and full code integrated into both PDFs/TeX. Stop fixed comparison; no spontaneous geometry/novelty claim.
+
+
+## 2026-10-09: learned-frequency n5/m2 batch
+
+18 fixed starts over six training frequencies, calibrated frozen detectors, energy2. 15/18 have finite-noise reversals; p=.5 has none on tested range. Independent positive-noise risk/replay checks pass. Original zero-noise replay fails at threshold ties (max 0.03330); diagnostic clean-gap envelopes retain advantage for 18/18. Only 7/18 final post-calibration gradients meet1e-5. Constant-option plateaus and subsequent calibration prevent claiming joint optimization across starts. Strong training-selection objective not met; no extra experiments appended. High-noise fixed-detector limit explains why reversal existence alone is insufficient; full derivation added to volume2. See learned_frequency_boundary_20261009/README.md and TEACHER_REVIEW.md.
+
+
+### 2026-10-09 recovery: joint convergence repaired
+
+Same18 initializations and six frequencies, training-only calibration/joint optimization alternation, no extra settings. All18 pass final joint local-gradient and calibration-gain criteria. Fifteen reversals persist; threep=.5 runs have none on the tested interval. Independent positive-noise replay passes, zero-noise ties remain sensitive and preserved; all18 unfavorable-tie clean-gap envelopes remain negative. Boundary depends on the final local code, not a universal optimizer prediction. Full records learned_frequency_boundary_20261009/RECOVERY_RESULTS.md; derivation source section8.51.4. No CNN run; stop this recovered bounded batch.
+
+
+## 2026-10-09: three learned-code crossings through CNN encoding
+
+Four fixed CNNs completed; same architecture/initialization, fresh64/32/128background split excluding original IDs. Predicted roots .258800,.113987,.128912; observed [.255,.260],[.105,.110],[.120,.125]. All ideal errors<=.00649 within registered.025. Predicted order survives; paired bootstrap separates allthree, conditional on one initialization. Two ideal roots outside fine test brackets: transfer approximate. Independent Gaussian/replay/hash/split/bootstrap checks pass. Code targets prescribed, code noise only; no spontaneous visual geometry/pixel result. Saved visual_learned_boundaries_20261009/README.md; derivation section8.52 and manuscript updated. Bounded experiment complete; no extra runs.
+
+
+## 2026-10-09: task-label-trained visual boundary
+
+Two CNNs completed the registered protocol with no target code coordinates. Clean risks .333890 shared and .600000 mono. Frozen calibration root .321641839 vs held-out bracket [.315,.320], error .004141839; max curve error .009425782. Both registered criteria pass. Training-only affine approximation root .309517094 passes crossing tolerance but full-curve error .150566720 FAILS .03 criterion. Calibration affine residual fractions .0347655/.0144214. All512 bootstrap roots resolved; conditional interval [.3125,.3225]. Independent hashes/timing/split checks, saved-weight code replay, all raw losses and bootstrap replay pass; actual-norm Gaussian discrepancy2.311e-9 is recorded. Budget now centered training signal energy2, NOT dictionary energy; mono readout restriction is not a causal semantic certificate. One initialization, synthetic marks, code noise. Full assumptions/reused derivation and failed gate integrated into volume2 Section8.53. Stop this bounded test; no rescue runs. Files: project1_toy/task_learned_visual_20261009/.
+
+
+## 2026-10-09: frequency interpretation correction
+
+Explicitly separated p_train (learned model distribution) and p_eval (frozen-model scoring). Existing CNN heatmaps are frequency-shift diagrams, not retraining across p. Fixed dictionaries have no p_train. Toy recovery already trained .10,.20,.35,.50,.65,.80 with3starts each. Allfive-feature empirical diagrams use homogeneous independent p; heterogeneous p_i is a derived weighting generalization, not a completed experiment. Relabelled figures preserve original values; all archived run files stay unchanged. Updated main research notes, derivations and focused manuscript. The next necessary CNN test should vary p_train and use p_eval=p_train, before pursuing heterogeneous frequencies or new architectures.
+
+
+## 2026-10-09: matched training frequencies completed
+
+Question: does the task-trained visual boundary change when training frequency changes, rather than only reweighting a fixed encoder at test time? Protocol was written before four new networks were trained. Five independent concepts have the SAME probability within each condition. n=5,m=2. Three conditions .10/.20/.40, matched p_eval=p_train; .20 weights reused. One initialization, identical development sets, fresh common test backgrounds.
+
+Calibration crossing predictions pass at all three conditions. Predicted roots .469476/.321642/.228357 versus observed brackets [.450,.475]/[.320,.325]/[.225,.230]. Full calibration curves also pass .03 tolerance. Training-only additive approximation FAILS its full-curve criterion at .20 (error .153333); .10/.40 pass. Conditional bootstrap intervals and all outcomes are in run_v1/results.json. The ordering is a numerical observation, not a universal law. Comparator structure partly guarantees a high-noise reversal. This is synthetic marks and bottleneck noise, not ordinary image-corruption robustness or an isolated causal monosemanticity effect. Unequal p_i NOT run.
+Independent verification completed. Notes and derivation source updated. Stop this bounded run.
+
+
+## 2026-10-14: bounded mentor-meeting evidence
+
+# Verified pre-meeting results — 14 October 2026
+
+## Boundary plan
+
+1. Corrected the budget comparison. For p=.20, equal fitted dictionary energy2 yields ideal pentagon crossing .171085 vs CNN observed [.130,.135]; RMS-readout amplitude1 yields .426533 vs [.215,.220]. The unrescaled .32 vs .171 comparison was not budget matched. These new normalizations use a training-fitted approximate dictionary and are not exact per-column amplitude matching.
+2. Measured training-only concept geometry at .10/.20/.40. Shared test residual fractions .004468/.034207/.005942; concept strengths differ. CNN learns geometry, not an exact prescribed pentagon. No additional representation training for this analysis.
+3. Added two CNN initialization pairs at p=.20, keeping the first pair as an explicitly reused reference. Allthree calibration predictions pass: .321642 vs [.320,.325], .300217 vs [.300,.305], .309281 vs [.305,.310]. Allthree full-curve tolerances pass. Training uses the existing weighted BCE surrogate, not exact Gaussian detection loss. Same data, no new dataset replication.
+4. Pixel noise tested separately, clipped Gaussian on[0,1] images, four draws at each fixed severity. Only1/3seeds crosses, between .30and.40;2/3still favor sharing at .40. No common pixel-noise boundary or theory prediction established. No severity extension or seed replacement.
+
+## Dispute plan
+
+5. Known-data scale pilot, five orthogonal concepts with unequal rates, fixed latent data/dictionary, published tied L1 SAE implementation,20atoms,3seeds. Baseline reconstruction/count gate passes. Latent usage count3.413856, not the literal5concepts. Mean SAE effective count grows from3.4372 at scale1 to4.2555 at scale4 (+23.81%), while geometry/latent usage are fixed. A measurement sensitivity result, not yet an explanation of adversarial training.
+6. Objective homogeneity verifies, but scaled-input vs matching-penalty trained counts miss5% correspondence for2/3seeds at scale4. All results retained. TopK prototype reconstruction is not exactly scale-invariant in finite training; not a reproduction of Gorton's full recipe.
+
+## Reproduce and verify
+
+PROTOCOL.md and CNN_REPLICATION_PROTOCOL.md state settings, known prior results and stopping rules. Scripts: boundary.py/verify_boundary.py; scale_pilot.py/verify_scale.py; cnn_replication.py/verify_cnn.py. Use run_with_workspace_storage.ps1 and D:/iaifi_env/Scripts/python.exe. Runners refuse to overwrite output folders. Every model, score array, noise seed/hash, snapshot, prediction and audit is saved in boundary_v1,scale_v1,cnn_replication_v1. All independent verifiers passed; CNN pixel inference audit samples first128images at3levels for all6models and replays all saved-code risks/hash records. It does not claim full inference replay for every pixel-corrupted image.
+
+Existing experimental records and claude_agent are untouched. Full derivations and results appended to research_notes/volume2.tex and output/overleaf/monosemanticity_notes/main.tex; compiled PDFs and Overleaf package updated. See TEACHER_REVIEW.md for scientific limits and stopping decision. No NCSA access was needed for this bounded batch.
+
+
+## 17 October 2026: Dispute-plan Week 1 A1 only
+
+Completed pair reference checks and the per-concept pentagon/omission radii in concept and code spaces under both resource conventions. Pentagon isolated-state concept radius is 1/sqrt(10); code radius is 1/2 at equal amplitude and 1/sqrt(10) at equal energy. Retained mono is 1/2 in both spaces. Omitted concepts, wrong states and exact threshold ties remain explicit. Independent replay and 80 minimum-norm solves pass. Code and small tables are in team PR https://github.com/msyvr/iuha/pull/1 on nil-research, not merged. Full derivation is in Volume II Section 8.55 and Research Notes Appendix A, with paste-ready local TeX. Live Overleaf remains to be updated by pasting that section. See project1_toy/week1_a1_20261017/DELIVERY.md. No A2/A3 or other-track work was performed; no Google Doc changed. A1 stops here.

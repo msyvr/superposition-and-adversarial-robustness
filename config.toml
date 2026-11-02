@@ -30,3 +30,37 @@ cases = [
   { index = 29, restart = 1, sparsity = 0.9, filename = "s29_r01.npz", sha256 = "65293342321babcf6baff0c31bf4c7eaf4083f56b80667ac2fd9a17b3ec6599e" },
   { index = 7, restart = 6, sparsity = 0.426384748955132, filename = "s07_r06.npz", sha256 = "77f8cef007060fc6e44f8c373aebb97d788faeac696584a0de8fb93d5ec4c84f" },
 ]
+
+
+[seeds]
+# Order of the 10,000 CIFAR-10 test images used for every measurement (week 2 C2 and C3).
+image_order = 42
+# Autoencoder seeds s1, s2, s3, s4 for the count (iuha.measures.count). Each input condition uses
+# s1 and s2; at epsilon = 0, where adversarial inputs equal clean ones, the adversarial fits use s3 and s4.
+autoencoder = [1001, 1002, 1003, 1004]
+# Seed that draws the ImageNet validation subset for set (a) (week 3, C5); its size is [real_network] imagenet_subset.
+imagenet_subset = 2001
+
+[exact.week2_a2_a3.source_commits]
+main = "b965a466d01879cb60007756442dd94da24aa293"
+B = "4307b52774733b71d5c7b5e09c17806d2a58965e"
+B_prereg = "d58af87e772d5ff0edd05912bca821905eb46038"
+B5 = "20c5af72bc88bc9d008e4efe0601b3302fafe8e0"
+C3 = "e3c3e634e73008c6bd4c302702722d94dba38578"
+C4 = "4352efe3fe76650ca5e852b4767fd11f4c76b84f"
+C0 = "076c7b2360aec9934c1092d42f1fda408a63fe17"
+C3_review = "7b8ff079f1cd59553df149fec6dd7ca4cd20fb19"
+
+C5 = "b965a466d01879cb60007756442dd94da24aa293"
+
+[exact.week2_a2_a3.c4_verification]
+upper_sigma_factor = 2.12
+# Rounded t critical values used in the owner's committed C4 calculation.
+t_critical = [2.228, 2.101, 2.776]
+models_per_epsilon = [3, 5]
+endpoint_models = 6
+
+[exact.week2_a2_a3.set_c]
+seeds = [42, 43, 44]
+datasets = ["robust_CIFAR", "non_robust_CIFAR"]
+source = "Monica's Slack reply at 12:18 AM, supplied by Indranil on 2026-10-30: same 42 + run-index rule as set (b)."

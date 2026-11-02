@@ -11,6 +11,7 @@ dependencies = [
     "matplotlib>=3.11.2",
     "numpy>=2.4.6",
     "scipy>=1.17.1",
+    "torch>=2.14.1",
 ]
 
 [build-system]
@@ -29,7 +30,4 @@ extend-exclude = ["scripts/monosemanticity_experiment"]
 dev = [
     "pytest>=9.1.1",
     "ruff>=0.17.0",
-]
-p3-diagnostic = [
-    "torch==2.13.0",
 ]

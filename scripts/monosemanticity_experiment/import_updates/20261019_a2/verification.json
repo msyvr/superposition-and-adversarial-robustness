@@ -1,0 +1,13 @@
+{
+  "status": "verified",
+  "imported_files": 426,
+  "added": 423,
+  "updated": 3,
+  "bytes": 9146204,
+  "python_files_syntax_checked": 104,
+  "sha256_mismatches": [],
+  "syntax_errors": [],
+  "conflicts": [],
+  "experiments_rerun": false,
+  "limitation": "Import integrity and Python syntax checked; historical training and archived scientific results were not rerun by this import."
+}
