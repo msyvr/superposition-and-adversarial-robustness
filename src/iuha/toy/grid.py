@@ -18,7 +18,14 @@ from pathlib import Path
 import torch
 
 from .readouts import readouts
-from .sweep import load_model, missing_jobs, single_thread, train_and_save, weights_path
+from .sweep import (
+    job_coefficient,
+    load_model,
+    missing_jobs,
+    single_thread,
+    train_and_save,
+    weights_path,
+)
 
 CPU = torch.device("cpu")
 
@@ -55,12 +62,18 @@ def describe_job(job):
     return f"{job.arm} S={job.sparsity:.4f} restart {job.restart:2d}"
 
 
-def train_missing(jobs, settings, checkpoints, workers):
-    """Trains every job without a saved file on the CPU, sparsity-major. Returns how many it trained."""
-    missing = sparsity_major(missing_jobs(jobs, settings, checkpoints))
+def train_job(job, settings, checkpoints, coefficients):
+    """train_and_save on the CPU at the job's coefficient, if it has one (a top-level function, so it pickles)."""
+    return train_and_save(job, settings, checkpoints, CPU, job_coefficient(job, coefficients))
+
+
+def train_missing(jobs, settings, checkpoints, workers, coefficients=None):
+    """Trains every job without a saved file on the CPU, sparsity-major. Returns how many it trained. coefficients
+    maps a penalty job's sparsity index to its coefficient."""
+    missing = sparsity_major(missing_jobs(jobs, settings, checkpoints, coefficients))
     print(f"{len(jobs) - len(missing)} of {len(jobs)} models already saved; training {len(missing)} on {workers} "
           f"processes", flush=True)
-    train = partial(train_and_save, settings=settings, out_dir=checkpoints, device=CPU)
+    train = partial(train_job, settings=settings, checkpoints=checkpoints, coefficients=coefficients)
     run_in_pool(missing, train, workers, describe_job)
     return len(missing)
 
@@ -69,17 +82,20 @@ def file_sha256(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def read_rows(jobs, settings, checkpoints):
-    """One row per model: its job, how it was trained, its file's digest, and week 2's readouts (B1)."""
+def read_rows(jobs, settings, checkpoints, coefficients=None, measure=readouts):
+    """One row per model: its job, how it was trained (a penalty model's coefficient too), its file's digest, and
+    measure's readouts, week 2's (B1) unless given."""
     rows = []
     for job in jobs:
         path = weights_path(checkpoints, job)
-        model, record = load_model(path, settings, job)
+        coefficient = job_coefficient(job, coefficients)
+        model, record = load_model(path, settings, job, coefficient)
         rows.append({
             **dataclasses.asdict(job),
+            **({"coefficient": coefficient} if coefficient is not None else {}),
             **record,
             "weights_sha256": file_sha256(path),
-            **readouts(model, job.sparsity, job.restart, settings, CPU),
+            **measure(model, job.sparsity, job.restart, settings, CPU),
         })
     return rows
 

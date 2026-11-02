@@ -16,6 +16,7 @@ from torch import nn
 from .data import fresh_batches
 from .experiment import make_optimizer, wait_for
 from .model import Model
+from .sweep import PENALTY_ARM, Job
 from .utils import set_seed
 
 
@@ -86,6 +87,13 @@ def train_penalty_model(sparsity, seed, coefficient, settings, device):
     return model, time.perf_counter() - start
 
 
+def penalty_jobs(settings):
+    """The penalty arm's grid: every sparsity at restarts 1 to settings.restarts, seeded by the restart as the other
+    arms are (week 3, B7)."""
+    grid = settings.sparsity_grid()
+    return tuple(Job(PENALTY_ARM, k, s, r) for r in range(1, settings.restarts + 1) for k, s in enumerate(grid))
+
+
 # --- tuning ---------------------------------------------------------------------------------------------------------
 
 
@@ -127,6 +135,30 @@ def tune(target_fpd, mean_fpd_at, settings: PenaltySettings) -> TuningResult:
             high = middle
     closest = min(steps, key=lambda s: abs(s.gap))
     return TuningResult(target_fpd, closest.coefficient, closest.mean_fpd, False, tuple(steps))
+
+
+class _Unfinished(Exception):
+    def __init__(self, coefficient):
+        super().__init__(coefficient)
+        self.coefficient = coefficient
+
+
+def next_coefficient(target_fpd, finished_mean_fpd, settings: PenaltySettings):
+    """tune() replayed on the steps finished so far: the TuningResult once every step it takes is finished, else the
+    coefficient whose mean FPD it needs next. finished_mean_fpd(coefficient) is that mean, or None if its tuning
+    models are not all trained yet. Replaying tune() itself, rather than a copy of its loop, is what lets week 3's
+    grid tune every sparsity at once and still apply the registered rule exactly (B6)."""
+
+    def mean_fpd_at(coefficient):
+        fpd = finished_mean_fpd(coefficient)
+        if fpd is None:
+            raise _Unfinished(coefficient)
+        return fpd
+
+    try:
+        return tune(target_fpd, mean_fpd_at, settings)
+    except _Unfinished as unfinished:
+        return unfinished.coefficient
 
 
 # --- inclusion ------------------------------------------------------------------------------------------------------
