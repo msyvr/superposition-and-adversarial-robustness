@@ -250,6 +250,20 @@ def tuning_fpd(task, settings, states):
     return record["fpd"]
 
 
+def tuned_coefficients(section: dict, grid_points: int, tuned) -> dict[int, float]:
+    """config.toml's [toy_penalty_tuned] as a map from sparsity index to coefficient, after checking it holds only
+    the coefficients, one positive value per sparsity of the grid, and that they are B6's tuned ones exactly
+    (tuned, from scripts/toy/week3_b6/tuning.json), so B7 trains at what the rule found."""
+    if set(section) != {"coefficients"}:
+        raise ValueError(f"[toy_penalty_tuned] holds only coefficients, got {sorted(section)}")
+    coefficients = list(section["coefficients"])
+    if len(coefficients) != grid_points or not all(c > 0 for c in coefficients):
+        raise ValueError(f"[toy_penalty_tuned] needs {grid_points} positive coefficients, got {coefficients}")
+    if coefficients != list(tuned):
+        raise ValueError("[toy_penalty_tuned] is not B6's tuned coefficients exactly")
+    return dict(enumerate(coefficients))
+
+
 # --- inclusion ------------------------------------------------------------------------------------------------------
 
 

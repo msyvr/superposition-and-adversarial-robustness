@@ -8,7 +8,7 @@ import pytest
 import torch
 
 from iuha.config import load
-from iuha.toy.grid import read_rows, train_missing
+from iuha.toy.grid import arm_fpd, read_rows, train_missing
 from iuha.toy.penalty import (
     PenaltySettings,
     TuningResult,
@@ -18,6 +18,7 @@ from iuha.toy.penalty import (
     train_penalty_model,
     tune,
     tune_all,
+    tuned_coefficients,
 )
 from iuha.toy.settings import ToySettings
 from iuha.toy.sweep import (
@@ -143,3 +144,38 @@ def test_tune_all_stops_on_a_failed_model():
 
     with ThreadPoolExecutor(max_workers=2) as pool, pytest.raises(RuntimeError, match="failed"):
         tune_all({0: 2.0}, {0: 0.5}, penalty, fails, pool)
+
+
+# --- the tuned coefficients and each arm's FPD (B7) ------------------------------------------------------------------
+
+
+def test_arm_fpd_reads_each_restarts_fpd_and_digest_and_the_mean(quick, tmp_path):
+    jobs = penalty_jobs(quick)
+    coefficients = {0: 1e-4, 1: 1e-2}
+    train_missing(jobs, quick, tmp_path, workers=2, coefficients=coefficients)
+    cells = arm_fpd("penalty", quick, tmp_path, coefficients)
+    assert sorted(cells) == [0, 1]
+    for cell in cells.values():
+        assert sorted(cell["restarts"]) == [1, 2]
+        assert cell["mean_fpd"] == pytest.approx(statistics.fmean(r["fpd"] for r in cell["restarts"].values()))
+        assert all(len(r["weights_sha256"]) == 64 for r in cell["restarts"].values())
+
+
+def test_arm_fpd_refuses_an_arm_with_models_missing(quick, tmp_path):
+    with pytest.raises(SystemExit, match="not saved"):
+        arm_fpd("adversarial", quick, tmp_path)
+
+
+def test_tuned_coefficients_map_each_sparsity_to_its_coefficient():
+    assert tuned_coefficients({"coefficients": [1e-3, 2e-4]}, 2, [1e-3, 2e-4]) == {0: 1e-3, 1: 2e-4}
+
+
+@pytest.mark.parametrize("section, tuned", [
+    ({"coefficients": [1e-3]}, [1e-3]),                     # one per sparsity of a two-point grid
+    ({"coefficients": [1e-3, -2e-4]}, [1e-3, -2e-4]),       # positive
+    ({"coefficients": [1e-3, 2e-4], "x": 1}, [1e-3, 2e-4]),  # no other keys
+    ({"coefficients": [1e-3, 2e-4]}, [1e-3, 3e-4]),         # the config must be B6's result exactly
+])
+def test_tuned_coefficients_refuse_a_list_that_is_not_b6s_for_this_grid(section, tuned):
+    with pytest.raises(ValueError):
+        tuned_coefficients(section, 2, tuned)

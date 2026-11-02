@@ -17,8 +17,11 @@ from pathlib import Path
 
 import torch
 
+from .penalty import penalty_jobs
 from .readouts import readouts
 from .sweep import (
+    PENALTY_ARM,
+    grid_jobs,
     job_coefficient,
     load_model,
     missing_jobs,
@@ -26,6 +29,7 @@ from .sweep import (
     train_and_save,
     weights_path,
 )
+from .utils import superposition
 
 CPU = torch.device("cpu")
 
@@ -128,3 +132,21 @@ def json_safe(value):
     if isinstance(value, list | tuple):
         return [json_safe(v) for v in value]
     return value
+
+
+def arm_fpd(arm, settings, checkpoints, coefficients=None):
+    """Each sparsity's models of one arm, from their files, which must all exist: each restart's FPD and digest, and
+    the mean over restarts. The tuning's targets (B6) and the inclusion check (B7) are both read this way."""
+    jobs = penalty_jobs(settings) if arm == PENALTY_ARM else grid_jobs(arm, settings)
+    missing = missing_jobs(jobs, settings, checkpoints, coefficients)
+    if missing:
+        raise SystemExit(f"{len(missing)} of the {arm} arm's {len(jobs)} models are not saved yet")
+    cells = {}
+    for job in jobs:
+        path = weights_path(checkpoints, job)
+        model, _ = load_model(path, settings, job, job_coefficient(job, coefficients))
+        cell = cells.setdefault(job.sparsity_index, {"sparsity": job.sparsity, "restarts": {}})
+        cell["restarts"][job.restart] = {"fpd": superposition(model), "weights_sha256": file_sha256(path)}
+    for cell in cells.values():
+        cell["mean_fpd"] = statistics.fmean(r["fpd"] for r in cell["restarts"].values())
+    return cells

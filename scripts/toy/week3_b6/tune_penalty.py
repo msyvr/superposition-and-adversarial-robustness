@@ -21,7 +21,6 @@ import dataclasses
 import json
 import os
 import platform
-import statistics
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
@@ -32,17 +31,12 @@ import torch
 
 from iuha.config import ROOT, load
 from iuha.provenance import code_version
-from iuha.toy.grid import file_sha256, json_safe
+from iuha.toy.grid import arm_fpd, json_safe
 from iuha.toy.penalty import PenaltySettings, tune_all, tuning_fpd
 from iuha.toy.settings import ToySettings
 from iuha.toy.sweep import (
-    grid_jobs,
-    load_model,
-    missing_jobs,
     single_thread,
-    weights_path,
 )
-from iuha.toy.utils import superposition
 
 CHECKPOINTS = ROOT / "checkpoints" / "toy"
 STATES = ROOT / "states" / "toy" / "b6_tuning"
@@ -66,23 +60,6 @@ def parse_args(argv=None):
         parser.error("--steps, --restarts and --grid-points need --checkpoints, --states and --out")
     return argparse.Namespace(**{**vars(args), "checkpoints": args.checkpoints or CHECKPOINTS,
                                  "states": args.states or STATES, "out": args.out or RESULTS})
-
-
-def targets(settings, checkpoints):
-    """Each sparsity's adversarial models' FPD by restart and digest, from B5's files, which must all exist."""
-    jobs = grid_jobs("adversarial", settings)
-    missing = missing_jobs(jobs, settings, checkpoints)
-    if missing:
-        raise SystemExit(f"{len(missing)} of B5's {len(jobs)} adversarial models are not saved yet; run B5 first")
-    by_sparsity = {}
-    for job in jobs:
-        path = weights_path(checkpoints, job)
-        model, _ = load_model(path, settings, job)
-        cell = by_sparsity.setdefault(job.sparsity_index, {"sparsity": job.sparsity, "restarts": {}})
-        cell["restarts"][job.restart] = {"fpd": superposition(model), "weights_sha256": file_sha256(path)}
-    for cell in by_sparsity.values():
-        cell["mean_fpd"] = statistics.fmean(r["fpd"] for r in cell["restarts"].values())
-    return by_sparsity
 
 
 def sparsity_record(k, cell, tuning, penalty):
@@ -112,7 +89,7 @@ def main(argv=None):
     penalty = PenaltySettings.from_config(load()["toy_penalty"])
     single_thread()
 
-    cells = targets(settings, args.checkpoints)
+    cells = arm_fpd("adversarial", settings, args.checkpoints)  # B5's models, all of them
     print(f"targets read from {len(cells)} sparsities x {settings.restarts} adversarial restarts; tuning on "
           f"{args.workers} processes", flush=True)
     start = time.perf_counter()
