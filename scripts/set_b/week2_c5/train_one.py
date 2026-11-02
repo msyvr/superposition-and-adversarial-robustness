@@ -45,6 +45,7 @@ def main() -> None:
     assert torch.cuda.is_available(), "no GPU"
     allow_tf32 = conf["training"]["allow_tf32"]
     torch.backends.cuda.matmul.allow_tf32 = allow_tf32
+    per_epoch_adv_eval = conf["training"]["per_epoch_adv_eval"]
     torch.backends.cudnn.allow_tf32 = allow_tf32
     token = os.environ["HF_TOKEN"]
 
@@ -92,6 +93,7 @@ def main() -> None:
         "epsilon": a.eps, "run": a.run, "training_seed": 42 + a.run, "smoke": bool(a.smoke),
         "classes": len(classes), "n_epochs": cfg["training"]["n_epochs"], "checkpoint_every": every,
         "batch_size": cfg["training"]["batch_size"], "allow_tf32": allow_tf32,
+        "per_epoch_adv_eval": per_epoch_adv_eval,
         "monitor_images": len(idx), "monitor_image_order_seed": conf["monitor"]["image_order_seed"],
         "gpu": torch.cuda.get_device_name(gpu), "torch": torch.__version__,
         "authors_commit": conf["authors"]["commit"], "ckpt_train": ckpt_train.VERSION,
@@ -107,7 +109,7 @@ def main() -> None:
         return
     ckpt_train.train_with_checkpoints(cfg, epsilon=a.eps, run_idx=a.run, out_dir=out_dir, every=every,
                                       resume_from=resume, upload=upload, eval_robustness=False,
-                                      monitor=monitor)
+                                      monitor=monitor,per_epoch_adv_eval=per_epoch_adv_eval)
     if a.log and a.log.exists():
         upload_file(a.log)
     print(f"eps {a.eps}, run {a.run}: finished", flush=True)
