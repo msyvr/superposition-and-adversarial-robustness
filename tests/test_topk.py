@@ -47,7 +47,7 @@ def test_a_global_scale_leaves_the_error_unchanged_within_training_noise():
     errors = [measure_topk(acts * c, seed, 4, "raw", cfg=cfg, **QUIET)["error"] for c in (1.0, 7.0)
               for seed in (1, 2)]
     seed_spread = abs(errors[0] - errors[1]) + abs(errors[2] - errors[3])
-    assert abs((errors[0] + errors[1]) - (errors[2] + errors[3])) / 2 <= max(seed_spread, 0.02)
+    assert abs((errors[0] + errors[1]) - (errors[2] + errors[3])) / 2 <= max(seed_spread, 0.01)
 
 
 def test_the_error_falls_near_zero_at_the_dictionarys_k():
@@ -73,30 +73,41 @@ def test_the_error_formula_against_a_hand_computed_pair():
 # --- the reconstruction ---------------------------------------------------------------------------------------------
 
 
-def test_exactly_k_latents_can_be_active_and_none_is_negative():
-    torch.manual_seed(0)
-    sae = TopKSAE(16, 128, 5, b_pre=torch.zeros(16))
-    z = sae.encode(torch.randn(64, 16))
-    assert ((z > 0).sum(dim=1) <= 5).all() and ((z != 0).sum(dim=1) <= 5).all()
-    assert (z >= 0).all()
+def identity_sae(k, b_pre=(0.0, 0.0, 0.0, 0.0), b_enc=(0.0, 0.0, 0.0, 0.0)):
+    """Four channels, four latents, W_enc = W_dec = I: each latent reads and writes one channel."""
+    sae = TopKSAE(4, 4, k, b_pre=torch.tensor(b_pre))
+    with torch.no_grad():
+        sae.w_enc.copy_(torch.eye(4))
+        sae.w_dec.copy_(torch.eye(4))
+        sae.b_enc.copy_(torch.tensor(b_enc))
+    return sae
+
+
+def test_topk_keeps_the_k_largest_and_relu_zeroes_a_negative_one():
+    # pre-activations (3, -1, 2, -5): the three largest are 3, 2, -1, and the ReLU zeroes -1
+    z = identity_sae(3).encode(torch.tensor([[3.0, -1.0, 2.0, -5.0]]))
+    assert z.tolist() == [[3.0, 0.0, 2.0, 0.0]]
+
+
+def test_exactly_k_latents_are_active_when_every_pre_activation_is_positive():
+    z = identity_sae(2).encode(torch.tensor([[1.0, 4.0, 3.0, 2.0]]))
+    assert z.tolist() == [[0.0, 4.0, 3.0, 0.0]]
 
 
 def test_the_reconstruction_is_the_registered_formula():
-    torch.manual_seed(0)
-    b_pre = torch.randn(8)
-    sae = TopKSAE(8, 64, 3, b_pre=b_pre)
-    x = torch.randn(10, 8)
-    pre = (x - sae.b_pre) @ sae.w_enc.T + sae.b_enc
-    keep = pre.topk(3, dim=1)
-    z = torch.zeros_like(pre).scatter(1, keep.indices, keep.values.relu())
-    assert torch.allclose(sae(x), z @ sae.w_dec.T + sae.b_pre, atol=1e-6)
+    """x_hat = W_dec · TopK_k(W_enc (x - b_pre) + b_enc) + b_pre, by hand: x - b_pre = (2, 0, 3, -1), plus b_enc
+    (0.5, 0, 0, 0) gives (2.5, 0, 3, -1); TopK at k = 2 keeps 2.5 and 3; adding b_pre back gives (3.5, 1, 4, 1)."""
+    sae = identity_sae(2, b_pre=(1.0, 1.0, 1.0, 1.0), b_enc=(0.5, 0.0, 0.0, 0.0))
+    x_hat = sae(torch.tensor([[3.0, 1.0, 4.0, 0.0]]))
+    assert x_hat.tolist() == [[3.5, 1.0, 4.0, 1.0]]
 
 
 def test_b_pre_starts_at_the_per_channel_mean_of_the_training_rows():
+    """At a zero learning rate nothing moves, so the trained model's own b_pre is where it started."""
     acts = sparse_codes(500, 8, 16, 2, seed=3)
     rows = topk.to_rows(acts)
-    _, record = fit_topk(rows, 2, seed=1, cfg=TopKConfig(max_epochs=1), **QUIET)
-    assert torch.allclose(torch.tensor(record["b_pre_initial"]), rows.mean(dim=0), atol=1e-6)
+    sae, _ = fit_topk(rows, 2, seed=1, cfg=TopKConfig(max_epochs=1, learning_rate=0.0), **QUIET)
+    assert torch.allclose(sae.b_pre.detach(), rows.mean(dim=0), atol=1e-6)
 
 
 def test_the_latent_count_is_the_expansion_times_the_channels():
@@ -187,3 +198,41 @@ def test_model_topk_fits_every_k_and_seed_and_averages_the_seeds():
     for k in (2, 4):
         expected = sum(f["error"] for f in result["fits"] if f["k"] == k) / 2
         assert math.isclose(result["error"][k], expected)
+
+
+# --- failures that must not pass silently ----------------------------------------------------------------------------
+
+
+def test_a_fit_whose_loss_is_not_finite_raises():
+    acts = sparse_codes(300, 8, 16, 2, seed=10)
+    with pytest.raises(ValueError, match="finite"):
+        measure_topk(acts, 1, 2, "raw", cfg=TopKConfig(max_epochs=2, learning_rate=1e12), **QUIET)
+
+
+def test_rows_that_are_not_finite_raise_as_such():
+    x = torch.tensor([[1.0, 2.0], [float("nan"), 6.0]])
+    with pytest.raises(ValueError, match="finite"):
+        fraction_unexplained(x, x)
+
+
+@pytest.mark.parametrize("change", [{"max_epochs": 0}, {"batch_size": 0}, {"expansion": 0}, {"learning_rate": -1.0},
+                                    {"tolerance": 0.0}, {"tolerance": 1.0}])
+def test_a_config_out_of_range_is_refused(change):
+    with pytest.raises(ValueError):
+        TopKConfig(**change)
+
+
+def test_model_topk_needs_distinct_seeds():
+    acts = sparse_codes(100, 8, 16, 2, seed=11)
+    for seeds in ((), (1, 1)):
+        with pytest.raises(ValueError, match="seeds"):
+            topk.model_topk(acts, seeds=seeds, ks=(2,), condition="raw", cfg=TopKConfig(max_epochs=1), **QUIET)
+
+
+def test_every_fit_records_its_dead_latents():
+    """Latents that fire on no row: without an auxiliary loss they are part of the error, so each fit reports them."""
+    acts = sparse_codes(400, 8, 16, 2, seed=12)
+    fit = measure_topk(acts, 1, 2, "raw", cfg=TopKConfig(max_epochs=2), **QUIET)
+    assert 0 <= fit["dead_latents"] < 64
+    sae = identity_sae(1)
+    assert topk.score(sae, torch.tensor([[5.0, 1.0, 0.0, 0.0], [4.0, 0.0, 2.0, 0.0]]), CPU)["dead_latents"] == 3
