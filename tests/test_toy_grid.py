@@ -6,7 +6,14 @@ import math
 import pytest
 
 from iuha.config import load
-from iuha.toy.grid import by_sparsity, json_safe, mean_and_sd, read_rows, sparsity_major, train_missing
+from iuha.toy.grid import (
+    by_sparsity,
+    json_safe,
+    mean_and_sd,
+    read_rows,
+    sparsity_major,
+    train_missing,
+)
 from iuha.toy.settings import ToySettings
 from iuha.toy.sweep import Job, grid_jobs, weights_path
 
