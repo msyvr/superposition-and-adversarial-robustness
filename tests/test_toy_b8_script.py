@@ -89,17 +89,22 @@ def test_the_code_version_is_read_once_before_any_result_is_written(after_b7, tm
 
 
 def test_the_real_run_attaches_p3s_counts_to_the_models_b1_recorded():
-    """On the committed B1 and P3 files: each standard model gets P3's counts, and a model that is not B1's file
-    is refused."""
+    """On the committed B1 and P3 files: each standard model gets P3's counts, with the count.py version P3 ran and
+    the rescale reference P3 used (B1's mean code norm at the sparsity), and a model that is not B1's file is
+    refused."""
     settings = ToySettings.from_config(load()["toy"])
     p3 = P3Settings.from_config(load()["toy_p3"])
     digests, norms = b8.standard_record(settings)
     assert len(digests) == 300 and len(norms) == 30
-    rows = [{"sparsity_index": k, "restart": r, "weights_sha256": d} for (k, r), d in sorted(digests.items())]
-    attached = b8.attach_p3_counts(rows, settings, None, p3, digests)
-    p3_models = {(m["sparsity_index"], m["restart"]): m for m in json.loads(b8.P3_RESULTS.read_text())["models"]}
+    rows = [{"sparsity_index": k, "restart": r, "weights_sha256": d, "count_version": None, "reference_norm": None}
+            for (k, r), d in sorted(digests.items())]
+    attached = b8.attach_p3_counts(rows, settings, None, p3, digests, norms)
+    p3_results = json.loads(b8.P3_RESULTS.read_text())
+    p3_models = {(m["sparsity_index"], m["restart"]): m for m in p3_results["models"]}
     for row in attached:
         assert row["count_raw"] == p3_models[(row["sparsity_index"], row["restart"])]["count_raw"]
         assert len(row["count_fits"]) == 6
+        assert row["count_version"] == p3_results["count_py"]["version"] == "count.py 2026-10-24 v1"
+        assert row["reference_norm"] == norms[row["sparsity_index"]]
     with pytest.raises(SystemExit, match="not the file B1 recorded"):
-        b8.attach_p3_counts([{**rows[0], "weights_sha256": "0" * 64}], settings, None, p3, digests)
+        b8.attach_p3_counts([{**rows[0], "weights_sha256": "0" * 64}], settings, None, p3, digests, norms)

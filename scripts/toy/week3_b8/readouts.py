@@ -116,8 +116,10 @@ def quick_reference_norms(settings, checkpoints):
     return {k: statistics.fmean(v) for k, v in norms.items()}
 
 
-def attach_p3_counts(rows, settings, checkpoints, p3, digests):
-    """The standard arm's counts from P3's results, on the models B1 recorded, at P3's seeds and settings."""
+def attach_p3_counts(rows, settings, checkpoints, p3, digests, reference_norms):
+    """The standard arm's counts from P3's results, on the models B1 recorded, at P3's seeds and settings, with the
+    count.py version P3 ran (v1; scripts/toy/week2_b3/README.md has v2 reproducing its counts exactly) and the
+    rescale reference it used, B1's mean code norm at the model's sparsity."""
     results = json.loads(P3_RESULTS.read_text())
     if results["settings"] != dataclasses.asdict(settings) or results["p3_settings"] != json.loads(
             json.dumps(dataclasses.asdict(p3))):
@@ -129,7 +131,8 @@ def attach_p3_counts(rows, settings, checkpoints, p3, digests):
         if row["weights_sha256"] != digests[key]:
             raise SystemExit(f"standard model {key} is not the file B1 recorded, which P3 read")
         p3_row = fits[key]
-        out.append({**row, "count_fits": p3_row["fits"],
+        out.append({**row, "count_fits": p3_row["fits"], "count_version": results["count_py"]["version"],
+                    "reference_norm": reference_norms[row["sparsity_index"]],
                     **{f"count_{c}": p3_row[f"count_{c}"] for c in ("raw", "rescale", "standardize")}})
     return out
 
@@ -175,7 +178,7 @@ def main(argv=None):
                           reference_norms=reference_norms, ae=ae)
         rows = [flatten(r) for r in run_in_pool(list(jobs), measure, args.workers, describe_job)]
         if not fits_count:
-            rows = attach_p3_counts(rows, settings, args.checkpoints, p3, digests)
+            rows = attach_p3_counts(rows, settings, args.checkpoints, p3, digests, reference_norms)
         rows = with_vulnerability(rows)
         output = {
             "task": f"Week 3 B8: every readout on every model of the {arm} arm",
