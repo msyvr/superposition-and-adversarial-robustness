@@ -14,10 +14,10 @@ The exporter consumes the existing A1 `results.json` produced by the pinned A1 s
 - Toy: 100 concepts in 20 dimensions, independent presence probability 0.1 and Uniform[0,1] active amplitudes.
 - Each code receives 10,000 generated rows in `[rows, channels, positions=1]` layout. The same underlying source inputs are reused across its four changes. Input seed 2026102803 is an explicit new implementation convention for review.
 - Count dictionary: twice the number of concepts, hence 10 atoms for the pentagon and 200 for the toy.
-- TopK: expansion eight times hidden width, k=16, as specified. This gives 16 latents for the pentagon and 160 for the toy.
-- Five SAE seeds: 1001–1005. The first four were already selected for the shared count measure; 1005 is the proposed fifth seed for the five-seed A1 task, subject to review before fitting.
+- TopK: expansion eight times hidden width, k=1 for these constructed cases only, proposed in the November 2 dated preregistration addition. This gives 16 latents for the pentagon and 160 for the toy.
+- Five SAE seeds: 1001–1005. The first four were already selected for the shared count measure; 1005 is the proposed fifth seed for the five-seed A1 task, documented in the same dated addition and subject to review before fitting.
 
-**Specific interpretation issue to confirm:** on the pentagon, k=16 equals all 16 latents. TopK then performs no truncation. The plan preserves this setting, emits a clear caution and does not silently reduce k. The small pentagon may therefore be a weak test of the TopK column's intended sparsity response. Ask the mentor to confirm the interpretation/settings before fitting; the exporter alone does not settle that choice.
+**Resolved for proposal, not yet registered:** the earlier k=16 plan retained all pentagon latents. The new plan uses k=1 in both bases, as proposed in `docs/prereg.md`'s November 2 dated addition. It imposes truncation but does not match the real-network active fraction exactly or guarantee any ordering. The change must be reviewed and merged before fitting. The shared TopK auxiliary loss and stopping rule remain subject to PR #22; no alternative implementation is supplied here.
 
 ## Run the preparation
 
@@ -31,7 +31,7 @@ Inputs are saved as eight NPZ files and a `jobs.json`; the directory must be new
 
 ## What still depends on the shared modules
 
-The actual five-seed measurement sweep must use the shared `count.py` and Mahesh's `topk.py`, with their agreed settings; this is not a replacement implementation of either autoencoder. The TopK module is not available yet. When both APIs are merged and the conventions above are reviewed, connect them to the job list. The exporter is not described as a completed SAE execution runner.
+The actual five-seed measurement sweep must use the shared `count.py` and Mahesh's `topk.py`, with their agreed settings; this is not a replacement implementation of either autoencoder. The TopK module is in PR #22 and is not yet merged; its auxiliary-loss and stopping-check review must be resolved first. When both APIs are merged and the conventions above are reviewed, connect them to the job list. The exporter is not described as a completed SAE execution runner.
 
 After measurements, provide a JSON list with one row per job:
 
@@ -62,4 +62,4 @@ The five panels show FPD, squared-dot interference, fixed-energy interference, e
 
 ## Stopping decision and relation to the freeze
 
-Preparation is finished; stop before parameter changes, SAE fitting or new research experiments. The preregistration branch is separate and remains unfrozen. P5 and the registered toy/adversarial comparisons are not run by this preparation. After the shared modules arrive, the next bounded task is the specified 80-fit A1 sweep and figure, not a search for a favorable code or penalty.
+Preparation is finished; stop before parameter changes, SAE fitting or new research experiments. The original preregistration is frozen at `a0564d7`; the November 2 constructed-case addition is proposed and is not registered until reviewed and merged. P5 and the registered toy/adversarial comparisons are not run by this preparation. After the shared modules arrive, the next bounded task is the specified 80-fit A1 sweep and figure, not a search for a favorable code or penalty.

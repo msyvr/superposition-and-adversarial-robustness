@@ -226,3 +226,11 @@ Copied from the proposal (Appendix A).
 ## Changes after the freeze
 
 Dated sections only, newest last. Each states what changed, why, and whether any data had been seen.
+
+### 2026-11-02: constructed-case TopK setting and input/fit seeds (A, Indranil; proposed for review)
+
+**What changes.** For the constructed cases only (Week 3 A1 / Week 4 A4), use TopK k = 1 for both the pentagon (hidden width 2, 16 latents) and the trained toy (hidden width 20, 160 latents). Expansion remains 8. This does not change the real-network primary k = 16 or its secondary k values. The five constructed-case autoencoder seeds are 1001, 1002, 1003, 1004 and 1005; the fifth seed was not specified at the freeze. Each code receives 10,000 generated input rows, using input seed 2026102803 with the base-code index as the second NumPy SeedSequence component. Reuse the same underlying concept samples across the four changes of each base code, as the exporter records.
+
+**Why.** At the pentagon's width, k = 16 retains every latent, so the selection operation imposes no truncation. k = 1 is the smallest positive count and imposes truncation in both constructed cases. Scaling the real-network ratio 16/512 to widths 2 and 20, then rounding to a positive integer, also gives 1. The resulting activity fractions are not equal to the real-network fraction, and this convention does not guarantee any particular measured ordering. Seed 1005 completes the five-seed design without selecting a seed from outcomes; the input seed makes generation reproducible.
+
+**Data seen and execution status.** The existing exact constructed-code results and preparation-only inputs were seen before this choice. No count or TopK SAE fit has run on these constructed inputs in this task. This addition and matching config await review and merge before fitting. The shared TopK implementation, including its auxiliary-loss and stopping-check decisions under PR #22, must also be reviewed and merged; this addition does not override those decisions. Historical k = 16 preparation was not a scientific fit and is superseded by the newly generated k = 1 job plan.

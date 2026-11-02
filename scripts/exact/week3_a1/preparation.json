@@ -11,7 +11,7 @@
     ],
     "count_atoms_per_concept": 2,
     "topk_expansion": 8,
-    "topk_k": 16,
+    "topk_k": 1,
     "source_a1_commit": "e7cf576",
     "source_a1_path": "scripts/exact/week2_a1/run.py",
     "changes": [
@@ -37,7 +37,7 @@
       "energy": 2.0,
       "count_atoms": 10,
       "topk_atoms": 16,
-      "topk_k": 16
+      "topk_k": 1
     },
     {
       "case": "pentagon_scale",
@@ -53,7 +53,7 @@
       "energy": 0.5,
       "count_atoms": 10,
       "topk_atoms": 16,
-      "topk_k": 16
+      "topk_k": 1
     },
     {
       "case": "pentagon_rotation",
@@ -69,7 +69,7 @@
       "energy": 2.0,
       "count_atoms": 10,
       "topk_atoms": 16,
-      "topk_k": 16
+      "topk_k": 1
     },
     {
       "case": "pentagon_drop",
@@ -85,7 +85,7 @@
       "energy": 1.6,
       "count_atoms": 10,
       "topk_atoms": 16,
-      "topk_k": 16
+      "topk_k": 1
     },
     {
       "case": "toy_base",
@@ -101,7 +101,7 @@
       "energy": 97.4477223940728,
       "count_atoms": 200,
       "topk_atoms": 160,
-      "topk_k": 16
+      "topk_k": 1
     },
     {
       "case": "toy_scale",
@@ -117,7 +117,7 @@
       "energy": 24.3619305985182,
       "count_atoms": 200,
       "topk_atoms": 160,
-      "topk_k": 16
+      "topk_k": 1
     },
     {
       "case": "toy_rotation",
@@ -133,7 +133,7 @@
       "energy": 97.4477223940728,
       "count_atoms": 200,
       "topk_atoms": 160,
-      "topk_k": 16
+      "topk_k": 1
     },
     {
       "case": "toy_drop",
@@ -149,7 +149,7 @@
       "energy": 96.64093053945075,
       "count_atoms": 200,
       "topk_atoms": 160,
-      "topk_k": 16
+      "topk_k": 1
     }
   ],
   "jobs": [
@@ -199,7 +199,7 @@
       "sae_seed": 1001,
       "input_file": "pentagon_base.npz",
       "dictionary_atoms": 16,
-      "k": 16
+      "k": 1
     },
     {
       "case": "pentagon_base",
@@ -207,7 +207,7 @@
       "sae_seed": 1002,
       "input_file": "pentagon_base.npz",
       "dictionary_atoms": 16,
-      "k": 16
+      "k": 1
     },
     {
       "case": "pentagon_base",
@@ -215,7 +215,7 @@
       "sae_seed": 1003,
       "input_file": "pentagon_base.npz",
       "dictionary_atoms": 16,
-      "k": 16
+      "k": 1
     },
     {
       "case": "pentagon_base",
@@ -223,7 +223,7 @@
       "sae_seed": 1004,
       "input_file": "pentagon_base.npz",
       "dictionary_atoms": 16,
-      "k": 16
+      "k": 1
     },
     {
       "case": "pentagon_base",
@@ -231,7 +231,7 @@
       "sae_seed": 1005,
       "input_file": "pentagon_base.npz",
       "dictionary_atoms": 16,
-      "k": 16
+      "k": 1
     },
     {
       "case": "pentagon_scale",
@@ -279,7 +279,7 @@
       "sae_seed": 1001,
       "input_file": "pentagon_scale.npz",
       "dictionary_atoms": 16,
-      "k": 16
+      "k": 1
     },
     {
       "case": "pentagon_scale",
@@ -287,7 +287,7 @@
       "sae_seed": 1002,
       "input_file": "pentagon_scale.npz",
       "dictionary_atoms": 16,
-      "k": 16
+      "k": 1
     },
     {
       "case": "pentagon_scale",
@@ -295,7 +295,7 @@
       "sae_seed": 1003,
       "input_file": "pentagon_scale.npz",
       "dictionary_atoms": 16,
-      "k": 16
+      "k": 1
     },
     {
       "case": "pentagon_scale",
@@ -303,7 +303,7 @@
       "sae_seed": 1004,
       "input_file": "pentagon_scale.npz",
       "dictionary_atoms": 16,
-      "k": 16
+      "k": 1
     },
     {
       "case": "pentagon_scale",
@@ -311,7 +311,7 @@
       "sae_seed": 1005,
       "input_file": "pentagon_scale.npz",
       "dictionary_atoms": 16,
-      "k": 16
+      "k": 1
     },
     {
       "case": "pentagon_rotation",
@@ -359,7 +359,7 @@
       "sae_seed": 1001,
       "input_file": "pentagon_rotation.npz",
       "dictionary_atoms": 16,
-      "k": 16
+      "k": 1
     },
     {
       "case": "pentagon_rotation",
@@ -367,7 +367,7 @@
       "sae_seed": 1002,
       "input_file": "pentagon_rotation.npz",
       "dictionary_atoms": 16,
-      "k": 16
+      "k": 1
     },
     {
       "case": "pentagon_rotation",
@@ -375,7 +375,7 @@
       "sae_seed": 1003,
       "input_file": "pentagon_rotation.npz",
       "dictionary_atoms": 16,
-      "k": 16
+      "k": 1
     },
     {
       "case": "pentagon_rotation",
@@ -383,7 +383,7 @@
       "sae_seed": 1004,
       "input_file": "pentagon_rotation.npz",
       "dictionary_atoms": 16,
-      "k": 16
+      "k": 1
     },
     {
       "case": "pentagon_rotation",
@@ -391,7 +391,7 @@
       "sae_seed": 1005,
       "input_file": "pentagon_rotation.npz",
       "dictionary_atoms": 16,
-      "k": 16
+      "k": 1
     },
     {
       "case": "pentagon_drop",
@@ -439,7 +439,7 @@
       "sae_seed": 1001,
       "input_file": "pentagon_drop.npz",
       "dictionary_atoms": 16,
-      "k": 16
+      "k": 1
     },
     {
       "case": "pentagon_drop",
@@ -447,7 +447,7 @@
       "sae_seed": 1002,
       "input_file": "pentagon_drop.npz",
       "dictionary_atoms": 16,
-      "k": 16
+      "k": 1
     },
     {
       "case": "pentagon_drop",
@@ -455,7 +455,7 @@
       "sae_seed": 1003,
       "input_file": "pentagon_drop.npz",
       "dictionary_atoms": 16,
-      "k": 16
+      "k": 1
     },
     {
       "case": "pentagon_drop",
@@ -463,7 +463,7 @@
       "sae_seed": 1004,
       "input_file": "pentagon_drop.npz",
       "dictionary_atoms": 16,
-      "k": 16
+      "k": 1
     },
     {
       "case": "pentagon_drop",
@@ -471,7 +471,7 @@
       "sae_seed": 1005,
       "input_file": "pentagon_drop.npz",
       "dictionary_atoms": 16,
-      "k": 16
+      "k": 1
     },
     {
       "case": "toy_base",
@@ -519,7 +519,7 @@
       "sae_seed": 1001,
       "input_file": "toy_base.npz",
       "dictionary_atoms": 160,
-      "k": 16
+      "k": 1
     },
     {
       "case": "toy_base",
@@ -527,7 +527,7 @@
       "sae_seed": 1002,
       "input_file": "toy_base.npz",
       "dictionary_atoms": 160,
-      "k": 16
+      "k": 1
     },
     {
       "case": "toy_base",
@@ -535,7 +535,7 @@
       "sae_seed": 1003,
       "input_file": "toy_base.npz",
       "dictionary_atoms": 160,
-      "k": 16
+      "k": 1
     },
     {
       "case": "toy_base",
@@ -543,7 +543,7 @@
       "sae_seed": 1004,
       "input_file": "toy_base.npz",
       "dictionary_atoms": 160,
-      "k": 16
+      "k": 1
     },
     {
       "case": "toy_base",
@@ -551,7 +551,7 @@
       "sae_seed": 1005,
       "input_file": "toy_base.npz",
       "dictionary_atoms": 160,
-      "k": 16
+      "k": 1
     },
     {
       "case": "toy_scale",
@@ -599,7 +599,7 @@
       "sae_seed": 1001,
       "input_file": "toy_scale.npz",
       "dictionary_atoms": 160,
-      "k": 16
+      "k": 1
     },
     {
       "case": "toy_scale",
@@ -607,7 +607,7 @@
       "sae_seed": 1002,
       "input_file": "toy_scale.npz",
       "dictionary_atoms": 160,
-      "k": 16
+      "k": 1
     },
     {
       "case": "toy_scale",
@@ -615,7 +615,7 @@
       "sae_seed": 1003,
       "input_file": "toy_scale.npz",
       "dictionary_atoms": 160,
-      "k": 16
+      "k": 1
     },
     {
       "case": "toy_scale",
@@ -623,7 +623,7 @@
       "sae_seed": 1004,
       "input_file": "toy_scale.npz",
       "dictionary_atoms": 160,
-      "k": 16
+      "k": 1
     },
     {
       "case": "toy_scale",
@@ -631,7 +631,7 @@
       "sae_seed": 1005,
       "input_file": "toy_scale.npz",
       "dictionary_atoms": 160,
-      "k": 16
+      "k": 1
     },
     {
       "case": "toy_rotation",
@@ -679,7 +679,7 @@
       "sae_seed": 1001,
       "input_file": "toy_rotation.npz",
       "dictionary_atoms": 160,
-      "k": 16
+      "k": 1
     },
     {
       "case": "toy_rotation",
@@ -687,7 +687,7 @@
       "sae_seed": 1002,
       "input_file": "toy_rotation.npz",
       "dictionary_atoms": 160,
-      "k": 16
+      "k": 1
     },
     {
       "case": "toy_rotation",
@@ -695,7 +695,7 @@
       "sae_seed": 1003,
       "input_file": "toy_rotation.npz",
       "dictionary_atoms": 160,
-      "k": 16
+      "k": 1
     },
     {
       "case": "toy_rotation",
@@ -703,7 +703,7 @@
       "sae_seed": 1004,
       "input_file": "toy_rotation.npz",
       "dictionary_atoms": 160,
-      "k": 16
+      "k": 1
     },
     {
       "case": "toy_rotation",
@@ -711,7 +711,7 @@
       "sae_seed": 1005,
       "input_file": "toy_rotation.npz",
       "dictionary_atoms": 160,
-      "k": 16
+      "k": 1
     },
     {
       "case": "toy_drop",
@@ -759,7 +759,7 @@
       "sae_seed": 1001,
       "input_file": "toy_drop.npz",
       "dictionary_atoms": 160,
-      "k": 16
+      "k": 1
     },
     {
       "case": "toy_drop",
@@ -767,7 +767,7 @@
       "sae_seed": 1002,
       "input_file": "toy_drop.npz",
       "dictionary_atoms": 160,
-      "k": 16
+      "k": 1
     },
     {
       "case": "toy_drop",
@@ -775,7 +775,7 @@
       "sae_seed": 1003,
       "input_file": "toy_drop.npz",
       "dictionary_atoms": 160,
-      "k": 16
+      "k": 1
     },
     {
       "case": "toy_drop",
@@ -783,7 +783,7 @@
       "sae_seed": 1004,
       "input_file": "toy_drop.npz",
       "dictionary_atoms": 160,
-      "k": 16
+      "k": 1
     },
     {
       "case": "toy_drop",
@@ -791,15 +791,10 @@
       "sae_seed": 1005,
       "input_file": "toy_drop.npz",
       "dictionary_atoms": 160,
-      "k": 16
+      "k": 1
     }
   ],
-  "cautions": [
-    "pentagon_base: k equals all 16 TopK atoms; no latent truncation. Retain the specified setting and ask mentor to confirm interpretation before fitting.",
-    "pentagon_scale: k equals all 16 TopK atoms; no latent truncation. Retain the specified setting and ask mentor to confirm interpretation before fitting.",
-    "pentagon_rotation: k equals all 16 TopK atoms; no latent truncation. Retain the specified setting and ask mentor to confirm interpretation before fitting.",
-    "pentagon_drop: k equals all 16 TopK atoms; no latent truncation. Retain the specified setting and ask mentor to confirm interpretation before fitting."
-  ],
+  "cautions": [],
   "results_schema": {
     "case": "one case key",
     "measure": "effective_count or normalized_topk_error",
