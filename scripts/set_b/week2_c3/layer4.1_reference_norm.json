@@ -1,0 +1,15 @@
+{
+ "layer": "layer4.1",
+ "reference_norm": 5.006533234712719,
+ "model_norms": {
+  "run_0": 5.011674312817638,
+  "run_1": 5.000990242273545,
+  "run_2": 5.0069351490469725
+ },
+ "images": {
+  "split": "test",
+  "n": 10000,
+  "seed": 42,
+  "index_fingerprint": "a903dedb0eb5cfd3"
+ }
+}

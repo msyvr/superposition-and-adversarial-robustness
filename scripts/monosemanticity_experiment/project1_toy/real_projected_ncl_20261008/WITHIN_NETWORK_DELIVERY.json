@@ -1,0 +1,10 @@
+{
+  "timestamp_utc": "2026-10-08T16:51:05.397546+00:00",
+  "job": "11215821",
+  "pages": 128,
+  "independent_verification_passed": true,
+  "within_network_reversal": false,
+  "old_mathematical_pages_10_to_95_unchanged": true,
+  "pdf_sha256": "076893901fc3dc966408e7b853b75dfecea91c93ca741b8877c8b1d19c378ad2",
+  "source_sha256": "ff4dceab2679d63ba2633e36b2aa265a16f71f08eb84dc448329201c45fbc353"
+}

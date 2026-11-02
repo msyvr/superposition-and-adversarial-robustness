@@ -1,0 +1,1157 @@
+{
+  "status": "independently_replayed_retained_panel",
+  "cases": [
+    {
+      "index": 0,
+      "restart": 1,
+      "sparsity": 0.0,
+      "filename": "s00_r01.npz",
+      "sha256": "481d83f86a7ed54b4f75cc718c3c31fd94a3fb62e375feda173e14eadb9a594f",
+      "original_model": {
+        "stored_count": 17,
+        "count_raw": 11.351389179694152
+      },
+      "fits": [
+        {
+          "seed": 1001,
+          "original_fit": {
+            "condition": "raw",
+            "seed": 1001,
+            "count": 11.331606717057513,
+            "atoms_firing": 39,
+            "mean_activation_norm": 5.130022153641043,
+            "scale": null,
+            "epochs_run": 600,
+            "best_epoch": 550,
+            "stopped_early": true,
+            "seconds": 13.057477541966364
+          },
+          "retained_dictionary_sha256": "b555cfa6be462e4e9aad6e2b3ed88ac6bce79eff712f9913a44ba06b8a8f5612",
+          "count": 11.3940221748516,
+          "entropy": 2.43308884724304,
+          "active_atoms": 39,
+          "stored_source_columns": 17,
+          "strong_opposite_pairs": 19,
+          "mutual_minimum_cosine_pairs": 19,
+          "strong_pair_cosines": [
+            -0.9998708694253051,
+            -0.9998586179226796,
+            -0.99982789730311,
+            -0.9998057444744447,
+            -0.9998299710954963,
+            -0.9998268260997143,
+            -0.9998445078075736,
+            -0.9998306603003957,
+            -0.9998264469022675,
+            -0.9998379131887264,
+            -0.9998589703654758,
+            -0.9998842420889488,
+            -0.9998292528323733,
+            -0.9998301842115177,
+            -0.9998955330857413,
+            -0.9998605087362026,
+            -0.9998498916691497,
+            -0.9998351778019255,
+            -0.9998355820437634
+          ],
+          "maximum_cross_pair_absolute_cosine": 0.003130728865888602,
+          "source_alignment_mean": 0.4378852673904275,
+          "source_alignment_max": 0.5331113448164093,
+          "source_columns_above_09": 0,
+          "largest_atom_activity_share": 0.5214136810716165,
+          "largest_five_activity_share": 0.5729920558109255,
+          "dominant_atom_mean_alignment": 0.9999968520185897,
+          "train_mse": 0.00010301107307758742,
+          "heldout_mse": 0.00010232484541452363,
+          "heldout_fvu": 0.0012163787059813597,
+          "active_norm_min": 1.0080702828526036,
+          "active_norm_max": 1.0606122652761139,
+          "active_bias_min": -0.6201032996177673,
+          "active_bias_max": -0.04123837873339653,
+          "sample_moments": {
+            "mean_energy_fraction": 0.936097367751435,
+            "covariance_entropy_rank": 19.97917776769344,
+            "largest_covariance_eigenvalue_fraction": 0.05406299339394623
+          },
+          "exact_input_moments": {
+            "mean_energy_fraction": 0.9360487419630147,
+            "covariance_entropy_rank": 19.999405754258767,
+            "largest_covariance_eigenvalue_fraction": 0.050488120153182464
+          },
+          "gaussian_reference": {
+            "aligned_ideal_count": 11.021394074953863,
+            "actual_dictionary_count": 11.45156795191524
+          },
+          "exact_moment_gaussian_reference": {
+            "aligned_ideal_count": 11.02558736945943,
+            "actual_dictionary_count": 11.455568215385306
+          }
+        },
+        {
+          "seed": 1002,
+          "original_fit": {
+            "condition": "raw",
+            "seed": 1002,
+            "count": 11.371171642330792,
+            "atoms_firing": 39,
+            "mean_activation_norm": 5.130022153641043,
+            "scale": null,
+            "epochs_run": 330,
+            "best_epoch": 280,
+            "stopped_early": true,
+            "seconds": 6.6761914999224246
+          },
+          "retained_dictionary_sha256": "164d9ec6e6ab2092780e4cdbbbeb32528d041912711644edfdd5ba6d7c3146cc",
+          "count": 11.370590000249722,
+          "entropy": 2.4310301973791915,
+          "active_atoms": 39,
+          "stored_source_columns": 17,
+          "strong_opposite_pairs": 19,
+          "mutual_minimum_cosine_pairs": 19,
+          "strong_pair_cosines": [
+            -0.9998235949435519,
+            -0.9998275038146495,
+            -0.9998567286103077,
+            -0.9998301872210531,
+            -0.9998667396825799,
+            -0.9998736970053189,
+            -0.9998251606419921,
+            -0.9998322165852872,
+            -0.9998405434115668,
+            -0.9998532806016137,
+            -0.999866790449922,
+            -0.9998722893833948,
+            -0.99982016106818,
+            -0.9998621293814719,
+            -0.9998505182087412,
+            -0.9998436317236202,
+            -0.9998495992280626,
+            -0.9998541211844435,
+            -0.9998612934992896
+          ],
+          "maximum_cross_pair_absolute_cosine": 0.002619128844977824,
+          "source_alignment_mean": 0.45066783292477663,
+          "source_alignment_max": 0.5053283836869923,
+          "source_columns_above_09": 0,
+          "largest_atom_activity_share": 0.5219626664681947,
+          "largest_five_activity_share": 0.5737237942574017,
+          "dominant_atom_mean_alignment": 0.9999971192998143,
+          "train_mse": 0.00010717003156799706,
+          "heldout_mse": 0.00010647186032253487,
+          "heldout_fvu": 0.001265676025777517,
+          "active_norm_min": 1.0079797995836828,
+          "active_norm_max": 1.0603715452305214,
+          "active_bias_min": -0.6198385953903198,
+          "active_bias_max": -0.04034910351037979,
+          "sample_moments": {
+            "mean_energy_fraction": 0.936097367751435,
+            "covariance_entropy_rank": 19.97917776769344,
+            "largest_covariance_eigenvalue_fraction": 0.05406299339394623
+          },
+          "exact_input_moments": {
+            "mean_energy_fraction": 0.9360487419630147,
+            "covariance_entropy_rank": 19.999405754258767,
+            "largest_covariance_eigenvalue_fraction": 0.050488120153182464
+          },
+          "gaussian_reference": {
+            "aligned_ideal_count": 11.021394074953863,
+            "actual_dictionary_count": 11.435961596132485
+          },
+          "exact_moment_gaussian_reference": {
+            "aligned_ideal_count": 11.02558736945943,
+            "actual_dictionary_count": 11.440205358894964
+          }
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "restart": 1,
+      "sparsity": 0.27210461560168486,
+      "filename": "s04_r01.npz",
+      "sha256": "193835958df52edb9f86711d9ef90b63534bf16bd5c18f2b1b25b0ea30b8d71f",
+      "original_model": {
+        "stored_count": 28,
+        "count_raw": 26.790962278799093
+      },
+      "fits": [
+        {
+          "seed": 1001,
+          "original_fit": {
+            "condition": "raw",
+            "seed": 1001,
+            "count": 26.800163917973506,
+            "atoms_firing": 48,
+            "mean_activation_norm": 2.3964038264640655,
+            "scale": null,
+            "epochs_run": 268,
+            "best_epoch": 218,
+            "stopped_early": true,
+            "seconds": 6.362590749980882
+          },
+          "retained_dictionary_sha256": "f7f545ba82a772c989f90b240c58c2794b5326aa15fa6434cac33d48f5d21762",
+          "count": 26.802864328450163,
+          "entropy": 3.288508759733017,
+          "active_atoms": 50,
+          "stored_source_columns": 28,
+          "strong_opposite_pairs": 19,
+          "mutual_minimum_cosine_pairs": 22,
+          "strong_pair_cosines": [
+            -0.9997907854918335,
+            -0.9998051534360579,
+            -0.9998179575003248,
+            -0.9998155398751674,
+            -0.9998102922843233,
+            -0.9998281931959109,
+            -0.9998043840866911,
+            -0.9998206332486815,
+            -0.9998025359448516,
+            -0.999780856939756,
+            -0.9998148903197636,
+            -0.9998011793572417,
+            -0.999816931541531,
+            -0.9997901196205691,
+            -0.9998113094786163,
+            -0.9998153428770982,
+            -0.9997871960963522,
+            -0.9998188332423761,
+            -0.9998069207052154
+          ],
+          "maximum_cross_pair_absolute_cosine": 0.00276162591192891,
+          "source_alignment_mean": 0.49441933918880315,
+          "source_alignment_max": 0.7547962273944749,
+          "source_columns_above_09": 0,
+          "largest_atom_activity_share": 0.25084246857593,
+          "largest_five_activity_share": 0.3322099964114808,
+          "dominant_atom_mean_alignment": 0.9999358774542139,
+          "train_mse": 5.454046528922479e-05,
+          "heldout_mse": 5.516350882483439e-05,
+          "heldout_fvu": 0.00044513642567599586,
+          "active_norm_min": 0.3763623449238045,
+          "active_norm_max": 1.0188636474232844,
+          "active_bias_min": -0.40904879570007324,
+          "active_bias_max": -0.024988355115056038,
+          "sample_moments": {
+            "mean_energy_fraction": 0.5746932363465276,
+            "covariance_entropy_rank": 19.97699566720901,
+            "largest_covariance_eigenvalue_fraction": 0.054552817609306706
+          },
+          "exact_input_moments": {
+            "mean_energy_fraction": 0.5751156404577124,
+            "covariance_entropy_rank": 19.99535666574162,
+            "largest_covariance_eigenvalue_fraction": 0.05092237101227101
+          },
+          "gaussian_reference": {
+            "aligned_ideal_count": 26.492469035473146,
+            "actual_dictionary_count": 26.896292232872064
+          },
+          "exact_moment_gaussian_reference": {
+            "aligned_ideal_count": 26.481290578802096,
+            "actual_dictionary_count": 26.885163426441572
+          }
+        },
+        {
+          "seed": 1002,
+          "original_fit": {
+            "condition": "raw",
+            "seed": 1002,
+            "count": 26.781760639624682,
+            "atoms_firing": 45,
+            "mean_activation_norm": 2.3964038264640655,
+            "scale": null,
+            "epochs_run": 291,
+            "best_epoch": 241,
+            "stopped_early": true,
+            "seconds": 5.63282545900438
+          },
+          "retained_dictionary_sha256": "3b1bbd6916b3ff176a734729e680b6c6569ee9cb65055f97e01e87ba1bda0528",
+          "count": 26.782033329635556,
+          "entropy": 3.287731264551562,
+          "active_atoms": 43,
+          "stored_source_columns": 28,
+          "strong_opposite_pairs": 19,
+          "mutual_minimum_cosine_pairs": 19,
+          "strong_pair_cosines": [
+            -0.9998149936947737,
+            -0.9998087144505163,
+            -0.9998317675110571,
+            -0.9998048383330349,
+            -0.9998010608528366,
+            -0.9998002108457696,
+            -0.9998125767779101,
+            -0.9998311266026129,
+            -0.9997972066671268,
+            -0.9998231891546657,
+            -0.9998181539192904,
+            -0.9998066785525047,
+            -0.9998079680995738,
+            -0.9998024410532939,
+            -0.9998251940314092,
+            -0.9998234716940887,
+            -0.9998203424636342,
+            -0.9998008549713996,
+            -0.9998097047794205
+          ],
+          "maximum_cross_pair_absolute_cosine": 0.0024678291226834623,
+          "source_alignment_mean": 0.4611269978015414,
+          "source_alignment_max": 0.6077987041634316,
+          "source_columns_above_09": 0,
+          "largest_atom_activity_share": 0.25108268501876496,
+          "largest_five_activity_share": 0.3324346429998917,
+          "dominant_atom_mean_alignment": 0.9999263317082039,
+          "train_mse": 5.4675942189664444e-05,
+          "heldout_mse": 5.488561965475935e-05,
+          "heldout_fvu": 0.0004428940267688838,
+          "active_norm_min": 0.37280934141289185,
+          "active_norm_max": 1.0187446480833653,
+          "active_bias_min": -0.5051141381263733,
+          "active_bias_max": -0.024741580709815025,
+          "sample_moments": {
+            "mean_energy_fraction": 0.5746932363465276,
+            "covariance_entropy_rank": 19.97699566720901,
+            "largest_covariance_eigenvalue_fraction": 0.054552817609306706
+          },
+          "exact_input_moments": {
+            "mean_energy_fraction": 0.5751156404577124,
+            "covariance_entropy_rank": 19.99535666574162,
+            "largest_covariance_eigenvalue_fraction": 0.05092237101227101
+          },
+          "gaussian_reference": {
+            "aligned_ideal_count": 26.492469035473146,
+            "actual_dictionary_count": 26.884320387227564
+          },
+          "exact_moment_gaussian_reference": {
+            "aligned_ideal_count": 26.481290578802096,
+            "actual_dictionary_count": 26.874084479055544
+          }
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "restart": 1,
+      "sparsity": 0.3276642463500663,
+      "filename": "s05_r01.npz",
+      "sha256": "c7be5c1a61840d156bb90376d353307542126f4600eb349ef5cc669c673d5edf",
+      "original_model": {
+        "stored_count": 30,
+        "count_raw": 39.988591050764015
+      },
+      "fits": [
+        {
+          "seed": 1001,
+          "original_fit": {
+            "condition": "raw",
+            "seed": 1001,
+            "count": 39.988973926413514,
+            "atoms_firing": 40,
+            "mean_activation_norm": 1.6102031233511218,
+            "scale": null,
+            "epochs_run": 470,
+            "best_epoch": 420,
+            "stopped_early": true,
+            "seconds": 10.19962004199624
+          },
+          "retained_dictionary_sha256": "70fb4af6f03b371edc56a4a16b077baeaedc7b51f218eae6566cef526664a66f",
+          "count": 39.98861471011742,
+          "entropy": 3.6885947813514255,
+          "active_atoms": 40,
+          "stored_source_columns": 30,
+          "strong_opposite_pairs": 20,
+          "mutual_minimum_cosine_pairs": 20,
+          "strong_pair_cosines": [
+            -0.9999930670837072,
+            -0.9999923357381781,
+            -0.9999890469631099,
+            -0.9999876167016284,
+            -0.9999949965857797,
+            -0.9999951167344284,
+            -0.99999366336007,
+            -0.9999933094359328,
+            -0.9999907416242535,
+            -0.999994084477806,
+            -0.9999910600219044,
+            -0.9999938161630286,
+            -0.9999894318839017,
+            -0.9999936859863896,
+            -0.9999939138986964,
+            -0.9999906861890254,
+            -0.9999939312067297,
+            -0.9999948543244934,
+            -0.9999933288055856,
+            -0.9999943863089839
+          ],
+          "maximum_cross_pair_absolute_cosine": 0.0019724626494884816,
+          "source_alignment_mean": 0.43480384818142415,
+          "source_alignment_max": 0.5278926916470205,
+          "source_columns_above_09": 0,
+          "largest_atom_activity_share": 0.026407971833442817,
+          "largest_five_activity_share": 0.12958118786159384,
+          "dominant_atom_mean_alignment": 0.5427122723334304,
+          "train_mse": 3.6296955793648816e-05,
+          "heldout_mse": 3.620193363982418e-05,
+          "heldout_fvu": 0.00027548499860900066,
+          "active_norm_min": 1.005800605475743,
+          "active_norm_max": 1.0092274399828727,
+          "active_bias_min": -0.011787500232458115,
+          "active_bias_max": -0.007060587406158447,
+          "sample_moments": {
+            "mean_energy_fraction": 0.0004145244071282737,
+            "covariance_entropy_rank": 19.978926521555795,
+            "largest_covariance_eigenvalue_fraction": 0.05420111266046911
+          },
+          "exact_input_moments": {
+            "mean_energy_fraction": 0.00028474357585233495,
+            "covariance_entropy_rank": 19.99941774815488,
+            "largest_covariance_eigenvalue_fraction": 0.05074433634551405
+          },
+          "gaussian_reference": {
+            "aligned_ideal_count": 39.986999147897464,
+            "actual_dictionary_count": 40.087107252318845
+          },
+          "exact_moment_gaussian_reference": {
+            "aligned_ideal_count": 39.99107168554657,
+            "actual_dictionary_count": 40.09360734841553
+          }
+        },
+        {
+          "seed": 1002,
+          "original_fit": {
+            "condition": "raw",
+            "seed": 1002,
+            "count": 39.98820817511452,
+            "atoms_firing": 40,
+            "mean_activation_norm": 1.6102031233511218,
+            "scale": null,
+            "epochs_run": 283,
+            "best_epoch": 233,
+            "stopped_early": true,
+            "seconds": 5.431404000031762
+          },
+          "retained_dictionary_sha256": "82c8ef360a8b30e4c30c87cee663157525d589e7630509388acd9edb01270fab",
+          "count": 39.98847820264409,
+          "entropy": 3.6885913676871285,
+          "active_atoms": 40,
+          "stored_source_columns": 30,
+          "strong_opposite_pairs": 20,
+          "mutual_minimum_cosine_pairs": 20,
+          "strong_pair_cosines": [
+            -0.999991255861154,
+            -0.9999850596635523,
+            -0.9999920114339576,
+            -0.9999935343009789,
+            -0.9999930287620198,
+            -0.9999929534309748,
+            -0.9999874229156241,
+            -0.9999947485994793,
+            -0.9999914051370964,
+            -0.9999913460956261,
+            -0.9999938733831166,
+            -0.9999890701588114,
+            -0.9999886307765995,
+            -0.999988449115788,
+            -0.9999886008458452,
+            -0.9999935684679171,
+            -0.9999906798647812,
+            -0.999990542272552,
+            -0.9999912195473142,
+            -0.9999885285653213
+          ],
+          "maximum_cross_pair_absolute_cosine": 0.0030061359926870394,
+          "source_alignment_mean": 0.44207119284187674,
+          "source_alignment_max": 0.536415578295216,
+          "source_columns_above_09": 0,
+          "largest_atom_activity_share": 0.026318727251256325,
+          "largest_five_activity_share": 0.12971770870772603,
+          "dominant_atom_mean_alignment": 0.42689788409750085,
+          "train_mse": 3.711415573281954e-05,
+          "heldout_mse": 3.6941923925030556e-05,
+          "heldout_fvu": 0.00028111608518904173,
+          "active_norm_min": 1.0061053201061434,
+          "active_norm_max": 1.0091546350455325,
+          "active_bias_min": -0.0116453031077981,
+          "active_bias_max": -0.007100547198206186,
+          "sample_moments": {
+            "mean_energy_fraction": 0.0004145244071282737,
+            "covariance_entropy_rank": 19.978926521555795,
+            "largest_covariance_eigenvalue_fraction": 0.05420111266046911
+          },
+          "exact_input_moments": {
+            "mean_energy_fraction": 0.00028474357585233495,
+            "covariance_entropy_rank": 19.99941774815488,
+            "largest_covariance_eigenvalue_fraction": 0.05074433634551405
+          },
+          "gaussian_reference": {
+            "aligned_ideal_count": 39.986999147897464,
+            "actual_dictionary_count": 40.08957047061165
+          },
+          "exact_moment_gaussian_reference": {
+            "aligned_ideal_count": 39.99107168554657,
+            "actual_dictionary_count": 40.09432131914742
+          }
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "restart": 1,
+      "sparsity": 0.37898305810843835,
+      "filename": "s06_r01.npz",
+      "sha256": "9f5fd00d4cc994944697b711127021c78e1d4222efcb070bf4b756ad39d6b93a",
+      "original_model": {
+        "stored_count": 35,
+        "count_raw": 38.360994067297376
+      },
+      "fits": [
+        {
+          "seed": 1001,
+          "original_fit": {
+            "condition": "raw",
+            "seed": 1001,
+            "count": 38.360247943357834,
+            "atoms_firing": 60,
+            "mean_activation_norm": 1.7355509244193084,
+            "scale": null,
+            "epochs_run": 468,
+            "best_epoch": 418,
+            "stopped_early": true,
+            "seconds": 10.349299957975745
+          },
+          "retained_dictionary_sha256": "022d0b00141329d887263f4f89122433bf6d4ae963a7441101826d5fb398f1dd",
+          "count": 38.385462205172296,
+          "entropy": 3.647678799504026,
+          "active_atoms": 69,
+          "stored_source_columns": 35,
+          "strong_opposite_pairs": 20,
+          "mutual_minimum_cosine_pairs": 20,
+          "strong_pair_cosines": [
+            -0.9998753418795884,
+            -0.9998906544090781,
+            -0.9998834363289012,
+            -0.9998898710966175,
+            -0.9998600010391797,
+            -0.9998637458055845,
+            -0.9999007694610703,
+            -0.9998823315128388,
+            -0.9998770316358585,
+            -0.9998745573073262,
+            -0.9999163820350997,
+            -0.9999041713985063,
+            -0.9998823213027436,
+            -0.9998935897562279,
+            -0.999888554916653,
+            -0.9998709291806008,
+            -0.9998957038116244,
+            -0.9999020935596491,
+            -0.9998892459496055,
+            -0.9998985480428422
+          ],
+          "maximum_cross_pair_absolute_cosine": 0.007539889675767576,
+          "source_alignment_mean": 0.5252058970841623,
+          "source_alignment_max": 0.7090225337748287,
+          "source_columns_above_09": 0,
+          "largest_atom_activity_share": 0.04093290936759341,
+          "largest_five_activity_share": 0.18963305400781108,
+          "dominant_atom_mean_alignment": 0.4423281176815175,
+          "train_mse": 4.775356838186225e-05,
+          "heldout_mse": 5.0059251094729776e-05,
+          "heldout_fvu": 0.0003474985114685075,
+          "active_norm_min": 0.4388086761790719,
+          "active_norm_max": 1.0083736805085455,
+          "active_bias_min": -0.5527752041816711,
+          "active_bias_max": 0.005876540672034025,
+          "sample_moments": {
+            "mean_energy_fraction": 0.06176348176052796,
+            "covariance_entropy_rank": 19.959267725729752,
+            "largest_covariance_eigenvalue_fraction": 0.055436399407378954
+          },
+          "exact_input_moments": {
+            "mean_energy_fraction": 0.06069026512300744,
+            "covariance_entropy_rank": 19.98305998532173,
+            "largest_covariance_eigenvalue_fraction": 0.052953786977027184
+          },
+          "gaussian_reference": {
+            "aligned_ideal_count": 38.22677899307283,
+            "actual_dictionary_count": 38.57421588383723
+          },
+          "exact_moment_gaussian_reference": {
+            "aligned_ideal_count": 38.255170548177155,
+            "actual_dictionary_count": 38.614934181995366
+          }
+        },
+        {
+          "seed": 1002,
+          "original_fit": {
+            "condition": "raw",
+            "seed": 1002,
+            "count": 38.36174019123692,
+            "atoms_firing": 57,
+            "mean_activation_norm": 1.7355509244193084,
+            "scale": null,
+            "epochs_run": 543,
+            "best_epoch": 493,
+            "stopped_early": true,
+            "seconds": 10.991867416072637
+          },
+          "retained_dictionary_sha256": "81259babff0ea276327bf3295148922c86732955eca61e1bfbb8d227f5cf2dab",
+          "count": 38.351458200293294,
+          "entropy": 3.6467925505660963,
+          "active_atoms": 57,
+          "stored_source_columns": 35,
+          "strong_opposite_pairs": 20,
+          "mutual_minimum_cosine_pairs": 20,
+          "strong_pair_cosines": [
+            -0.9998910430188885,
+            -0.9998982509609441,
+            -0.99990922439433,
+            -0.9999047259525048,
+            -0.9998845191472887,
+            -0.9998675757827379,
+            -0.999896028084812,
+            -0.9999009093716443,
+            -0.9998846409975976,
+            -0.9998977238327801,
+            -0.9998982225943279,
+            -0.9998936853356879,
+            -0.9998964011444758,
+            -0.9999120522501205,
+            -0.9998973293874222,
+            -0.9998762158879616,
+            -0.9999019345793989,
+            -0.9999032403741186,
+            -0.9998941156276947,
+            -0.9998907563216912
+          ],
+          "maximum_cross_pair_absolute_cosine": 0.00642815846339317,
+          "source_alignment_mean": 0.4967985526758494,
+          "source_alignment_max": 0.6240730607333582,
+          "source_columns_above_09": 0,
+          "largest_atom_activity_share": 0.04081620801992031,
+          "largest_five_activity_share": 0.18688048988075887,
+          "dominant_atom_mean_alignment": 0.43658665375723776,
+          "train_mse": 4.832722278252675e-05,
+          "heldout_mse": 4.9771735811135595e-05,
+          "heldout_fvu": 0.00034550265394190657,
+          "active_norm_min": 0.5250152941836406,
+          "active_norm_max": 1.0091515945673637,
+          "active_bias_min": -0.6573487520217896,
+          "active_bias_max": 0.003624728647992015,
+          "sample_moments": {
+            "mean_energy_fraction": 0.06176348176052796,
+            "covariance_entropy_rank": 19.959267725729752,
+            "largest_covariance_eigenvalue_fraction": 0.055436399407378954
+          },
+          "exact_input_moments": {
+            "mean_energy_fraction": 0.06069026512300744,
+            "covariance_entropy_rank": 19.98305998532173,
+            "largest_covariance_eigenvalue_fraction": 0.052953786977027184
+          },
+          "gaussian_reference": {
+            "aligned_ideal_count": 38.22677899307283,
+            "actual_dictionary_count": 38.524133155289896
+          },
+          "exact_moment_gaussian_reference": {
+            "aligned_ideal_count": 38.255170548177155,
+            "actual_dictionary_count": 38.563117429701535
+          }
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "restart": 1,
+      "sparsity": 0.426384748955132,
+      "filename": "s07_r01.npz",
+      "sha256": "3928dab0ca935aee9c41117d032d011488a511ba0c734f7968ea965677921c47",
+      "original_model": {
+        "stored_count": 40,
+        "count_raw": 39.99277639900937
+      },
+      "fits": [
+        {
+          "seed": 1001,
+          "original_fit": {
+            "condition": "raw",
+            "seed": 1001,
+            "count": 39.99265847496957,
+            "atoms_firing": 40,
+            "mean_activation_norm": 1.8663136522655848,
+            "scale": null,
+            "epochs_run": 442,
+            "best_epoch": 392,
+            "stopped_early": true,
+            "seconds": 9.781337416963652
+          },
+          "retained_dictionary_sha256": "419d8b0619aa427b1f696bb060ce2d25570301f8a194c045b3ae95bdae697174",
+          "count": 39.993074927752616,
+          "entropy": 3.6887063123195762,
+          "active_atoms": 40,
+          "stored_source_columns": 40,
+          "strong_opposite_pairs": 20,
+          "mutual_minimum_cosine_pairs": 20,
+          "strong_pair_cosines": [
+            -0.999996561547554,
+            -0.9999959736307366,
+            -0.999991709061113,
+            -0.999997367570137,
+            -0.9999954438400157,
+            -0.9999961689141391,
+            -0.9999979195449769,
+            -0.9999960842513816,
+            -0.9999959114967704,
+            -0.9999969438126649,
+            -0.9999959391307522,
+            -0.9999961440961654,
+            -0.9999939990346524,
+            -0.9999960682070533,
+            -0.9999957406399066,
+            -0.9999913929725658,
+            -0.9999932999725726,
+            -0.9999951493915104,
+            -0.9999969782088771,
+            -0.9999950059254172
+          ],
+          "maximum_cross_pair_absolute_cosine": 0.0022793346572899664,
+          "source_alignment_mean": 0.42661422136805277,
+          "source_alignment_max": 0.47616969332621434,
+          "source_columns_above_09": 0,
+          "largest_atom_activity_share": 0.025909431185344337,
+          "largest_five_activity_share": 0.12866484255667435,
+          "dominant_atom_mean_alignment": 0.3593974873482409,
+          "train_mse": 3.7569266334454706e-05,
+          "heldout_mse": 3.723179741891993e-05,
+          "heldout_fvu": 0.00020941358750717294,
+          "active_norm_min": 1.0049222951145251,
+          "active_norm_max": 1.0076827078367239,
+          "active_bias_min": -0.011002041399478912,
+          "active_bias_max": -0.007700195536017418,
+          "sample_moments": {
+            "mean_energy_fraction": 0.0001875322330065211,
+            "covariance_entropy_rank": 19.978516481662865,
+            "largest_covariance_eigenvalue_fraction": 0.05364918763798272
+          },
+          "exact_input_moments": {
+            "mean_energy_fraction": 0.0001273299927494892,
+            "covariance_entropy_rank": 19.999062765231837,
+            "largest_covariance_eigenvalue_fraction": 0.05085695100583026
+          },
+          "gaussian_reference": {
+            "aligned_ideal_count": 39.99412331810516,
+            "actual_dictionary_count": 40.06756807904063
+          },
+          "exact_moment_gaussian_reference": {
+            "aligned_ideal_count": 39.99601365612385,
+            "actual_dictionary_count": 40.07303761791836
+          }
+        },
+        {
+          "seed": 1002,
+          "original_fit": {
+            "condition": "raw",
+            "seed": 1002,
+            "count": 39.992894323049164,
+            "atoms_firing": 40,
+            "mean_activation_norm": 1.8663136522655848,
+            "scale": null,
+            "epochs_run": 450,
+            "best_epoch": 400,
+            "stopped_early": true,
+            "seconds": 8.86132925003767
+          },
+          "retained_dictionary_sha256": "265aae7639ba4111bedc13bb6ace911acf8a5b88ec025630cd6a4225f0151e21",
+          "count": 39.9929794273002,
+          "entropy": 3.688703924392001,
+          "active_atoms": 40,
+          "stored_source_columns": 40,
+          "strong_opposite_pairs": 20,
+          "mutual_minimum_cosine_pairs": 20,
+          "strong_pair_cosines": [
+            -0.999993709081591,
+            -0.9999945369629961,
+            -0.9999949873213038,
+            -0.9999947136691466,
+            -0.9999922785627364,
+            -0.9999964250259853,
+            -0.9999951878629707,
+            -0.999995717710384,
+            -0.9999951330477995,
+            -0.9999950732217516,
+            -0.9999945480897544,
+            -0.9999949227143077,
+            -0.9999926993579759,
+            -0.9999960808642752,
+            -0.999993114348961,
+            -0.9999934037947242,
+            -0.9999948422423889,
+            -0.9999975405297339,
+            -0.9999967764847542,
+            -0.9999956744786144
+          ],
+          "maximum_cross_pair_absolute_cosine": 0.00236462763693772,
+          "source_alignment_mean": 0.4499828131825282,
+          "source_alignment_max": 0.5721865749805217,
+          "source_columns_above_09": 0,
+          "largest_atom_activity_share": 0.026006223540056453,
+          "largest_five_activity_share": 0.12891795082325425,
+          "dominant_atom_mean_alignment": 0.5714944987712828,
+          "train_mse": 3.7476482048933544e-05,
+          "heldout_mse": 3.70393605325292e-05,
+          "heldout_fvu": 0.00020833120896137345,
+          "active_norm_min": 1.004631756075053,
+          "active_norm_max": 1.0080871200720223,
+          "active_bias_min": -0.011604031547904015,
+          "active_bias_max": -0.0070258318446576595,
+          "sample_moments": {
+            "mean_energy_fraction": 0.0001875322330065211,
+            "covariance_entropy_rank": 19.978516481662865,
+            "largest_covariance_eigenvalue_fraction": 0.05364918763798272
+          },
+          "exact_input_moments": {
+            "mean_energy_fraction": 0.0001273299927494892,
+            "covariance_entropy_rank": 19.999062765231837,
+            "largest_covariance_eigenvalue_fraction": 0.05085695100583026
+          },
+          "gaussian_reference": {
+            "aligned_ideal_count": 39.99412331810516,
+            "actual_dictionary_count": 40.05939507487586
+          },
+          "exact_moment_gaussian_reference": {
+            "aligned_ideal_count": 39.99601365612385,
+            "actual_dictionary_count": 40.06311898964807
+          }
+        }
+      ]
+    },
+    {
+      "index": 29,
+      "restart": 1,
+      "sparsity": 0.9,
+      "filename": "s29_r01.npz",
+      "sha256": "65293342321babcf6baff0c31bf4c7eaf4083f56b80667ac2fd9a17b3ec6599e",
+      "original_model": {
+        "stored_count": 98,
+        "count_raw": 39.992472697988696
+      },
+      "fits": [
+        {
+          "seed": 1001,
+          "original_fit": {
+            "condition": "raw",
+            "seed": 1001,
+            "count": 39.99311850801238,
+            "atoms_firing": 40,
+            "mean_activation_norm": 1.6806106890767587,
+            "scale": null,
+            "epochs_run": 469,
+            "best_epoch": 419,
+            "stopped_early": true,
+            "seconds": 9.186697792029008
+          },
+          "retained_dictionary_sha256": "e1b8a6d2fd9d6eb7d75ed946f7f665da9af38b0e723de4cd7bdd2bb6a51316a2",
+          "count": 39.99290285078909,
+          "entropy": 3.6887020096413243,
+          "active_atoms": 40,
+          "stored_source_columns": 98,
+          "strong_opposite_pairs": 20,
+          "mutual_minimum_cosine_pairs": 20,
+          "strong_pair_cosines": [
+            -0.9999928450843615,
+            -0.9999918958322154,
+            -0.9999919819120014,
+            -0.999991961036414,
+            -0.9999938206418704,
+            -0.999991990481252,
+            -0.9999923952171677,
+            -0.9999943979033784,
+            -0.9999945056807867,
+            -0.9999932171963738,
+            -0.9999967064789522,
+            -0.9999944465790453,
+            -0.9999937209219605,
+            -0.9999902064454247,
+            -0.9999908026578231,
+            -0.9999967516202709,
+            -0.9999927495355538,
+            -0.9999943027603244,
+            -0.999995835090807,
+            -0.9999942121736157
+          ],
+          "maximum_cross_pair_absolute_cosine": 0.0028659550941483544,
+          "source_alignment_mean": 0.5763340901501319,
+          "source_alignment_max": 0.8565085408442479,
+          "source_columns_above_09": 0,
+          "largest_atom_activity_share": 0.025851259796337837,
+          "largest_five_activity_share": 0.12873170729473107,
+          "dominant_atom_mean_alignment": 0.2951036820672362,
+          "train_mse": 3.485419644291418e-05,
+          "heldout_mse": 3.4935928436415236e-05,
+          "heldout_fvu": 0.00023373023895724993,
+          "active_norm_min": 1.0051404921079308,
+          "active_norm_max": 1.0077452289901332,
+          "active_bias_min": -0.010221235454082489,
+          "active_bias_max": -0.0067491610534489155,
+          "sample_moments": {
+            "mean_energy_fraction": 0.00020458513628193907,
+            "covariance_entropy_rank": 19.977292695576928,
+            "largest_covariance_eigenvalue_fraction": 0.05421117599027985
+          },
+          "exact_input_moments": {
+            "mean_energy_fraction": 5.748583367774791e-05,
+            "covariance_entropy_rank": 19.998367694730682,
+            "largest_covariance_eigenvalue_fraction": 0.05097544007131751
+          },
+          "gaussian_reference": {
+            "aligned_ideal_count": 39.99358792791906,
+            "actual_dictionary_count": 40.01089812696485
+          },
+          "exact_moment_gaussian_reference": {
+            "aligned_ideal_count": 39.998207213876476,
+            "actual_dictionary_count": 40.017493150988734
+          }
+        },
+        {
+          "seed": 1002,
+          "original_fit": {
+            "condition": "raw",
+            "seed": 1002,
+            "count": 39.99182688796501,
+            "atoms_firing": 40,
+            "mean_activation_norm": 1.6806106890767587,
+            "scale": null,
+            "epochs_run": 416,
+            "best_epoch": 366,
+            "stopped_early": true,
+            "seconds": 8.052533291978762
+          },
+          "retained_dictionary_sha256": "f4b3c021212523f9de022e2849eb9a4c413d57d6c18ef1ad7e34ab427dcbdbb5",
+          "count": 39.99183046547,
+          "entropy": 3.6886751948911916,
+          "active_atoms": 40,
+          "stored_source_columns": 98,
+          "strong_opposite_pairs": 20,
+          "mutual_minimum_cosine_pairs": 20,
+          "strong_pair_cosines": [
+            -0.999996085156733,
+            -0.999995580394754,
+            -0.9999950800896569,
+            -0.9999952723491702,
+            -0.9999909339356926,
+            -0.9999920104544595,
+            -0.9999941408958627,
+            -0.9999965867123612,
+            -0.9999966583276679,
+            -0.9999962185733812,
+            -0.9999959626634377,
+            -0.9999939901650894,
+            -0.9999891198243613,
+            -0.9999947213921352,
+            -0.999994407406268,
+            -0.9999963373735481,
+            -0.999995100766237,
+            -0.9999933920483277,
+            -0.999994977787846,
+            -0.9999939808675258
+          ],
+          "maximum_cross_pair_absolute_cosine": 0.0026241127615556094,
+          "source_alignment_mean": 0.583009820792453,
+          "source_alignment_max": 0.8780401188255539,
+          "source_columns_above_09": 0,
+          "largest_atom_activity_share": 0.02627246243825689,
+          "largest_five_activity_share": 0.12921648567267238,
+          "dominant_atom_mean_alignment": 0.48209945777437824,
+          "train_mse": 3.597954455555275e-05,
+          "heldout_mse": 3.589272161743423e-05,
+          "heldout_fvu": 0.000240131428473059,
+          "active_norm_min": 1.0044248499862838,
+          "active_norm_max": 1.0080161950793596,
+          "active_bias_min": -0.009485236369073391,
+          "active_bias_max": -0.007487530820071697,
+          "sample_moments": {
+            "mean_energy_fraction": 0.00020458513628193907,
+            "covariance_entropy_rank": 19.977292695576928,
+            "largest_covariance_eigenvalue_fraction": 0.05421117599027985
+          },
+          "exact_input_moments": {
+            "mean_energy_fraction": 5.748583367774791e-05,
+            "covariance_entropy_rank": 19.998367694730682,
+            "largest_covariance_eigenvalue_fraction": 0.05097544007131751
+          },
+          "gaussian_reference": {
+            "aligned_ideal_count": 39.99358792791906,
+            "actual_dictionary_count": 40.01101732774055
+          },
+          "exact_moment_gaussian_reference": {
+            "aligned_ideal_count": 39.998207213876476,
+            "actual_dictionary_count": 40.01758249135718
+          }
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "restart": 6,
+      "sparsity": 0.426384748955132,
+      "filename": "s07_r06.npz",
+      "sha256": "77f8cef007060fc6e44f8c373aebb97d788faeac696584a0de8fb93d5ec4c84f",
+      "original_model": {
+        "stored_count": 37,
+        "count_raw": 29.302468739681807
+      },
+      "fits": [
+        {
+          "seed": 1001,
+          "original_fit": {
+            "condition": "raw",
+            "seed": 1001,
+            "count": 29.318496422237715,
+            "atoms_firing": 40,
+            "mean_activation_norm": 2.5499256346699752,
+            "scale": null,
+            "epochs_run": 289,
+            "best_epoch": 239,
+            "stopped_early": true,
+            "seconds": 5.996664542006329
+          },
+          "retained_dictionary_sha256": "da9b17982aca02f601810b41e4025d58fc11d7252263f3c9fa40d43ddc4879bc",
+          "count": 29.31908356445655,
+          "entropy": 3.3782386202017403,
+          "active_atoms": 41,
+          "stored_source_columns": 37,
+          "strong_opposite_pairs": 19,
+          "mutual_minimum_cosine_pairs": 19,
+          "strong_pair_cosines": [
+            -0.999796597901704,
+            -0.999814312789161,
+            -0.9997753548892799,
+            -0.9998144812054689,
+            -0.9997881704769516,
+            -0.999792661011204,
+            -0.9997977984412029,
+            -0.999805602526288,
+            -0.9997810783903175,
+            -0.9998048068970186,
+            -0.9998086828614324,
+            -0.9998104704956366,
+            -0.9997889481880797,
+            -0.9998205241479157,
+            -0.9998030857787917,
+            -0.9998015427827102,
+            -0.9997851569623344,
+            -0.9998113756317738,
+            -0.9997756347136452
+          ],
+          "maximum_cross_pair_absolute_cosine": 0.0027945362392432244,
+          "source_alignment_mean": 0.4761026938295044,
+          "source_alignment_max": 0.6278523941824099,
+          "source_columns_above_09": 0,
+          "largest_atom_activity_share": 0.21397754954228113,
+          "largest_five_activity_share": 0.29948618217204437,
+          "dominant_atom_mean_alignment": 0.9998889505061781,
+          "train_mse": 5.7302644789890556e-05,
+          "heldout_mse": 5.723843366367545e-05,
+          "heldout_fvu": 0.0003356760666139936,
+          "active_norm_min": 0.32757504178233077,
+          "active_norm_max": 1.018517643832653,
+          "active_bias_min": -0.4058145582675934,
+          "active_bias_max": -0.023909226059913635,
+          "sample_moments": {
+            "mean_energy_fraction": 0.4804390666185184,
+            "covariance_entropy_rank": 19.852583991712475,
+            "largest_covariance_eigenvalue_fraction": 0.05604915849220072
+          },
+          "exact_input_moments": {
+            "mean_energy_fraction": 0.4802356807758576,
+            "covariance_entropy_rank": 19.88016555532224,
+            "largest_covariance_eigenvalue_fraction": 0.05307050321851868
+          },
+          "gaussian_reference": {
+            "aligned_ideal_count": 28.843436962775947,
+            "actual_dictionary_count": 29.419886348802034
+          },
+          "exact_moment_gaussian_reference": {
+            "aligned_ideal_count": 28.848246503064797,
+            "actual_dictionary_count": 29.421587129894913
+          }
+        },
+        {
+          "seed": 1002,
+          "original_fit": {
+            "condition": "raw",
+            "seed": 1002,
+            "count": 29.286441057125895,
+            "atoms_firing": 39,
+            "mean_activation_norm": 2.5499256346699752,
+            "scale": null,
+            "epochs_run": 334,
+            "best_epoch": 284,
+            "stopped_early": true,
+            "seconds": 6.696285165962763
+          },
+          "retained_dictionary_sha256": "81da0a1036ab357ae9d905c72cd066133980c8a70d8508e4049f1cc7f203f12a",
+          "count": 29.286172765065473,
+          "entropy": 3.37711548535303,
+          "active_atoms": 39,
+          "stored_source_columns": 37,
+          "strong_opposite_pairs": 19,
+          "mutual_minimum_cosine_pairs": 19,
+          "strong_pair_cosines": [
+            -0.9998150165783647,
+            -0.999813491007718,
+            -0.9997790916999715,
+            -0.9997944034166621,
+            -0.9997883146289516,
+            -0.9997859093656831,
+            -0.9998049785204475,
+            -0.9998289449791372,
+            -0.9998006412587798,
+            -0.9998197564943142,
+            -0.9997984177119522,
+            -0.99980800286331,
+            -0.9997955203770329,
+            -0.999795698613725,
+            -0.999795025289015,
+            -0.9998086650124576,
+            -0.9997984510563694,
+            -0.9997955308506535,
+            -0.9998108285422569
+          ],
+          "maximum_cross_pair_absolute_cosine": 0.002329369812376802,
+          "source_alignment_mean": 0.4595869571191026,
+          "source_alignment_max": 0.5725242482533499,
+          "source_columns_above_09": 0,
+          "largest_atom_activity_share": 0.21447479993585,
+          "largest_five_activity_share": 0.2995209106377919,
+          "dominant_atom_mean_alignment": 0.999932764482714,
+          "train_mse": 5.936817454508671e-05,
+          "heldout_mse": 5.915920443332844e-05,
+          "heldout_fvu": 0.0003469404694907869,
+          "active_norm_min": 1.0046045922585287,
+          "active_norm_max": 1.0182626160530341,
+          "active_bias_min": -0.12804070115089417,
+          "active_bias_max": -0.023297341540455818,
+          "sample_moments": {
+            "mean_energy_fraction": 0.4804390666185184,
+            "covariance_entropy_rank": 19.852583991712475,
+            "largest_covariance_eigenvalue_fraction": 0.05604915849220072
+          },
+          "exact_input_moments": {
+            "mean_energy_fraction": 0.4802356807758576,
+            "covariance_entropy_rank": 19.88016555532224,
+            "largest_covariance_eigenvalue_fraction": 0.05307050321851868
+          },
+          "gaussian_reference": {
+            "aligned_ideal_count": 28.843436962775947,
+            "actual_dictionary_count": 29.410569259922237
+          },
+          "exact_moment_gaussian_reference": {
+            "aligned_ideal_count": 28.848246503064797,
+            "actual_dictionary_count": 29.412462996451847
+          }
+        }
+      ]
+    }
+  ],
+  "source_sha256": "92e7e69bda16e076607148562be555393457e9361d3c000a7cde428275f8f512",
+  "manifest_sha256": "37c5fa492ef3f098c523c5bf42398cf3d9c1f71ca437e4c82368ba916194d327",
+  "limits": "Selected explanatory cases; no new fits; original P3 gate remains failed. Gaussian references are post-hoc approximations."
+}
