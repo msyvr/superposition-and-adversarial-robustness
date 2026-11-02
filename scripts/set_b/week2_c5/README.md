@@ -24,6 +24,7 @@ on Kaggle in week 2 C1.
 | `a100.toml` | the settings: ε, runs, three at a time, training, monitor, storage |
 | `launch_a100.py` | prepares once (authors' code at the pinned commit, CIFAR-10 from Hugging Face), then runs the grid three at a time |
 | `train_one.py` | one run: the authors' configuration, the 1,000-image monitor, checkpoints and uploads |
+| `smoke_check.py` | the smoke run plus its checks; writes `smoke_result.json` (week 4 C0's run is committed) |
 | `ckpt_train.py` | week 2 C1's checkpointed copy of the authors' `train_model` loop, v4: v2 plus an optional per-epoch `monitor` (v3) and a switch for the per-epoch attacked evaluation (v4) |
 
 ## Choices
@@ -48,9 +49,11 @@ on Kaggle in week 2 C1.
        repo_id="algoverse-iua/week2-c1-checkpoints", repo_type="model")
    ```
 2. **Smoke test on a free GPU** (Kaggle T4, Internet on): clone this repository, set `HF_TOKEN` in the
-   environment, and run the launcher with `--smoke`: three runs at once, 2 epochs each, classes 0 and 1, a
-   checkpoint every epoch, under `smoke_test/a100/<time>/`. Check that each log has two epoch lines with all the
-   columns and that the checkpoints and logs reached Hugging Face.
+   environment, and run `python scripts/set_b/week2_c5/smoke_check.py`. It runs the launcher with `--smoke`
+   (three runs at once, 2 epochs each, classes 0 and 1, a checkpoint every epoch, under `smoke_test/a100/<time>/`)
+   and checks that CIFAR-10 is in the Hugging Face repository, that each log has two epoch lines without the
+   per-epoch attacked accuracy, and that each `run_info.json` records `per_epoch_adv_eval` as `a100.toml` sets it.
+   It writes `smoke_result.json`; the one committed beside it is week 4 C0's run.
 3. **The preregistration is frozen** (end of October 28, anywhere on earth): no ε > 0 run starts before.
 
 ## At approval
