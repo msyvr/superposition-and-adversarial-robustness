@@ -43,6 +43,7 @@ uv run pytest
 3. No file under `results/`, `states/`, or `checkpoints/`, and no weights, activations, or large arrays, is committed (gitignored). Large run outputs go to a private Kaggle dataset per track, and model checkpoints to the team's private Hugging Face organization, where each track keeps its checkpoints in a repository it creates (members have the contributor role: they read and download every repository and write to their own); small summary files are committed beside the script that produced them. Every result has a machine-readable file (JSON or CSV); a figure or screenshot can sit beside it and does not replace it. A pull request contains only files its task produced.
 4. Values the code runs on are kept in `config.toml`, read by every script through `iuha.config.load()`; it changes only by pull request, reviewed against the research doc.
 5. `docs/prereg.md` is the preregistration. It is committed before the sweeps run, because the commit timestamp is the evidence of what was registered and when, and it is not edited after the freeze; a later change is a new dated section.
+6. Everything written in the repo (docs, READMEs, code comments, commit messages, and pull requests) uses US English: US spelling ("analyze," "labeled") and month-first dates ("November 2, 2026").
 
 ## Repo layout
 
@@ -56,4 +57,4 @@ uv run pytest
 
 ## Verification scripts
 
-`scripts/verify_toy_derivations.py` recomputes every number in Sections 7 to 10 of the Overleaf (the source paper's two-feature theory), and `scripts/verify_project1_numbers.py` recomputes the pair and pentagon boundaries of Sections 13 to 21. Both were run on 9 October 2026 and every number matched.
+`scripts/verify_toy_derivations.py` recomputes every number in Sections 7 to 10 of the Overleaf (the source paper's two-feature theory), and `scripts/verify_project1_numbers.py` recomputes the pair and pentagon boundaries of Sections 13 to 21. Both were run on October 9, 2026 and every number matched.
