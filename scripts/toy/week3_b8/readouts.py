@@ -156,6 +156,8 @@ def main(argv=None):
         digests, reference_norms = standard_record(settings)
     tuning = json.loads(args.tuning.read_text()) if "penalty" in args.arms else None
     single_thread()
+    # Read before any arm's results file is written: that file is untracked, so it would read as uncommitted code.
+    code = code_version(("src", "config.toml", "scripts/toy"))
 
     for arm in args.arms:
         coefficients = None
@@ -183,7 +185,7 @@ def main(argv=None):
             "the mean over count_seeds of count.py's 200-atom count, each fit in count_fits",
             "count_source": "fitted here" if fits_count else "P3, scripts/toy/week2_b3/p3.json",
             "rescale_reference": "the standard arm's mean code norm at the model's sparsity (B1)",
-            "code": code_version(("src", "config.toml", "scripts/toy")),
+            "code": code,
             "environment": {"python": platform.python_version(), "torch": torch.__version__,
                             "platform": platform.platform(), "torch_threads_per_process": 1},
             "settings": dataclasses.asdict(settings),

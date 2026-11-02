@@ -75,6 +75,19 @@ def test_a_quick_run_reads_every_arm(after_b7, tmp_path):
     assert penalty["inclusion_sha256"] and all(m["coefficient"] > 0 for m in penalty["models"])
 
 
+def test_the_code_version_is_read_once_before_any_result_is_written(after_b7, tmp_path, monkeypatch):
+    """An arm's results file is untracked, so a code version read after it was written would call the tree dirty."""
+    written_at_each_read = []
+
+    def code_version(paths):
+        written_at_each_read.append(sorted(p.name for p in tmp_path.glob("readouts_*.json")))
+        return {"git_head": "0" * 40, "uncommitted_changes": False}
+
+    monkeypatch.setattr(b8, "code_version", code_version)
+    assert b8.main(b8_args(after_b7, tmp_path, "--arms", "standard", "adversarial")) == 0
+    assert written_at_each_read == [[]]
+
+
 def test_the_real_run_attaches_p3s_counts_to_the_models_b1_recorded():
     """On the committed B1 and P3 files: each standard model gets P3's counts, and a model that is not B1's file
     is refused."""
