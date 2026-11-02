@@ -1,0 +1,11 @@
+{
+  "status": "verified",
+  "staged_files_before_this_report": 431,
+  "source_files_checked": 426,
+  "staged_source_hash_mismatches": 0,
+  "prohibited_files": [],
+  "repository_lint": "passed (imported historical subtree excluded by team configuration)",
+  "pytest": "4 passed",
+  "historical_code_formatting": "preserved, including upstream trailing whitespace",
+  "experiments_rerun": false
+}

@@ -1,0 +1,11 @@
+{
+  "hashes": {
+    "run.py": "d543821d66249924f38cb9bae32d2f6a66fe34ebd416a7ed058b7a27c7e9eea3",
+    "PROTOCOL.md": "cfa2cb4ac56b5c58ee3525049808c9e6987d55462083dcfec87f62c964d8c301",
+    "prediction.npz": "b9e68acde8908426e0bcba9dab14d6e0cd2635adb67ca52ca402b5934c81ab2c",
+    "prediction.json": "f1ea70ef1333068233a7a413c82222dadc57974d32c52b7e07b5b4c2a478a3d6",
+    "sharing_model.pt": "4c098509b43fd8fe702a131c2519d926f6dba4dc9b37db48dc448d7ad41a922f",
+    "mono_model.pt": "b6d3438b1791adedc570b12c9877202f380e29bef15285375bee3a0bec085cf5"
+  },
+  "time_ns": 1791488600751451500
+}

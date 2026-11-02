@@ -1,0 +1,41 @@
+{
+  "time_ns": 1791582972150276600,
+  "predictions": [
+    {
+      "p_train": 0.1,
+      "p_eval": 0.1,
+      "calibration_roots": [
+        0.46947647671388143
+      ],
+      "affine_roots": [
+        0.4706856408756356
+      ],
+      "calibration_clean_gap": -0.1874134375,
+      "reused_p02": false
+    },
+    {
+      "p_train": 0.2,
+      "p_eval": 0.2,
+      "calibration_roots": [
+        0.32164183823008663
+      ],
+      "affine_roots": [
+        0.30951709414370604
+      ],
+      "calibration_clean_gap": -0.2688000000000001,
+      "reused_p02": true
+    },
+    {
+      "p_train": 0.4,
+      "p_eval": 0.4,
+      "calibration_roots": [
+        0.22835702000873043
+      ],
+      "affine_roots": [
+        0.2291974945537642
+      ],
+      "calibration_clean_gap": -0.24038000000000007,
+      "reused_p02": false
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "status": "verified",
+  "max_formula_difference": 1.3322676295501878e-15,
+  "max_simulation_replay_difference": 0.0,
+  "m6_padding_disagreements": 0,
+  "near_exact_clean_threshold_ties": {
+    "orthogonal": 0,
+    "overlap": 0,
+    "pentagon_embedded": 20,
+    "orthogonal_rotated": 0
+  },
+  "simulation_z": {
+    "orthogonal": {
+      "max_standardized": 0.0008881784197001252,
+      "fraction_3se": 1.0
+    },
+    "overlap": {
+      "max_standardized": 4.51798686674112,
+      "fraction_3se": 0.9973118279569892
+    },
+    "pentagon_embedded": {
+      "max_standardized": 3.106142374648703,
+      "fraction_3se": 0.9989247311827957
+    },
+    "orthogonal_rotated": {
+      "max_standardized": 3.237048640949936,
+      "fraction_3se": 0.9973118279569892
+    }
+  },
+  "limitation": "Grid cells reuse draws; fractions within 3SE are diagnostics, not simultaneous confidence statements. Pentagon clean threshold ties must be handled explicitly."
+}

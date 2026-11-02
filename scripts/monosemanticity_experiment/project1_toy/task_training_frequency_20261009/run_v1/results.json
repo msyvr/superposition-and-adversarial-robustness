@@ -1,0 +1,99 @@
+{
+  "status": "complete",
+  "outcomes": [
+    {
+      "p_train": 0.1,
+      "p_eval": 0.1,
+      "clean_shared": 0.11459539062500003,
+      "clean_mono": 0.30000000000000004,
+      "clean_gap": -0.18540460937500003,
+      "observed_bracket": [
+        0.45,
+        0.47500000000000003
+      ],
+      "calibration": {
+        "predicted_root": 0.46947647671388143,
+        "root_error": 0.006976476713881408,
+        "crossing_pass": true,
+        "max_curve_error": 0.023788047042847205,
+        "curve_pass": true
+      },
+      "affine": {
+        "predicted_root": 0.4706856408756356,
+        "root_error": 0.008185640875635558,
+        "crossing_pass": true,
+        "max_curve_error": 0.02069955241207111,
+        "curve_pass": true
+      },
+      "bootstrap_resolved": 512,
+      "bootstrap_interval": [
+        0.4625,
+        0.48750000000000004
+      ]
+    },
+    {
+      "p_train": 0.2,
+      "p_eval": 0.2,
+      "clean_shared": 0.33148000000000016,
+      "clean_mono": 0.6000000000000003,
+      "clean_gap": -0.2685200000000001,
+      "observed_bracket": [
+        0.32,
+        0.325
+      ],
+      "calibration": {
+        "predicted_root": 0.32164183823008663,
+        "root_error": 0.0008581617699133792,
+        "crossing_pass": true,
+        "max_curve_error": 0.012354350052419139,
+        "curve_pass": true
+      },
+      "affine": {
+        "predicted_root": 0.30951709414370604,
+        "root_error": 0.01298290585629397,
+        "crossing_pass": true,
+        "max_curve_error": 0.1533329705953162,
+        "curve_pass": false
+      },
+      "bootstrap_resolved": 512,
+      "bootstrap_interval": [
+        0.3175,
+        0.3325
+      ]
+    },
+    {
+      "p_train": 0.4,
+      "p_eval": 0.4,
+      "clean_shared": 0.9614000000000001,
+      "clean_mono": 1.2000000000000002,
+      "clean_gap": -0.23860000000000003,
+      "observed_bracket": [
+        0.225,
+        0.23
+      ],
+      "calibration": {
+        "predicted_root": 0.22835702000873043,
+        "root_error": 0.0008570200087304192,
+        "crossing_pass": true,
+        "max_curve_error": 0.009452168826023233,
+        "curve_pass": true
+      },
+      "affine": {
+        "predicted_root": 0.2291974945537642,
+        "root_error": 0.001697494553764195,
+        "crossing_pass": true,
+        "max_curve_error": 0.012772075895858603,
+        "curve_pass": true
+      },
+      "bootstrap_resolved": 512,
+      "bootstrap_interval": [
+        0.2225,
+        0.2325
+      ]
+    }
+  ],
+  "all_crossings_pass": true,
+  "all_curves_pass": true,
+  "four_new_models": true,
+  "scope": "Three discrete training probabilities, matched evaluation, one initialization; p=.2 weights reused; synthetic visual task and code noise."
+}

@@ -1,0 +1,228 @@
+{
+  "status": "verified including zero-noise replay",
+  "max_formula_difference": 7.105427357601002e-15,
+  "max_raw_replay_difference": 0.0,
+  "max_positive_noise_replay_difference": 0.0,
+  "max_energy_difference": 4.440892098500626e-16,
+  "frozen_hashes_match": true,
+  "prediction_precedes_test_draws": true,
+  "post_calibration_checks": [
+    {
+      "name": "p0.10_start0",
+      "post_calibration_projected_gradient": 4.743384504624082e-18,
+      "post_calibration_stationary": true,
+      "gradient_fd_error": 2.291783513410642e-11,
+      "prediction_risk_discrepancy": 1.3877787807814457e-17,
+      "clean_gap_envelope": [
+        -0.20589999999999936,
+        -0.20589999999999936
+      ],
+      "ambiguous_clean_mass": 0.0
+    },
+    {
+      "name": "p0.10_start1",
+      "post_calibration_projected_gradient": 7.890211946099552e-08,
+      "post_calibration_stationary": true,
+      "gradient_fd_error": 5.771761152768057e-12,
+      "prediction_risk_discrepancy": 1.3877787807814457e-16,
+      "clean_gap_envelope": [
+        -0.20482999999999935,
+        -0.20482999999999935
+      ],
+      "ambiguous_clean_mass": 0.0
+    },
+    {
+      "name": "p0.10_start2",
+      "post_calibration_projected_gradient": 1.2413883179010317e-07,
+      "post_calibration_stationary": true,
+      "gradient_fd_error": 2.028227800231492e-10,
+      "prediction_risk_discrepancy": 4.163336342344337e-17,
+      "clean_gap_envelope": [
+        -0.2292999999999994,
+        -0.2292999999999994
+      ],
+      "ambiguous_clean_mass": 0.0
+    },
+    {
+      "name": "p0.20_start0",
+      "post_calibration_projected_gradient": 2.930056371142076e-17,
+      "post_calibration_stationary": true,
+      "gradient_fd_error": 9.167134454797371e-11,
+      "prediction_risk_discrepancy": 2.220446049250313e-16,
+      "clean_gap_envelope": [
+        -0.25279999999999964,
+        -0.25279999999999964
+      ],
+      "ambiguous_clean_mass": 0.0
+    },
+    {
+      "name": "p0.20_start1",
+      "post_calibration_projected_gradient": 9.510936680697316e-07,
+      "post_calibration_stationary": true,
+      "gradient_fd_error": 3.6538646367601586e-09,
+      "prediction_risk_discrepancy": 0.0,
+      "clean_gap_envelope": [
+        -0.1791999999999997,
+        -0.1791999999999997
+      ],
+      "ambiguous_clean_mass": 0.0
+    },
+    {
+      "name": "p0.20_start2",
+      "post_calibration_projected_gradient": 1.1751468679478314e-07,
+      "post_calibration_stationary": true,
+      "gradient_fd_error": 3.575182543806854e-10,
+      "prediction_risk_discrepancy": 1.1102230246251565e-16,
+      "clean_gap_envelope": [
+        -0.3487999999999998,
+        -0.3487999999999998
+      ],
+      "ambiguous_clean_mass": 0.0
+    },
+    {
+      "name": "p0.35_start0",
+      "post_calibration_projected_gradient": 4.44956571588051e-15,
+      "post_calibration_stationary": true,
+      "gradient_fd_error": 3.3002120719211145e-10,
+      "prediction_risk_discrepancy": 0.0,
+      "clean_gap_envelope": [
+        -0.33100156250000023,
+        -0.33100156250000023
+      ],
+      "ambiguous_clean_mass": 0.0
+    },
+    {
+      "name": "p0.35_start1",
+      "post_calibration_projected_gradient": 5.028714644638409e-07,
+      "post_calibration_stationary": true,
+      "gradient_fd_error": 1.4235206079880264e-09,
+      "prediction_risk_discrepancy": 1.1102230246251565e-16,
+      "clean_gap_envelope": [
+        -0.3774225000000003,
+        -0.3774225000000003
+      ],
+      "ambiguous_clean_mass": 0.0
+    },
+    {
+      "name": "p0.35_start2",
+      "post_calibration_projected_gradient": 1.4429835322668505e-06,
+      "post_calibration_stationary": true,
+      "gradient_fd_error": 3.932699839881003e-09,
+      "prediction_risk_discrepancy": 1.1102230246251565e-16,
+      "clean_gap_envelope": [
+        -0.36036875000000024,
+        -0.36036875000000024
+      ],
+      "ambiguous_clean_mass": 0.0
+    },
+    {
+      "name": "p0.50_start0",
+      "post_calibration_projected_gradient": 1.7577349375145117e-16,
+      "post_calibration_stationary": true,
+      "gradient_fd_error": 1.8334355179178035e-11,
+      "prediction_risk_discrepancy": 0.0,
+      "clean_gap_envelope": [
+        -0.5625,
+        -0.25
+      ],
+      "ambiguous_clean_mass": 0.3125
+    },
+    {
+      "name": "p0.50_start1",
+      "post_calibration_projected_gradient": 1.455283845708255e-06,
+      "post_calibration_stationary": true,
+      "gradient_fd_error": 2.7777220814316354e-08,
+      "prediction_risk_discrepancy": 0.0,
+      "clean_gap_envelope": [
+        -0.46875,
+        -0.46875
+      ],
+      "ambiguous_clean_mass": 0.0
+    },
+    {
+      "name": "p0.50_start2",
+      "post_calibration_projected_gradient": 8.570749785059839e-07,
+      "post_calibration_stationary": true,
+      "gradient_fd_error": 7.472541767518212e-09,
+      "prediction_risk_discrepancy": 1.1102230246251565e-16,
+      "clean_gap_envelope": [
+        -0.6875,
+        -0.6875
+      ],
+      "ambiguous_clean_mass": 0.0
+    },
+    {
+      "name": "p0.65_start0",
+      "post_calibration_projected_gradient": 4.5727310826748635e-15,
+      "post_calibration_stationary": true,
+      "gradient_fd_error": 3.3002133035747824e-10,
+      "prediction_risk_discrepancy": 2.220446049250313e-16,
+      "clean_gap_envelope": [
+        -0.33100156250000023,
+        -0.33100156250000023
+      ],
+      "ambiguous_clean_mass": 0.0
+    },
+    {
+      "name": "p0.65_start1",
+      "post_calibration_projected_gradient": 3.244135234130546e-07,
+      "post_calibration_stationary": true,
+      "gradient_fd_error": 1.1784228005523927e-09,
+      "prediction_risk_discrepancy": 3.3306690738754696e-16,
+      "clean_gap_envelope": [
+        -0.3774225,
+        -0.3774225
+      ],
+      "ambiguous_clean_mass": 0.0
+    },
+    {
+      "name": "p0.65_start2",
+      "post_calibration_projected_gradient": 9.258537794556987e-07,
+      "post_calibration_stationary": true,
+      "gradient_fd_error": 5.817589693176266e-09,
+      "prediction_risk_discrepancy": 4.440892098500626e-16,
+      "clean_gap_envelope": [
+        -0.36036875,
+        -0.36036875
+      ],
+      "ambiguous_clean_mass": 0.0
+    },
+    {
+      "name": "p0.80_start0",
+      "post_calibration_projected_gradient": 4.615839886847443e-17,
+      "post_calibration_stationary": true,
+      "gradient_fd_error": 9.167134472273463e-11,
+      "prediction_risk_discrepancy": 5.551115123125783e-17,
+      "clean_gap_envelope": [
+        -0.2528,
+        -0.2528
+      ],
+      "ambiguous_clean_mass": 0.0
+    },
+    {
+      "name": "p0.80_start1",
+      "post_calibration_projected_gradient": 1.065122337665786e-06,
+      "post_calibration_stationary": true,
+      "gradient_fd_error": 2.837226659883716e-09,
+      "prediction_risk_discrepancy": 0.0,
+      "clean_gap_envelope": [
+        -0.17919999999999997,
+        -0.17919999999999997
+      ],
+      "ambiguous_clean_mass": 0.0
+    },
+    {
+      "name": "p0.80_start2",
+      "post_calibration_projected_gradient": 5.234397470659587e-07,
+      "post_calibration_stationary": true,
+      "gradient_fd_error": 3.575179840923612e-10,
+      "prediction_risk_discrepancy": 0.0,
+      "clean_gap_envelope": [
+        -0.34879999999999994,
+        -0.34879999999999994
+      ],
+      "ambiguous_clean_mass": 0.0
+    }
+  ],
+  "notes": "Recovery is separate from the preserved v1. Zero-noise threshold ties can depend on floating-point multiplication order; 1e-12 margin envelopes diagnose sign robustness, not interval-arithmetic certification. Finite differences near piecewise boundaries are diagnostic. Calibration does not establish joint optimality. Original results and plots are unchanged."
+}
