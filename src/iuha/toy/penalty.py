@@ -7,17 +7,23 @@ grids run: the tuning (tune) and the inclusion of a sparsity (inclusion).
 """
 
 import dataclasses
+import json
 import math
+import os
+import statistics
 import time
+from concurrent.futures import FIRST_COMPLETED, wait
 from dataclasses import dataclass
+from pathlib import Path
 
+import torch
 from torch import nn
 
 from .data import fresh_batches
 from .experiment import make_optimizer, wait_for
 from .model import Model
-from .sweep import PENALTY_ARM, Job
-from .utils import set_seed
+from .sweep import PENALTY_ARM, Job, training_settings
+from .utils import set_seed, superposition
 
 
 @dataclass(frozen=True)
@@ -159,6 +165,89 @@ def next_coefficient(target_fpd, finished_mean_fpd, settings: PenaltySettings):
         return tune(target_fpd, mean_fpd_at, settings)
     except _Unfinished as unfinished:
         return unfinished.coefficient
+
+
+@dataclass(frozen=True)
+class TuningTask:
+    """One tuning model: a sparsity, a tuning seed, and a coefficient."""
+    sparsity_index: int
+    sparsity: float
+    seed: int
+    coefficient: float
+
+
+@dataclass(frozen=True)
+class SparsityTuning:
+    result: TuningResult
+    fpd_by_step: tuple[dict, ...]  # each step's FPD by tuning seed, in the result's step order
+
+
+def tune_all(targets, sparsities, settings: PenaltySettings, evaluate, executor, on_done=None):
+    """The registered tuning at every sparsity at once (week 3, B6). targets and sparsities map a sparsity index to
+    the adversarial arm's ten-restart mean FPD and to the sparsity; evaluate(TuningTask) trains one tuning model and
+    returns its FPD, on executor. Each sparsity's next step is next_coefficient on its finished steps, so each ends
+    where tune() would alone, while the tuning models of every sparsity share the executor. on_done(index,
+    SparsityTuning) is called as each sparsity finishes. A failed model cancels the queued ones and raises."""
+    finished = {k: {} for k in targets}  # coefficient -> {seed: FPD}
+    results, in_flight, submitted = {}, {}, set()
+
+    def finished_mean_fpd(k):
+        def mean_fpd(coefficient):
+            by_seed = finished[k].get(coefficient, {})
+            if len(by_seed) < len(settings.tuning_seeds):
+                return None
+            return statistics.fmean(by_seed[seed] for seed in settings.tuning_seeds)
+        return mean_fpd
+
+    try:
+        while True:
+            for k in sorted(targets.keys() - results.keys()):
+                step = next_coefficient(targets[k], finished_mean_fpd(k), settings)
+                if isinstance(step, TuningResult):
+                    results[k] = SparsityTuning(step, tuple(dict(finished[k][s.coefficient]) for s in step.steps))
+                    if on_done is not None:
+                        on_done(k, results[k])
+                    continue
+                for seed in settings.tuning_seeds:
+                    task = TuningTask(k, sparsities[k], seed, step)
+                    if task not in submitted:
+                        submitted.add(task)
+                        in_flight[executor.submit(evaluate, task)] = task
+            if not in_flight:
+                return results
+            done, _ = wait(in_flight, return_when=FIRST_COMPLETED)
+            for future in done:
+                task = in_flight.pop(future)
+                finished[task.sparsity_index].setdefault(task.coefficient, {})[task.seed] = future.result()
+    except BaseException:
+        for future in in_flight:
+            future.cancel()
+        raise
+
+
+def tuning_path(states, task):
+    """One file per tuning model; the coefficient in hexadecimal, so the name is exact (as week 2's B4)."""
+    return Path(states) / f"s{task.sparsity_index:02d}_seed{task.seed}_c{float(task.coefficient).hex()}.json"
+
+
+def tuning_fpd(task, settings, states):
+    """One tuning model's FPD: read from its file if one exists and was made with these settings, else trained and
+    saved (written whole, then renamed)."""
+    path = tuning_path(states, task)
+    expected = {"sparsity": task.sparsity, "seed": task.seed, "coefficient": task.coefficient,
+                "training_settings": json.loads(training_settings(settings))}
+    if path.exists():
+        saved = json.loads(path.read_text())
+        if {k: saved.get(k) for k in expected} != expected:
+            raise ValueError(f"{path} was made with other settings than this run's")
+        return saved["fpd"]
+    model, seconds = train_penalty_model(task.sparsity, task.seed, task.coefficient, settings, torch.device("cpu"))
+    record = {**expected, "fpd": superposition(model), "train_seconds": seconds, "torch_version": torch.__version__}
+    path.parent.mkdir(parents=True, exist_ok=True)
+    partial_path = path.with_name(f"{path.name}.tmp{os.getpid()}")
+    partial_path.write_text(json.dumps(record, indent=1) + "\n")
+    partial_path.replace(path)
+    return record["fpd"]
 
 
 # --- inclusion ------------------------------------------------------------------------------------------------------

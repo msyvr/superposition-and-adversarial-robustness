@@ -1,6 +1,8 @@
 """The penalty arm on the grid: its jobs, and its files, which carry their coefficient (week 3, B6 and B7)."""
 
 import dataclasses
+import statistics
+from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 import torch
@@ -10,10 +12,12 @@ from iuha.toy.grid import read_rows, train_missing
 from iuha.toy.penalty import (
     PenaltySettings,
     TuningResult,
+    TuningTask,
     next_coefficient,
     penalty_jobs,
     train_penalty_model,
     tune,
+    tune_all,
 )
 from iuha.toy.settings import ToySettings
 from iuha.toy.sweep import (
@@ -110,3 +114,32 @@ def test_next_coefficient_reports_a_rule_that_never_converges():
     while not isinstance(step := next_coefficient(9.0, finished.get, penalty), TuningResult):
         finished[step] = 4.0  # no coefficient reaches the target
     assert not step.converged and len(step.steps) == penalty.max_steps
+
+
+def test_tune_all_gives_each_sparsity_tunes_own_result():
+    """Every sparsity tuned at once, each seed's model a task, ends where tune() ends on each sparsity alone."""
+    penalty = PenaltySettings.from_config(load()["toy_penalty"])
+    targets = {0: 1.05, 1: 2.5, 2: 3.9, 3: 9.0}  # 3 never converges: no coefficient raises FPD above 4
+
+    def fpd(task):
+        bias = {101: -0.01, 102: 0.0, 103: 0.01}[task.seed]
+        return (4.0 + bias) / (1 + 300 * task.coefficient * (1 + task.sparsity_index / 10))
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        results = tune_all(targets, {k: k / 10 for k in targets}, penalty, fpd, pool)
+    for k, target in targets.items():
+        def mean_fpd(c, k=k):
+            return statistics.fmean(fpd(TuningTask(k, k / 10, s, c)) for s in penalty.tuning_seeds)
+        assert results[k].result == tune(target, mean_fpd, penalty)
+        assert set(results[k].fpd_by_step[0]) == set(penalty.tuning_seeds)
+    assert not results[3].result.converged
+
+
+def test_tune_all_stops_on_a_failed_model():
+    penalty = PenaltySettings.from_config(load()["toy_penalty"])
+
+    def fails(task):
+        raise RuntimeError("a model failed")
+
+    with ThreadPoolExecutor(max_workers=2) as pool, pytest.raises(RuntimeError, match="failed"):
+        tune_all({0: 2.0}, {0: 0.5}, penalty, fails, pool)
