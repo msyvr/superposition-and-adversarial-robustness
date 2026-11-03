@@ -1,15 +1,15 @@
 """Checkpointed training for Bereska et al.'s adversarial experiments.
-
+ 
 A copy of the training loop in train_model (experiments/adversarial/training.py,
 commit acd8e77) with one addition: a checkpoint every `every` epochs, so a run
 can stop and resume across Kaggle sessions. Model, optimizer, scheduler, loss,
 progressive epsilon, validation pass and best-epoch rule are the authors'.
 Works for any epsilon, so the same file serves C5.
-
+ 
 Each checkpoint holds: model, optimizer, scheduler, completed epoch, best-so-far
 model with its epoch and score, training history, and the random-number state
 (so the shuffling order after a resume continues as it would have).
-
+ 
 Outputs per run, in the layout run_training_phase uses (eps_<e>/run_<i>/):
   model.pt        final-epoch model, same format as the authors' save_model
                   (this is what their code saves: early stopping is off for CIFAR-10)

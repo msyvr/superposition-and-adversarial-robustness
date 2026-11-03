@@ -32,7 +32,7 @@ on Kaggle in week 2 C1.
 | Choice | Value | Why |
 | --- | --- | --- |
 | TF32 on the A100 | off (`allow_tf32 = false`) | the ε = 0 models trained in full FP32 on a T4; TF32 would make the ε > 0 models' arithmetic differ. Turning it on is faster; a team decision |
-| The authors' per-epoch PGD over all 10,000 test images | skipped (`per_epoch_adv_eval = false`) | part of their `train_model`; about a fifth of each epoch's time (an estimate from the image counts); it feeds only the per-epoch log and `best_model.pt`, and the project measures `model.pt`. It runs in eval mode and changes no weights directly; its PGD random start draws from the GPU's random-number stream, so a run without it is a different draw from the same procedure. The 1,000-image monitor stays, and C2 measures the final models on all 10,000 images |
+| The authors' per-epoch PGD over all 10,000 test images | skipped (`per_epoch_adv_eval = false`) | part of their `train_model`; about a fifth of each epoch's time (an estimate from the image counts); it feeds only the per-epoch log and `best_model.pt`, and the project measures `model.pt`. It runs in eval mode and changes no weights directly, but it draws random numbers: PGD's random start from the GPU's generator, and one number from the CPU's default generator per pass over the test loader (which has no generator of its own), which shifts the next epoch's shuffle order. So a run without it is a different draw from the same procedure. The 1,000-image monitor stays, and C2 measures the final models on all 10,000 images |
 | The 1,000-image monitor | in a forked random-number state | PGD's random start then leaves the training stream unchanged |
 | Robustness evaluation after training | off | the A100 trains; every measurement runs on free tiers |
 | Saved model | `model.pt`, the final epoch | as the authors' code saves it. No `best_model.pt` for ε > 0: it is chosen by the skipped evaluation |
@@ -54,7 +54,6 @@ on Kaggle in week 2 C1.
    and checks that CIFAR-10 is in the Hugging Face repository, that each log has two epoch lines without the
    per-epoch attacked accuracy, and that each `run_info.json` records `per_epoch_adv_eval` as `a100.toml` sets it.
    It writes `smoke_result.json`; the one committed beside it is week 4 C0's run.
-3. **The preregistration is frozen** (end of October 28, anywhere on earth): no ε > 0 run starts before.
 
 ## At approval
 
