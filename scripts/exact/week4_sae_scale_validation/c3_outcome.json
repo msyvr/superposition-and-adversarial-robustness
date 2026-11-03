@@ -1,0 +1,45 @@
+{
+  "created_utc": "2026-11-03T18:49:40.763729+00:00",
+  "protocol_commit": "2bc150dcd20858c187673fc514f5a00a6a4b1c08",
+  "prediction_commit": "e5639834fd710f9869a2bf650c3f91b25d50afd3",
+  "execution_mode": "user-authorized-branch",
+  "team_review_status": "pending",
+  "predicted_mean": 90.95936870557767,
+  "observed_mean": 88.94009185995706,
+  "absolute_relative_error": 0.022199767592458966,
+  "relative_tolerance": 0.05,
+  "passed": true,
+  "paired_seed_residuals": [
+    {
+      "seed": 1001,
+      "reference_count": 87.42146305633025,
+      "target_count": 88.29455004937343,
+      "relative_residual": 0.009987101136486331
+    },
+    {
+      "seed": 1002,
+      "reference_count": 97.03422233578945,
+      "target_count": 90.32472415978603,
+      "relative_residual": -0.0691456891650559
+    },
+    {
+      "seed": 1003,
+      "reference_count": 88.72632637148325,
+      "target_count": 86.49752164444612,
+      "relative_residual": -0.025119993334396292
+    },
+    {
+      "seed": 1004,
+      "reference_count": 94.43174387102066,
+      "target_count": 93.26940649224031,
+      "relative_residual": -0.012308756898188025
+    },
+    {
+      "seed": 1005,
+      "reference_count": 87.18308789326476,
+      "target_count": 86.31425695393946,
+      "relative_residual": -0.009965590349231172
+    }
+  ],
+  "scope": "One CNN/layer; five SAE seeds; no P3 or old X5 rescue"
+}
