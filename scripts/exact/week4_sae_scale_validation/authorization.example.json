@@ -1,0 +1,12 @@
+{
+  "approved": false,
+  "protocol_sha256": "81dd4031ab37939f9d08e90f24f66795ba674d86f73efce1751e75685a863b78",
+  "mentor_review_url": "",
+  "owner_name": "",
+  "owner_confirmation_utc": "",
+  "reference_unseen": false,
+  "target_unseen": false,
+  "hf_snapshot_revision": "f2b398f180f037892300b7e44bcec7a4b7ad461c",
+  "hf_matching_paths": [],
+  "note": "Template only. Do not authorize before mentor review and owner confirmation. Commit the completed authorization.json with this protocol before any fit."
+}

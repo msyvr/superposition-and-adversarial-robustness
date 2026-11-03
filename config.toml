@@ -121,3 +121,30 @@ endpoint_models = 6
 seeds = [42, 43, 44]
 datasets = ["robust_CIFAR", "non_robust_CIFAR"]
 source = "Monica's Slack reply at 12:18 AM, supplied by Indranil on 2026-10-30: same 42 + run-index rule as set (b)."
+
+[exact.week4_sae_scale_validation]
+# Proposed supplementary test; no fitting until this protocol is reviewed/merged and authorized.
+scale = 3.0
+target_lambda = 0.1
+relative_tolerance = 0.05
+count_replay_absolute_tolerance = 0.0001
+seeds = [1001, 1002, 1003, 1004, 1005]
+activation_shape = [10000, 512, 16]
+activation_sha256 = "fcdeb675e82d0aca4eff9877bbafcf2a22d6f58ce000390eee4b39baf023abff"
+activation_hf_revision = "628480bdc872429e635bf6f36d18f58aa684dbcb"
+activation_hf_path = "week3_c4/p5/cifar10_resnet18/batch128/eps_0.0/run_0/layer4.1/activations_clean.pt"
+hf_repo = "algoverse-iua/week2-c1-checkpoints"
+hf_prefix = "week4_sae_scale_validation/c3_run0_layer4.1"
+model = "week2_c1/cifar10_resnet18/batch128/eps_0.0/run_0/model.pt"
+layer = "layer4.1"
+preparation_main_commit = "dc46fdff93f70dee76779cb592bb37095e34cc92"
+count_sha256 = "b2c35bf97f66d2c20bdb4733b719c9d3a11d3b373ae1312c4c6868956a4ce02c"
+
+[exact.week4_sae_scale_validation.autoencoder]
+l1_lambda = 0.1
+expansion = 4.0
+learning_rate = 0.001
+batch_size = 128
+max_epochs = 800
+patience = 50
+n_fit_rows = 10000
