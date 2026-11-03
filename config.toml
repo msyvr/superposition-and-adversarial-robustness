@@ -95,6 +95,8 @@ image_order = 42
 autoencoder = [1001, 1002, 1003, 1004]
 # Seed that draws the ImageNet validation subset for set (a) (week 3, C5); its size is [real_network] imagenet_subset.
 imagenet_subset = 2001
+# Five autoencoder (SAE) seeds for P5 (week 3, C4): 1001-1005, as recorded in #28's dated section.
+p5_autoencoder = [1001, 1002, 1003, 1004, 1005]
 
 [exact.week2_a2_a3.source_commits]
 main = "b965a466d01879cb60007756442dd94da24aa293"
