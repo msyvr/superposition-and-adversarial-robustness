@@ -74,12 +74,12 @@ def hf_token() -> str:
 
 def read_seeds(seeds_key: str):
     data = (ROOT / "config.toml").read_bytes()
-    table = tomllib.loads(data.decode("utf-8"))["seeds"]
+    table = tomllib.loads(data.decode("utf-8"))["exact.week3_a1"]
     if seeds_key not in table:
-        sys.exit(f"no {seeds_key!r} under [seeds] in config.toml; keys there: {sorted(table)}")
+        sys.exit(f"no {seeds_key!r} under [exact.week3_a1] in config.toml; keys there: {sorted(table)}")
     seeds = tuple(table[seeds_key])
     if len(seeds) != 5 or len(set(seeds)) != 5:
-        sys.exit(f"P5 needs five distinct seeds; config.toml [seeds] {seeds_key} has {seeds}")
+        sys.exit(f"P5 needs five distinct seeds; config.toml [exact.week3_a1] {seeds_key} has {seeds}")
     return seeds, hashlib.sha256(data).hexdigest()
 
 
@@ -344,7 +344,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--stage", choices=("c1", "scales", "report"), required=True)
     ap.add_argument("--run", type=int, default=0, help="the epsilon = 0 model: run index (training seed 42 + run)")
-    ap.add_argument("--seeds-key", default="p5_autoencoder", help="the key under [seeds] in config.toml")
+    ap.add_argument("--seeds-key", default="sae_seeds", help="the key under [exact.week3_a1] in config.toml")
     ap.add_argument("--x5-commit", help="the commit of X5's dated section in docs/prereg.md (needed for scales)")
     ap.add_argument("--x5-predicted", help="report: X5's predicted counts, e.g. 0.5=40,2=70,4=85")
     ap.add_argument("--x5-tolerance", type=float, help="report: X5's registered tolerance, in count units")
