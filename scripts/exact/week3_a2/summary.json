@@ -1,0 +1,217 @@
+{
+  "status": "completed_descriptive_A2_readouts",
+  "models": 900,
+  "samples_per_model": 100000,
+  "noise_conditions": [
+    0.05,
+    0.1,
+    0.2,
+    0.4
+  ],
+  "superposition_indices": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+  ],
+  "arm_means": [
+    {
+      "arm": "standard",
+      "noise_multiplier": 0.05,
+      "mean_error": 32.130098961538465,
+      "sd_across_10_restart_means": 0.21535585389582654,
+      "models": 260,
+      "restart_units": 10
+    },
+    {
+      "arm": "standard",
+      "noise_multiplier": 0.1,
+      "mean_error": 32.6318155,
+      "sd_across_10_restart_means": 0.19858336667858492,
+      "models": 260,
+      "restart_units": 10
+    },
+    {
+      "arm": "standard",
+      "noise_multiplier": 0.2,
+      "mean_error": 34.8548758076923,
+      "sd_across_10_restart_means": 0.17215531327039088,
+      "models": 260,
+      "restart_units": 10
+    },
+    {
+      "arm": "standard",
+      "noise_multiplier": 0.4,
+      "mean_error": 39.323742307692314,
+      "sd_across_10_restart_means": 0.1479833584744298,
+      "models": 260,
+      "restart_units": 10
+    },
+    {
+      "arm": "adversarial",
+      "noise_multiplier": 0.05,
+      "mean_error": 33.44618419230769,
+      "sd_across_10_restart_means": 0.6823627377372319,
+      "models": 260,
+      "restart_units": 10
+    },
+    {
+      "arm": "adversarial",
+      "noise_multiplier": 0.1,
+      "mean_error": 33.78980565384616,
+      "sd_across_10_restart_means": 0.6481933137000448,
+      "models": 260,
+      "restart_units": 10
+    },
+    {
+      "arm": "adversarial",
+      "noise_multiplier": 0.2,
+      "mean_error": 35.703933192307694,
+      "sd_across_10_restart_means": 0.5845078709494111,
+      "models": 260,
+      "restart_units": 10
+    },
+    {
+      "arm": "adversarial",
+      "noise_multiplier": 0.4,
+      "mean_error": 39.884637000000005,
+      "sd_across_10_restart_means": 0.4628511331818244,
+      "models": 260,
+      "restart_units": 10
+    },
+    {
+      "arm": "penalty",
+      "noise_multiplier": 0.05,
+      "mean_error": 33.14908465384616,
+      "sd_across_10_restart_means": 0.14723533070799602,
+      "models": 260,
+      "restart_units": 10
+    },
+    {
+      "arm": "penalty",
+      "noise_multiplier": 0.1,
+      "mean_error": 33.501355653846154,
+      "sd_across_10_restart_means": 0.1270390606686413,
+      "models": 260,
+      "restart_units": 10
+    },
+    {
+      "arm": "penalty",
+      "noise_multiplier": 0.2,
+      "mean_error": 35.46220319230768,
+      "sd_across_10_restart_means": 0.09260799874982373,
+      "models": 260,
+      "restart_units": 10
+    },
+    {
+      "arm": "penalty",
+      "noise_multiplier": 0.4,
+      "mean_error": 39.72558488461539,
+      "sd_across_10_restart_means": 0.07691725339837799,
+      "models": 260,
+      "restart_units": 10
+    }
+  ],
+  "contrasts": [
+    {
+      "contrast": "adversarial minus standard",
+      "noise_multiplier": 0.05,
+      "difference_in_mean_incorrect_concepts": 1.3160852307692323
+    },
+    {
+      "contrast": "adversarial minus standard",
+      "noise_multiplier": 0.1,
+      "difference_in_mean_incorrect_concepts": 1.157990153846157
+    },
+    {
+      "contrast": "adversarial minus standard",
+      "noise_multiplier": 0.2,
+      "difference_in_mean_incorrect_concepts": 0.8490573846153779
+    },
+    {
+      "contrast": "adversarial minus standard",
+      "noise_multiplier": 0.4,
+      "difference_in_mean_incorrect_concepts": 0.5608946923076843
+    },
+    {
+      "contrast": "penalty minus standard",
+      "noise_multiplier": 0.05,
+      "difference_in_mean_incorrect_concepts": 1.0189856923076874
+    },
+    {
+      "contrast": "penalty minus standard",
+      "noise_multiplier": 0.1,
+      "difference_in_mean_incorrect_concepts": 0.8695401538461525
+    },
+    {
+      "contrast": "penalty minus standard",
+      "noise_multiplier": 0.2,
+      "difference_in_mean_incorrect_concepts": 0.607327384615381
+    },
+    {
+      "contrast": "penalty minus standard",
+      "noise_multiplier": 0.4,
+      "difference_in_mean_incorrect_concepts": 0.4018425769230731
+    },
+    {
+      "contrast": "adversarial minus penalty",
+      "noise_multiplier": 0.05,
+      "difference_in_mean_incorrect_concepts": 0.2970995384615449
+    },
+    {
+      "contrast": "adversarial minus penalty",
+      "noise_multiplier": 0.1,
+      "difference_in_mean_incorrect_concepts": 0.28845000000000454
+    },
+    {
+      "contrast": "adversarial minus penalty",
+      "noise_multiplier": 0.2,
+      "difference_in_mean_incorrect_concepts": 0.2417299999999969
+    },
+    {
+      "contrast": "adversarial minus penalty",
+      "noise_multiplier": 0.4,
+      "difference_in_mean_incorrect_concepts": 0.15905211538461117
+    }
+  ],
+  "cosine_summary": [
+    {
+      "arm": "standard",
+      "mean_over_predefined_range": 0.6371444841843933,
+      "sd_across_restart_means": 0.001527469693748775
+    },
+    {
+      "arm": "adversarial",
+      "mean_over_predefined_range": 0.657900538071963,
+      "sd_across_restart_means": 0.0016189118978711513
+    },
+    {
+      "arm": "penalty",
+      "mean_over_predefined_range": 0.6552088275894775,
+      "sd_across_restart_means": 0.001648818901379206
+    }
+  ],
+  "limits": "Descriptive readouts, not a new registered pass/fail decision. MC errors integrate inputs/noise; plotted SD is variation across ten trained restarts. Noise sigma uses each model's own matched mean norm, not equal absolute noise. Cosine summaries use each model's original stored set, which can differ across arms."
+}

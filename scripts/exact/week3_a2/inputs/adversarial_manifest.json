@@ -1,0 +1,2714 @@
+{
+  "source_snapshot": "fbf6a73809eff6353174557bed00d04dcc36089e",
+  "source_sha256": "dc92cbaa6cad96bc1be9df5c8473fad416b765fb6568f0c376d7448cff179dfd",
+  "source_generating_code": {
+    "git_head": "1d87a39c4a8e5f9f31a891d9b4c846e746292119",
+    "uncommitted_changes": false
+  },
+  "settings": {
+    "grid_points": 30,
+    "restarts": 10
+  },
+  "models": [
+    {
+      "arm": "adversarial",
+      "sparsity_index": 0,
+      "sparsity": 0.0,
+      "restart": 1,
+      "weights_sha256": "320d5a4151d8a7524e06c0c12479b821eff88035da824cad7984500047c6b1b9",
+      "fpd": 0.9586158752441406,
+      "code_mean_norm": 2.403705890692357
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 1,
+      "sparsity": 0.07632914281261372,
+      "restart": 1,
+      "weights_sha256": "182e1c79b917ca95f7d5746943f28450eeba23dbed31a458e0a580559addccb8",
+      "fpd": 0.9789907455444335,
+      "code_mean_norm": 4.4935452609930895
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 2,
+      "sparsity": 0.14683214758271912,
+      "restart": 1,
+      "weights_sha256": "15e0fec878300b5a84941ca1a52ff5219076054752d9e72ab9fe6014c60123b6",
+      "fpd": 1.0081079483032227,
+      "code_mean_norm": 4.450721983297732
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 3,
+      "sparsity": 0.2119537184330088,
+      "restart": 1,
+      "weights_sha256": "31576b2d96968c801d799849932de6dc09843899df88510c5460d26516d18717",
+      "fpd": 1.0228063583374023,
+      "code_mean_norm": 4.1385493620424265
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 4,
+      "sparsity": 0.27210461560168486,
+      "restart": 1,
+      "weights_sha256": "67fee37cb2f044b6de29f3107332d8f6128d24bbfe232addef0b5cfb4fe600c5",
+      "fpd": 1.0392428398132325,
+      "code_mean_norm": 3.6082813437157544
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 5,
+      "sparsity": 0.3276642463500663,
+      "restart": 1,
+      "weights_sha256": "cf075b20f2dd08ef267a2dd43fac9e77a1d2c3a3c3d071d37b50566d1bbcc117",
+      "fpd": 1.0742286682128905,
+      "code_mean_norm": 1.664766193511192
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 6,
+      "sparsity": 0.37898305810843835,
+      "restart": 1,
+      "weights_sha256": "ebcde357e244280a04191a6ebe46ec644a218d18ac3f53ef65fe63c32a2551f9",
+      "fpd": 1.239324951171875,
+      "code_mean_norm": 2.1894175840904886
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 7,
+      "sparsity": 0.426384748955132,
+      "restart": 1,
+      "weights_sha256": "a07a1c61688a09a859e88a65997f1c65ab2e7dbf0548ab034adc9f911104838d",
+      "fpd": 1.4053968429565429,
+      "code_mean_norm": 1.9108459408383807
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 8,
+      "sparsity": 0.470168309371629,
+      "restart": 1,
+      "weights_sha256": "bcf614f6b3f1a36909d05b36311dbd054ffcdee4012fb117961d78e2cea48223",
+      "fpd": 1.5897203445434571,
+      "code_mean_norm": 1.8200573759442609
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 9,
+      "sparsity": 0.5106099081522506,
+      "restart": 1,
+      "weights_sha256": "8161524d915ef7307da64818aa4f7b53973afdc9cc30aa9535206dfbdb199030",
+      "fpd": 1.7467330932617187,
+      "code_mean_norm": 1.8788028919374598
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 10,
+      "sparsity": 0.5479646343639756,
+      "restart": 1,
+      "weights_sha256": "e574d78ceca6583f1ed343c0180b266cedca664273630670453e91ae081641c8",
+      "fpd": 1.847438430786133,
+      "code_mean_norm": 1.8965752569896137
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 11,
+      "sparsity": 0.5824681063439598,
+      "restart": 1,
+      "weights_sha256": "e6bdf2fe87c100f1564de472cacf99a50b739a2719430854f9e1e9c163147f2d",
+      "fpd": 1.9040918350219727,
+      "code_mean_norm": 1.8843167907771323
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 12,
+      "sparsity": 0.6143379578836528,
+      "restart": 1,
+      "weights_sha256": "4e98213d049bec1ae24101d74ec338fe2e59f2e62c9f3c4e413984c4bad87c55",
+      "fpd": 1.9370223999023437,
+      "code_mean_norm": 1.8559573377151595
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 13,
+      "sparsity": 0.6437752109737557,
+      "restart": 1,
+      "weights_sha256": "bc0bae786eaa6d12800eb534688616d1e7aff3abb0ea688022a3a5e71b6852a3",
+      "fpd": 1.9565999984741211,
+      "code_mean_norm": 1.8172730898905787
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 14,
+      "sparsity": 0.6709655437687332,
+      "restart": 1,
+      "weights_sha256": "f4a2f04a31734e253a083bd5cde916d260e36addfad7bc40662964f95b83ac30",
+      "fpd": 1.9690614700317384,
+      "code_mean_norm": 1.772485135776455
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 15,
+      "sparsity": 0.6960804617686802,
+      "restart": 1,
+      "weights_sha256": "ce90e600c70fdb825f70c4f57e6cc8281f609305a6f73e268d715c323d5433d0",
+      "fpd": 1.9789115905761718,
+      "code_mean_norm": 1.7278822049976943
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 16,
+      "sparsity": 0.7192783796058823,
+      "restart": 1,
+      "weights_sha256": "2f9e84f496414317ab0473124538222cf206365836276a8ce42c72c5590499ba",
+      "fpd": 1.986244010925293,
+      "code_mean_norm": 1.6795899660197129
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 17,
+      "sparsity": 0.7407056202595332,
+      "restart": 1,
+      "weights_sha256": "ae08c9f927ab0200997adfd270e6e3dfef16d2a1eed2a99ced2e752aeea04956",
+      "fpd": 1.9931514739990235,
+      "code_mean_norm": 1.6306941800530002
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 18,
+      "sparsity": 0.7604973380012514,
+      "restart": 1,
+      "weights_sha256": "b9f2563726bff52a352452eb455f0896af156b2d3a9df0025192fc4936c277d2",
+      "fpd": 1.9974557876586914,
+      "code_mean_norm": 1.5796111409753206
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 19,
+      "sparsity": 0.778778370892955,
+      "restart": 1,
+      "weights_sha256": "d3a53eaabfc8c138847c30a1a71915de88849163cff23d911a210cebf28bce4f",
+      "fpd": 2.0007516860961916,
+      "code_mean_norm": 1.5281343350318837
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 20,
+      "sparsity": 0.7956640282143057,
+      "restart": 1,
+      "weights_sha256": "fd2f968edf3b0b69231705c202cb181d7ca3c5f538fbc426f06092ccb4dd327a",
+      "fpd": 2.2227851867675783,
+      "code_mean_norm": 1.5585392710637496
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 21,
+      "sparsity": 0.8112608177864902,
+      "restart": 1,
+      "weights_sha256": "e571d3bc18fdc83fb039c9c6728d81a24796d90baa92a5038081bae60899bf01",
+      "fpd": 2.3986942291259767,
+      "code_mean_norm": 1.5667345614632524
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 22,
+      "sparsity": 0.8256671177800011,
+      "restart": 1,
+      "weights_sha256": "e523312da6093fd341d002191129d61cd8e648e189dbcaf648ac2d72720976ca",
+      "fpd": 2.471044731140137,
+      "code_mean_norm": 1.534967203611655
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 23,
+      "sparsity": 0.838973797243906,
+      "restart": 1,
+      "weights_sha256": "e2a6b5d16227cc74e23989643b8f012cd8d131c984e5989de230de4ece2b36fe",
+      "fpd": 2.6342161178588865,
+      "code_mean_norm": 1.5307415562798556
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 24,
+      "sparsity": 0.8512647892706489,
+      "restart": 1,
+      "weights_sha256": "0a934323226edb4d5259f08b0362822ab514ce946ed904ae5b616bf42351204e",
+      "fpd": 2.767194366455078,
+      "code_mean_norm": 1.5168331830713513
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 25,
+      "sparsity": 0.8626176204116737,
+      "restart": 1,
+      "weights_sha256": "f656ddbde3474cc36cd1e3bb2fad28c4a87f08545208d7c4ae33034b9cb6cabe",
+      "fpd": 3.001807975769043,
+      "code_mean_norm": 1.52751388859906
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 26,
+      "sparsity": 0.8731038996832077,
+      "restart": 1,
+      "weights_sha256": "57956a4dbaf5aeb5ec32ff8e039ea8b163ecedc2cf50ed300e1387ac73973f37",
+      "fpd": 3.1805355072021486,
+      "code_mean_norm": 1.5173430577580052
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 27,
+      "sparsity": 0.882789770246652,
+      "restart": 1,
+      "weights_sha256": "3fe637a0bd326c4559d243ff226f79b36ba75b1beddfce8fc7c2db831aaa6db5",
+      "fpd": 3.3274436950683595,
+      "code_mean_norm": 1.4931487526724003
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 28,
+      "sparsity": 0.8917363266125945,
+      "restart": 1,
+      "weights_sha256": "7f2b1fe4b8182564939377f2437d12167a2ef7956083e14c342d5bec1c0d0fb3",
+      "fpd": 3.568672943115234,
+      "code_mean_norm": 1.4934114971750092
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 29,
+      "sparsity": 0.9,
+      "restart": 1,
+      "weights_sha256": "272642bcaf5dc33ee3353af6960cda6d765b566bbdbd1a7cb89335de5dc27418",
+      "fpd": 3.8063392639160156,
+      "code_mean_norm": 1.4845239832526942
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 0,
+      "sparsity": 0.0,
+      "restart": 2,
+      "weights_sha256": "802b8f174e7847720fe883999c659d51679f62f0038192d786e1d189ee1efb21",
+      "fpd": 0.9584092140197754,
+      "code_mean_norm": 4.627009189178075
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 1,
+      "sparsity": 0.07632914281261372,
+      "restart": 2,
+      "weights_sha256": "1e8a8b4ca44cff0eba19698d506db108dfef3659adee612335d9f2720e8ddd1a",
+      "fpd": 0.979075813293457,
+      "code_mean_norm": 4.596478542594367
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 2,
+      "sparsity": 0.14683214758271912,
+      "restart": 2,
+      "weights_sha256": "3252793a5cb527c615e655d6b7e16087119b306830243178ef76a3cbd40c4a5a",
+      "fpd": 1.0068819999694825,
+      "code_mean_norm": 4.4529800627347464
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 3,
+      "sparsity": 0.2119537184330088,
+      "restart": 2,
+      "weights_sha256": "1ba488143aaa37372fb9d7dcde704729a3fc79b8aba097cd4f2ad38865391fc8",
+      "fpd": 1.0233407020568848,
+      "code_mean_norm": 4.150996888047091
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 4,
+      "sparsity": 0.27210461560168486,
+      "restart": 2,
+      "weights_sha256": "a3492f0e316250472660a26cd21de4a2dad684648a20aab6f2b43a34c7d8de52",
+      "fpd": 1.043417739868164,
+      "code_mean_norm": 2.4177547776763997
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 5,
+      "sparsity": 0.3276642463500663,
+      "restart": 2,
+      "weights_sha256": "034e9469760df06e798e19e2cd129f762d6ddbf1af8c69aa171a1f6b971f6eb0",
+      "fpd": 1.0741137504577636,
+      "code_mean_norm": 1.6201060891980945
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 6,
+      "sparsity": 0.37898305810843835,
+      "restart": 2,
+      "weights_sha256": "46208e897e818b2061e869ddd27a386677af33f7583e0da478e82930ccf6f4b6",
+      "fpd": 1.1962677001953126,
+      "code_mean_norm": 1.7634437089412842
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 7,
+      "sparsity": 0.426384748955132,
+      "restart": 2,
+      "weights_sha256": "aaf887bd8a9cce07e7e57013300d770bda6034e7843d225c497e6782eec9579b",
+      "fpd": 1.4028241157531738,
+      "code_mean_norm": 1.8724811526711926
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 8,
+      "sparsity": 0.470168309371629,
+      "restart": 2,
+      "weights_sha256": "aa788e8c519aac877db2e40dcdf2f049626212172880665b2a69d5acd671039c",
+      "fpd": 1.5879840850830078,
+      "code_mean_norm": 1.8204924228102215
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 9,
+      "sparsity": 0.5106099081522506,
+      "restart": 2,
+      "weights_sha256": "c7c3df033cafe41008761c115ae41c4f81e1fd8c3e5287ca2cc14f9f6f8da155",
+      "fpd": 1.7435386657714844,
+      "code_mean_norm": 1.8758505851338902
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 10,
+      "sparsity": 0.5479646343639756,
+      "restart": 2,
+      "weights_sha256": "a33f7647243f86cb52fbad03a1f8c9f0a4af021e0082dfdbd3f3c6c0dc158481",
+      "fpd": 1.8439023971557618,
+      "code_mean_norm": 1.8958321102135005
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 11,
+      "sparsity": 0.5824681063439598,
+      "restart": 2,
+      "weights_sha256": "7bb74f9b11908299aa174a76b9dd19254a8b028bd40a11374234bf6d02f03d31",
+      "fpd": 1.90250244140625,
+      "code_mean_norm": 1.8842451742156283
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 12,
+      "sparsity": 0.6143379578836528,
+      "restart": 2,
+      "weights_sha256": "947182a90b1652bf240f90116e100abade5f1e39c7470f161b41499240f47fdd",
+      "fpd": 1.9352062225341797,
+      "code_mean_norm": 1.8542929008212758
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 13,
+      "sparsity": 0.6437752109737557,
+      "restart": 2,
+      "weights_sha256": "d9f1d226e326f204127ebdffa4be5a7c893f5e729d1573adb5c4bdad844f1f41",
+      "fpd": 1.9569679260253907,
+      "code_mean_norm": 1.8192948182856714
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 14,
+      "sparsity": 0.6709655437687332,
+      "restart": 2,
+      "weights_sha256": "71f4e34c2a8baf6634d2cddfc5d745bd09ef458bb3156b9b647f95cf638939be",
+      "fpd": 1.9717180252075195,
+      "code_mean_norm": 1.7760335685689472
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 15,
+      "sparsity": 0.6960804617686802,
+      "restart": 2,
+      "weights_sha256": "672de5c370a1c29c03e78ca0b8881fb391aa93fb7b5f1f9ad7f9d838e7346f69",
+      "fpd": 1.9814155578613282,
+      "code_mean_norm": 1.7290102488443253
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 16,
+      "sparsity": 0.7192783796058823,
+      "restart": 2,
+      "weights_sha256": "8bc4abd9a7105299c9c1326fd6db191ed7787ba5d2fdc345ca3c3034ac2b7641",
+      "fpd": 1.9899459838867188,
+      "code_mean_norm": 1.6822746939629285
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 17,
+      "sparsity": 0.7407056202595332,
+      "restart": 2,
+      "weights_sha256": "70a5ada91130825c08b061eebd21801b46825886b33dda0b00598e69be8633a0",
+      "fpd": 1.9965490341186523,
+      "code_mean_norm": 1.6320075923335906
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 18,
+      "sparsity": 0.7604973380012514,
+      "restart": 2,
+      "weights_sha256": "698f11a99eff9f2dfada4dfc86af66578ceb4c9953921a2e29ac7b3370763bf4",
+      "fpd": 1.9997524261474608,
+      "code_mean_norm": 1.580236095279584
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 19,
+      "sparsity": 0.778778370892955,
+      "restart": 2,
+      "weights_sha256": "26f61f146fbf0da15dfdf5505c5fff4b17bb2c88aab9bda64283983adcd06481",
+      "fpd": 1.9994115829467773,
+      "code_mean_norm": 1.5277649648918565
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 20,
+      "sparsity": 0.7956640282143057,
+      "restart": 2,
+      "weights_sha256": "d40a33cd18dc55df5791da53ca0d50e13af67e7e11f1ad32ffcff6d43bfee447",
+      "fpd": 2.2938127517700195,
+      "code_mean_norm": 1.5833051538886818
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 21,
+      "sparsity": 0.8112608177864902,
+      "restart": 2,
+      "weights_sha256": "8d2e932b333e315d2854fc709289960410558988afd0f2ba140b9a1a2d24c013",
+      "fpd": 2.3784385681152345,
+      "code_mean_norm": 1.5597405059845022
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 22,
+      "sparsity": 0.8256671177800011,
+      "restart": 2,
+      "weights_sha256": "2e0bd9987ab3dbaa3e3b6c950d58ba78b508a5efabbcf87fdecff14daaa7496d",
+      "fpd": 2.510659408569336,
+      "code_mean_norm": 1.5486060449896335
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 23,
+      "sparsity": 0.838973797243906,
+      "restart": 2,
+      "weights_sha256": "d3b610de1713c8b3fc23309533e76b4e5ff3b44b7abf7432bcaf6abab2499434",
+      "fpd": 2.6765851974487305,
+      "code_mean_norm": 1.5441283714526868
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 24,
+      "sparsity": 0.8512647892706489,
+      "restart": 2,
+      "weights_sha256": "9b5a62d5fc182df6a356a34b1737b856fb72ca7c0e2f5eb8eacf7e87914db5f3",
+      "fpd": 2.861713409423828,
+      "code_mean_norm": 1.5439552807539454
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 25,
+      "sparsity": 0.8626176204116737,
+      "restart": 2,
+      "weights_sha256": "1eedd1e82b1811a24603da5f0b4a0778d0e2ff60b2d3f9a90287085fb5cdf328",
+      "fpd": 2.9794654846191406,
+      "code_mean_norm": 1.5191179272112232
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 26,
+      "sparsity": 0.8731038996832077,
+      "restart": 2,
+      "weights_sha256": "2e2bd2100efc0589dec808064b22773f9d9743a5f7690082e83fcb7249fb01a5",
+      "fpd": 3.1826404571533202,
+      "code_mean_norm": 1.5161228476177928
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 27,
+      "sparsity": 0.882789770246652,
+      "restart": 2,
+      "weights_sha256": "f9df2500b20bc58a50a62fec7d74f02a5995c851314eae93a6191410dc193964",
+      "fpd": 3.3991744995117186,
+      "code_mean_norm": 1.5122309582902067
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 28,
+      "sparsity": 0.8917363266125945,
+      "restart": 2,
+      "weights_sha256": "20cf07d5bfc354152c90f77c1438d53c56b8c02d5b5a42013d1ca1a7a269dac3",
+      "fpd": 3.594752883911133,
+      "code_mean_norm": 1.497947444444278
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 29,
+      "sparsity": 0.9,
+      "restart": 2,
+      "weights_sha256": "fd04f3a93c8be5fe85bac2a0d61ff5b714ef297462e653a882c9677979f256e7",
+      "fpd": 3.787702941894531,
+      "code_mean_norm": 1.480960001372797
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 0,
+      "sparsity": 0.0,
+      "restart": 3,
+      "weights_sha256": "9d492ae700380de37321438e25c012346a9a1e203e0dcd8ea6903cd443d4b15a",
+      "fpd": 0.9578346252441406,
+      "code_mean_norm": 4.860243258801631
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 1,
+      "sparsity": 0.07632914281261372,
+      "restart": 3,
+      "weights_sha256": "70065ee1f5e2f1ddf8bc7573894af57b45339eec83013f8aa83f52f5b39350c3",
+      "fpd": 0.9810550689697266,
+      "code_mean_norm": 4.704574896601817
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 2,
+      "sparsity": 0.14683214758271912,
+      "restart": 3,
+      "weights_sha256": "f5754d9f5e5faf3f5bb13f036f2179814b9cc7b64580392bfe064eadd5e55684",
+      "fpd": 1.0064915657043456,
+      "code_mean_norm": 4.456716103399114
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 3,
+      "sparsity": 0.2119537184330088,
+      "restart": 3,
+      "weights_sha256": "6120b5921ac470dbb10eec09ba35ac9599a7aaa972443b424a2300261676c779",
+      "fpd": 1.0215850830078126,
+      "code_mean_norm": 4.155435016852049
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 4,
+      "sparsity": 0.27210461560168486,
+      "restart": 3,
+      "weights_sha256": "e50603ea1d145326d18b5a2d484294a580b213b3b67b0c9f74248610706cfc38",
+      "fpd": 1.042349624633789,
+      "code_mean_norm": 2.436995553466437
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 5,
+      "sparsity": 0.3276642463500663,
+      "restart": 3,
+      "weights_sha256": "7b57dcf5b4d4b7c3851e8a0d33942740fb28d780187b4fc7487fed1c94e4f9e8",
+      "fpd": 1.07499361038208,
+      "code_mean_norm": 1.6503957529966835
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 6,
+      "sparsity": 0.37898305810843835,
+      "restart": 3,
+      "weights_sha256": "c3d0b3cbdcbdefcea19ac1581f3041a2901eb524aef725ad98470eef95e26a74",
+      "fpd": 1.2391788482666015,
+      "code_mean_norm": 2.2891084970550803
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 7,
+      "sparsity": 0.426384748955132,
+      "restart": 3,
+      "weights_sha256": "bb61b1ab2b3dd83623e1ae428e38264355616831201ca31a65a040a907ec2d10",
+      "fpd": 1.4011126518249513,
+      "code_mean_norm": 2.4585458895577528
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 8,
+      "sparsity": 0.470168309371629,
+      "restart": 3,
+      "weights_sha256": "f46b6e38494596ca5c263e1a8bb80bf8bb9a84e9d4e42df3f3cf76e4dfebae79",
+      "fpd": 1.5631536483764648,
+      "code_mean_norm": 2.225432991479495
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 9,
+      "sparsity": 0.5106099081522506,
+      "restart": 3,
+      "weights_sha256": "a17c4036d0990c602559bab8bac36c1b6d60cb995ec1a6ab41df52951d01c8f3",
+      "fpd": 1.7084009170532226,
+      "code_mean_norm": 2.157123203916396
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 10,
+      "sparsity": 0.5479646343639756,
+      "restart": 3,
+      "weights_sha256": "1c53f391017f2eb114a7811b80867af6370fdb460e48d1fed612a76d25fcb96b",
+      "fpd": 1.8443115234375,
+      "code_mean_norm": 1.895687487118439
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 11,
+      "sparsity": 0.5824681063439598,
+      "restart": 3,
+      "weights_sha256": "1f82e73ae7994c2392770392596eb7bd22f95c24482e4292b6e871fdf1eaba2a",
+      "fpd": 1.9023571014404297,
+      "code_mean_norm": 1.8838862516534227
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 12,
+      "sparsity": 0.6143379578836528,
+      "restart": 3,
+      "weights_sha256": "4861ccebdc7362af3177342b88c00ecf2ed43ef1de2ccae99f9a97c8f52d65c2",
+      "fpd": 1.9349624633789062,
+      "code_mean_norm": 1.8551728859252778
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 13,
+      "sparsity": 0.6437752109737557,
+      "restart": 3,
+      "weights_sha256": "e240bb0b15cbac854663925c2f7a64704e628788e4b2f5c8283caec00ea5dfe8",
+      "fpd": 1.958918571472168,
+      "code_mean_norm": 1.8204226031071666
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 14,
+      "sparsity": 0.6709655437687332,
+      "restart": 3,
+      "weights_sha256": "8703c83adeb94b23cff87ca95af44b73ce5b7c4fd38c69ff2788eb6edc6753e6",
+      "fpd": 1.970770263671875,
+      "code_mean_norm": 1.7771500512222786
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 15,
+      "sparsity": 0.6960804617686802,
+      "restart": 3,
+      "weights_sha256": "089c37dc457e1f6b998843d49bb245fa197f42a6da3c74ca8145f5d352f048c1",
+      "fpd": 1.9815458297729491,
+      "code_mean_norm": 1.7313441095957252
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 16,
+      "sparsity": 0.7192783796058823,
+      "restart": 3,
+      "weights_sha256": "ecc6f7055125e872c8d43db0c8f053b937ca2edde23e445ee6e35b6252f8c903",
+      "fpd": 1.9885887145996093,
+      "code_mean_norm": 1.6821827723811622
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 17,
+      "sparsity": 0.7407056202595332,
+      "restart": 3,
+      "weights_sha256": "725859e88bcb7ef5cfdc7dc4f87c871049f2bae9431da016cff2eb3f2d1e8330",
+      "fpd": 1.994436264038086,
+      "code_mean_norm": 1.6332531442478382
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 18,
+      "sparsity": 0.7604973380012514,
+      "restart": 3,
+      "weights_sha256": "a70d895eb25eb401c5a6c4437b907eec8a2716c5266b247e64a92dbd13c2f63c",
+      "fpd": 1.9987678527832031,
+      "code_mean_norm": 1.5830446147084454
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 19,
+      "sparsity": 0.778778370892955,
+      "restart": 3,
+      "weights_sha256": "2308f716c9104d188aee005246d025bc017f025fe8fbf00c901831e773d4198d",
+      "fpd": 1.9993341445922852,
+      "code_mean_norm": 1.531187285856514
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 20,
+      "sparsity": 0.7956640282143057,
+      "restart": 3,
+      "weights_sha256": "83ee2d0caa9a7aa9faba3da985afd28c2f96527612c1bdbe5664d39fba38748f",
+      "fpd": 2.1433889389038088,
+      "code_mean_norm": 1.532915754029022
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 21,
+      "sparsity": 0.8112608177864902,
+      "restart": 3,
+      "weights_sha256": "ae961da3b87d64ab3583c6e265a41014864b25dde4d642225aa30ad6b47d0218",
+      "fpd": 2.404022979736328,
+      "code_mean_norm": 1.571090541595327
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 22,
+      "sparsity": 0.8256671177800011,
+      "restart": 3,
+      "weights_sha256": "ae3137e4edf66de27962368b2087ae0698e5f0071ed748c203418da697ba6cb1",
+      "fpd": 2.5285993576049806,
+      "code_mean_norm": 1.556242532982444
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 23,
+      "sparsity": 0.838973797243906,
+      "restart": 3,
+      "weights_sha256": "70be2ad39ef03832bac83cddf2838be3fa9cfa220f0f8dde0aa9bd071916ca71",
+      "fpd": 2.6826305389404297,
+      "code_mean_norm": 1.5490351638107518
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 24,
+      "sparsity": 0.8512647892706489,
+      "restart": 3,
+      "weights_sha256": "f236bc2c3192d682e6c091acbf8d41a48530397554a640e65eee8fdd471a9e4d",
+      "fpd": 2.8653417587280274,
+      "code_mean_norm": 1.5459483901340507
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 25,
+      "sparsity": 0.8626176204116737,
+      "restart": 3,
+      "weights_sha256": "86ba42113a0783d706b29a3a1eb2d138fb2648a3b587dc9642e43b21bd722886",
+      "fpd": 3.002389907836914,
+      "code_mean_norm": 1.5261918746272516
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 26,
+      "sparsity": 0.8731038996832077,
+      "restart": 3,
+      "weights_sha256": "dcd87ef0d4275f49746464c7214d7da2195bbf28a213f815e8e6a2b128f7b04c",
+      "fpd": 3.1433032989501952,
+      "code_mean_norm": 1.5060219008930738
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 27,
+      "sparsity": 0.882789770246652,
+      "restart": 3,
+      "weights_sha256": "e327420aaa521e63a6db0fe43fba3273ccb950dc6736febb99ef22e7fe5cb06b",
+      "fpd": 3.3694454193115235,
+      "code_mean_norm": 1.5038759552899292
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 28,
+      "sparsity": 0.8917363266125945,
+      "restart": 3,
+      "weights_sha256": "a1e3f5b828f2faa3b394e6ed87fef8981369b838a99007f1e408fec96a5511cb",
+      "fpd": 3.5478553771972656,
+      "code_mean_norm": 1.4873585049498097
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 29,
+      "sparsity": 0.9,
+      "restart": 3,
+      "weights_sha256": "563bbb52075704d26ce566d285d0683925154f92feac34a2c6db4857794f32b2",
+      "fpd": 3.798394775390625,
+      "code_mean_norm": 1.4841667988029934
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 0,
+      "sparsity": 0.0,
+      "restart": 4,
+      "weights_sha256": "3dc7ee62d37559f385d5eaa3e3ca9912c060fc41f71cfd5b283646a7bbae41a5",
+      "fpd": 0.9593297958374023,
+      "code_mean_norm": 4.619270081866681
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 1,
+      "sparsity": 0.07632914281261372,
+      "restart": 4,
+      "weights_sha256": "c727b8721b13fc46bd5268784d02c15199e472c9192b306369b6ba24db74cf87",
+      "fpd": 0.9801036834716796,
+      "code_mean_norm": 4.591578692657116
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 2,
+      "sparsity": 0.14683214758271912,
+      "restart": 4,
+      "weights_sha256": "296903a53a5841f8d16106efed179c9a470b037d7b573099b153368583cd5151",
+      "fpd": 1.0063626289367675,
+      "code_mean_norm": 4.449893470956035
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 3,
+      "sparsity": 0.2119537184330088,
+      "restart": 4,
+      "weights_sha256": "558d56ddac95cda6ee7bca58fb75ff77b9c1c9b860699cd30a673291f48bbb99",
+      "fpd": 1.0205124855041503,
+      "code_mean_norm": 4.141347159570562
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 4,
+      "sparsity": 0.27210461560168486,
+      "restart": 4,
+      "weights_sha256": "3796fe64718ac667a6392c609394c39190c7445e3421fe42dd66c3e91116f85e",
+      "fpd": 1.039781379699707,
+      "code_mean_norm": 3.8262690683839513
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 5,
+      "sparsity": 0.3276642463500663,
+      "restart": 4,
+      "weights_sha256": "f3b76a635b11315f6f1e821b5417d706847387aabd7cfc3492832c5c84f73d44",
+      "fpd": 1.078348159790039,
+      "code_mean_norm": 1.7778363013746175
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 6,
+      "sparsity": 0.37898305810843835,
+      "restart": 4,
+      "weights_sha256": "f9993ae9b3c2882137915a2140699f0fce0b8f93e77c83062e8e1fde33136145",
+      "fpd": 1.220674705505371,
+      "code_mean_norm": 2.27958720225397
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 7,
+      "sparsity": 0.426384748955132,
+      "restart": 4,
+      "weights_sha256": "063a59acfba2eb0cc098f5f430509d8b67ce13c32b6fefc2d0a08958ffff494f",
+      "fpd": 1.3981282234191894,
+      "code_mean_norm": 2.4503231676378503
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 8,
+      "sparsity": 0.470168309371629,
+      "restart": 4,
+      "weights_sha256": "efad9b5600dae81a6e06b6be8448ca826b4ea775432e3d7c1309083af0747ef4",
+      "fpd": 1.5582812309265137,
+      "code_mean_norm": 2.1764792694835022
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 9,
+      "sparsity": 0.5106099081522506,
+      "restart": 4,
+      "weights_sha256": "b1564bf286c11307ad4d8e5277b0a644e992e7344b2709d0854486c09b663c07",
+      "fpd": 1.7474451065063477,
+      "code_mean_norm": 1.8772791547951562
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 10,
+      "sparsity": 0.5479646343639756,
+      "restart": 4,
+      "weights_sha256": "4c800d53630c7efa2a02d3f8c4d1cb18cdac5d772e8217448b9cea325f377ffb",
+      "fpd": 1.846114730834961,
+      "code_mean_norm": 1.8943059272442395
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 11,
+      "sparsity": 0.5824681063439598,
+      "restart": 4,
+      "weights_sha256": "7eb92aa320f52e249bcba6da010ba5a24ad88ea40a293288874e93775774491f",
+      "fpd": 1.9027433395385742,
+      "code_mean_norm": 1.8821377727082318
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 12,
+      "sparsity": 0.6143379578836528,
+      "restart": 4,
+      "weights_sha256": "c65fa02b895fe820e4c6b5bdc49f9d4a87f4ddd434687ce959b679f544f1df56",
+      "fpd": 1.9353195190429688,
+      "code_mean_norm": 1.8541695934554883
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 13,
+      "sparsity": 0.6437752109737557,
+      "restart": 4,
+      "weights_sha256": "4d5097cfc830e59ff23816229e47e4a513068de3c3659d492e99e462f666b991",
+      "fpd": 1.9569990158081054,
+      "code_mean_norm": 1.8160627628582182
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 14,
+      "sparsity": 0.6709655437687332,
+      "restart": 4,
+      "weights_sha256": "fceca291ccb63018103ca13bec9d9b67bfc6de3f55c1a15c8b305745ac407b69",
+      "fpd": 1.970175552368164,
+      "code_mean_norm": 1.7730413013769362
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 15,
+      "sparsity": 0.6960804617686802,
+      "restart": 4,
+      "weights_sha256": "02935ac6689a43b211b4fb85434a3cd073e3a949394314864ed90c92ded38e99",
+      "fpd": 1.9797809600830079,
+      "code_mean_norm": 1.7259130510434182
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 16,
+      "sparsity": 0.7192783796058823,
+      "restart": 4,
+      "weights_sha256": "589e8e1911e7dd5b565cb533732aa8b0adec9749008f434d49268eaff52fcc52",
+      "fpd": 1.9884916305541993,
+      "code_mean_norm": 1.6805148944252444
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 17,
+      "sparsity": 0.7407056202595332,
+      "restart": 4,
+      "weights_sha256": "5f3feba8701cdd215ea759ba5dcb8db395e3bf1e992b95a245acc9e0823cc771",
+      "fpd": 1.9945348739624023,
+      "code_mean_norm": 1.6306973871341852
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 18,
+      "sparsity": 0.7604973380012514,
+      "restart": 4,
+      "weights_sha256": "95e8aafe9a4f39066096d22587a98a0af84031f299e7af9704f28d0a2213ec4c",
+      "fpd": 1.9976119995117188,
+      "code_mean_norm": 1.5788429306811844
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 19,
+      "sparsity": 0.778778370892955,
+      "restart": 4,
+      "weights_sha256": "cfed3c0732d45ee6b802fdcf8d7fea7c19d8c76255dacb3217bbc2cecd7516e7",
+      "fpd": 2.1013742446899415,
+      "code_mean_norm": 1.5663966755169485
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 20,
+      "sparsity": 0.7956640282143057,
+      "restart": 4,
+      "weights_sha256": "450931f987b27d8cdd135e9b05635d4ddcc4aaee7d3503363fbfb0fc6fce1ef4",
+      "fpd": 2.1190185546875,
+      "code_mean_norm": 1.520121909600435
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 21,
+      "sparsity": 0.8112608177864902,
+      "restart": 4,
+      "weights_sha256": "bc150a16a90edb83e5c82607374009a5ffe92c2a72a2ab66fff98b76f3d6e3f2",
+      "fpd": 2.3991729736328127,
+      "code_mean_norm": 1.5660739801275645
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 22,
+      "sparsity": 0.8256671177800011,
+      "restart": 4,
+      "weights_sha256": "752ab01f9ca17a5340685b3bc9c3f070784871282173aff2bf9ace0d3c8965bb",
+      "fpd": 2.4551933288574217,
+      "code_mean_norm": 1.528605136967325
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 23,
+      "sparsity": 0.838973797243906,
+      "restart": 4,
+      "weights_sha256": "02fb9ff68b292229f196a3aecdaf66e70c48d0e0ed9f4e95bebd1750157be853",
+      "fpd": 2.6538986206054687,
+      "code_mean_norm": 1.5367162814268076
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 24,
+      "sparsity": 0.8512647892706489,
+      "restart": 4,
+      "weights_sha256": "94e84125f99bf2109f154efb768e25b8217d3850069c2a43a932aa89227015d8",
+      "fpd": 2.8341394424438477,
+      "code_mean_norm": 1.535625337642572
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 25,
+      "sparsity": 0.8626176204116737,
+      "restart": 4,
+      "weights_sha256": "1f41a55ef98fae4ac596643b94173213000f1e68dab707686a71a04944ebc2a5",
+      "fpd": 2.994515228271484,
+      "code_mean_norm": 1.5229940798998798
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 26,
+      "sparsity": 0.8731038996832077,
+      "restart": 4,
+      "weights_sha256": "bde58f22bb899bdfd5173aa53eb33907d10c277ca71bc4837e8c6d5c5e2e0158",
+      "fpd": 3.1562782287597657,
+      "code_mean_norm": 1.506618750545789
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 27,
+      "sparsity": 0.882789770246652,
+      "restart": 4,
+      "weights_sha256": "a0ef663af24900f994c3ccd11183bf4b69c980a645543ea947acdd24e8b3f317",
+      "fpd": 3.37738037109375,
+      "code_mean_norm": 1.5025772293201185
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 28,
+      "sparsity": 0.8917363266125945,
+      "restart": 4,
+      "weights_sha256": "8b135b2bde848a2c871e04b346a5313f9c6ca9ae3d67cbc02097e63f078d11c1",
+      "fpd": 3.5411720275878906,
+      "code_mean_norm": 1.4817029078761255
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 29,
+      "sparsity": 0.9,
+      "restart": 4,
+      "weights_sha256": "31f9c8007835e4a741b486aabb7ef6b99c0273c4b60057d2f8f5b6b9b1578b0a",
+      "fpd": 3.790918731689453,
+      "code_mean_norm": 1.4799847291806776
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 0,
+      "sparsity": 0.0,
+      "restart": 5,
+      "weights_sha256": "4de671ff1097907cf276123a022bd0673e7e9702a297b472049ebaa73f7987d6",
+      "fpd": 0.9590625762939453,
+      "code_mean_norm": 2.7749829726086443
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 1,
+      "sparsity": 0.07632914281261372,
+      "restart": 5,
+      "weights_sha256": "2f64d57332f18790d6f4433300a4e5722d36822aef0f05655db3816a1abbbbfd",
+      "fpd": 0.9796356201171875,
+      "code_mean_norm": 4.618324822386914
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 2,
+      "sparsity": 0.14683214758271912,
+      "restart": 5,
+      "weights_sha256": "20167a97c88985cef659376946024795c9a2593769bd1791c76268804788ee40",
+      "fpd": 1.0071572303771972,
+      "code_mean_norm": 4.460048555143317
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 3,
+      "sparsity": 0.2119537184330088,
+      "restart": 5,
+      "weights_sha256": "40e010c0be3c7d5d13c0b0e021a2d9f1e44f896dc49fc2606ac44ef84f00cab5",
+      "fpd": 1.022334098815918,
+      "code_mean_norm": 4.132611452051813
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 4,
+      "sparsity": 0.27210461560168486,
+      "restart": 5,
+      "weights_sha256": "ec0b2b9cc434544c680d782e788acbbd4d577a7c6a69908e347f0c163d012fca",
+      "fpd": 1.0400890350341796,
+      "code_mean_norm": 3.7134896682822296
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 5,
+      "sparsity": 0.3276642463500663,
+      "restart": 5,
+      "weights_sha256": "1bad4b32b6710f0099a8b5d587d84e219254b80b04d195df85699a897de6a76e",
+      "fpd": 1.0757129669189454,
+      "code_mean_norm": 1.8149446301860381
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 6,
+      "sparsity": 0.37898305810843835,
+      "restart": 5,
+      "weights_sha256": "b03059818e48c75804e5787a06d4fafe219f21c0631219e7ed3c0f074283b2d7",
+      "fpd": 1.2231093406677247,
+      "code_mean_norm": 2.243366645886036
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 7,
+      "sparsity": 0.426384748955132,
+      "restart": 5,
+      "weights_sha256": "6df2ca57e60e22db08791827aa3bc5ee979e2ba132d06066eba7f658f6b0bfb9",
+      "fpd": 1.3971071243286133,
+      "code_mean_norm": 2.4335621483378507
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 8,
+      "sparsity": 0.470168309371629,
+      "restart": 5,
+      "weights_sha256": "ac31888b915c7f9d15c1a2f90669ea3830d4796318089b3e6b5654655abdc238",
+      "fpd": 1.591469669342041,
+      "code_mean_norm": 1.8209521035562108
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 9,
+      "sparsity": 0.5106099081522506,
+      "restart": 5,
+      "weights_sha256": "1d56ad0fd67cb1782784c4a08b9dc3f8ee6438e4196028cedb96f01a04ba412d",
+      "fpd": 1.7471553802490234,
+      "code_mean_norm": 1.8776802165926
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 10,
+      "sparsity": 0.5479646343639756,
+      "restart": 5,
+      "weights_sha256": "2827219066cc3a35d5888257e6c7bbb00253fc999297bae4044fb2e7b3698945",
+      "fpd": 1.8441049575805664,
+      "code_mean_norm": 1.8924860122249272
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 11,
+      "sparsity": 0.5824681063439598,
+      "restart": 5,
+      "weights_sha256": "6b91381c888ca3ace40aa4c89c329e7d217826a806228cc9ec5b64acb7b1fa86",
+      "fpd": 1.9027910232543945,
+      "code_mean_norm": 1.8816924897847218
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 12,
+      "sparsity": 0.6143379578836528,
+      "restart": 5,
+      "weights_sha256": "379740010d63039cebdbbbda1fcad8caa8cdf9b739897e37a29ed21992a9edb7",
+      "fpd": 1.9358928680419922,
+      "code_mean_norm": 1.8531270203285388
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 13,
+      "sparsity": 0.6437752109737557,
+      "restart": 5,
+      "weights_sha256": "cb494808955354c4515a5701eb29e7a8278fa2a270bedc657edd3aacdd13fc01",
+      "fpd": 1.956954574584961,
+      "code_mean_norm": 1.8171917631773373
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 14,
+      "sparsity": 0.6709655437687332,
+      "restart": 5,
+      "weights_sha256": "900ce19382ddb59ca3d9ae1879318c9c811cbd46fe4d91a5554252f9d292cd52",
+      "fpd": 1.9720115661621094,
+      "code_mean_norm": 1.775139550206397
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 15,
+      "sparsity": 0.6960804617686802,
+      "restart": 5,
+      "weights_sha256": "61f436283cc53b89a894c218729ab7061a667627f1dab9f02d4813364da01ead",
+      "fpd": 1.9810901641845704,
+      "code_mean_norm": 1.7289227449291957
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 16,
+      "sparsity": 0.7192783796058823,
+      "restart": 5,
+      "weights_sha256": "9a71b6c7e67cdff1a32b7be3a3f4685f9f5a158e86fd363933a66a6e515c8941",
+      "fpd": 1.989088249206543,
+      "code_mean_norm": 1.6807361455693708
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 17,
+      "sparsity": 0.7407056202595332,
+      "restart": 5,
+      "weights_sha256": "0a0f2aa76fa0dfea89a7cbc4bb60a2e690a2b1f8a6996d33abd3910b641cb48b",
+      "fpd": 1.9950244903564454,
+      "code_mean_norm": 1.6307811356478599
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 18,
+      "sparsity": 0.7604973380012514,
+      "restart": 5,
+      "weights_sha256": "6b0ea7cc436fa81a2d1efaeee36adcae0635e6022d8b95fc60ceca56e98c4674",
+      "fpd": 1.9975311279296875,
+      "code_mean_norm": 1.579670652699865
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 19,
+      "sparsity": 0.778778370892955,
+      "restart": 5,
+      "weights_sha256": "d1a711f49c97be82f5c3d5df4f18e70f1483434746c2ee3c413e8890300ee679",
+      "fpd": 2.136122703552246,
+      "code_mean_norm": 1.580753777973193
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 20,
+      "sparsity": 0.7956640282143057,
+      "restart": 5,
+      "weights_sha256": "de15b01492c47e552e68099d6e8929290ce1d79ac565ce5d19f3fb6093c09c9f",
+      "fpd": 2.294021797180176,
+      "code_mean_norm": 1.5851616737635326
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 21,
+      "sparsity": 0.8112608177864902,
+      "restart": 5,
+      "weights_sha256": "196488408744aa109b47ea7c4cbf853e03754e19e7de610f36de090f6b8fd703",
+      "fpd": 2.295501708984375,
+      "code_mean_norm": 1.5319791640979659
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 22,
+      "sparsity": 0.8256671177800011,
+      "restart": 5,
+      "weights_sha256": "171f6943a379937bde55a6a952bbddd3a2ecc4798b5c3633fbec47288308d2c6",
+      "fpd": 2.4999673843383787,
+      "code_mean_norm": 1.5461711728796155
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 23,
+      "sparsity": 0.838973797243906,
+      "restart": 5,
+      "weights_sha256": "b8daa73a53048377360df0857fcdd075ab15835e7b0da787a11981e6aa0231f0",
+      "fpd": 2.65640811920166,
+      "code_mean_norm": 1.539336350646394
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 24,
+      "sparsity": 0.8512647892706489,
+      "restart": 5,
+      "weights_sha256": "d6db18b5ecc6b9435726cc4a25c799853ce7e2a473c86f80e16279dd6dcef87d",
+      "fpd": 2.78924560546875,
+      "code_mean_norm": 1.5221825348354934
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 25,
+      "sparsity": 0.8626176204116737,
+      "restart": 5,
+      "weights_sha256": "88043072b84e444fe7ed0e471194757bcd2ba9fade259e4b9e79fab9c1429ad6",
+      "fpd": 2.9554475784301757,
+      "code_mean_norm": 1.5112553075651298
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 26,
+      "sparsity": 0.8731038996832077,
+      "restart": 5,
+      "weights_sha256": "f2eb8278c01e6a669edc1970785bb2763f32dc0b2dc3fd0129cc8f1d60ccefc2",
+      "fpd": 3.1668554306030274,
+      "code_mean_norm": 1.5109288458647703
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 27,
+      "sparsity": 0.882789770246652,
+      "restart": 5,
+      "weights_sha256": "b5b670a9b9f7a352adce1213e6c48c5c00a2e9ac6aaaf4db0c588d6b5fc47b20",
+      "fpd": 3.3743682861328126,
+      "code_mean_norm": 1.5045243328614655
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 28,
+      "sparsity": 0.8917363266125945,
+      "restart": 5,
+      "weights_sha256": "687e12b21a4c24548a044854059102ccb1577a0e5cb4fdd33d9c6bc7d8ee1ff8",
+      "fpd": 3.5883129119873045,
+      "code_mean_norm": 1.495730307159385
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 29,
+      "sparsity": 0.9,
+      "restart": 5,
+      "weights_sha256": "35a20fe2b6561779fb693e38210d714d11226c25a9f8f2d66911721cfeef4881",
+      "fpd": 3.777068328857422,
+      "code_mean_norm": 1.478420609544546
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 0,
+      "sparsity": 0.0,
+      "restart": 6,
+      "weights_sha256": "b24af3f8843d55f9aabcb0ba0b2def1fdd12ddd1fdb305f4a5cd461d6240211a",
+      "fpd": 0.9596364974975586,
+      "code_mean_norm": 4.9209639998451165
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 1,
+      "sparsity": 0.07632914281261372,
+      "restart": 6,
+      "weights_sha256": "5f6d02b3dabd8a93117c21d9dadf999d8552b53ea0229b7b442825acc716bb23",
+      "fpd": 0.9802413940429687,
+      "code_mean_norm": 4.7341349364021434
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 2,
+      "sparsity": 0.14683214758271912,
+      "restart": 6,
+      "weights_sha256": "d9af79346d256d30ea0303bf5ccf25fec82ee4973b530b8b8f840f288c2293a6",
+      "fpd": 1.006424903869629,
+      "code_mean_norm": 4.452093068659328
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 3,
+      "sparsity": 0.2119537184330088,
+      "restart": 6,
+      "weights_sha256": "6dcae69802cd825e38a9b4a98ff9ec529bd69054c81181018e26d54355ea5434",
+      "fpd": 1.0231538772583009,
+      "code_mean_norm": 4.153665047339029
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 4,
+      "sparsity": 0.27210461560168486,
+      "restart": 6,
+      "weights_sha256": "cf3c8b5656f1c98ccadf78c4998154f7a04051980dac9cd44633ddeba5656820",
+      "fpd": 1.0442779541015625,
+      "code_mean_norm": 1.8701581500531006
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 5,
+      "sparsity": 0.3276642463500663,
+      "restart": 6,
+      "weights_sha256": "2ec8149ae6ff2b8612fb22023aa86707fbe440e38290972926a0130d471e142d",
+      "fpd": 1.074756145477295,
+      "code_mean_norm": 1.827001180312547
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 6,
+      "sparsity": 0.37898305810843835,
+      "restart": 6,
+      "weights_sha256": "2cbabf97d756cd2c0e0c3506d50b8db2213f3dba0fcf169c4be0afd7d7c051b0",
+      "fpd": 1.2533100128173829,
+      "code_mean_norm": 1.6494400311753799
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 7,
+      "sparsity": 0.426384748955132,
+      "restart": 6,
+      "weights_sha256": "12582eafaea14513070c2cce646046115b6602e6446d5597a09d6f8620976941",
+      "fpd": 1.3965653419494628,
+      "code_mean_norm": 2.4381339765344197
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 8,
+      "sparsity": 0.470168309371629,
+      "restart": 6,
+      "weights_sha256": "77988e61b46b8d25292d39c3ab90c26b97e493df52a1f9f73fa6707e960a3578",
+      "fpd": 1.5870913505554198,
+      "code_mean_norm": 1.8382321610602128
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 9,
+      "sparsity": 0.5106099081522506,
+      "restart": 6,
+      "weights_sha256": "c40b62c7a1be6ee176dddc7dc76019147d9e67978852835b8131b84b640cd8fd",
+      "fpd": 1.7456472396850586,
+      "code_mean_norm": 1.878569566864592
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 10,
+      "sparsity": 0.5479646343639756,
+      "restart": 6,
+      "weights_sha256": "657e3392d63413ec1adde2e25945be1b05e46e1e97eb211b707c2c3b00d896a7",
+      "fpd": 1.8450714111328126,
+      "code_mean_norm": 1.896492539190436
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 11,
+      "sparsity": 0.5824681063439598,
+      "restart": 6,
+      "weights_sha256": "55763c9dc6ae33669f34d2dd0677e5e6f518e53f1657dc8aebe7a4f44b32e516",
+      "fpd": 1.9024038314819336,
+      "code_mean_norm": 1.884186865254656
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 12,
+      "sparsity": 0.6143379578836528,
+      "restart": 6,
+      "weights_sha256": "a8dcc47d9e73f1807ec53ebc4ccd184ba3deb8407cf4dc12fed02a4153be858c",
+      "fpd": 1.9365949630737305,
+      "code_mean_norm": 1.855924218234056
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 13,
+      "sparsity": 0.6437752109737557,
+      "restart": 6,
+      "weights_sha256": "8a041d4ab97314dba537239e356ade585eeb475876fcf24df8eff16703efbdcb",
+      "fpd": 1.957508659362793,
+      "code_mean_norm": 1.819184254381746
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 14,
+      "sparsity": 0.6709655437687332,
+      "restart": 6,
+      "weights_sha256": "70bdad6a5d960c9aefa006cd68f2d46720248e8171e84286729b0a3977a04306",
+      "fpd": 1.9716541290283203,
+      "code_mean_norm": 1.7763012995608665
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 15,
+      "sparsity": 0.6960804617686802,
+      "restart": 6,
+      "weights_sha256": "6f6f79ec1952f09be72743646054cdcbad963e56c488ea4c895ba2e70c4cfd78",
+      "fpd": 1.9823585510253907,
+      "code_mean_norm": 1.730974899457256
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 16,
+      "sparsity": 0.7192783796058823,
+      "restart": 6,
+      "weights_sha256": "4a60031fb91b506c21237e88d0049c4b6c9ad0a424cde67d864950f05ba4e804",
+      "fpd": 1.9906486511230468,
+      "code_mean_norm": 1.6828701613637156
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 17,
+      "sparsity": 0.7407056202595332,
+      "restart": 6,
+      "weights_sha256": "ad409378fee0ca8a00cb79d8429a697dacb544d7834528dffe33ce3c70860460",
+      "fpd": 1.9965187072753907,
+      "code_mean_norm": 1.6326672582995991
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 18,
+      "sparsity": 0.7604973380012514,
+      "restart": 6,
+      "weights_sha256": "1724fdd2b00a4f404119c171caf3a45c4e3fcc17e13604815f72662d558db471",
+      "fpd": 1.9992336273193358,
+      "code_mean_norm": 1.5806698947263704
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 19,
+      "sparsity": 0.778778370892955,
+      "restart": 6,
+      "weights_sha256": "e98391b4058001fbc3af139322a9d992f6fcf2fcf2c757951130590d7dae7c3f",
+      "fpd": 1.9994781494140625,
+      "code_mean_norm": 1.5287638308722955
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 20,
+      "sparsity": 0.7956640282143057,
+      "restart": 6,
+      "weights_sha256": "9c8331b82463a3410fac8122bfab870097ad575a60c2877dcac27ff4e7e3748c",
+      "fpd": 2.2417898178100586,
+      "code_mean_norm": 1.567045812909977
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 21,
+      "sparsity": 0.8112608177864902,
+      "restart": 6,
+      "weights_sha256": "c2ccd5d3aee4b55e27cf250d293d2569b47eecbcd7ce442148f811be64bc8247",
+      "fpd": 2.378614616394043,
+      "code_mean_norm": 1.5606969003426905
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 22,
+      "sparsity": 0.8256671177800011,
+      "restart": 6,
+      "weights_sha256": "947aec6aaa6957cc6416d63a39d04bd0d78e6018b5e324ed7d84ce375f654a30",
+      "fpd": 2.5073545455932615,
+      "code_mean_norm": 1.5484546049507464
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 23,
+      "sparsity": 0.838973797243906,
+      "restart": 6,
+      "weights_sha256": "ff4ca1be29deb34547885a181d26150e9e9c1b93a57b747de5283a5b41177608",
+      "fpd": 2.6696247100830077,
+      "code_mean_norm": 1.5463098146874297
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 24,
+      "sparsity": 0.8512647892706489,
+      "restart": 6,
+      "weights_sha256": "4c57c99399e1a6a65f2b3237189296bb34e4ad763ad8f71e2cd6d1838be19c2d",
+      "fpd": 2.7689441680908202,
+      "code_mean_norm": 1.5185875840696916
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 25,
+      "sparsity": 0.8626176204116737,
+      "restart": 6,
+      "weights_sha256": "4978ecd6da7de9812b1904f388dd8223602b7c2913208e556a6392c846de542d",
+      "fpd": 2.9718950271606444,
+      "code_mean_norm": 1.5186863726440019
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 26,
+      "sparsity": 0.8731038996832077,
+      "restart": 6,
+      "weights_sha256": "69b3ff177679be6669ce9f53a247f03f24f21d9bf9d8f5f61bb0c54647475723",
+      "fpd": 3.099340057373047,
+      "code_mean_norm": 1.4963667124072986
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 27,
+      "sparsity": 0.882789770246652,
+      "restart": 6,
+      "weights_sha256": "90cff526c9613310e7425b5513c8f44d268ba9b6ebad9deceae6cd4c88dbaec1",
+      "fpd": 3.3568016052246095,
+      "code_mean_norm": 1.5016583940311308
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 28,
+      "sparsity": 0.8917363266125945,
+      "restart": 6,
+      "weights_sha256": "edacdc32cdd3bd3a9e8bb1a929b24d7526ca6d4a6bc730ba98f5d4922e251d85",
+      "fpd": 3.5683944702148436,
+      "code_mean_norm": 1.4918706257856202
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 29,
+      "sparsity": 0.9,
+      "restart": 6,
+      "weights_sha256": "075a28e765fff6659307d13f5d1d21a8fd38089473d57789c89165599cdc5852",
+      "fpd": 3.7824188232421876,
+      "code_mean_norm": 1.4802124044552967
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 0,
+      "sparsity": 0.0,
+      "restart": 7,
+      "weights_sha256": "495ebb9a1493a71989ddee9bb72d6530a24ed25cb3e6c8c744d510307e716f39",
+      "fpd": 0.9591208457946777,
+      "code_mean_norm": 4.652515956900413
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 1,
+      "sparsity": 0.07632914281261372,
+      "restart": 7,
+      "weights_sha256": "84855b3db3f4efb08159d98d409f2b3aa13519d40f966e621958b0b06c9e5563",
+      "fpd": 0.9797618865966797,
+      "code_mean_norm": 4.710772918856081
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 2,
+      "sparsity": 0.14683214758271912,
+      "restart": 7,
+      "weights_sha256": "c4729cde35c5bd15727172fec55f7a6b3a12cfc96c959f1f4f101d26bd2a576c",
+      "fpd": 1.0057798385620118,
+      "code_mean_norm": 4.4571244284508795
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 3,
+      "sparsity": 0.2119537184330088,
+      "restart": 7,
+      "weights_sha256": "34afdd46ed04b99f801e0aa0b5c9d8f96a8268f3382e470b83020804c2ead18d",
+      "fpd": 1.020815944671631,
+      "code_mean_norm": 4.164458945031183
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 4,
+      "sparsity": 0.27210461560168486,
+      "restart": 7,
+      "weights_sha256": "b6b9acc5fe2a4597fc1b79114f76e470d8032b9124b015c43871d15402cc68d8",
+      "fpd": 1.0397632598876954,
+      "code_mean_norm": 3.880770412680059
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 5,
+      "sparsity": 0.3276642463500663,
+      "restart": 7,
+      "weights_sha256": "d1dd8b1d2a4f3abefc6db4aae947c4d47375d5bfac7f8daa25ea85143618c726",
+      "fpd": 1.0705079078674316,
+      "code_mean_norm": 2.047126235258548
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 6,
+      "sparsity": 0.37898305810843835,
+      "restart": 7,
+      "weights_sha256": "187f1c75b4de6e113c6c03768b874423f8a745808623d4761e0c54777709450b",
+      "fpd": 1.195352840423584,
+      "code_mean_norm": 2.294538554832428
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 7,
+      "sparsity": 0.426384748955132,
+      "restart": 7,
+      "weights_sha256": "214b9c2d53447c51bb99f4d0106450b8d6e56eb3c3498ccef58f01bef5961b73",
+      "fpd": 1.4005701065063476,
+      "code_mean_norm": 2.50714723887996
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 8,
+      "sparsity": 0.470168309371629,
+      "restart": 7,
+      "weights_sha256": "d07f9604b902146ff594ced1946f92e8a9bf790150b4c1de373a075759fda69f",
+      "fpd": 1.5900371551513672,
+      "code_mean_norm": 1.8208990086213275
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 9,
+      "sparsity": 0.5106099081522506,
+      "restart": 7,
+      "weights_sha256": "085380a044ad2944fd58e75cf89baca6aba745d0e7d2e77d36ac58afb39837ae",
+      "fpd": 1.7431163787841797,
+      "code_mean_norm": 1.876067281604327
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 10,
+      "sparsity": 0.5479646343639756,
+      "restart": 7,
+      "weights_sha256": "a463d6232244513aa0cf84ff5fd0a4fded6ace57fc9f7112927e09cc479ea732",
+      "fpd": 1.8432188034057617,
+      "code_mean_norm": 1.8932925878446525
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 11,
+      "sparsity": 0.5824681063439598,
+      "restart": 7,
+      "weights_sha256": "e64e0cf6b819be9c61bdf1d993a5d038adccaaeb6830fab68a78e5c93d22f449",
+      "fpd": 1.9016420364379882,
+      "code_mean_norm": 1.882503721663856
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 12,
+      "sparsity": 0.6143379578836528,
+      "restart": 7,
+      "weights_sha256": "168f82e71f4950da61d1e026fd68b7b29fcaba283ce38b8deb959fde3b70b3a9",
+      "fpd": 1.9351329803466797,
+      "code_mean_norm": 1.8546067163175877
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 13,
+      "sparsity": 0.6437752109737557,
+      "restart": 7,
+      "weights_sha256": "6ec0e04ef421dac6d84220c7f4aa985c1c689a6ff07e9f41548b0f8957b3deca",
+      "fpd": 1.9577976226806642,
+      "code_mean_norm": 1.8169897171507976
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 14,
+      "sparsity": 0.6709655437687332,
+      "restart": 7,
+      "weights_sha256": "4a35865567e15a7778c6f0027e6541809d561fef80ad9c245285b8571fd18181",
+      "fpd": 1.971053695678711,
+      "code_mean_norm": 1.7748857230894297
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 15,
+      "sparsity": 0.6960804617686802,
+      "restart": 7,
+      "weights_sha256": "b336f97d01659a522fdd862dfa2a3ce2582cdb219f6ce7696d4093997e10d15f",
+      "fpd": 1.9812812805175781,
+      "code_mean_norm": 1.7293961007865004
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 16,
+      "sparsity": 0.7192783796058823,
+      "restart": 7,
+      "weights_sha256": "6c92ad2c1e38fd588d9a3fe2de114337aeb077f12cb85f8886f77b4721568c5e",
+      "fpd": 1.9896377563476562,
+      "code_mean_norm": 1.6806430974561533
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 17,
+      "sparsity": 0.7407056202595332,
+      "restart": 7,
+      "weights_sha256": "e95c92ff2cf12a609743f5c7c143d76e0202a7a9b805b2ca96f676b12032aa0a",
+      "fpd": 1.9956977844238282,
+      "code_mean_norm": 1.6308732555678198
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 18,
+      "sparsity": 0.7604973380012514,
+      "restart": 7,
+      "weights_sha256": "c4d9aa382eacbced63911eeddd146b56b0ccbb3c65e6ebe9b1446c23be8ef51c",
+      "fpd": 2.090193176269531,
+      "code_mean_norm": 1.6160625505260504
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 19,
+      "sparsity": 0.778778370892955,
+      "restart": 7,
+      "weights_sha256": "cf63c599991d7bc682d30fcd20854302b4459da5894ec256c0b7c2a865495f5a",
+      "fpd": 2.1024190902709963,
+      "code_mean_norm": 1.5666527243343191
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 20,
+      "sparsity": 0.7956640282143057,
+      "restart": 7,
+      "weights_sha256": "b0daa5a0649500ad42a014b17d4d8c194053d661b87cc332820991d9cd6d2e2c",
+      "fpd": 2.2863317489624024,
+      "code_mean_norm": 1.5818547911397889
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 21,
+      "sparsity": 0.8112608177864902,
+      "restart": 7,
+      "weights_sha256": "6a894b577f0bb96f4cea0567c3861e01f204dc2d87642bdb88333bc3775756c9",
+      "fpd": 2.3778940200805665,
+      "code_mean_norm": 1.5586289128737285
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 22,
+      "sparsity": 0.8256671177800011,
+      "restart": 7,
+      "weights_sha256": "b08829c20bca76d60e5c3e97706061f81d8dcc5b452106040a2b487c4a628180",
+      "fpd": 2.522113037109375,
+      "code_mean_norm": 1.5524155275275586
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 23,
+      "sparsity": 0.838973797243906,
+      "restart": 7,
+      "weights_sha256": "5adc009aae13990c13cfc424a9ddc1406d0b5226018b3244d0f42e95b934deef",
+      "fpd": 2.6713016510009764,
+      "code_mean_norm": 1.5437143793714245
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 24,
+      "sparsity": 0.8512647892706489,
+      "restart": 7,
+      "weights_sha256": "89688f17495da899e31893d597ecd6ad0353dee4a19640bda41615d1b85fcf63",
+      "fpd": 2.8285430908203124,
+      "code_mean_norm": 1.5338430839535184
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 25,
+      "sparsity": 0.8626176204116737,
+      "restart": 7,
+      "weights_sha256": "5dc40b7fdfcc7167ada9c4b83c3a5b92efe1d56c2293c483493a0fa82ce2f13e",
+      "fpd": 3.012317657470703,
+      "code_mean_norm": 1.5303948546123394
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 26,
+      "sparsity": 0.8731038996832077,
+      "restart": 7,
+      "weights_sha256": "03bed2dfc72a616e2842e023ca917d126a39a36f1546d65f1b0d3e4e2e4063e8",
+      "fpd": 3.1690807342529297,
+      "code_mean_norm": 1.5150423433077236
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 27,
+      "sparsity": 0.882789770246652,
+      "restart": 7,
+      "weights_sha256": "53cd2e96ea1b85d2c56d4b182ab72b5e69089791e1cf69ab4e3d8f2cde0fa54b",
+      "fpd": 3.3640235900878905,
+      "code_mean_norm": 1.5046049149731011
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 28,
+      "sparsity": 0.8917363266125945,
+      "restart": 7,
+      "weights_sha256": "f29659ab82adfea63bbbad07da250b13491389fee996fe01b0a3a1dda811cfe7",
+      "fpd": 3.6087650299072265,
+      "code_mean_norm": 1.5019141043593178
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 29,
+      "sparsity": 0.9,
+      "restart": 7,
+      "weights_sha256": "fcf50aaab4dfe194e64a036ff82b0ccec4d95494e2abf46039fef066e4106eaf",
+      "fpd": 3.7803550720214845,
+      "code_mean_norm": 1.4797533180823481
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 0,
+      "sparsity": 0.0,
+      "restart": 8,
+      "weights_sha256": "9919ea339606adabb1ba4b86048a00ef21b79e5bfdb5e020788717abf5c6d993",
+      "fpd": 0.9585159301757813,
+      "code_mean_norm": 4.726545404364692
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 1,
+      "sparsity": 0.07632914281261372,
+      "restart": 8,
+      "weights_sha256": "f0beb8949b6d6c540f2fe37eccfb131a506b26049bd2bd9402e0f6ac1ca4f6cf",
+      "fpd": 0.9801562309265137,
+      "code_mean_norm": 4.640031140399446
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 2,
+      "sparsity": 0.14683214758271912,
+      "restart": 8,
+      "weights_sha256": "5ff21b5144cbb3b9e0a1b2aea1a723a6513fdc090a3f9bd9589f8d14ca765768",
+      "fpd": 1.0066036224365233,
+      "code_mean_norm": 4.451267636662418
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 3,
+      "sparsity": 0.2119537184330088,
+      "restart": 8,
+      "weights_sha256": "a057f5acaa7e2cf476083529c6c0df66c0a90ee004067c9438dc7a9b275c52ae",
+      "fpd": 1.021599006652832,
+      "code_mean_norm": 4.144011991473426
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 4,
+      "sparsity": 0.27210461560168486,
+      "restart": 8,
+      "weights_sha256": "9168c32594e0332de430c2eba876a067735f411bdea0ca154b23813a80d611a7",
+      "fpd": 1.0409885406494142,
+      "code_mean_norm": 3.8024610800419394
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 5,
+      "sparsity": 0.3276642463500663,
+      "restart": 8,
+      "weights_sha256": "de0f96414ae3345c8c0b2cfe262876f648cc060b7d453ed4b8260ae01748d072",
+      "fpd": 1.0740684509277343,
+      "code_mean_norm": 1.634274226166052
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 6,
+      "sparsity": 0.37898305810843835,
+      "restart": 8,
+      "weights_sha256": "f04a81e8a3b97b86c1c125cbe42b55abf01ce94bea63c01054179b8452579bb9",
+      "fpd": 1.255508041381836,
+      "code_mean_norm": 1.6515737916279454
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 7,
+      "sparsity": 0.426384748955132,
+      "restart": 8,
+      "weights_sha256": "59094d5c59bc2db8342103590ca3700391315b483764917b1ce295b50f638d2c",
+      "fpd": 1.4008009910583497,
+      "code_mean_norm": 2.436960287475833
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 8,
+      "sparsity": 0.470168309371629,
+      "restart": 8,
+      "weights_sha256": "6427a3e3024efe4c14800217636162fff02924f7279c661925b05b13f68dda8d",
+      "fpd": 1.5889158248901367,
+      "code_mean_norm": 1.818859136951338
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 9,
+      "sparsity": 0.5106099081522506,
+      "restart": 8,
+      "weights_sha256": "4331774735cafab8a8afcaf4451956ec179b66d4680d20d58f899729f376eafd",
+      "fpd": 1.7454050064086915,
+      "code_mean_norm": 1.8777683375467507
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 10,
+      "sparsity": 0.5479646343639756,
+      "restart": 8,
+      "weights_sha256": "d3f123aad1de739285ce4db76cbdb32c6d0dabe9e8c0d6f990b18967d0c84126",
+      "fpd": 1.845096969604492,
+      "code_mean_norm": 1.8942169231315955
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 11,
+      "sparsity": 0.5824681063439598,
+      "restart": 8,
+      "weights_sha256": "f6258ca944084dab8e10ae6ad9d5c07dcd015acc326545c255e6cab8138e7801",
+      "fpd": 1.9017330169677735,
+      "code_mean_norm": 1.8820792076508803
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 12,
+      "sparsity": 0.6143379578836528,
+      "restart": 8,
+      "weights_sha256": "e901b8ebabd7614e318235b292e2bf97093913c9d5142c32640ba8f5df5006ff",
+      "fpd": 1.9354995727539062,
+      "code_mean_norm": 1.8541213589667245
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 13,
+      "sparsity": 0.6437752109737557,
+      "restart": 8,
+      "weights_sha256": "cf5a93f87be95db494cbe10caa5713dd054153643b3163505121ec5acb6470da",
+      "fpd": 1.9569896697998046,
+      "code_mean_norm": 1.817672593644691
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 14,
+      "sparsity": 0.6709655437687332,
+      "restart": 8,
+      "weights_sha256": "198b71d65b4a88ba67b28232f05b31b7a00b02e0377fee84f7eef1ac1c862459",
+      "fpd": 1.969873046875,
+      "code_mean_norm": 1.7740246855620643
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 15,
+      "sparsity": 0.6960804617686802,
+      "restart": 8,
+      "weights_sha256": "60d3ba299df08ad0e6105e13003bf51fa259826903c9ee2ee22b33c6d639ecca",
+      "fpd": 1.9810882568359376,
+      "code_mean_norm": 1.7281906764314225
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 16,
+      "sparsity": 0.7192783796058823,
+      "restart": 8,
+      "weights_sha256": "71b744968421a36020a178f05b6653ac882d8f3162045df956225ac58589e57b",
+      "fpd": 1.9884506225585938,
+      "code_mean_norm": 1.6798973059749318
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 17,
+      "sparsity": 0.7407056202595332,
+      "restart": 8,
+      "weights_sha256": "63e0f7b0c0d565e9d6f45244584179254d976de49ef22b158e01d8ad4967d676",
+      "fpd": 1.9949424743652344,
+      "code_mean_norm": 1.6315166070068974
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 18,
+      "sparsity": 0.7604973380012514,
+      "restart": 8,
+      "weights_sha256": "dfba7ad5f41e072fbf06deaa3c42d20d724db5d50aea210e97a0dff9d0549f4d",
+      "fpd": 1.9992742538452148,
+      "code_mean_norm": 1.5803727634557172
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 19,
+      "sparsity": 0.778778370892955,
+      "restart": 8,
+      "weights_sha256": "651f42aff6aca3580f01ef76af0af876d3a3365779690a9b74fc8207da5d37f8",
+      "fpd": 2.0004905700683593,
+      "code_mean_norm": 1.5288220637543088
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 20,
+      "sparsity": 0.7956640282143057,
+      "restart": 8,
+      "weights_sha256": "242577eab2ec36f25b2817dfb6fe737ee3d9723a5f08d252d4ce3470a706d934",
+      "fpd": 2.1444675445556642,
+      "code_mean_norm": 1.5321526530967464
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 21,
+      "sparsity": 0.8112608177864902,
+      "restart": 8,
+      "weights_sha256": "8716cd45c53349bc7a680955f0d6ef1ccd9490edeb1760d45dd8c3173ccf215e",
+      "fpd": 2.366267204284668,
+      "code_mean_norm": 1.5571892320598892
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 22,
+      "sparsity": 0.8256671177800011,
+      "restart": 8,
+      "weights_sha256": "6734d15984c917ce8cc2c267f0bde99202a2a9e0c605b5e886c2d85f1be73ed7",
+      "fpd": 2.520837593078613,
+      "code_mean_norm": 1.551610742377369
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 23,
+      "sparsity": 0.838973797243906,
+      "restart": 8,
+      "weights_sha256": "2341a27e33cfb9cf414750a75c5ea351c66ba39a591750e1aeb23ad1df07e687",
+      "fpd": 2.6362888336181642,
+      "code_mean_norm": 1.532752781385033
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 24,
+      "sparsity": 0.8512647892706489,
+      "restart": 8,
+      "weights_sha256": "47c0686ebf0eea12d24db88aea813e5386b8ad6b3b030ab68a1a173b9aba779a",
+      "fpd": 2.791166877746582,
+      "code_mean_norm": 1.5225685496815384
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 25,
+      "sparsity": 0.8626176204116737,
+      "restart": 8,
+      "weights_sha256": "c0982b2e2e1eb4fca67e55d5f098f30ab5999dd7556c3241c92040fe43b744fb",
+      "fpd": 2.959711456298828,
+      "code_mean_norm": 1.5126488394776514
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 26,
+      "sparsity": 0.8731038996832077,
+      "restart": 8,
+      "weights_sha256": "4119b73636210b604926084e6355a3be66f63b4a29eb08dd645bfe413847107f",
+      "fpd": 3.1697206497192383,
+      "code_mean_norm": 1.5123138845092727
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 27,
+      "sparsity": 0.882789770246652,
+      "restart": 8,
+      "weights_sha256": "3c33e82142a2c46cd5b008b73e0e6a6d5e862a83b8af8ebdefe72aa7fdbd8a6d",
+      "fpd": 3.3589252471923827,
+      "code_mean_norm": 1.5005779874972254
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 28,
+      "sparsity": 0.8917363266125945,
+      "restart": 8,
+      "weights_sha256": "20143b485bfd3479e1c3448790e50eb6438010c5f4582a2660dbb95cf5ad378b",
+      "fpd": 3.5652767181396485,
+      "code_mean_norm": 1.4896078452521218
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 29,
+      "sparsity": 0.9,
+      "restart": 8,
+      "weights_sha256": "f90208da344a64d6d79e7e959fc223fbe5a8a54e8c7cd2fce34959d3d83f3853",
+      "fpd": 3.7790191650390623,
+      "code_mean_norm": 1.4776204209972652
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 0,
+      "sparsity": 0.0,
+      "restart": 9,
+      "weights_sha256": "ccae2d97bb7237b8e4039d85610f6bd929af84dd6ae1b781395f71b6baf00b6d",
+      "fpd": 0.9585735321044921,
+      "code_mean_norm": 1.9190573433997604
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 1,
+      "sparsity": 0.07632914281261372,
+      "restart": 9,
+      "weights_sha256": "e9bb1123af4b2a3e9ef27dbb47010d492c6d17162dbe4684c84b816d869369f8",
+      "fpd": 0.9790740013122559,
+      "code_mean_norm": 4.699516774017538
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 2,
+      "sparsity": 0.14683214758271912,
+      "restart": 9,
+      "weights_sha256": "131b8ec0b39641c114c89ee2c5e95ae9440f07e4a8d451ec144d8e61ae97dffb",
+      "fpd": 1.0071995735168457,
+      "code_mean_norm": 4.454827533704694
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 3,
+      "sparsity": 0.2119537184330088,
+      "restart": 9,
+      "weights_sha256": "cf31f37aceca10e25b525b13af32811bf5406cd71be779b3df48996e85d3ed84",
+      "fpd": 1.023120403289795,
+      "code_mean_norm": 4.141508857819208
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 4,
+      "sparsity": 0.27210461560168486,
+      "restart": 9,
+      "weights_sha256": "5192d03d180f0c273d9b68200643f98f889d2800159e6bc62980cf227491fd60",
+      "fpd": 1.0430850982666016,
+      "code_mean_norm": 1.6847580818814014
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 5,
+      "sparsity": 0.3276642463500663,
+      "restart": 9,
+      "weights_sha256": "91db3af25a6aeb912365660fdb1728035da724d60be68c2359d72f2853fccb62",
+      "fpd": 1.0732596397399903,
+      "code_mean_norm": 1.5934041056210777
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 6,
+      "sparsity": 0.37898305810843835,
+      "restart": 9,
+      "weights_sha256": "af68759d9fe2d27278cf7922861fd7aedcc88bc6f0ff72c5a82bb111b1e52e95",
+      "fpd": 1.2523963928222657,
+      "code_mean_norm": 1.6486540555044749
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 7,
+      "sparsity": 0.426384748955132,
+      "restart": 9,
+      "weights_sha256": "4dda5bf5c29e82fd83758e9b19006b4970291b042a47c3c8b4aba02a97f75a55",
+      "fpd": 1.3983464241027832,
+      "code_mean_norm": 2.12200569090498
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 8,
+      "sparsity": 0.470168309371629,
+      "restart": 9,
+      "weights_sha256": "7d93aa1bcfb105ad35dd08e43e4ccac72d24c28f4da2b196829ba4dd51851257",
+      "fpd": 1.58837947845459,
+      "code_mean_norm": 1.819622290298675
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 9,
+      "sparsity": 0.5106099081522506,
+      "restart": 9,
+      "weights_sha256": "6c719afbe1f98ffd9d16a9fbdf151de1e35dd7817050d9ababd3ab6e370d3acc",
+      "fpd": 1.744268798828125,
+      "code_mean_norm": 1.8768398379631044
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 10,
+      "sparsity": 0.5479646343639756,
+      "restart": 9,
+      "weights_sha256": "c66fa64248824d8f9b0eebd65b12fe040a8b986f0149ca893ce87c7436b3e064",
+      "fpd": 1.8441211700439453,
+      "code_mean_norm": 1.893342938261915
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 11,
+      "sparsity": 0.5824681063439598,
+      "restart": 9,
+      "weights_sha256": "0a7afbfd40932dab0a199c12ec0c16929df32f0af170c05674d6a4df85a46123",
+      "fpd": 1.9019586563110351,
+      "code_mean_norm": 1.8815695668434207
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 12,
+      "sparsity": 0.6143379578836528,
+      "restart": 9,
+      "weights_sha256": "9971f5be0148bcb45f864865ece298186ee727854697ff9f46b36d98a8c9ad88",
+      "fpd": 1.936424446105957,
+      "code_mean_norm": 1.8543865305411311
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 13,
+      "sparsity": 0.6437752109737557,
+      "restart": 9,
+      "weights_sha256": "c71086aa9777cbfae2ab2df221e0e546f17e42f35a852ab77e2c9d3f18738280",
+      "fpd": 1.9586847305297852,
+      "code_mean_norm": 1.8183417458372497
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 14,
+      "sparsity": 0.6709655437687332,
+      "restart": 9,
+      "weights_sha256": "3eb8089564f524e7a097f9adf209d59820b8b1e36ad3daa761c457f8ab44e1a6",
+      "fpd": 1.9726224899291993,
+      "code_mean_norm": 1.775423832217747
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 15,
+      "sparsity": 0.6960804617686802,
+      "restart": 9,
+      "weights_sha256": "a75d9c36d971762af8767eeddbcd38d994ed70b60afa33c444dbffa14c0b8358",
+      "fpd": 1.9808099746704102,
+      "code_mean_norm": 1.7287813540254746
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 16,
+      "sparsity": 0.7192783796058823,
+      "restart": 9,
+      "weights_sha256": "25238a4c964c810a269a52bc934e54dd31b28b7dca37079c6e976163b4f378f6",
+      "fpd": 1.9890296936035157,
+      "code_mean_norm": 1.6822186472607148
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 17,
+      "sparsity": 0.7407056202595332,
+      "restart": 9,
+      "weights_sha256": "d63b4ff3bc9690a0946b97da9ac6dead5bb90e55e6d2cd1d6e58a4a384a1620b",
+      "fpd": 1.9947664260864257,
+      "code_mean_norm": 1.6320426094140896
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 18,
+      "sparsity": 0.7604973380012514,
+      "restart": 9,
+      "weights_sha256": "18c02d8f3eab40c0e630994b98136acecac89f2ed46aa197768f92f29f61c7ce",
+      "fpd": 1.998502540588379,
+      "code_mean_norm": 1.5805479002640077
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 19,
+      "sparsity": 0.778778370892955,
+      "restart": 9,
+      "weights_sha256": "15aed49dcc76efa2bb93acd50d3cbc0ecf5a212f6e04fa326b21870241a23ad3",
+      "fpd": 2.1040775299072267,
+      "code_mean_norm": 1.568491139181125
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 20,
+      "sparsity": 0.7956640282143057,
+      "restart": 9,
+      "weights_sha256": "8dd8a936afbc94581d72df461fed22c834790df44f8cd8e1e9aac80aca4d9cbe",
+      "fpd": 2.2191972732543945,
+      "code_mean_norm": 1.5582484509784151
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 21,
+      "sparsity": 0.8112608177864902,
+      "restart": 9,
+      "weights_sha256": "d460be89da20ed5e511368d90c836a95f3dcc654e657a84613533a6b5e665c22",
+      "fpd": 2.317984199523926,
+      "code_mean_norm": 1.5390950635232696
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 22,
+      "sparsity": 0.8256671177800011,
+      "restart": 9,
+      "weights_sha256": "f583b679629a88e6daedb0a8fc92aacef1606eb21251399e4a2e8ddb066ad675",
+      "fpd": 2.5611766815185546,
+      "code_mean_norm": 1.5656480446857932
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 23,
+      "sparsity": 0.838973797243906,
+      "restart": 9,
+      "weights_sha256": "1d4a601c9ac426defe5b7cad7d615412582ad03b3824773a63078bc8f516db6d",
+      "fpd": 2.6932466506958006,
+      "code_mean_norm": 1.5511585177005929
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 24,
+      "sparsity": 0.8512647892706489,
+      "restart": 9,
+      "weights_sha256": "c1c6c49adca538748d9673c0e92016481a0ba804966aaa59e360418abf03ca3b",
+      "fpd": 2.8318897247314454,
+      "code_mean_norm": 1.536374814301992
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 25,
+      "sparsity": 0.8626176204116737,
+      "restart": 9,
+      "weights_sha256": "c76d4663bc45f11186d2c32b9701396565f51a5b9c7f869d0c9fd3e93c07d64e",
+      "fpd": 2.9804454803466798,
+      "code_mean_norm": 1.520342580138569
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 26,
+      "sparsity": 0.8731038996832077,
+      "restart": 9,
+      "weights_sha256": "93c834ef964c2284b8c49c02e5725410d7cc7db8fa9065595c48c00387ee8cc2",
+      "fpd": 3.152906799316406,
+      "code_mean_norm": 1.5075317738024971
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 27,
+      "sparsity": 0.882789770246652,
+      "restart": 9,
+      "weights_sha256": "92fd1e13dec474ef188bd6bbc753dae98bb2ddc2f4469794781cda2cb0f15970",
+      "fpd": 3.3666648864746094,
+      "code_mean_norm": 1.5011664327307355
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 28,
+      "sparsity": 0.8917363266125945,
+      "restart": 9,
+      "weights_sha256": "0d6d0143ab72b60d0d13ef02043fbeb15c1dc6e96429c65bb82dddd49dc04923",
+      "fpd": 3.5545883178710938,
+      "code_mean_norm": 1.4879494955589592
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 29,
+      "sparsity": 0.9,
+      "restart": 9,
+      "weights_sha256": "081b2df583a8311bd1d09ca5008c2388f8193c4f692be504fe300fc6c77ba625",
+      "fpd": 3.7918304443359374,
+      "code_mean_norm": 1.4786288596006532
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 0,
+      "sparsity": 0.0,
+      "restart": 10,
+      "weights_sha256": "80885c54c037c54a6ca466b5231ab2eb7380a114e6c95ecde42e285220b06b1c",
+      "fpd": 0.959431266784668,
+      "code_mean_norm": 4.416363800617517
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 1,
+      "sparsity": 0.07632914281261372,
+      "restart": 10,
+      "weights_sha256": "3ab98050dd44644bf72106d5f0db64dc1172964b3df6464da3b6911f561442b5",
+      "fpd": 0.9798109054565429,
+      "code_mean_norm": 4.520210692109758
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 2,
+      "sparsity": 0.14683214758271912,
+      "restart": 10,
+      "weights_sha256": "f7c1ebb598bab58c2ce7309c2f611ac0498ec3792972c542a0a289fb47581d47",
+      "fpd": 1.0066963195800782,
+      "code_mean_norm": 4.446251243767291
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 3,
+      "sparsity": 0.2119537184330088,
+      "restart": 10,
+      "weights_sha256": "029af62ee09aff8ad185f03f19db1a64bece023cc32ff810a920b835fb5222cd",
+      "fpd": 1.0220524787902832,
+      "code_mean_norm": 4.154509453069556
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 4,
+      "sparsity": 0.27210461560168486,
+      "restart": 10,
+      "weights_sha256": "78f18c950b9f9549e95f8c4247bc0d55783e5bbde3c5933a080b99f814a432dc",
+      "fpd": 1.0393268585205078,
+      "code_mean_norm": 3.8506308657714077
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 5,
+      "sparsity": 0.3276642463500663,
+      "restart": 10,
+      "weights_sha256": "5a339568be77385739b7f8c3e6c6fbfd7dec51c8b04efeb0cbc9838f67d3f44d",
+      "fpd": 1.0719769477844239,
+      "code_mean_norm": 2.7748763617770607
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 6,
+      "sparsity": 0.37898305810843835,
+      "restart": 10,
+      "weights_sha256": "f3de0b5f57797ca0fdb3f664ce04816b2b7bfd93003948573395962ba0f9d82e",
+      "fpd": 1.210134506225586,
+      "code_mean_norm": 2.508680989187685
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 7,
+      "sparsity": 0.426384748955132,
+      "restart": 10,
+      "weights_sha256": "126e51c5f431184b7ce0a5138245642a71b6f50d8f9e1b944def3fa44cb29a76",
+      "fpd": 1.3971338272094727,
+      "code_mean_norm": 2.4413289728986105
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 8,
+      "sparsity": 0.470168309371629,
+      "restart": 10,
+      "weights_sha256": "33817817512728d26caeabe9080719365739b54b45c6bfa20c9cea785d9f796d",
+      "fpd": 1.5877538681030274,
+      "code_mean_norm": 1.8205722875134496
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 9,
+      "sparsity": 0.5106099081522506,
+      "restart": 10,
+      "weights_sha256": "f9314886964ba9575fde58bcc5c2ffb9aa9ea3d13742382ffda7719d07b439ba",
+      "fpd": 1.744083786010742,
+      "code_mean_norm": 1.8771214235844857
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 10,
+      "sparsity": 0.5479646343639756,
+      "restart": 10,
+      "weights_sha256": "452aff21741f46bd015a0e6bd06372ec9c6bb20b8add39d78a92bfe9760f5b63",
+      "fpd": 1.8454879760742187,
+      "code_mean_norm": 1.894720586049634
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 11,
+      "sparsity": 0.5824681063439598,
+      "restart": 10,
+      "weights_sha256": "1312c38f669ea60805365b91508fb50a69a2b23a431cc77985679c1b530422fe",
+      "fpd": 1.9028175354003907,
+      "code_mean_norm": 1.882390711453436
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 12,
+      "sparsity": 0.6143379578836528,
+      "restart": 10,
+      "weights_sha256": "e511e9fc6a828d01e8f605f0352b33cf32f04b532716b024d3b398bd80184ad2",
+      "fpd": 1.9355022430419921,
+      "code_mean_norm": 1.8531703616048136
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 13,
+      "sparsity": 0.6437752109737557,
+      "restart": 10,
+      "weights_sha256": "219cdabdcefc2791217d5215bb9f0d1fe7ef6c30a7c4359bde2a7ecf803015e8",
+      "fpd": 1.9584251403808595,
+      "code_mean_norm": 1.8170396560388213
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 14,
+      "sparsity": 0.6709655437687332,
+      "restart": 10,
+      "weights_sha256": "1bf6228494fbfaee8128945b53712511f7e889e2217c876aa9abaf618940e146",
+      "fpd": 1.9720401763916016,
+      "code_mean_norm": 1.7749588157080975
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 15,
+      "sparsity": 0.6960804617686802,
+      "restart": 10,
+      "weights_sha256": "32e1148a16b591fb5256d265292cad44d895447a88b838fa40e09866ddec09c0",
+      "fpd": 1.9809825897216797,
+      "code_mean_norm": 1.7285374416054737
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 16,
+      "sparsity": 0.7192783796058823,
+      "restart": 10,
+      "weights_sha256": "0bd0a16da0ffb794ac6d67f8959f9d8f04a328d130b1a3bd4484bb24d9e2b564",
+      "fpd": 1.9882421493530273,
+      "code_mean_norm": 1.6809779657266148
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 17,
+      "sparsity": 0.7407056202595332,
+      "restart": 10,
+      "weights_sha256": "099af02c99732c76ad6be03134ad155d5b9b008f8d37c8be266682926acc2404",
+      "fpd": 1.9964754104614257,
+      "code_mean_norm": 1.631787150716562
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 18,
+      "sparsity": 0.7604973380012514,
+      "restart": 10,
+      "weights_sha256": "3bbb86770d97689d34fe58c8f6836b3672bf6679182f2fff902006e2da8acc6c",
+      "fpd": 1.998069953918457,
+      "code_mean_norm": 1.5790033467352975
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 19,
+      "sparsity": 0.778778370892955,
+      "restart": 10,
+      "weights_sha256": "699053502fe5622e6e434ebb3fdac7f51fc880a8332b3298d2cedc565b6a0ff1",
+      "fpd": 2.0003753662109376,
+      "code_mean_norm": 1.5285222013296407
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 20,
+      "sparsity": 0.7956640282143057,
+      "restart": 10,
+      "weights_sha256": "431adc9b263f7d31a53ca82729ad2114acac420ecebe2e09092f53c49c56608a",
+      "fpd": 2.2178836822509767,
+      "code_mean_norm": 1.5577165957854446
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 21,
+      "sparsity": 0.8112608177864902,
+      "restart": 10,
+      "weights_sha256": "b9f9d2c4b30edc95b0ed7e82c129388d72ba4db5623ed9269bbc7255aa1880f1",
+      "fpd": 2.2354835510253905,
+      "code_mean_norm": 1.5090222366415567
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 22,
+      "sparsity": 0.8256671177800011,
+      "restart": 10,
+      "weights_sha256": "fd635573da5290802d70588f826c91d930eb08f629688118ff52cff139350cb8",
+      "fpd": 2.4555158615112305,
+      "code_mean_norm": 1.5298156668249119
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 23,
+      "sparsity": 0.838973797243906,
+      "restart": 10,
+      "weights_sha256": "6095162ea88809bcd8b7d6da44d53f141f67fc5c90993abf88ea995534636551",
+      "fpd": 2.638025665283203,
+      "code_mean_norm": 1.5331365603994005
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 24,
+      "sparsity": 0.8512647892706489,
+      "restart": 10,
+      "weights_sha256": "494d793f348da5620d57997840f3f1c2f4fa819edf47f43c40b2e9b3697ff9b7",
+      "fpd": 2.842162322998047,
+      "code_mean_norm": 1.5377447887134337
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 25,
+      "sparsity": 0.8626176204116737,
+      "restart": 10,
+      "weights_sha256": "641a7e75e8d3b7dfbf90d684434061f11dcd86d9e1402ad3d76ad40c4e99f01b",
+      "fpd": 2.982086181640625,
+      "code_mean_norm": 1.5197023839721044
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 26,
+      "sparsity": 0.8731038996832077,
+      "restart": 10,
+      "weights_sha256": "26a4f65fa83bde0303d5f453b62ec847e675892a6de9a3153783c5ecd1085c6b",
+      "fpd": 3.1711141586303713,
+      "code_mean_norm": 1.5107412622646081
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 27,
+      "sparsity": 0.882789770246652,
+      "restart": 10,
+      "weights_sha256": "5f0b196cd6a9abec0646d33fece5f94c442fd4538273ff210b8535ea32e76cb8",
+      "fpd": 3.3683097839355467,
+      "code_mean_norm": 1.5023331263135205
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 28,
+      "sparsity": 0.8917363266125945,
+      "restart": 10,
+      "weights_sha256": "8335b4b484c6ab543b3195b6a40ee7f898c6a02bceaa4b5949d9fddbcb5f06bc",
+      "fpd": 3.591322326660156,
+      "code_mean_norm": 1.4957940117326702
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 29,
+      "sparsity": 0.9,
+      "restart": 10,
+      "weights_sha256": "f444321beeff2b921dc4fdb3eedecd36baa81481659d8578dcf8ecd2527b55ac",
+      "fpd": 3.8618728637695314,
+      "code_mean_norm": 1.4931753300747552
+    }
+  ]
+}

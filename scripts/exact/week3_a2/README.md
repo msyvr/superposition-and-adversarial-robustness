@@ -2,9 +2,67 @@
 
 ## Status
 
-**Implementation prepared and validated; full registered arm measurements have not run.** This task adds the numerical readouts assigned to Indranil, not a new experimental direction. It leaves the preregistration and every trained model unchanged.
+**Completed November 3, 2026:** 900 models (300 per arm), 100,000 examples per model, four registered noise levels. All 900 source checkpoints passed SHA256, embedded metadata, dimension and FPD checks. The frozen protocol and all trained weights are unchanged. The historical implementation checks are retained below.
 
-The scientific question is whether the trained toy arms differ in detector error and feature-direction alignment after their encoder energies are matched. This connects the existing fixed-code analysis to the actual trained weights. The present work checks that the measurement code implements that comparison correctly. Passing its software controls does not show that the project's scientific hypothesis is true.
+The scientific question is whether the trained toy arms differ in detector error and feature-direction alignment after their encoder energies are matched. This connects the existing fixed-code analysis to the actual trained weights. The work now includes both the earlier implementation checks and the completed trained-arm measurements. The measurements are descriptive readouts; they do not replace the registered B9 vulnerability decision.
+
+## Completed trained-arm results
+
+Each number below is the mean expected incorrect concepts per example (out of100), averaged over the predefined 26 sparsities, indices4–29, then over ten trained restarts. The plus/minus value is the standard deviation across those ten restart means; it is not the Monte Carlo integration error or a confidence interval. B7 kept every sparsity.
+
+| Coordinate sigma / own matched mean code norm | Standard | Adversarial | Penalty |
+|---|---:|---:|---:|
+| 0.05 | 32.1301 ± 0.2154 | 33.4462 ± 0.6824 | 33.1491 ± 0.1472 |
+| 0.1 | 32.6318 ± 0.1986 | 33.7898 ± 0.6482 | 33.5014 ± 0.1270 |
+| 0.2 | 34.8549 ± 0.1722 | 35.7039 ± 0.5845 | 35.4622 ± 0.0926 |
+| 0.4 | 39.3237 ± 0.1480 | 39.8846 ± 0.4629 | 39.7256 ± 0.0769 |
+
+Over this predefined range, standard has the lowest aggregate error at all four noise levels, penalty is intermediate, and adversarial is highest. The adversarial-minus-standard differences are +1.3161, +1.1580, +0.8491 and +0.5609 incorrect concepts per example. Rankings vary by sparsity; the aggregate does not mean one arm wins at every point.
+
+The original stored-feature cosine means over the same range are standard0.637144, adversarial0.657901, penalty0.655209. A higher stored-set cosine is not accompanied by lower aggregate all-concept detection error here. Stored sets differ between models, and noise uses each model's own matched norm; this report does not isolate a unique cause of that discrepancy.
+
+![Energy-matched detector errors](energy_matched_detection_error.png)
+
+Horizontal axis: toy training sparsity S. Vertical axis: expected incorrect concepts per example. Panels use the four relative coordinate-noise levels; bands show SD across ten trained restarts. The dotted line marks the predefined superposition-range start. These are Gaussian hidden-space noise readouts under a fixed midpoint detector, not pixel attacks or the toy's trained decoder.
+
+![Stored-feature geometry](feature_alignment.png)
+
+Geometry uses original weights and the original norm>=0.5 stored mask. The plotted means use each model's own stored set, not a common feature cohort.
+
+## What this adds to the paper
+
+This connects the existing fixed-code detector/geometry definitions to the actual trained toy arms after encoder-energy matching. It supplies A2's readouts and preserves unfavorable or nonuniform rankings. B9's vulnerability uses a different perturbation/readout and normalization; its registered scale-artifact classification is unchanged. Do not use this A2 ranking as a replacement pass/fail rule.
+
+## Data provenance and independent checks
+
+- All 900 registered filenames were downloaded from the shared Drive folders and match the SHA256 values in Mahesh's committed B8 records. The additional adversarial s29_r00.npz is outside the registered restarts1–10 and was not used. No sparsity was excluded.
+- The compact input manifests preserve all required B8 field values, with original-file SHA256 and generating-code provenance. Input inclusion is a documented schema adapter of B7's unchanged kept/excluded lists, source hash712fa9a7fef853d0831db6b5795bb669c085353678142867662eba3e9d3accd5; owner commitdd8b2bf, source snapshotfbf6a73809eff6353174557bed00d04dcc36089e.
+- Freeze: a0564d79b3cd0c1a3fb540cd9337b4fb0e02c79d. The approved numerical run.py/readout.py and configuration were unchanged during execution; execute.py only delegates the simulation call and writes timing/progress.
+- Python3.13.16, NumPy2.5.3, CPU; two BLAS threads per independently executed arm. Full arms took approximately438,437 and435seconds. No model or SAE fitting, no NCSA access.
+- All900 stored counts and geometry means match the B8 readouts; maximum cosine discrepancy3.34e-16. Restart-first aggregate means independently agree within7.11e-15.
+- A separate feature-by-feature detector calculation matches every decision count on nine fixed actual checkpoints (three sparsities per arm),256examples each, allfournoise levels. This is a bounded implementation check, not an independent rerun of all90million model-example evaluations.
+
+## Result files and replay
+
+The three *_readouts.json files retain the full producer outputs; model_readouts.csv contains3,600model/noise rows; sparsity_readouts.csv contains360arm/sparsity/noise rows. restart_readouts.csv, arm_summary.csv, summary.json and verification.json supply the compact summaries and checks. Private NPZ weights remain outside GitHub.
+
+```sh
+python scripts/exact/week3_a2/prepare_inputs.py --source-dir /path/to/committed_B8_files --checkpoint-root /private/toy_arms --freeze-commit a0564d7 --out scripts/exact/week3_a2/inputs
+python scripts/exact/week3_a2/execute.py --arm standard --checkpoint-root /private/toy_arms --progress-dir /private/execution_logs --out /path/to/new_standard_readouts.json
+```
+
+Run the same execution command for adversarial and penalty with distinct new outputs. Never overwrite the retained original outputs. For independent aggregation/plots with the committed outputs:
+
+```sh
+python scripts/exact/week3_a2/summarize.py
+python scripts/exact/week3_a2/verify_results.py --source-dir /path/to/committed_B8_files --checkpoint-root /private/toy_arms
+```
+
+Set NumPy/Matplotlib caches and temporary storage to the research workspace before running. The source files are the readouts_* JSONs in scripts/toy/week3_b8/ at the recorded source snapshot. Copy scripts/toy/week3_b7/inclusion.json from that snapshot into the same source directory. The adapter checks its pinned SHA256; no private preparation record is needed. The input verification record preserves the exact provenance.
+
+Final repository validation: Ruff clean; all 109 tests pass. The numerical measurement sources and root configuration have no diff from the base commit.
+
+## Original measurement contract and implementation history
 
 ## Measurement, stated precisely
 
@@ -25,7 +83,7 @@ Configuration is in `[exact.week3_a2]` of root `config.toml`. Existing task valu
 
 The normalization, original stored-mask convention, fifth A1 SAE seed and file interfaces below are explicit implementation choices for review, not changes asserted to have already been frozen by the mentor. The core scientific definitions come from the Week-3 task list and existing A1 code.
 
-## Completed validation and actual numbers
+## Historical implementation validation (before the scientific sweep)
 
 `validation.json` preserves the run at 100,000 examples, presence 0.2, absolute coordinate noise sigma 0.25. The criterion was absolute error <= five MC standard errors plus 1e-5, set in configuration before execution. It is a software check, not a scientific significance test.
 
@@ -38,7 +96,7 @@ The expected value comes from the existing midpoint detector: the absent-feature
 
 Additional checks pass: simultaneous scaling of weights and coordinate noise leaves decisions unchanged; different batch sizes give identical samples/errors; orthogonal and antipodal cosine cases match their known values; independent scalar inner-product calculations match the vectorized cosine; omission costs and midpoint ties behave as specified; zero/nonfinite inputs are handled explicitly; checkpoint hash/metadata mismatches are rejected; unfinished freeze documents are rejected. An end-to-end unit test uses a made-up checkpoint/manifest and a mocked freeze gate only inside the test. It is not a run on Mahesh's models or evidence of a completed freeze.
 
-Stop decision: the targeted implementation checks pass. No new toy fits, SAE fits, grid readouts, P5 measurements or adversarial-network measurements were performed.
+Historical stopping decision: the implementation controls passed before the trained-arm sweep. That earlier check performed no fitting or grid measurements; the November3 full readouts above supersede the old prepared-only status.
 
 ## Reproduce the completed validation
 
@@ -77,6 +135,6 @@ The inclusion file records the decision already required before penalty-arm read
 
 This one-index example illustrates the schema only; the real lists must partition the entire grid. The same kept set applies to all arms. This small exchange-file schema is a proposal for integration with Mahesh, not an assertion that his file already exists in that form. Arm outputs retain original-weight geometry, normalization factors, risk estimates, configuration, freeze hash and source-file hashes. Existing result files are never overwritten. If a long process is interrupted before output is written, rerun to a new path; this version does not claim resumable execution.
 
-## Remaining delivery
+## Delivery status
 
-Review these conventions before using the runner, connect the actual arm/inclusion files, and run after the freeze. These are **prepared readouts**, not the completed Week-3 A2 scientific results. No new mathematical theorem is claimed; the implementation uses the formulas already derived in the research notes.
+The trained-arm readouts, plots, input verification and documented adapters are complete. The work is submitted for review with all raw numeric outputs; no new mathematical theorem or replacement registered decision is claimed.
