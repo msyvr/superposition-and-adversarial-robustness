@@ -1,0 +1,26 @@
+{
+  "source_sha256": "d668e422f65e75c1c7c79de8c6ec02cbac169936e5b1d8eea7ade27b6165564a",
+  "analysis": "Post-result descriptive paired Student t interval, not a new decision rule",
+  "unit": "SAE seed on one fixed CNN checkpoint/layer; not independent CNNs",
+  "paired_percent_definition": "100 * (target_i - reference_i) / reference_i",
+  "n_pairs": 5,
+  "degrees_of_freedom": 4,
+  "paired_percent_values": [
+    0.9987101136486332,
+    -6.91456891650559,
+    -2.5119993334396296,
+    -1.2308756898188025,
+    -0.9965590349231171
+  ],
+  "mean_paired_percent": -2.131058572207701,
+  "standard_error_percent": 1.321362129137669,
+  "t_critical_975": 2.7764451051977934,
+  "paired_percent_95_t_interval": [
+    -5.799747987845716,
+    1.5376308434303145
+  ],
+  "interval_contained_in_plus_minus_5_percent": false,
+  "original_mean_count_error_percent": 2.2199767592458968,
+  "original_mean_count_gate_passed": true,
+  "interpretation": "Mean-count criterion passes; this interval does not establish agreement confined to +/-5%. Approximate t inference uses five seed pairs and does not quantify CNN-to-CNN uncertainty."
+}

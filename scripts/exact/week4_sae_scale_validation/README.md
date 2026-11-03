@@ -2,6 +2,12 @@
 
 **Completed branch validation, November 3, 2026: PASS at the fixed mean-count criterion.** This is a separate supplementary c=3 validation for review. It does not revise the frozen P5, change its original seven conditions, replace the failed original X5 forecast, or replace Ashlesha's Week 4 C3 calibration task.
 
+## Registered P5 result and paper placement (mentor review, November 3)
+
+The scale–penalty identity is **P5's registered premise**, already stated in preregistration section 4; the derivation here makes the encoder-bias transformation explicit. It is not introduced as a newly discovered scientific premise. The existing c=0.5, 2 and 4 comparisons have errors **0.63%, 1.70% and 2.16%**, respectively, so **P5's registered second prediction passes its 5% mean-count rule**. The main text should present P5's count rise with activation scale and its registered scale–penalty agreement, with the identity as the mathematical reason. The c=3 comparison belongs in the supplement as one additional point between c=2 and c=4.
+
+These numbers are independently computed from the existing P5 fits at HF revision `bea703835bed24f58996bc4f422167ce2dbeab49`; `p5_registered_comparison.json` and `p5_source_verification.json` retain the calculations and fit paths/hashes. Ashlesha's full P5 report is not yet committed on main at this review update; cite that owner report in the paper once available. These derivative verification files are not presented as her report. The original X5 forecast and P3 feature-count validation remain failed.
+
 ## Actual result and timing
 
 Five fresh unscaled references at lambda=0.1/3 predicted **90.9593687056**. Five fresh c=3, lambda=0.1 targets averaged **88.9400918600**. The absolute relative error is **2.2199767592%**, below the fixed 5% mean-count criterion. This used five additional reference fits; it is not a baseline-only closed-form prediction.
@@ -10,13 +16,21 @@ The numerical forecast was pushed at [`e563983`](https://github.com/msyvr/iuha/c
 
 Four of five new seed pairs are individually within 5%; seed 1002 differs by -6.9146%. That miss is retained. The criterion applies to five-seed means, not every seed pair, and is not a confidence-interval equivalence test. The earlier P5 c=4 seed-1005 discrepancy of 8.47% is a different historical observation and is not erased.
 
+The five signed paired percentages `100*(target_i-reference_i)/reference_i` have mean **−2.1311%** and a descriptive **95% Student t interval [−5.7997%, +1.5376%]** (five pairs, four degrees of freedom). This interval extends beyond −5%: c=3 is consistent with approximate agreement but does not by itself establish equivalence confined to ±5%. The interval uses each pair's own reference denominator; the predeclared −2.2200% residual of means uses the reference mean. These are different estimands. `summarize_uncertainty.py` replays this calculation from unchanged `c3_outcome.json`; no fit, forecast or original decision is changed.
+
 Independent rowwise ReLU plus normalized-share/entropy replay, without importing the shared count producer, reproduces all ten counts to a maximum absolute discrepancy of 0.000000455. All 22 uploaded weights/fit records/stage manifests match their local bytes (`c3_independent_verification.json`, `c3_hf_verification.json`). Weights remain in the private HF prefix; no weights, activations or PDFs are committed here.
 
 This was the user's explicitly authorized research-branch execution while team review remained pending, as recorded below. No mentor approval or owner attestation is claimed. The pre-execution accessible HF snapshot was clear; absence of private/local runs elsewhere is not established. The predictive timing claim is about this recorded branch execution. One CNN/layer and five SAE seeds do not establish a general count curve or source-feature recovery. The one ten-fit task is complete; no additional scale search is scheduled.
 
 ![Completed supplementary c=3 result](c3_validation.png)
 
-Left: individual reference and target counts, with five-seed means and standard deviations. Right: paired residuals and the residual of the means; the shaded 5% band is the convention, not a confidence interval.
+Left: individual reference and target counts, with five-seed means and standard deviations. Right: paired residuals, the residual of the means, and the mean paired percentage with its 95% t interval. The shaded 5% band is the convention, not a confidence interval.
+
+## Optimizer interpretation and review chronology
+
+Monica approved the mathematics and this PR on November 3 after execution; Ashlesha's later owner confirmation and recipe review are in the PR comments. Neither retroactively supplies pre-execution approval. The execution-time records below remain historical and unchanged.
+
+Monica identified a likely reason separate Adam fits diverge: at corresponding parameters, gradients scale differently for weights and encoder biases, while Adam approximately normalizes gradient magnitude. Equal learning rates therefore do not supply the c-times larger bias update needed to preserve the parameter map. Scaling only the target bias learning rate by c is an optional controlled diagnostic, subject to Adam epsilon, rounding, matched initialization/data order and stopping. It has **not** been tested here and is not needed for P5's registered claim. No optimizer change or extra fit is made in this PR.
 
 ## Explicit execution instruction, November 3, 2026
 
