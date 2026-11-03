@@ -27,6 +27,6 @@ Each model's record is saved under `states/toy/b8/{arm}/` (never committed) as i
 | :-- | :-- | :-- |
 | standard | `0281c45` | P3's, attached |
 | adversarial | `1d87a39` | fitted here, 2 processes beside B6 |
-| penalty | after B7 | fitted here |
+| penalty | `d360dc4` | fitted here, after B7's inclusion was committed and posted |
 
 The two commits differ only in the standard arm's rows: at `1d87a39` they left `count_version` and `reference_norm` blank, and at `0281c45` they carry P3's count.py version and B1's reference norm. Both read the code version once, before any results file is written, so a later arm's record does not count an earlier arm's file as an uncommitted change.
