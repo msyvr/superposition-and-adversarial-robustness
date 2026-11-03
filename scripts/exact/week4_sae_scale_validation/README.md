@@ -1,6 +1,22 @@
 # One unseen c=3 SAE scale/penalty check
 
-**Preparation only: no scientific fit has run.** This is a separate supplementary c=3 validation for review. It does not revise the frozen P5, change its original seven conditions, replace the failed original X5 forecast, or replace Ashlesha's Week 4 C3 calibration task.
+**Completed branch validation, November 3, 2026: PASS at the fixed mean-count criterion.** This is a separate supplementary c=3 validation for review. It does not revise the frozen P5, change its original seven conditions, replace the failed original X5 forecast, or replace Ashlesha's Week 4 C3 calibration task.
+
+## Actual result and timing
+
+Five fresh unscaled references at lambda=0.1/3 predicted **90.9593687056**. Five fresh c=3, lambda=0.1 targets averaged **88.9400918600**. The absolute relative error is **2.2199767592%**, below the fixed 5% mean-count criterion. This used five additional reference fits; it is not a baseline-only closed-form prediction.
+
+The numerical forecast was pushed at [`e563983`](https://github.com/msyvr/iuha/commit/e5639834fd710f9869a2bf650c3f91b25d50afd3) on November 3 at 18:37:24 UTC, before target fitting started at 18:37:51 UTC. Protocol/source commit [`2bc150d`](https://github.com/msyvr/iuha/commit/2bc150dcd20858c187673fc514f5a00a6a4b1c08) preceded all ten fits. Every target cites the forecast commit. The execution record is in `c3_timeline.json` and the numerical record is in `c3_outcome.json` / `c3_counts.csv`.
+
+Four of five new seed pairs are individually within 5%; seed 1002 differs by -6.9146%. That miss is retained. The criterion applies to five-seed means, not every seed pair, and is not a confidence-interval equivalence test. The earlier P5 c=4 seed-1005 discrepancy of 8.47% is a different historical observation and is not erased.
+
+Independent rowwise ReLU plus normalized-share/entropy replay, without importing the shared count producer, reproduces all ten counts to a maximum absolute discrepancy of 0.000000455. All 22 uploaded weights/fit records/stage manifests match their local bytes (`c3_independent_verification.json`, `c3_hf_verification.json`). Weights remain in the private HF prefix; no weights, activations or PDFs are committed here.
+
+This was the user's explicitly authorized research-branch execution while team review remained pending, as recorded below. No mentor approval or owner attestation is claimed. The pre-execution accessible HF snapshot was clear; absence of private/local runs elsewhere is not established. The predictive timing claim is about this recorded branch execution. One CNN/layer and five SAE seeds do not establish a general count curve or source-feature recovery. The one ten-fit task is complete; no additional scale search is scheduled.
+
+![Completed supplementary c=3 result](c3_validation.png)
+
+Left: individual reference and target counts, with five-seed means and standard deviations. Right: paired residuals and the residual of the means; the shaded 5% band is the convention, not a confidence interval.
 
 ## Explicit execution instruction, November 3, 2026
 

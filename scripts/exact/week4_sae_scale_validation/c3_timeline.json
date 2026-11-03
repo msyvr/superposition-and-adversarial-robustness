@@ -1,0 +1,40 @@
+{
+  "scope": "Explicitly user-authorized branch validation; team review pending at execution, no owner attestation received",
+  "protocol_commit": "2bc150dcd20858c187673fc514f5a00a6a4b1c08",
+  "forecast_publication": {
+    "committed_utc": "2026-11-03T18:37:24Z",
+    "sha": "e5639834fd710f9869a2bf650c3f91b25d50afd3",
+    "url": "https://github.com/msyvr/iuha/commit/e5639834fd710f9869a2bf650c3f91b25d50afd3"
+  },
+  "runtime": {
+    "python": "3.12.4",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "torch": "2.11.0+cu130",
+    "cuda": "13.0",
+    "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "matmul_tf32": false,
+    "cudnn_tf32": false
+  },
+  "stages": {
+    "references": {
+      "started_utc": "2026-11-03T18:25:49.593553+00:00",
+      "finished_utc": "2026-11-03T18:35:54.460863+00:00",
+      "returncode": 0
+    },
+    "predict": {
+      "started_utc": "2026-11-03T18:36:13.941047+00:00",
+      "finished_utc": "2026-11-03T18:36:24.222355+00:00",
+      "returncode": 0
+    },
+    "targets": {
+      "started_utc": "2026-11-03T18:37:51.762299+00:00",
+      "finished_utc": "2026-11-03T18:48:11.097206+00:00",
+      "returncode": 0
+    },
+    "report": {
+      "started_utc": "2026-11-03T18:49:31.739990+00:00",
+      "finished_utc": "2026-11-03T18:49:41.262186+00:00",
+      "returncode": 0
+    }
+  }
+}
