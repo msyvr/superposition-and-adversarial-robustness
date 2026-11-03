@@ -1,0 +1,31 @@
+{
+ "outcome": {
+  "count_rises_with_c": true,
+  "count_at_c_equals_count_at_lambda_over_c": true,
+  "change_interval_excludes_zero": true,
+  "matches_x5": null,
+  "matches_x5_note": "no verdict drawn: X5's dated section (under review) records a failed c = 1 applicability gate and no tolerance; prediction 4 itself is unchanged"
+ },
+ "welch": {
+  "difference": 68.59235789892622,
+  "se": 1.7565856420741577,
+  "df": 4.175973000363305,
+  "low": 63.79528647537153,
+  "high": 73.38942932248091,
+  "excludes_zero": true,
+  "confidence": 0.95
+ },
+ "equivalence": 0.05,
+ "run": 0,
+ "layer": "layer4.1",
+ "seeds": [
+  1001,
+  1002,
+  1003,
+  1004,
+  1005
+ ],
+ "seeds_source": "config.toml seeds.p5_autoencoder",
+ "config_sha256": "46964294cf9fd44bf630592bc08cd51753a71cd0f0ee55d166f8d34f5069e2bf",
+ "x5_commit": "6f949c531856f7b9567d7e7ae48bfa401b40af6b"
+}

@@ -11,7 +11,8 @@ Stages, in order (finished fits are on Hugging Face and are skipped on a rerun):
                    section of docs/prereg.md is committed: --x5-commit <that commit>.
   --stage report   reads every fit back and writes p5_counts.md, p5_counts.csv and p5_outcome.json: the
                    predictions registered in docs/prereg.md (line 72) and the Welch t interval for c = 4 minus
-                   c = 0.5. With --x5-predicted 0.5=40,2=70,4=85 --x5-tolerance 3, also against X5's curve.
+                   c = 0.5. With --x5-predicted 0.5=40,2=70,4=85 --x5-tolerance 3, also against X5's curve; with
+                   --x5-reference instead, X5's numbers are shown side by side with no verdict.
 
 From the repository root, on a machine with a GPU (not needed for --stage report), HF_TOKEN set:
   uv run --with torchvision --with nnsight --with huggingface_hub --with scipy \\
@@ -330,6 +331,21 @@ def report(a, hub: Hub, seeds, config_sha: str) -> None:
                 lines.append(f"| {c:g} | {statistics.mean(v):.2f} | {pred:.2f} | {diff:+.2f} | "
                              f"{'yes' if hits[-1] else 'no'} |")
         outcome["matches_x5"] = bool(hits) and all(hits)
+    if a.x5_reference:
+        reference = {float(k): float(v) for k, v in (p.split("=") for p in a.x5_reference.split(","))}
+        lines += ["", f"## Prediction 4: the count against X5's curve (commit {a.x5_commit})", "",
+                  ("Prediction 4 is unchanged from the preregistration: the count at each scale matches X5's "
+                   "predicted curve. X5's dated section (under review) records that its c = 1 approximation failed "
+                   "its own applicability gate and registers no tolerance. The numbers are shown side by side; "
+                   "no verdict is drawn here. The outcome of prediction 4 is left to that review."), "",
+                  "| c | measured | X5's number | difference |", "| --- | --- | --- | --- |"]
+        for c, ref in sorted(reference.items()):
+            v = counts(c, BASE_LAMBDA)
+            if v:
+                lines.append(f"| {c:g} | {statistics.mean(v):.2f} | {ref:.2f} | {statistics.mean(v) - ref:+.2f} |")
+        outcome["matches_x5"] = None
+        outcome["matches_x5_note"] = ("no verdict drawn: X5's dated section (under review) records a failed c = 1 "
+                                      "applicability gate and no tolerance; prediction 4 itself is unchanged")
     lines += ["", "Prediction 3, the normalized TopK error at k = 16 does not change with c: pending topk.py."]
 
     (a.out / "p5_counts.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -354,6 +370,8 @@ def main() -> None:
     ap.add_argument("--x5-commit", help="the commit of X5's dated section in docs/prereg.md (needed for scales)")
     ap.add_argument("--x5-predicted", help="report: X5's predicted counts, e.g. 0.5=40,2=70,4=85")
     ap.add_argument("--x5-tolerance", type=float, help="report: X5's registered tolerance, in count units")
+    ap.add_argument("--x5-reference", help="report: X5's numbers shown side by side, with no verdict, "
+                    "e.g. 0.5=42.87,1=51.47,2=57.08,4=60.31 (when X5 registers no tolerance)")
     ap.add_argument("--confidence", type=float, default=0.95,
                     help="Welch t interval level; prereg line 72 says only 'an interval', 0.95 assumed")
     ap.add_argument("--work", type=Path, default=Path.home() / "p5_work",
