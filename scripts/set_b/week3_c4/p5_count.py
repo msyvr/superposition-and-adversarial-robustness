@@ -1,7 +1,7 @@
 """P5 (week 3, C4): does the count depend on the activations' scale? The count fits; TopK waits on topk.py.
 
 One epsilon = 0 model of set (b), the deepest stage (layer4.1), clean inputs, the 10,000 CIFAR-10 test images in
-the C2/C3 order, P5's five autoencoder seeds from config.toml ([exact.week3_a1] sae_seeds). Uses count.py
+the C2/C3 order, P5's five autoencoder seeds from config.toml ([seeds] p5_autoencoder). Uses count.py
 from this repository (src/iuha/measures/count.py) and Bereska et al.'s code at the pinned commit to load the model.
 
 Stages, in order (finished fits are on Hugging Face and are skipped on a rerun):
@@ -73,7 +73,7 @@ def hf_token() -> str:
 
 
 def read_seeds(seeds_key: str):
-    """The seeds at a dotted path in config.toml: "exact.week3_a1.sae_seeds" is [exact.week3_a1] sae_seeds."""
+    """The seeds at a dotted path in config.toml: "seeds.p5_autoencoder" is [seeds] p5_autoencoder."""
     data = (ROOT / "config.toml").read_bytes()
     node, walked = tomllib.loads(data.decode("utf-8")), []
     for part in seeds_key.split("."):
@@ -349,8 +349,8 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--stage", choices=("c1", "scales", "report"), required=True)
     ap.add_argument("--run", type=int, default=0, help="the epsilon = 0 model: run index (training seed 42 + run)")
-    ap.add_argument("--seeds-key", default="exact.week3_a1.sae_seeds",
-                    help="dotted path of the five seeds in config.toml ([exact.week3_a1] sae_seeds)")
+    ap.add_argument("--seeds-key", default="seeds.p5_autoencoder",
+                    help="dotted path of the five seeds in config.toml ([seeds] p5_autoencoder)")
     ap.add_argument("--x5-commit", help="the commit of X5's dated section in docs/prereg.md (needed for scales)")
     ap.add_argument("--x5-predicted", help="report: X5's predicted counts, e.g. 0.5=40,2=70,4=85")
     ap.add_argument("--x5-tolerance", type=float, help="report: X5's registered tolerance, in count units")
