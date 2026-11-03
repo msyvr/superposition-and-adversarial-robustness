@@ -38,6 +38,7 @@ def fake_records(work, cfg, protocol_commit, stage="references", values=None, pr
             "ae_config": {**cfg["autoencoder"], "l1_lambda": cfg["target_lambda"] / cfg["scale"] if stage == "references" else cfg["target_lambda"]},
             "count_sha256": cfg["count_sha256"], "model": cfg["model"], "layer": cfg["layer"],
             "shape": cfg["activation_shape"],
+            "matmul_allow_tf32": cfg["allow_tf32"], "cudnn_allow_tf32": cfg["allow_tf32"],
         })
 
 
@@ -108,7 +109,7 @@ def test_wrong_penalty_or_protocol_is_not_reused(tmp_path, cfg):
 def test_approval_requires_merged_unchanged_source_and_unseen_record(tmp_path, cfg):
     root, commit, command = git_fixture(tmp_path, cfg)
     assert run.check_approval(cfg, commit, root=root)[0] == commit
-    with pytest.raises(ValueError, match="reviewed protocol"):
+    with pytest.raises(ValueError, match="protocol commit"):
         run.check_approval(cfg, None, root=root)
     (root / run.SOURCE_FILES[0]).write_text("changed source")
     with pytest.raises(ValueError, match="Source changed"):
@@ -228,3 +229,26 @@ def test_upload_preserves_existing_artifact_and_uploads_manifest(tmp_path, cfg, 
     monkeypatch.setattr(run, "remote_files", lambda cfg: {})
     run.upload_files(cfg, tmp_path, "references", None)
     assert uploads[-1] == f"{cfg['hf_prefix']}/references_manifest.json"
+
+
+def test_user_branch_authority_is_explicit_and_not_mentor_approval(tmp_path, cfg):
+    root, _, command = git_fixture(tmp_path, cfg)
+    auth = {"user_authorized": True, "protocol_sha256": run.digest(cfg),
+            "instruction_excerpt_as_reported_by_parent": "synthetic user instruction fixture",
+            "mentor_approval_received": False, "owner_confirmation_received": False,
+            "team_review_status": "pending"}
+    run.write_new(root / run.USER_AUTHORIZATION, auth)
+    run.write_new(root / f"{run.TASK}/hf_execution_audit.json", {
+        "revision": "synthetic snapshot", "matching_c3_or_reference_or_followup_paths": []})
+    command("add", ".")
+    command("commit", "-qm", "Synthetic user branch authority fixture")
+    branch_commit = command("rev-parse", "HEAD")
+    assert run.check_approval(cfg, branch_commit, root=root, execution_mode="user-authorized-branch")[0] == branch_commit
+    with pytest.raises(subprocess.CalledProcessError):
+        run.check_approval(cfg, branch_commit, root=root)
+    auth["mentor_approval_received"] = True
+    (root / run.USER_AUTHORIZATION).write_text(json.dumps(auth))
+    command("add", ".")
+    command("commit", "-qm", "Synthetic false mentor claim fixture")
+    with pytest.raises(ValueError, match="fabricate mentor approval"):
+        run.check_approval(cfg, command("rev-parse", "HEAD"), root=root, execution_mode="user-authorized-branch")

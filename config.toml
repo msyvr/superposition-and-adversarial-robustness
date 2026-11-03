@@ -125,6 +125,7 @@ source = "Monica's Slack reply at 12:18 AM, supplied by Indranil on 2026-10-30: 
 [exact.week4_sae_scale_validation]
 # Proposed supplementary test; no fitting until this protocol is reviewed/merged and authorized.
 scale = 3.0
+allow_tf32 = false
 target_lambda = 0.1
 relative_tolerance = 0.05
 count_replay_absolute_tolerance = 0.0001

@@ -26,6 +26,7 @@ ROOT = HERE.parents[2]
 TASK = HERE.relative_to(ROOT).as_posix()
 FORECAST = f"{TASK}/forecast.json"
 AUTHORIZATION = f"{TASK}/authorization.json"
+USER_AUTHORIZATION = f"{TASK}/user_execution_authorization.json"
 SOURCE_FILES = [f"{TASK}/run.py", "src/iuha/measures/count.py"]
 
 
@@ -76,25 +77,40 @@ def protocol(config=None):
     return cfg
 
 
-def check_approval(cfg, commit, root=ROOT):
-    """Require a merged, unchanged protocol plus committed human attestations.
+def check_approval(cfg, commit, root=ROOT, execution_mode="reviewed-main"):
+    """Validate the exact source/protocol and the stated execution authority.
 
     This validates the record; it does not independently verify the review URL
     or absence of private runs. Those are human responsibilities in the README.
     """
     if not commit:
-        raise ValueError("A reviewed protocol commit is required before fitting")
+        raise ValueError("An execution protocol commit is required before fitting")
     full = git("rev-parse", f"{commit}^{{commit}}", root=root)
-    subprocess.run(["git", "-C", str(root), "merge-base", "--is-ancestor", full, "origin/main"], check=True)
+    if execution_mode == "reviewed-main":
+        subprocess.run(["git", "-C", str(root), "merge-base", "--is-ancestor", full, "origin/main"], check=True)
+    elif execution_mode != "user-authorized-branch":
+        raise ValueError("Unknown execution authority")
     subprocess.run(["git", "-C", str(root), "merge-base", "--is-ancestor", full, "HEAD"], check=True)
     for name in SOURCE_FILES:
         frozen = subprocess.check_output(["git", "-C", str(root), "show", f"{full}:{name}"])
         if frozen.replace(b"\r\n", b"\n") != (root / name).read_bytes().replace(b"\r\n", b"\n"):
-            raise ValueError(f"Source changed after protocol approval: {name}")
+            raise ValueError(f"Source changed after the execution protocol commit: {name}")
     import tomllib
     frozen_cfg = tomllib.loads(git("show", f"{full}:config.toml", root=root))["exact"]["week4_sae_scale_validation"]
     if frozen_cfg != cfg:
-        raise ValueError("Protocol configuration differs from approval commit")
+        raise ValueError("Protocol configuration differs from the execution commit")
+    if execution_mode == "user-authorized-branch":
+        auth = committed_json(full, USER_AUTHORIZATION, root=root)
+        if auth.get("user_authorized") is not True or auth.get("protocol_sha256") != digest(cfg):
+            raise ValueError("Explicit user authority for this exact protocol is missing")
+        if auth.get("mentor_approval_received") is not False or auth.get("owner_confirmation_received") is not False:
+            raise ValueError("Branch authority must not fabricate mentor approval or an owner attestation")
+        if auth.get("team_review_status") != "pending" or not auth.get("instruction_excerpt_as_reported_by_parent"):
+            raise ValueError("The authority and pending team review must be disclosed")
+        audit = committed_json(full, f"{TASK}/hf_execution_audit.json", root=root)
+        if audit.get("matching_c3_or_reference_or_followup_paths") != [] or not audit.get("revision"):
+            raise ValueError("The pre-execution accessible HF audit is not clear")
+        return full, auth
     auth = committed_json(full, AUTHORIZATION, root=root)
     if auth.get("protocol_sha256") != digest(cfg) or auth.get("approved") is not True:
         raise ValueError("Missing reviewed authorization for this exact protocol")
@@ -121,6 +137,8 @@ def validate_record(cfg, path, stage, seed, protocol_commit):
     expected_cfg = {**cfg["autoencoder"], "l1_lambda": lam}
     if record["ae_config"] != expected_cfg or record["count_sha256"] != cfg["count_sha256"]:
         raise ValueError("Fit SAE recipe or source differs")
+    if (record["matmul_allow_tf32"], record["cudnn_allow_tf32"]) != (cfg["allow_tf32"], cfg["allow_tf32"]):
+        raise ValueError("Fit precision flags differ from the fixed protocol")
     if (record["model"], record["layer"], record["shape"]) != (cfg["model"], cfg["layer"], cfg["activation_shape"]):
         raise ValueError("Fit model, layer or activation dimensions differ")
     if not math.isfinite(record["count"]) or record["count"] <= 0:
@@ -128,6 +146,12 @@ def validate_record(cfg, path, stage, seed, protocol_commit):
     if sha(path.with_name("sae.pt")) != record["weights_sha256"]:
         raise ValueError("Weight hash mismatch")
     return record
+
+
+def configure_precision(cfg):
+    import torch
+    torch.backends.cuda.matmul.allow_tf32 = cfg["allow_tf32"]
+    torch.backends.cudnn.allow_tf32 = cfg["allow_tf32"]
 
 
 def validate_records(cfg, work, stage, protocol_commit):
@@ -140,6 +164,10 @@ def validate_records(cfg, work, stage, protocol_commit):
 
 def forecast_from_references(cfg, work, protocol_commit):
     records = validate_records(cfg, work, "references", protocol_commit)
+    modes = {r.get("execution_mode", "reviewed-main") for _, r in records}
+    if len(modes) != 1:
+        raise ValueError("Reference fits mix execution authorities")
+    mode = modes.pop()
     return {
         "created_utc": utc(), "kind": "reference-fit-assisted; not original X5",
         "protocol_commit": protocol_commit, "protocol_sha256": digest(cfg),
@@ -148,6 +176,8 @@ def forecast_from_references(cfg, work, protocol_commit):
         "predicted_mean_count": statistics.mean(r["count"] for _, r in records),
         "relative_tolerance": cfg["relative_tolerance"], "denominator": "predicted reference mean",
         "activation_sha256": cfg["activation_sha256"],
+        "execution_mode": mode,
+        "team_review_status": "pending" if mode == "user-authorized-branch" else "reviewed",
         "references": [{"seed": r["seed"], "count": r["count"], "fit_sha256": sha(p),
                         "weights_sha256": r["weights_sha256"]} for p, r in records],
         "target_records_read_by_predictor": False,
@@ -180,8 +210,10 @@ def run_lock(work, stage):
         path.unlink()
 
 
-def fit_stage(cfg, work, activation_file, device, stage, protocol_commit, prediction_commit=None, upload=False):
+def fit_stage(cfg, work, activation_file, device, stage, protocol_commit, prediction_commit=None, upload=False,
+              execution_mode="reviewed-main"):
     import torch
+    configure_precision(cfg)
     if upload and not os.environ.get("HF_TOKEN"):
         raise ValueError("Configure HF_TOKEN privately before fitting with upload")
     remote = remote_files(cfg) if upload else {}
@@ -218,12 +250,16 @@ def fit_stage(cfg, work, activation_file, device, stage, protocol_commit, predic
                 "created_utc": utc(), "stage": stage, "seed": seed, "scale": scale, "lambda": lam,
                 "count": value, "entropy": entropy, "atoms_firing": alive, "fit": fit,
                 "ae_config": dataclasses.asdict(ae_cfg), "protocol_commit": protocol_commit,
+                "execution_mode": execution_mode,
+                "team_review_status": "pending" if execution_mode == "user-authorized-branch" else "reviewed",
                 "protocol_sha256": digest(cfg), "prediction_commit": prediction_commit,
                 "activation_sha256": cfg["activation_sha256"], "count_sha256": cfg["count_sha256"],
                 "weights_sha256": sha(dest / "sae.pt"), "torch": torch.__version__,
                 "python": platform.python_version(), "device": str(device),
                 "gpu": torch.cuda.get_device_name(device) if str(device).startswith("cuda") else None,
                 "count_version": count.VERSION,
+                "matmul_allow_tf32": torch.backends.cuda.matmul.allow_tf32,
+                "cudnn_allow_tf32": torch.backends.cudnn.allow_tf32,
                 "model": cfg["model"], "layer": cfg["layer"], "shape": list(acts.shape),
             })
             if upload:
@@ -233,6 +269,8 @@ def fit_stage(cfg, work, activation_file, device, stage, protocol_commit, predic
             raise
     records = validate_records(cfg, work, stage, protocol_commit)
     manifest = {"stage": stage, "protocol_commit": protocol_commit, "protocol_sha256": digest(cfg),
+                "execution_mode": execution_mode,
+                "team_review_status": "pending" if execution_mode == "user-authorized-branch" else "reviewed",
                 "fits": [{"seed": r["seed"], "fit_sha256": sha(p), "weights_sha256": r["weights_sha256"]}
                          for p, r in records]}
     path = Path(work) / f"{stage}_manifest.json"
@@ -278,6 +316,7 @@ def upload_files(cfg, dest, stage, seed):
 def replay_counts(cfg, work, activation_file, stage, protocol_commit, device="cpu"):
     """Independent inference replay before prediction/report, never training."""
     import torch
+    configure_precision(cfg)
     if sha(activation_file) != cfg["activation_sha256"]:
         raise ValueError("Replay requires the same hashed P5 activations")
     acts = torch.load(activation_file, map_location="cpu", weights_only=True)["activations"]
@@ -302,12 +341,15 @@ def report(cfg, work, protocol_commit, prediction_commit):
     targets = validate_records(cfg, work, "targets", protocol_commit)
     if any(r["prediction_commit"] != prediction_commit for _, r in targets):
         raise ValueError("Every target fit must cite the committed forecast")
+    if any(r.get("execution_mode", "reviewed-main") != forecast["execution_mode"] for _, r in targets):
+        raise ValueError("Targets and references cite different execution authorities")
     observed = statistics.mean(r["count"] for _, r in targets)
     predicted = forecast["predicted_mean_count"]
     residuals = [{"seed": r["seed"], "reference_count": ref["count"], "target_count": r["count"],
                   "relative_residual": (r["count"] - ref["count"]) / ref["count"]}
                  for (_, r), ref in zip(targets, forecast["references"])]
     return {"created_utc": utc(), "protocol_commit": protocol_commit, "prediction_commit": prediction_commit,
+            "execution_mode": forecast["execution_mode"], "team_review_status": forecast["team_review_status"],
             "predicted_mean": predicted, "observed_mean": observed,
             "absolute_relative_error": abs(observed - predicted) / predicted,
             "relative_tolerance": cfg["relative_tolerance"],
@@ -321,6 +363,7 @@ def main():
     ap.add_argument("--work", type=Path, default=ROOT / "results/week4_sae_scale_validation")
     ap.add_argument("--activations", type=Path)
     ap.add_argument("--protocol-commit")
+    ap.add_argument("--execution-mode", choices=("reviewed-main", "user-authorized-branch"), default="reviewed-main")
     ap.add_argument("--prediction-commit")
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--upload", action="store_true")
@@ -328,9 +371,9 @@ def main():
     cfg = protocol()
     if args.stage == "inspect":
         print(json.dumps({"protocol_sha256": digest(cfg), "reference_lambda": cfg["target_lambda"] / cfg["scale"],
-                          "source_count_sha256": cfg["count_sha256"], "scientific_fits_run": 0}, indent=2))
+                          "source_count_sha256": cfg["count_sha256"], "this_inspection_runs_no_fits": True}, indent=2))
         return
-    approved, _ = check_approval(cfg, args.protocol_commit)
+    approved, _ = check_approval(cfg, args.protocol_commit, execution_mode=args.execution_mode)
     if args.stage == "predict":
         if (args.work / "targets").exists():
             raise ValueError("A forecast cannot be generated after local target records exist")
@@ -352,7 +395,8 @@ def main():
         if args.stage == "targets":
             prediction, _ = prediction_gate(cfg, args.work, approved, args.prediction_commit)
         with run_lock(args.work, args.stage):
-            fit_stage(cfg, args.work, args.activations, args.device, args.stage, approved, prediction, args.upload)
+            fit_stage(cfg, args.work, args.activations, args.device, args.stage, approved, prediction, args.upload,
+                      args.execution_mode)
 
 
 if __name__ == "__main__":

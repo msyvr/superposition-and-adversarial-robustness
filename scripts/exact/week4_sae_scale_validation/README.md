@@ -2,6 +2,16 @@
 
 **Preparation only: no scientific fit has run.** This is a separate supplementary c=3 validation for review. It does not revise the frozen P5, change its original seven conditions, replace the failed original X5 forecast, or replace Ashlesha's Week 4 C3 calibration task.
 
+## Explicit execution instruction, November 3, 2026
+
+After this preparation, the user explicitly instructed the agent to **run the check and then update the write-up**. The research branch therefore supports a separate `--execution-mode user-authorized-branch`. `user_execution_authorization.json` records that instruction and its scope. This is not a mentor approval, an owner attestation, a merge to team main or a claim that team review has completed. The ordinary `reviewed-main` mode and its original review checks remain available and remain the default.
+
+The user-authorized mode requires the exact source/configuration in a committed protocol, the committed bounded HF metadata audit, and explicit disclosure that mentor review and owner confirmation are pending. Neither proposed condition appeared in the accessible HF snapshot or was inspected as an actual fit by this agent; absence of private/local runs elsewhere is unknown. Use that limited description of unseen status. The forecast is still numerically committed and pushed before any target fit. No model, seed, optimizer, tolerance or source pin is relaxed by this execution mode.
+
+All ten fresh fits explicitly disable both matmul and cuDNN TF32, before fitting starts, and record those flags plus runtime/GPU information. This is a fixed precision convention for this supplement, not a mid-run change to the shared SAE loss or optimizer.
+
+For the user-authorized branch execution, add `--execution-mode user-authorized-branch` to each `references`, `predict`, `targets` and `report` command below and use the pushed branch protocol commit. The protocol commit need not be on main in this mode. Do not create a fictitious `authorization.json` or mark an absent approval as received. At this execution-protocol commit, no scientific fit has run yet.
+
 ## Why this experiment exists
 
 The original X5 diagonal-Gram curve, computed from five c=1, lambda=0.1 SAEs, failed its baseline gate and the three target-scale checks. The exact mathematical reference still holds under its fixed orthogonal-decoder assumptions. The actual tied ReLU SAE also has an exact objective identity:
@@ -23,7 +33,7 @@ One standard set-(b) run-0 CNN; clean layer4.1 activations; the same 10,000 test
 
 Stop after this one ten-fit comparison, pass or fail. Do not drop seeds, tune settings, select another scale after seeing outcomes, add TopK, or alter the original X5 curve. No inference about five independent CNNs is justified by five SAE seeds.
 
-## What is ready and what still blocks fitting
+## Original reviewed-main route and its requirements
 
 - The code and synthetic tests are ready for review. It calls the shared, unmodified `count.py`; the LF-normalized SHA256 pins its source from main `dc46fdff93f70dee76779cb592bb37095e34cc92` and tolerates Windows CRLF checkout only.
 - `hf_preparation_audit.json` found no c=3, matching-reference or new-task paths in the accessible HF snapshot. **This does not prove that no private/local run exists.** Ashlesha must confirm that neither condition has already been fitted or inspected.
