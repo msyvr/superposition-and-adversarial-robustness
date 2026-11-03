@@ -40,3 +40,7 @@ The computation is CPU-only and trains no model. The forecast output path must n
 ## Timing and registration
 
 Rule commit `8470b09` and adapter commit `b3234d8` were pushed before the numerical evaluation. This task consumed only c=1 inputs at the pinned HF revision. The owner reported starting only c=1 and the agreed sequence holds later scales until X5's dated record. Actual absence of target work elsewhere still requires owner confirmation; a local output timestamp alone is not prospective evidence. The appended preregistration section is a proposed reviewed record of the failed applicability check, not permission to rewrite frozen hypotheses.
+
+## Mentor clarification and owner confirmation (November 3)
+
+Monica's approval requests that the fourth frozen P5 prediction remain tested: compare each c=0.5,2,4 actual five-seed mean with the committed curve using the 5% relative tolerance fixed at 8470b09; all three must pass. The failed c=1 applicability check is reported alongside that test and does not withdraw it. No forecast, seed or tolerance changes. Ashlesha confirms in PR #28 that only the c=1 fits existed before 6f949c5 and the other scales/penalties ran afterward, resolving the timing condition. The P5-specific seed configuration is now [seeds].p5_autoencoder on main (PR #27), with values1001-1005.
