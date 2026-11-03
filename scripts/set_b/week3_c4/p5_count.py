@@ -1,8 +1,8 @@
 """P5 (week 3, C4): does the count depend on the activations' scale? The count fits; TopK waits on topk.py.
 
 One epsilon = 0 model of set (b), the deepest stage (layer4.1), clean inputs, the 10,000 CIFAR-10 test images in
-the C2/C3 order, P5's five autoencoder seeds from config.toml. Uses count.py from this repository
-(src/iuha/measures/count.py) and Bereska et al.'s code at the pinned commit to load the model.
+the C2/C3 order, P5's five autoencoder seeds from config.toml ([exact.week3_a1] sae_seeds). Uses count.py
+from this repository (src/iuha/measures/count.py) and Bereska et al.'s code at the pinned commit to load the model.
 
 Stages, in order (finished fits are on Hugging Face and are skipped on a rerun):
   --stage c1       c = 1 at lambda = 0.1, five seeds. Uploads the activations and the five fitted autoencoders
@@ -73,13 +73,18 @@ def hf_token() -> str:
 
 
 def read_seeds(seeds_key: str):
+    """The seeds at a dotted path in config.toml: "exact.week3_a1.sae_seeds" is [exact.week3_a1] sae_seeds."""
     data = (ROOT / "config.toml").read_bytes()
-    table = tomllib.loads(data.decode("utf-8"))["exact.week3_a1"]
-    if seeds_key not in table:
-        sys.exit(f"no {seeds_key!r} under [exact.week3_a1] in config.toml; keys there: {sorted(table)}")
-    seeds = tuple(table[seeds_key])
+    node, walked = tomllib.loads(data.decode("utf-8")), []
+    for part in seeds_key.split("."):
+        if not isinstance(node, dict) or part not in node:
+            where = "the top level" if not walked else "[" + ".".join(walked) + "]"
+            there = sorted(node) if isinstance(node, dict) else []
+            sys.exit(f"config.toml has no {part!r} in {where}; keys there: {there}")
+        node, walked = node[part], [*walked, part]
+    seeds = tuple(node)
     if len(seeds) != 5 or len(set(seeds)) != 5:
-        sys.exit(f"P5 needs five distinct seeds; config.toml [exact.week3_a1] {seeds_key} has {seeds}")
+        sys.exit(f"P5 needs five distinct seeds; config.toml {seeds_key} has {seeds}")
     return seeds, hashlib.sha256(data).hexdigest()
 
 
@@ -216,7 +221,7 @@ def fit(a, hub: Hub, seeds, config_sha: str) -> None:
                 "fit": record, "ae_config": dataclasses.asdict(ae_cfg), "count_version": count.VERSION,
                 "model": f"{HF_REPO}/{model_path}", "layer": LAYER,
                 "sae_state_dict": f"{d}/sae.pt", "sae_sha256": sha256(sae_local),
-                "seeds_source": f"config.toml [seeds] {a.seeds_key}", "config_sha256": config_sha,
+                "seeds_source": f"config.toml {a.seeds_key}", "config_sha256": config_sha,
                 "x5_commit": a.x5_commit, "authors_commit": AUTHORS_COMMIT, "torch": torch.__version__,
             }
             hub.upload(sae_local, f"{d}/sae.pt")
@@ -234,7 +239,7 @@ def fit(a, hub: Hub, seeds, config_sha: str) -> None:
             "autoencoder_keys": "encoder.weight [dictionary, channels], encoder.bias [dictionary]; "
                                 "tied decoder = encoder.weight transposed",
             "ae_config": done[0]["ae_config"], "count_version": count.VERSION,
-            "seeds": list(seeds), "seeds_source": f"config.toml [seeds] {a.seeds_key}", "config_sha256": config_sha,
+            "seeds": list(seeds), "seeds_source": f"config.toml {a.seeds_key}", "config_sha256": config_sha,
         }
         out = a.out / "p5_c1_manifest.json"
         out.write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8")
@@ -256,7 +261,7 @@ def report(a, hub: Hub, seeds, config_sha: str) -> None:
     outcome, rows = {}, []
     lines = [f"# P5: the count against the activations' scale, {LAYER}, epsilon = 0 model run {a.run}", "",
              (f"Clean inputs, 10,000 test images (seed {IMAGE_SEED}); autoencoder seeds {list(seeds)} "
-              f"(config.toml [seeds] {a.seeds_key})."), "",
+              f"(config.toml {a.seeds_key})."), "",
              "## Count against c (lambda = 0.1)", "", "| c | mean | sd | n | fits |", "| --- | --- | --- | --- | --- |"]
     means = []
     for c in SCALES:
@@ -334,7 +339,7 @@ def report(a, hub: Hub, seeds, config_sha: str) -> None:
         w.writerows(rows)
     (a.out / "p5_outcome.json").write_text(json.dumps({
         "outcome": outcome, "welch": welch, "equivalence": EQUIVALENCE, "run": a.run, "layer": LAYER,
-        "seeds": list(seeds), "seeds_source": f"config.toml [seeds] {a.seeds_key}", "config_sha256": config_sha,
+        "seeds": list(seeds), "seeds_source": f"config.toml {a.seeds_key}", "config_sha256": config_sha,
         "x5_commit": a.x5_commit}, indent=1) + "\n", encoding="utf-8")
     print("\n".join(lines))
     print(f"\nwrote p5_counts.md, p5_counts.csv and p5_outcome.json in {a.out}")
@@ -344,7 +349,8 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--stage", choices=("c1", "scales", "report"), required=True)
     ap.add_argument("--run", type=int, default=0, help="the epsilon = 0 model: run index (training seed 42 + run)")
-    ap.add_argument("--seeds-key", default="sae_seeds", help="the key under [exact.week3_a1] in config.toml")
+    ap.add_argument("--seeds-key", default="exact.week3_a1.sae_seeds",
+                    help="dotted path of the five seeds in config.toml ([exact.week3_a1] sae_seeds)")
     ap.add_argument("--x5-commit", help="the commit of X5's dated section in docs/prereg.md (needed for scales)")
     ap.add_argument("--x5-predicted", help="report: X5's predicted counts, e.g. 0.5=40,2=70,4=85")
     ap.add_argument("--x5-tolerance", type=float, help="report: X5's registered tolerance, in count units")
@@ -357,7 +363,7 @@ def main() -> None:
 
     sys.path.insert(0, str(ROOT / "src"))           # iuha.measures.count from this repository
     seeds, config_sha = read_seeds(a.seeds_key)
-    print(f"seeds from config.toml [seeds] {a.seeds_key}: {seeds}", flush=True)
+    print(f"seeds from config.toml {a.seeds_key}: {seeds}", flush=True)
     a.work.mkdir(parents=True, exist_ok=True)
     a.out.mkdir(parents=True, exist_ok=True)
     hub = Hub(hf_token(), a.work)
