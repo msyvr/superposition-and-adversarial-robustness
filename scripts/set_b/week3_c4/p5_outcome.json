@@ -4,8 +4,34 @@
   "count_at_c_equals_count_at_lambda_over_c": true,
   "change_interval_excludes_zero": true,
   "decision_rule": 1,
-  "matches_x5": null,
-  "matches_x5_note": "no verdict drawn: X5's dated section (#28) records a failed c = 1 applicability gate, does not claim the curve as an applicable forecast, and gives no tolerance; prediction 4 itself is unchanged"
+  "matches_x5": false,
+  "x5_comparison": {
+   "relative_tolerance": 0.05,
+   "source": "#28 at 731d5b6; 5% relative mean-count tolerance fixed in 8470b09; not yet merged",
+   "judged": [
+    {
+     "c": 0.5,
+     "measured": 35.39012021210236,
+     "x5": 42.865875,
+     "relative_gap": -0.1743987446400579,
+     "within": false
+    },
+    {
+     "c": 2.0,
+     "measured": 74.7993703276387,
+     "x5": 57.082674,
+     "relative_gap": 0.3103690679879275,
+     "within": false
+    },
+    {
+     "c": 4.0,
+     "measured": 103.98247811102858,
+     "x5": 60.312751,
+     "relative_gap": 0.7240546383140206,
+     "within": false
+    }
+   ]
+  }
  },
  "welch": {
   "difference": 68.59235789892622,
@@ -28,5 +54,5 @@
  ],
  "seeds_source": "config.toml seeds.p5_autoencoder",
  "config_sha256": "46964294cf9fd44bf630592bc08cd51753a71cd0f0ee55d166f8d34f5069e2bf",
- "x5_commit": "6f949c531856f7b9567d7e7ae48bfa401b40af6b"
+ "x5_commit": "731d5b6"
 }

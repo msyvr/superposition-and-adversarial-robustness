@@ -30,15 +30,17 @@ count(c = 4) - count(c = 0.5) = 68.59, interval [63.80, 73.39] (df 4.2): **exclu
 
 **Decision rule 1 (excludes zero, upward): the scale explanation for the count stands; proceed.**
 
-## Prediction 4: the count against X5's curve (commit 6f949c531856f7b9567d7e7ae48bfa401b40af6b)
+## Prediction 4: the count against X5's curve (commit 731d5b6)
 
-Prediction 4 is unchanged from the preregistration: the count at each scale matches X5's predicted curve. X5's dated section (#28) records that its c = 1 approximation failed its own applicability gate, that the curve is not claimed as an applicable quantitative forecast, and gives no tolerance. The numbers are shown side by side; no match or mismatch verdict is drawn.
+Prediction 4: the count at each scale matches X5's predicted curve. Judged as in X5's dated section (#28 at 731d5b6; 5% relative mean-count tolerance fixed in 8470b09; not yet merged): at each c other than 1, |measured - X5| / X5 <= 5 percent; prediction 4 passes only if every judged scale is within. c = 1 is X5's starting point, shown for reference and not judged.
 
-| c | measured | X5's number | difference |
-| --- | --- | --- | --- |
-| 0.5 | 35.39 | 42.87 | -7.48 |
-| 1 | 54.59 | 51.47 | +3.13 |
-| 2 | 74.80 | 57.08 | +17.72 |
-| 4 | 103.98 | 60.31 | +43.67 |
+| c | measured | X5's number | difference | relative gap | within 5% |
+| --- | --- | --- | --- | --- | --- |
+| 0.5 | 35.39 | 42.87 | -7.48 | -17.4% | no |
+| 1 | 54.59 | 51.47 | +3.13 | +6.1% | not judged |
+| 2 | 74.80 | 57.08 | +17.72 | +31.0% | no |
+| 4 | 103.98 | 60.31 | +43.67 | +72.4% | no |
+
+Prediction 4, within 5 percent at c = 0.5, 2, 4: **fail**.
 
 Prediction 3, the normalized TopK error at k = 16 does not change with c: pending topk.py.
