@@ -3,8 +3,9 @@
   "count_rises_with_c": true,
   "count_at_c_equals_count_at_lambda_over_c": true,
   "change_interval_excludes_zero": true,
+  "decision_rule": 1,
   "matches_x5": null,
-  "matches_x5_note": "no verdict drawn: X5's dated section (under review) records a failed c = 1 applicability gate and no tolerance; prediction 4 itself is unchanged"
+  "matches_x5_note": "no verdict drawn: X5's dated section (#28) records a failed c = 1 applicability gate, does not claim the curve as an applicable forecast, and gives no tolerance; prediction 4 itself is unchanged"
  },
  "welch": {
   "difference": 68.59235789892622,

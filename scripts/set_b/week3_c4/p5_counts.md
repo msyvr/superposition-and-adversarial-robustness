@@ -26,11 +26,13 @@ Prediction 2, within 5 percent at every c: **yes** (at c = 1 both sides are the 
 
 ## P5's test: change from c = 0.5 to c = 4 (Welch t, 95%)
 
-count(c = 4) - count(c = 0.5) = 68.59, interval [63.80, 73.39] (df 4.2): **excludes zero**. The count responds to scale over a factor of eight.
+count(c = 4) - count(c = 0.5) = 68.59, interval [63.80, 73.39] (df 4.2): **excludes zero**, upward.
+
+**Decision rule 1 (excludes zero, upward): the scale explanation for the count stands; proceed.**
 
 ## Prediction 4: the count against X5's curve (commit 6f949c531856f7b9567d7e7ae48bfa401b40af6b)
 
-Prediction 4 is unchanged from the preregistration: the count at each scale matches X5's predicted curve. X5's dated section (under review) records that its c = 1 approximation failed its own applicability gate and registers no tolerance. The numbers are shown side by side; no verdict is drawn here. The outcome of prediction 4 is left to that review.
+Prediction 4 is unchanged from the preregistration: the count at each scale matches X5's predicted curve. X5's dated section (#28) records that its c = 1 approximation failed its own applicability gate, that the curve is not claimed as an applicable quantitative forecast, and gives no tolerance. The numbers are shown side by side; no match or mismatch verdict is drawn.
 
 | c | measured | X5's number | difference |
 | --- | --- | --- | --- |

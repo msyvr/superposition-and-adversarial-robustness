@@ -298,6 +298,9 @@ def report(a, hub: Hub, seeds, config_sha: str) -> None:
         outcome["count_at_c_equals_count_at_lambda_over_c"] = all(equivalent)
         lines += ["", (f"Prediction 2, within {100 * EQUIVALENCE:g} percent at every c: "
                        f"**{'yes' if all(equivalent) else 'no'}** (at c = 1 both sides are the same fits).")]
+        if not all(equivalent):   # decision rule 3
+            lines += ["", ("Decision rule 3: the count at c and at lambda / c differ by more than 5 percent; the "
+                           "equivalence holds only approximately for trained autoencoders, and the paper says so.")]
 
     lo, hi = counts(0.5, BASE_LAMBDA), counts(4.0, BASE_LAMBDA)
     welch = None
@@ -311,12 +314,22 @@ def report(a, hub: Hub, seeds, config_sha: str) -> None:
         welch = {"difference": d, "se": se, "df": df, "low": d - t * se, "high": d + t * se,
                  "excludes_zero": bool(d - t * se > 0 or d + t * se < 0), "confidence": a.confidence}
         outcome["change_interval_excludes_zero"] = welch["excludes_zero"]
+        if welch["excludes_zero"] and d > 0:      # decision rule 1
+            rule = ("Decision rule 1 (excludes zero, upward): the scale explanation for the count stands; proceed.")
+            outcome["decision_rule"] = 1
+        elif not welch["excludes_zero"]:          # decision rule 2
+            rule = ("Decision rule 2 (includes zero): the scale explanation for the count is dropped this week; "
+                    "the paper becomes the comparison of what each measure tracks. Post it; A rewrites the framing "
+                    "paragraph. Every measurement still runs.")
+            outcome["decision_rule"] = 2
+        else:                                     # excludes zero, downward: no rule covers it
+            rule = ("The interval excludes zero but downward: none of the decision rules covers this. "
+                    "Report it to the team before proceeding.")
+            outcome["decision_rule"] = None
         lines += ["", f"## P5's test: change from c = 0.5 to c = 4 (Welch t, {100 * a.confidence:g}%)", "",
-                  f"count(c = 4) - count(c = 0.5) = {d:.2f}, interval [{welch['low']:.2f}, {welch['high']:.2f}] "
-                  f"(df {df:.1f}): **{'excludes' if welch['excludes_zero'] else 'includes'} zero**. "
-                  + ("The count responds to scale over a factor of eight." if welch["excludes_zero"] else
-                     "The count does not respond to scale over a factor of eight: per the preregistration, the "
-                     "scale explanation for the count is dropped.")]
+                  (f"count(c = 4) - count(c = 0.5) = {d:.2f}, interval [{welch['low']:.2f}, {welch['high']:.2f}] "
+                   f"(df {df:.1f}): **{'excludes' if welch['excludes_zero'] else 'includes'} zero**"
+                   f"{', upward' if welch['excludes_zero'] and d > 0 else ''}."), "", f"**{rule}**"]
 
     if a.x5_predicted and a.x5_tolerance is not None:
         predicted = {float(k): float(v) for k, v in (p.split("=") for p in a.x5_predicted.split(","))}
@@ -335,17 +348,19 @@ def report(a, hub: Hub, seeds, config_sha: str) -> None:
         reference = {float(k): float(v) for k, v in (p.split("=") for p in a.x5_reference.split(","))}
         lines += ["", f"## Prediction 4: the count against X5's curve (commit {a.x5_commit})", "",
                   ("Prediction 4 is unchanged from the preregistration: the count at each scale matches X5's "
-                   "predicted curve. X5's dated section (under review) records that its c = 1 approximation failed "
-                   "its own applicability gate and registers no tolerance. The numbers are shown side by side; "
-                   "no verdict is drawn here. The outcome of prediction 4 is left to that review."), "",
+                   "predicted curve. X5's dated section (#28) records that its c = 1 approximation failed its own "
+                   "applicability gate, that the curve is not claimed as an applicable quantitative forecast, and "
+                   "gives no tolerance. The numbers are shown side by side; no match or mismatch verdict is drawn."),
+                  "",
                   "| c | measured | X5's number | difference |", "| --- | --- | --- | --- |"]
         for c, ref in sorted(reference.items()):
             v = counts(c, BASE_LAMBDA)
             if v:
                 lines.append(f"| {c:g} | {statistics.mean(v):.2f} | {ref:.2f} | {statistics.mean(v) - ref:+.2f} |")
         outcome["matches_x5"] = None
-        outcome["matches_x5_note"] = ("no verdict drawn: X5's dated section (under review) records a failed c = 1 "
-                                      "applicability gate and no tolerance; prediction 4 itself is unchanged")
+        outcome["matches_x5_note"] = ("no verdict drawn: X5's dated section (#28) records a failed c = 1 "
+                                      "applicability gate, does not claim the curve as an applicable forecast, and "
+                                      "gives no tolerance; prediction 4 itself is unchanged")
     lines += ["", "Prediction 3, the normalized TopK error at k = 16 does not change with c: pending topk.py."]
 
     (a.out / "p5_counts.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
