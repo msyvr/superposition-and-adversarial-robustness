@@ -1,20 +1,21 @@
 """Checkpointed training for Bereska et al.'s adversarial experiments.
-
+ 
 A copy of the training loop in train_model (experiments/adversarial/training.py,
 commit acd8e77) with one addition: a checkpoint every `every` epochs, so a run
 can stop and resume across Kaggle sessions. Model, optimizer, scheduler, loss,
 progressive epsilon, validation pass and best-epoch rule are the authors'.
 Works for any epsilon, so the same file serves C5.
-
+ 
 Each checkpoint holds: model, optimizer, scheduler, completed epoch, best-so-far
 model with its epoch and score, training history, and the random-number state
 (so the shuffling order after a resume continues as it would have).
-
+ 
 Outputs per run, in the layout run_training_phase uses (eps_<e>/run_<i>/):
   model.pt        final-epoch model, same format as the authors' save_model
                   (this is what their code saves: early stopping is off for CIFAR-10)
   best_model.pt   model from the epoch with the best validation accuracy
-                  (accuracy under attack when epsilon > 0), same format + epoch/score
+                  (accuracy under attack when epsilon > 0), same format + epoch/score;
+                  not written when epsilon > 0 and per_epoch_adv_eval is False
   robustness.json accuracy at the config's test epsilons, as run_training_phase writes
   history.json    per-epoch losses and accuracies
   ckpt_epochNNN.pt  checkpoints
@@ -42,7 +43,7 @@ from training import (
     train_epoch,
 )
 
-VERSION = "2026-10-28 v3 (optional per-epoch monitor)"
+VERSION = "2026-11-02 v4 (optional per-epoch attacked evaluation)"
 CKPT_RE = re.compile(r"ckpt_epoch(\d{3})\.pt$")
 
 
@@ -156,13 +157,18 @@ def find_resume_checkpoint(local_dir, repo_id=None, token=None, prefix=None):
 # --------------------------------------------------------------------------
 def train_with_checkpoints(cfg, epsilon, run_idx, out_dir, every=10, alpha=0.5,
                            resume_from=None, upload=None, eval_robustness=True, stop_after=None,
-                           monitor=None):
+                           monitor=None, per_epoch_adv_eval=True):
     """Train one model like run_training_phase does for (epsilon, run_idx).
 
     stop_after: stop once this many epochs are done and checkpointed (used to test resuming).
     monitor: optional function model -> {name: percent}, called after each epoch's validation;
              its values join the epoch's log line and the history (week 2 C5). It must not change
              the model or the training random-number stream.
+    per_epoch_adv_eval: when False, skips the authors' accuracy under attack on the whole validation set
+             after every epoch (epsilon > 0; week 4 C0). That evaluation only feeds the log and
+             best_model.pt, so best_model.pt is then not written; model.pt (the final epoch) is unchanged
+             in kind. Its PGD random start draws from the GPU's random-number stream, so a run with it
+             skipped is a different draw from the same procedure, not a copy of a run with it on.
     """
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -200,14 +206,20 @@ def train_with_checkpoints(cfg, epsilon, run_idx, out_dir, every=10, alpha=0.5,
         start_epoch = ck["epoch"]
         best_val_acc, best_adv_acc = ck["best_val_acc"], ck["best_adv_acc"]
         best_epoch, best_state = ck["best_epoch"], ck["best_model"]
+        if ck.get("per_epoch_adv_eval", True) != per_epoch_adv_eval:
+            raise ValueError(f"Checkpoint {resume_from} was made with per_epoch_adv_eval="
+                             f"{ck.get('per_epoch_adv_eval', True)}, this run has {per_epoch_adv_eval}")
         history = ck["history"]
         torch.set_rng_state(_cpu_bytes(ck["rng_cpu"]))
         _set_cuda_rng(ck["rng_cuda"])
         print(f"Resumed from {resume_from}: {start_epoch}/{n_epochs} epochs done, "
               f"best epoch so far {best_epoch + 1}")
 
+    adversarial = epsilon > 0 and attack_config is not None
+    adv_eval = adversarial and per_epoch_adv_eval
     print(f"Training eps={epsilon}, run {run_idx} (seed {seed}), batch {batch_size}, "
-          f"epochs {start_epoch + 1}-{n_epochs}, device {device}")
+          f"epochs {start_epoch + 1}-{n_epochs}, device {device}"
+          + ("" if adv_eval or not adversarial else ", per-epoch attacked evaluation skipped"))
 
     for epoch in range(start_epoch, n_epochs):
         t0 = time.perf_counter()
@@ -224,13 +236,13 @@ def train_with_checkpoints(cfg, epsilon, run_idx, out_dir, every=10, alpha=0.5,
         history["val_acc"].append(val_metrics["accuracy"])
 
         val_adv_acc = None
-        if epsilon > 0 and attack_config is not None:
+        if adv_eval:
             val_adv_acc = evaluate_model_performance(model, val_loader, [epsilon],
                                                      device, attack_config)[str(epsilon)]
             history["val_adv_acc"].append(val_adv_acc)
             if val_adv_acc > best_adv_acc:
                 best_adv_acc, best_epoch, best_state = val_adv_acc, epoch, _snapshot(model)
-        elif val_metrics["accuracy"] > best_val_acc:
+        elif not adversarial and val_metrics["accuracy"] > best_val_acc:
             best_val_acc, best_epoch, best_state = val_metrics["accuracy"], epoch, _snapshot(model)
         # ----------------------------------------
 
@@ -265,6 +277,7 @@ def train_with_checkpoints(cfg, epsilon, run_idx, out_dir, every=10, alpha=0.5,
                 "rng_cpu": torch.get_rng_state(),
                 "rng_cuda": torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None,
                 "seed": seed, "epsilon": epsilon, "run_idx": run_idx, "batch_size": batch_size,
+                "per_epoch_adv_eval": per_epoch_adv_eval,
                 "model_config": model_config._asdict(),
             }
             path = out_dir / f"ckpt_epoch{done:03d}.pt"
@@ -283,14 +296,17 @@ def train_with_checkpoints(cfg, epsilon, run_idx, out_dir, every=10, alpha=0.5,
 
     # --- final files, as run_training_phase writes them ---
     save_model(model, model_config, out_dir / "model.pt")
-    score = best_adv_acc if epsilon > 0 else best_val_acc
-    torch.save({"model_state_dict": best_state, "model_config": model_config._asdict(),
-                "epoch": best_epoch + 1, "score": score,
-                "score_name": "val_adv_acc" if epsilon > 0 else "val_acc"},
-               out_dir / "best_model.pt")
     with open(out_dir / "history.json", "w") as f:
         json.dump(history, f, indent=2)
-    finals = [out_dir / "best_model.pt", out_dir / "history.json"]
+    finals = [out_dir / "history.json"]
+    best_written = adv_eval or not adversarial
+    if best_written:
+        score = best_adv_acc if epsilon > 0 else best_val_acc
+        torch.save({"model_state_dict": best_state, "model_config": model_config._asdict(),
+                    "epoch": best_epoch + 1, "score": score,
+                    "score_name": "val_adv_acc" if epsilon > 0 else "val_acc"},
+                   out_dir / "best_model.pt")
+        finals.insert(0, out_dir / "best_model.pt")
 
     if eval_robustness:
         robustness = evaluate_model_performance(model=model, dataloader=val_loader,
@@ -302,7 +318,8 @@ def train_with_checkpoints(cfg, epsilon, run_idx, out_dir, every=10, alpha=0.5,
         finals.append(out_dir / "robustness.json")
 
     print(f"Finished. Final epoch {n_epochs}: val acc {history['val_acc'][-1]:.2f}%. "
-          f"Best epoch {best_epoch + 1}: {score:.2f}%.")
+          + (f"Best epoch {best_epoch + 1}: {score:.2f}%." if best_written
+             else "No best_model.pt: the per-epoch attacked evaluation was skipped."))
     if upload is not None:
         for p in finals:
             upload(p)
