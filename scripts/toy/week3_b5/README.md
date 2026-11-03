@@ -10,7 +10,7 @@ It trains on 8 CPU processes by default (the machine's cores minus two; `--worke
 
 **This run.** From commit `0d6532f`, with no uncommitted changes, in two sittings: 112 models on 1 and 2 November, then a pause, then the other 188 on 2 November. The resumed run read and checked the 112 saved files and trained only the missing ones.
 
-**Weights.** Each model's W and b go to `checkpoints/toy/adversarial/s{sparsity index}_r{restart}.npz` (never committed). Each row of `adversarial_grid.json` gives its file's sha256. The folder also holds `s29_r00.npz`, week 1's dry run (restart 0), which is not part of the grid and is never read by it.
+**Weights.** Each model's W and b go to `checkpoints/toy/adversarial/s{sparsity index}_r{restart}.npz` (never committed). The folder also holds `s29_r00.npz`, week 1's dry run (restart 0), which is not part of the grid and is never read by it. All 301 files are in the track's private Kaggle dataset, [`edaraumamaheswar/iuha-toy-checkpoints`](https://www.kaggle.com/datasets/edaraumamaheswar/iuha-toy-checkpoints), folder `adversarial/`, uploaded on 2 November 2026 (the standard arm's files are at the dataset's top level, as uploaded in week 2). Each row of `adversarial_grid.json` gives its file's sha256, and a fresh download of the dataset matched every one.
 
 **Readouts**, per model: week 2's (B1's `standard_grid.json` lists them): the stored count, FPD, squared-dot and fixed-energy interference, the worst-case cosine as its mean over stored features, and the hidden code's mean norm and per-unit standard deviations. Vulnerability and the count are read on every arm together, in B8.
 

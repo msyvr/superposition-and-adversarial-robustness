@@ -8,7 +8,7 @@ uv run python scripts/toy/week3_b7/penalty_grid.py
 
 The coefficients are read from `config.toml`'s `[toy_penalty_tuned]`, which must equal B6's `tuning.json` exactly, and the adversarial models the check compares against must be the files B6 tuned to, digest for digest; either mismatch stops the script. A penalty model takes about 3.2 minutes with eight running at once, as a standard model does, so the grid takes about two hours on 8 processes. Files are written whole or not at all and each records its coefficient, so an interrupted run resumes, and a file trained at another coefficient is refused. `--steps`, `--restarts` and `--grid-points` are for quick checks; they take the coefficients from `--tuning` and need their own `--checkpoints` and `--out`.
 
-**Weights.** Each model's W and b go to `checkpoints/toy/penalty/s{sparsity index}_r{restart}.npz` (never committed); `inclusion.json` gives each file's sha256.
+**Weights.** Each model's W and b go to `checkpoints/toy/penalty/s{sparsity index}_r{restart}.npz` (never committed), and all 300 are in the track's private Kaggle dataset, [`edaraumamaheswar/iuha-toy-checkpoints`](https://www.kaggle.com/datasets/edaraumamaheswar/iuha-toy-checkpoints), folder `penalty/`, uploaded on 2 November 2026. `inclusion.json` gives each file's sha256, and a fresh download of the dataset matched every one.
 
 **FPD only.** FPD is the only readout computed on a penalty-arm model here. The kept and excluded sparsities are posted, and `inclusion.json` committed, before any other readout is computed on one; B8 refuses the penalty arm until the file is committed.
 
