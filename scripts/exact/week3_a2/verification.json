@@ -1,6 +1,8 @@
 {
   "all_900_geometries_match_B8": true,
   "max_cosine_discrepancy": 3.3306690738754696e-16,
+  "welch_intervals_checked": 12,
+  "max_welch_interval_discrepancy": 2.1538326677728037e-14,
   "max_independent_mean_discrepancy": 7.105427357601002e-15,
   "actual_weight_detector_fixtures": [
     {

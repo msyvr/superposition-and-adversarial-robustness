@@ -1,12 +1,14 @@
 """Independent geometry/aggregation checks and bounded actual-weight detector replay."""
 
 import argparse
+import csv
 import json
 import statistics
 from pathlib import Path
 
 import numpy as np
 import readout
+from scipy.stats import ttest_ind
 
 HERE = Path(__file__).resolve().parent
 ARMS = ("standard", "adversarial", "penalty")
@@ -80,7 +82,23 @@ def main():
                              "examples": 256, "noise_levels": 4, "all_decisions_match": True})
     if max_mean_error > 1e-12:
         raise ValueError("Restart-first aggregation disagrees")
+    groups = {}
+    with (HERE / "restart_readouts.csv").open() as handle:
+        for row in csv.DictReader(handle):
+            groups.setdefault((row["arm"], float(row["noise_multiplier"])), []).append(
+                float(row["mean_error_over_predefined_26_sparsities"]))
+    max_interval_error = 0.0
+    for row in summaries["contrasts"]:
+        left, right = row["contrast"].split(" minus ")
+        result = ttest_ind(groups[left, row["noise_multiplier"]],
+                           groups[right, row["noise_multiplier"]], equal_var=False)
+        interval = result.confidence_interval(0.95)
+        max_interval_error = max(max_interval_error, *(abs(a - b) for a, b in zip(
+            interval, row["welch_95_interval"], strict=True)))
+    if max_interval_error > 1e-12:
+        raise ValueError("Welch interval differs from independent SciPy calculation")
     record = {"all_900_geometries_match_B8": True, "max_cosine_discrepancy": max_cosine_error,
+              "welch_intervals_checked": 12, "max_welch_interval_discrepancy": max_interval_error,
               "max_independent_mean_discrepancy": max_mean_error, "actual_weight_detector_fixtures": fixtures,
               "limits": "Geometry checked for all 900. Detector implementation independently checked on "
                         "9 fixed checkpoints x 256 examples x 4 levels, not an independent rerun of all90M inputs."}

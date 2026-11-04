@@ -1,0 +1,49 @@
+{
+  "encoding": "SHA256 of text with CRLF normalized to LF",
+  "scope": "Pinned measurement sources and manifests, not a claim about current main config",
+  "historical_raw_hashes": "Preserved unchanged in *_readouts.json and execution_provenance.json; those identify Windows execution bytes. Binary NPZ hashes stay byte-exact.",
+  "artifacts": [
+    {
+      "commit": "dc46fdff93f70dee76779cb592bb37095e34cc92",
+      "path": "config.toml",
+      "historical_execution_sha256": "46964294cf9fd44bf630592bc08cd51753a71cd0f0ee55d166f8d34f5069e2bf",
+      "sha256_lf": "ebdd210b406d70a294ee7a981faccb5c90c245b9e22dbd8cb55e10104b5360ff"
+    },
+    {
+      "commit": "dc46fdff93f70dee76779cb592bb37095e34cc92",
+      "path": "scripts/exact/week3_a2/run.py",
+      "historical_execution_sha256": "e664949939797a9d3a54aba3d365650919946f3858d922b8aa6b1c254bf8c8a5",
+      "sha256_lf": "9c230a3ecfe6d514799b20c56c1d792a3c69659f1854d7ab59311168873ed79e"
+    },
+    {
+      "commit": "dc46fdff93f70dee76779cb592bb37095e34cc92",
+      "path": "scripts/exact/week3_a2/readout.py",
+      "historical_execution_sha256": "37eb1e2a18cf3057b6be6857f32c40fe2cd27e82bab43b3da642c49551a4a2cf",
+      "sha256_lf": "297bcc3fe2f6417166c2d1759444458895fc04b533def75c015fd981b2818189"
+    },
+    {
+      "commit": "922c85df79f3e34aa009caca6a861a45060ec01e",
+      "path": "scripts/exact/week3_a2/inputs/standard_manifest.json",
+      "historical_execution_sha256": "acbc55b809d7695e47595873f074fe3c071105dee083a16e13a4533e3ba20571",
+      "sha256_lf": "497cb2ff53c88c3413df58489d8dfa9289709e699ac92a963dcf340d97c11e50"
+    },
+    {
+      "commit": "922c85df79f3e34aa009caca6a861a45060ec01e",
+      "path": "scripts/exact/week3_a2/inputs/adversarial_manifest.json",
+      "historical_execution_sha256": "4b45bbce86a481987a1c95b9620aa0d12d09cc59fff0a30f99c5c9315c89436a",
+      "sha256_lf": "3a6379df01392ac00c897cd482454595f532d4a2881b912e078157d3032a2fd7"
+    },
+    {
+      "commit": "922c85df79f3e34aa009caca6a861a45060ec01e",
+      "path": "scripts/exact/week3_a2/inputs/penalty_manifest.json",
+      "historical_execution_sha256": "a2547616603be53cf276e4b05e209f1f298de1c74a00b9255071e8835ab0cea1",
+      "sha256_lf": "9a03b71329398ebbe216037f3034a1545fdf33a1871b827cc94b8b782a873b15"
+    },
+    {
+      "commit": "922c85df79f3e34aa009caca6a861a45060ec01e",
+      "path": "scripts/exact/week3_a2/inputs/inclusion.json",
+      "historical_execution_sha256": "0eece4fcbdcf28661d2c14719bbc080234e850590bb3e1e278d207e39150afef",
+      "sha256_lf": "a00661f4162a52cf2d122d2d2486a5438337a7ede0e0ad5f887ff2283af6d382"
+    }
+  ]
+}

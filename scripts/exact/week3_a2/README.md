@@ -17,7 +17,16 @@ Each number below is the mean expected incorrect concepts per example (out of100
 | 0.2 | 34.8549 ± 0.1722 | 35.7039 ± 0.5845 | 35.4622 ± 0.0926 |
 | 0.4 | 39.3237 ± 0.1480 | 39.8846 ± 0.4629 | 39.7256 ± 0.0769 |
 
-Over this predefined range, standard has the lowest aggregate error at all four noise levels, penalty is intermediate, and adversarial is highest. The adversarial-minus-standard differences are +1.3161, +1.1580, +0.8491 and +0.5609 incorrect concepts per example. Rankings vary by sparsity; the aggregate does not mean one arm wins at every point.
+Over this predefined range, standard has lower aggregate error than both other arms at all four noise levels: all eight Welch 95% intervals for adversarial-minus-standard and penalty-minus-standard exclude zero. **Adversarial and penalty are not statistically distinguished**: their intervals include zero at every level, even though the adversarial point means are higher. This does not establish equivalence between them. The adversarial-minus-standard point differences are +1.3161, +1.1580, +0.8491 and +0.5609 incorrect concepts per example. Rankings vary by sparsity; the aggregate does not mean one arm wins at every point.
+
+| Relative coordinate noise | Adversarial minus penalty | Welch 95% interval |
+|---|---:|---:|
+| 0.05 | +0.2971 | [−0.20, +0.79] |
+| 0.10 | +0.2885 | [−0.18, +0.76] |
+| 0.20 | +0.2417 | [−0.18, +0.66] |
+| 0.40 | +0.1591 | [−0.17, +0.49] |
+
+The intervals use ten independent restart means per arm, each averaged over indices 4–29, with Welch degrees of freedom. They describe uncertainty across trained restarts, not Monte Carlo integration error; they were added in response to review without changing any measurement or adding a decision rule. Full-precision intervals for all twelve contrasts are in summary.json.
 
 The original stored-feature cosine means over the same range are standard0.637144, adversarial0.657901, penalty0.655209. A higher stored-set cosine is not accompanied by lower aggregate all-concept detection error here. Stored sets differ between models, and noise uses each model's own matched norm; this report does not isolate a unique cause of that discrepancy.
 
@@ -33,11 +42,16 @@ Geometry uses original weights and the original norm>=0.5 stored mask. The plott
 
 This connects the existing fixed-code detector/geometry definitions to the actual trained toy arms after encoder-energy matching. It supplies A2's readouts and preserves unfavorable or nonuniform rankings. B9's vulnerability uses a different perturbation/readout and normalization; its registered scale-artifact classification is unchanged. Do not use this A2 ranking as a replacement pass/fail rule.
 
+**Noise convention:** sigma here is the standard deviation of each of 20 hidden coordinates. The root-mean-square noise norm is sqrt(20)*sigma, approximately 4.47*sigma; the mean norm is approximately 4.42*sigma. The real-network readout's sigma denotes the noise norm instead. These parameters must not be compared as if they had the same meaning; this readout retains the approved per-coordinate convention.
+
+**Pinned upstream evidence:** the inputs are verified against B7/B8 at fbf6a73809eff6353174557bed00d04dcc36089e on #26. If its checkpoints, readouts or inclusion change before #26 merges, recheck the manifests and affected results before using this snapshot as evidence for that revised version. An upstream code edit alone does not silently replace these pinned measurements.
+
 ## Data provenance and independent checks
 
 - All 900 registered filenames were downloaded from the shared Drive folders and match the SHA256 values in Mahesh's committed B8 records. The additional adversarial s29_r00.npz is outside the registered restarts1–10 and was not used. No sparsity was excluded.
 - The compact input manifests preserve all required B8 field values, with original-file SHA256 and generating-code provenance. Input inclusion is a documented schema adapter of B7's unchanged kept/excluded lists, source hash712fa9a7fef853d0831db6b5795bb669c085353678142867662eba3e9d3accd5; owner commitdd8b2bf, source snapshotfbf6a73809eff6353174557bed00d04dcc36089e.
 - Freeze: a0564d79b3cd0c1a3fb540cd9337b4fb0e02c79d. The approved numerical run.py/readout.py and configuration were unchanged during execution; execute.py only delegates the simulation call and writes timing/progress.
+- Historical raw text hashes identify the Windows execution bytes and remain unchanged in the original readouts/provenance. `portable_provenance.json` adds LF-normalized hashes of the pinned numerical source/configuration and input manifests; `python scripts/exact/week3_a2/check_provenance.py` verifies them from Git objects on Windows, Linux or macOS. The measurement's original config is checked at its recorded commit, not against later additions to main. Binary NPZ hashes remain byte-exact.
 - Python3.13.16, NumPy2.5.3, CPU; two BLAS threads per independently executed arm. Full arms took approximately438,437 and435seconds. No model or SAE fitting, no NCSA access.
 - All900 stored counts and geometry means match the B8 readouts; maximum cosine discrepancy3.34e-16. Restart-first aggregate means independently agree within7.11e-15.
 - A separate feature-by-feature detector calculation matches every decision count on nine fixed actual checkpoints (three sparsities per arm),256examples each, allfournoise levels. This is a bounded implementation check, not an independent rerun of all90million model-example evaluations.

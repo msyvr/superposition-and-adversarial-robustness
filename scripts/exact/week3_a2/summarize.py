@@ -6,6 +6,7 @@ from pathlib import Path
 
 import matplotlib
 import numpy as np
+from scipy.stats import t
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -78,9 +79,23 @@ def main():
     contrasts = []
     for left, right in (("adversarial", "standard"), ("penalty", "standard"), ("adversarial", "penalty")):
         for j, multiplier in enumerate(noise):
-            difference = arrays[left][:, 4:30, j].mean() - arrays[right][:, 4:30, j].mean()
+            left_means = arrays[left][:, 4:30, j].mean(axis=1)
+            right_means = arrays[right][:, 4:30, j].mean(axis=1)
+            difference = left_means.mean() - right_means.mean()
+            va = left_means.var(ddof=1) / len(left_means)
+            vb = right_means.var(ddof=1) / len(right_means)
+            standard_error = np.sqrt(va + vb)
+            degrees = (va + vb) ** 2 / (va ** 2 / (len(left_means) - 1)
+                                      + vb ** 2 / (len(right_means) - 1))
+            half_width = t.ppf(0.975, degrees) * standard_error
             contrasts.append({"contrast": f"{left} minus {right}", "noise_multiplier": multiplier,
-                              "difference_in_mean_incorrect_concepts": float(difference)})
+                              "difference_in_mean_incorrect_concepts": float(difference),
+                              "welch_95_interval": [float(difference - half_width),
+                                                    float(difference + half_width)],
+                              "welch_degrees_of_freedom": float(degrees),
+                              "standard_error": float(standard_error),
+                              "units_per_arm": 10,
+                              "unit": "Restart mean over predefined sparsity indices 4--29"})
     cosine_summary = [{"arm": arm, "mean_over_predefined_range": float(c[:, 4:30].mean()),
                        "sd_across_restart_means": float(c[:, 4:30].mean(axis=1).std(ddof=1))}
                       for arm, c in cosines.items()]
@@ -92,6 +107,12 @@ def main():
                          "MC errors integrate inputs/noise; plotted SD is variation across ten trained restarts. "
                          "Noise sigma uses each model's own matched mean norm, not equal absolute noise. "
                          "Cosine summaries use each model's original stored set, which can differ across arms."}
+    summary["contrast_inference"] = (
+        "Post-result Welch 95% intervals across ten restart means per arm; not a new registered "
+        "decision rule or paired test. Standard is lower than each other arm at every noise "
+        "level; adversarial-minus-penalty intervals include zero at every level. "
+        "No separation of those two arms is established, and this is not evidence of equivalence."
+    )
     (HERE / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     write_csv(HERE / "model_readouts.csv", model_rows)
     write_csv(HERE / "sparsity_readouts.csv", grid_rows)

@@ -138,62 +138,158 @@
     {
       "contrast": "adversarial minus standard",
       "noise_multiplier": 0.05,
-      "difference_in_mean_incorrect_concepts": 1.3160852307692323
+      "difference_in_mean_incorrect_concepts": 1.3160852307692323,
+      "welch_95_interval": [
+        0.8167904581769099,
+        1.8153800033615548
+      ],
+      "welch_degrees_of_freedom": 10.775283678354585,
+      "standard_error": 0.2262735180394409,
+      "units_per_arm": 10,
+      "unit": "Restart mean over predefined sparsity indices 4--29"
     },
     {
       "contrast": "adversarial minus standard",
       "noise_multiplier": 0.1,
-      "difference_in_mean_incorrect_concepts": 1.157990153846157
+      "difference_in_mean_incorrect_concepts": 1.157990153846157,
+      "welch_95_interval": [
+        0.6843816699651986,
+        1.6315986377271154
+      ],
+      "welch_degrees_of_freedom": 10.674711369709408,
+      "standard_error": 0.21438048545678057,
+      "units_per_arm": 10,
+      "unit": "Restart mean over predefined sparsity indices 4--29"
     },
     {
       "contrast": "adversarial minus standard",
       "noise_multiplier": 0.2,
-      "difference_in_mean_incorrect_concepts": 0.8490573846153779
+      "difference_in_mean_incorrect_concepts": 0.8490573846153922,
+      "welch_95_interval": [
+        0.42273526277960427,
+        1.2753795064511801
+      ],
+      "welch_degrees_of_freedom": 10.549803743553614,
+      "standard_error": 0.19268806478062778,
+      "units_per_arm": 10,
+      "unit": "Restart mean over predefined sparsity indices 4--29"
     },
     {
       "contrast": "adversarial minus standard",
       "noise_multiplier": 0.4,
-      "difference_in_mean_incorrect_concepts": 0.5608946923076843
+      "difference_in_mean_incorrect_concepts": 0.5608946923076843,
+      "welch_95_interval": [
+        0.22199565669868349,
+        0.8997937279166851
+      ],
+      "welch_degrees_of_freedom": 10.820962843822496,
+      "standard_error": 0.15366530053108002,
+      "units_per_arm": 10,
+      "unit": "Restart mean over predefined sparsity indices 4--29"
     },
     {
       "contrast": "penalty minus standard",
       "noise_multiplier": 0.05,
-      "difference_in_mean_incorrect_concepts": 1.0189856923076874
+      "difference_in_mean_incorrect_concepts": 1.0189856923076803,
+      "welch_95_interval": [
+        0.8440164170438167,
+        1.193954967571544
+      ],
+      "welch_degrees_of_freedom": 15.904990166920193,
+      "standard_error": 0.08249629471430467,
+      "units_per_arm": 10,
+      "unit": "Restart mean over predefined sparsity indices 4--29"
     },
     {
       "contrast": "penalty minus standard",
       "noise_multiplier": 0.1,
-      "difference_in_mean_incorrect_concepts": 0.8695401538461525
+      "difference_in_mean_incorrect_concepts": 0.8695401538461454,
+      "welch_95_interval": [
+        0.7109240314125443,
+        1.0281562762797463
+      ],
+      "welch_degrees_of_freedom": 15.309715257765053,
+      "standard_error": 0.07454815655465387,
+      "units_per_arm": 10,
+      "unit": "Restart mean over predefined sparsity indices 4--29"
     },
     {
       "contrast": "penalty minus standard",
       "noise_multiplier": 0.2,
-      "difference_in_mean_incorrect_concepts": 0.607327384615381
+      "difference_in_mean_incorrect_concepts": 0.6073273846153953,
+      "welch_95_interval": [
+        0.4745678404640373,
+        0.7400869287667532
+      ],
+      "welch_degrees_of_freedom": 13.806236493094376,
+      "standard_error": 0.06181722520436667,
+      "units_per_arm": 10,
+      "unit": "Restart mean over predefined sparsity indices 4--29"
     },
     {
       "contrast": "penalty minus standard",
       "noise_multiplier": 0.4,
-      "difference_in_mean_incorrect_concepts": 0.4018425769230731
+      "difference_in_mean_incorrect_concepts": 0.4018425769230731,
+      "welch_95_interval": [
+        0.28835795652981067,
+        0.5153271973163356
+      ],
+      "welch_degrees_of_freedom": 13.532104916428917,
+      "standard_error": 0.05274024863017031,
+      "units_per_arm": 10,
+      "unit": "Restart mean over predefined sparsity indices 4--29"
     },
     {
       "contrast": "adversarial minus penalty",
       "noise_multiplier": 0.05,
-      "difference_in_mean_incorrect_concepts": 0.2970995384615449
+      "difference_in_mean_incorrect_concepts": 0.297099538461552,
+      "welch_95_interval": [
+        -0.19587014263480662,
+        0.7900692195579107
+      ],
+      "welch_degrees_of_freedom": 9.836229716457362,
+      "standard_error": 0.22074808005075464,
+      "units_per_arm": 10,
+      "unit": "Restart mean over predefined sparsity indices 4--29"
     },
     {
       "contrast": "adversarial minus penalty",
       "noise_multiplier": 0.1,
-      "difference_in_mean_incorrect_concepts": 0.28845000000000454
+      "difference_in_mean_incorrect_concepts": 0.28845000000001164,
+      "welch_95_interval": [
+        -0.1789790592993475,
+        0.7558790592993707
+      ],
+      "welch_degrees_of_freedom": 9.690395007596795,
+      "standard_error": 0.20887639762812302,
+      "units_per_arm": 10,
+      "unit": "Restart mean over predefined sparsity indices 4--29"
     },
     {
       "contrast": "adversarial minus penalty",
       "noise_multiplier": 0.2,
-      "difference_in_mean_incorrect_concepts": 0.2417299999999969
+      "difference_in_mean_incorrect_concepts": 0.2417299999999969,
+      "welch_95_interval": [
+        -0.17855409704069364,
+        0.6620140970406874
+      ],
+      "welch_degrees_of_freedom": 9.451559723917415,
+      "standard_error": 0.18714317851160236,
+      "units_per_arm": 10,
+      "unit": "Restart mean over predefined sparsity indices 4--29"
     },
     {
       "contrast": "adversarial minus penalty",
       "noise_multiplier": 0.4,
-      "difference_in_mean_incorrect_concepts": 0.15905211538461117
+      "difference_in_mean_incorrect_concepts": 0.15905211538461117,
+      "welch_95_interval": [
+        -0.17393531211810082,
+        0.49203954288732316
+      ],
+      "welch_degrees_of_freedom": 9.496713868899619,
+      "standard_error": 0.14837366186693937,
+      "units_per_arm": 10,
+      "unit": "Restart mean over predefined sparsity indices 4--29"
     }
   ],
   "cosine_summary": [
@@ -213,5 +309,6 @@
       "sd_across_restart_means": 0.001648818901379206
     }
   ],
-  "limits": "Descriptive readouts, not a new registered pass/fail decision. MC errors integrate inputs/noise; plotted SD is variation across ten trained restarts. Noise sigma uses each model's own matched mean norm, not equal absolute noise. Cosine summaries use each model's original stored set, which can differ across arms."
+  "limits": "Descriptive readouts, not a new registered pass/fail decision. MC errors integrate inputs/noise; plotted SD is variation across ten trained restarts. Noise sigma uses each model's own matched mean norm, not equal absolute noise. Cosine summaries use each model's original stored set, which can differ across arms.",
+  "contrast_inference": "Post-result Welch 95% intervals across ten restart means per arm; not a new registered decision rule or paired test. Standard is lower than each other arm at every noise level; adversarial-minus-penalty intervals include zero at every level. No separation of those two arms is established, and this is not evidence of equivalence."
 }
