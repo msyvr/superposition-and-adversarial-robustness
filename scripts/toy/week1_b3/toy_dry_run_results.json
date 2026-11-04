@@ -1,0 +1,98 @@
+{
+  "task": "B3 dry run. Restart 0 is outside the grid: these numbers check the code and enter no result.",
+  "paper": "Gorton and Lewis (2025), arXiv:2508.17456, Section 3",
+  "readouts": {
+    "fpd": "features per dimension, ||W||_F^2 / 20, the hidden width",
+    "interference": "mean of (w_i . w_j)^2 over feature pairs i != j, w_i = w[:, i]",
+    "vulnerability": "attacked over clean reconstruction error at this S, divided by the same ratio at S = 0 for the same arm (so 1 at S = 0)",
+    "wall_seconds": "training plus measuring, on the device named in device"
+  },
+  "environment": {
+    "python": "3.13.9",
+    "torch": "2.14.1",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "torch_threads": 1
+  },
+  "settings": {
+    "n_features": 100,
+    "n_hidden": 20,
+    "init_std": 0.01,
+    "density_max": 1.0,
+    "density_min": 0.1,
+    "grid_points": 30,
+    "attack_radius": 0.1,
+    "attack_norm_measure": "mean",
+    "attack_norm_train": "own",
+    "attack_noise": 0.0001,
+    "adversarial_mix": 0.5,
+    "steps": 150000,
+    "learning_rate": 0.001,
+    "batch_size": 1024,
+    "measure_batches": 100,
+    "measure_seed_offset": 1000000,
+    "restarts": 10,
+    "dry_run_sparsity": 0.9
+  },
+  "models": [
+    {
+      "arm": "standard",
+      "sparsity": 0.9,
+      "restart": 0,
+      "device": "cpu",
+      "train_seconds": 136.4765250000637,
+      "fpd": 4.8716796875,
+      "interference": 0.03795747831463814,
+      "clean_error": 0.016422561518847942,
+      "attacked_error": 0.021848238762468098,
+      "attacked_over_clean": 1.330379474443934,
+      "measure_seconds": 0.24552875000517815,
+      "vulnerability": 1.2720553342917906,
+      "wall_seconds": 136.72205375006888
+    },
+    {
+      "arm": "standard",
+      "sparsity": 0.0,
+      "restart": 0,
+      "device": "cpu",
+      "train_seconds": 135.45636191603262,
+      "fpd": 1.0100276947021485,
+      "interference": 0.0011574032250791788,
+      "clean_error": 0.06666104577481746,
+      "attacked_error": 0.0697174758464098,
+      "attacked_over_clean": 1.0458503168689708,
+      "measure_seconds": 0.24362620804458857,
+      "vulnerability": 1.0,
+      "wall_seconds": 135.6999881240772
+    },
+    {
+      "arm": "adversarial",
+      "sparsity": 0.9,
+      "restart": 0,
+      "device": "cpu",
+      "train_seconds": 385.1267845419934,
+      "fpd": 3.7642471313476564,
+      "interference": 0.022069178521633148,
+      "clean_error": 0.016459137964993716,
+      "attacked_error": 0.02029447915032506,
+      "attacked_over_clean": 1.2330219962605926,
+      "measure_seconds": 0.2383657080354169,
+      "vulnerability": 1.1917096225583788,
+      "wall_seconds": 385.3651502500288
+    },
+    {
+      "arm": "adversarial",
+      "sparsity": 0.0,
+      "restart": 0,
+      "device": "cpu",
+      "train_seconds": 380.88319491699804,
+      "fpd": 0.9582071304321289,
+      "interference": 0.0011259905295446515,
+      "clean_error": 0.06696591697633267,
+      "attacked_error": 0.06928738936781884,
+      "attacked_over_clean": 1.0346664765645879,
+      "measure_seconds": 0.23731970798689872,
+      "vulnerability": 1.0,
+      "wall_seconds": 381.12051462498493
+    }
+  ]
+}
