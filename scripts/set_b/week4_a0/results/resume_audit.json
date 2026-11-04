@@ -1,7 +1,8 @@
 {
+  "source_hash_encoding": "SHA256 of UTF-8 text bytes with CRLF normalized to LF",
   "source_hashes": {
     "training_logs.json": "086e7e4a6444e35b18eb9154cf7bbc0470e5855d5c5feddc6c678bf4cde76806",
-    "run_info_history.json": "c18eb13c7cb6ca4a43c7ab0044ed9f485984768604d0c5323d51778050d9b26c",
+    "run_info_history.json": "d79bccafe2093c688e46decefdabc6522141c70ec1be370c8f7672b318a869b1",
     "jobs.json": "b5035a72433f0a8abf5803d334025d0b6e76731b669154302c10fe294a0faf9f"
   },
   "segments": [

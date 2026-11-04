@@ -103,7 +103,8 @@ def main():
         writer.writeheader()
         writer.writerows(segments)
     report = {
-        "source_hashes": {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+        "source_hash_encoding": "SHA256 of UTF-8 text bytes with CRLF normalized to LF",
+        "source_hashes": {p.name: hashlib.sha256(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
                           for p in (args.logs, args.metadata_history, args.jobs)},
         "segments": segments, "resume_checks": checks,
         "all_segments_match_launch_metadata": all(s["metadata_matches_launch"] for s in segments),

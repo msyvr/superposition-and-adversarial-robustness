@@ -8,7 +8,7 @@ The November 3 snapshot contains nine assigned runs and ten observed process sta
 
 One segment resumes from epoch 30. Its previous segment ended at epoch 30, so the resumed segment's first completed epoch (31) is not present in the preceding segment. **There is no completed natural repeated-epoch comparison yet.** This absence is recorded, not counted as a passing check. Further restarts can provide the comparison without a duplicate training experiment.
 
-This is an interim snapshot, not proof that any model has finished 200 epochs. Inputs and output hashes allow the audit to be rerun after later segments arrive.
+This is an interim snapshot, not proof that any model has finished 200 epochs. Inputs and output hashes allow the audit to be rerun after later segments arrive. Source text hashes normalize CRLF to LF, so Windows and Unix checkouts verify identically; binary checkpoint hashes elsewhere remain byte-exact. This provenance-only revision does not refresh the historical snapshot or change segment/resume decisions.
 
 ## Outputs
 
