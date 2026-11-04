@@ -1,0 +1,338 @@
+{
+  "checked_utc": "2026-11-03T16:55:50.916178+00:00",
+  "hf_revision": "bea703835bed24f58996bc4f422167ce2dbeab49",
+  "fits_checked": 35,
+  "csv_max_mean_difference": 0.0,
+  "conditions": [
+    {
+      "c": 0.5,
+      "lambda": 0.1,
+      "mean": 35.39012021210236,
+      "sd": 0.5763821274919235,
+      "fits": [
+        {
+          "seed": 1001,
+          "count": 35.02298539919639,
+          "path": "week3_c4/p5/cifar10_resnet18/batch128/eps_0.0/run_0/layer4.1/c0.5_lambda0.1/seed_1001/fit.json",
+          "sha256": "b400e7faac9b4b513ed863d0d0fd2646f9f61754b2743db326a8e9f1ad64e0b2",
+          "x5_commit": "6f949c531856f7b9567d7e7ae48bfa401b40af6b"
+        },
+        {
+          "seed": 1002,
+          "count": 36.11626153020309,
+          "path": "week3_c4/p5/cifar10_resnet18/batch128/eps_0.0/run_0/layer4.1/c0.5_lambda0.1/seed_1002/fit.json",
+          "sha256": "fe4ca7fce58a644482d96252b94b698ac7f5073e5644b386b2a3b5d6e22a611b",
+          "x5_commit": "6f949c531856f7b9567d7e7ae48bfa401b40af6b"
+        },
+        {
+          "seed": 1003,
+          "count": 35.71230088728597,
+          "path": "week3_c4/p5/cifar10_resnet18/batch128/eps_0.0/run_0/layer4.1/c0.5_lambda0.1/seed_1003/fit.json",
+          "sha256": "14c55eedd0c5e9e067b27d7d41d18ed3df73759603673361328b527df4d764b1",
+          "x5_commit": "6f949c531856f7b9567d7e7ae48bfa401b40af6b"
+        },
+        {
+          "seed": 1004,
+          "count": 35.4563360785696,
+          "path": "week3_c4/p5/cifar10_resnet18/batch128/eps_0.0/run_0/layer4.1/c0.5_lambda0.1/seed_1004/fit.json",
+          "sha256": "3734d63c7c76cbe0b1e5032abb92a87074237adfd868d8df4452a7322dfcb67b",
+          "x5_commit": "6f949c531856f7b9567d7e7ae48bfa401b40af6b"
+        },
+        {
+          "seed": 1005,
+          "count": 34.642717165256734,
+          "path": "week3_c4/p5/cifar10_resnet18/batch128/eps_0.0/run_0/layer4.1/c0.5_lambda0.1/seed_1005/fit.json",
+          "sha256": "f634cb1303541a2d96560c1453f3be76b2f262309d484c71c6a9885037473e64",
+          "x5_commit": "6f949c531856f7b9567d7e7ae48bfa401b40af6b"
+        }
+      ]
+    },
+    {
+      "c": 1,
+      "lambda": 0.1,
+      "mean": 54.59279232730709,
+      "sd": 1.3864053454825584,
+      "fits": [
+        {
+          "seed": 1001,
+          "count": 52.366096958810516,
+          "path": "week3_c4/p5/cifar10_resnet18/batch128/eps_0.0/run_0/layer4.1/c1_lambda0.1/seed_1001/fit.json",
+          "sha256": "6071d6fb26cf9f35965c3b40d40c13aa3b22a5436ffe64cf6b59a3391a3bf421",
+          "x5_commit": null
+        },
+        {
+          "seed": 1002,
+          "count": 55.067202265186815,
+          "path": "week3_c4/p5/cifar10_resnet18/batch128/eps_0.0/run_0/layer4.1/c1_lambda0.1/seed_1002/fit.json",
+          "sha256": "e36bbcd5e4418b2df8d542dccf26314f100878c3c43e97e70785667e684298f4",
+          "x5_commit": null
+        },
+        {
+          "seed": 1003,
+          "count": 56.10292344757536,
+          "path": "week3_c4/p5/cifar10_resnet18/batch128/eps_0.0/run_0/layer4.1/c1_lambda0.1/seed_1003/fit.json",
+          "sha256": "421e4b382e167a3b0ff5c155f721f1edfdfb2727f5ac7f57c7ea92d61eb44d87",
+          "x5_commit": null
+        },
+        {
+          "seed": 1004,
+          "count": 54.40127812041707,
+          "path": "week3_c4/p5/cifar10_resnet18/batch128/eps_0.0/run_0/layer4.1/c1_lambda0.1/seed_1004/fit.json",
+          "sha256": "b41082db6e5f259025cd7733c041402f3d03909847b4be953263f8cab20ca590",
+          "x5_commit": null
+        },
+        {
+          "seed": 1005,
+          "count": 55.02646084454567,
+          "path": "week3_c4/p5/cifar10_resnet18/batch128/eps_0.0/run_0/layer4.1/c1_lambda0.1/seed_1005/fit.json",
+          "sha256": "8b8d6d7f936c57c8fbf59c731cd65538f74007f3f242f4d766d07cb720fabe79",
+          "x5_commit": null
+        }
+      ]
+    },
+    {
+      "c": 2,
+      "lambda": 0.1,
+      "mean": 74.7993703276387,
+      "sd": 1.1702206111212607,
+      "fits": [
+        {
+          "seed": 1001,
+          "count": 74.21205679967085,
+          "path": "week3_c4/p5/cifar10_resnet18/batch128/eps_0.0/run_0/layer4.1/c2_lambda0.1/seed_1001/fit.json",
+          "sha256": "7f7667ef93d78259cdac9fe5489c98368095f1c8d91bfbf9866dd8e27a836864",
+          "x5_commit": "6f949c531856f7b9567d7e7ae48bfa401b40af6b"
+        },
+        {
+          "seed": 1002,
+          "count": 73.25824639931345,
+          "path": "week3_c4/p5/cifar10_resnet18/batch128/eps_0.0/run_0/layer4.1/c2_lambda0.1/seed_1002/fit.json",
+          "sha256": "6f257968b76a422e43c8449439ae71c95927c8af802188f6a2cc8b43ddea5ed6",
+          "x5_commit": "6f949c531856f7b9567d7e7ae48bfa401b40af6b"
+        },
+        {
+          "seed": 1003,
+          "count": 75.58714271467836,
+          "path": "week3_c4/p5/cifar10_resnet18/batch128/eps_0.0/run_0/layer4.1/c2_lambda0.1/seed_1003/fit.json",
+          "sha256": "7e29545671adf0edbc14db9e85439e66dde4a0ed2564df9cb43806042d1863f2",
+          "x5_commit": "6f949c531856f7b9567d7e7ae48bfa401b40af6b"
+        },
+        {
+          "seed": 1004,
+          "count": 76.25659174401463,
+          "path": "week3_c4/p5/cifar10_resnet18/batch128/eps_0.0/run_0/layer4.1/c2_lambda0.1/seed_1004/fit.json",
+          "sha256": "20a322b0ce87429080b2a5bea3f9b6e5117e260da3b4813eec82f9c55dbb05db",
+          "x5_commit": "6f949c531856f7b9567d7e7ae48bfa401b40af6b"
+        },
+        {
+          "seed": 1005,
+          "count": 74.68281398051623,
+          "path": "week3_c4/p5/cifar10_resnet18/batch128/eps_0.0/run_0/layer4.1/c2_lambda0.1/seed_1005/fit.json",
+          "sha256": "5d9dc33633e7dcb96c9f654dae450e582c588d79bbcfe99d0684efa6acc5a3a6",
+          "x5_commit": "6f949c531856f7b9567d7e7ae48bfa401b40af6b"
+        }
+      ]
+    },
+    {
+      "c": 4,
+      "lambda": 0.1,
+      "mean": 103.98247811102858,
+      "sd": 3.885324855506073,
+      "fits": [
+        {
+          "seed": 1001,
+          "count": 104.31030160692816,
+          "path": "week3_c4/p5/cifar10_resnet18/batch128/eps_0.0/run_0/layer4.1/c4_lambda0.1/seed_1001/fit.json",
+          "sha256": "4709778597776543799ce2c9a86dcf4f2599cfa2d4871728ec76bc8b16d14f0b",
+          "x5_commit": "6f949c531856f7b9567d7e7ae48bfa401b40af6b"
+        },
+        {
+          "seed": 1002,
+          "count": 104.18137206459424,
+          "path": "week3_c4/p5/cifar10_resnet18/batch128/eps_0.0/run_0/layer4.1/c4_lambda0.1/seed_1002/fit.json",
+          "sha256": "6f8d90fc65045f6741afe41ca77a542a96520d339ff92c23cfcbd22f7ecf3850",
+          "x5_commit": "6f949c531856f7b9567d7e7ae48bfa401b40af6b"
+        },
+        {
+          "seed": 1003,
+          "count": 99.48782554079041,
+          "path": "week3_c4/p5/cifar10_resnet18/batch128/eps_0.0/run_0/layer4.1/c4_lambda0.1/seed_1003/fit.json",
+          "sha256": "52a50c965b2732f6576709049e0257641962b0c2bcc09b649c46d52170ba4fc8",
+          "x5_commit": "6f949c531856f7b9567d7e7ae48bfa401b40af6b"
+        },
+        {
+          "seed": 1004,
+          "count": 109.9765462682545,
+          "path": "week3_c4/p5/cifar10_resnet18/batch128/eps_0.0/run_0/layer4.1/c4_lambda0.1/seed_1004/fit.json",
+          "sha256": "afe2ea22f4ce5ee3ad093f7c802516e85a1e2ed4db0a661d5811f6806041e8a8",
+          "x5_commit": "6f949c531856f7b9567d7e7ae48bfa401b40af6b"
+        },
+        {
+          "seed": 1005,
+          "count": 101.95634507457562,
+          "path": "week3_c4/p5/cifar10_resnet18/batch128/eps_0.0/run_0/layer4.1/c4_lambda0.1/seed_1005/fit.json",
+          "sha256": "369d78f8cc97b79805cf5d60a0ce893fd24e53943e10acb0c14191e75ad49554",
+          "x5_commit": "6f949c531856f7b9567d7e7ae48bfa401b40af6b"
+        }
+      ]
+    },
+    {
+      "c": 1,
+      "lambda": 0.2,
+      "mean": 35.1690857196931,
+      "sd": 0.986054654056706,
+      "fits": [
+        {
+          "seed": 1001,
+          "count": 34.20474650345681,
+          "path": "week3_c4/p5/cifar10_resnet18/batch128/eps_0.0/run_0/layer4.1/c1_lambda0.2/seed_1001/fit.json",
+          "sha256": "d3aed99e2692c217611e33dbb2b6b988122d09fbf6c3bc31af71ceb09d154e7a",
+          "x5_commit": "6f949c531856f7b9567d7e7ae48bfa401b40af6b"
+        },
+        {
+          "seed": 1002,
+          "count": 35.788729901993655,
+          "path": "week3_c4/p5/cifar10_resnet18/batch128/eps_0.0/run_0/layer4.1/c1_lambda0.2/seed_1002/fit.json",
+          "sha256": "f9dfe6310d74cc422c64f232afa3e664c70bebb06c42fb41081d950938fb3482",
+          "x5_commit": "6f949c531856f7b9567d7e7ae48bfa401b40af6b"
+        },
+        {
+          "seed": 1003,
+          "count": 35.46107473024222,
+          "path": "week3_c4/p5/cifar10_resnet18/batch128/eps_0.0/run_0/layer4.1/c1_lambda0.2/seed_1003/fit.json",
+          "sha256": "dd131d6deb7677c08dc4f770064a50ca77a6c78b250ee3775b4b1e0f43b036ac",
+          "x5_commit": "6f949c531856f7b9567d7e7ae48bfa401b40af6b"
+        },
+        {
+          "seed": 1004,
+          "count": 36.31093403433155,
+          "path": "week3_c4/p5/cifar10_resnet18/batch128/eps_0.0/run_0/layer4.1/c1_lambda0.2/seed_1004/fit.json",
+          "sha256": "7254e444370cf2e31b467d87e1e4b05a12a3095b40c66425dbc88cb19079b1db",
+          "x5_commit": "6f949c531856f7b9567d7e7ae48bfa401b40af6b"
+        },
+        {
+          "seed": 1005,
+          "count": 34.07994342844127,
+          "path": "week3_c4/p5/cifar10_resnet18/batch128/eps_0.0/run_0/layer4.1/c1_lambda0.2/seed_1005/fit.json",
+          "sha256": "503424de9022fdac366d087fcde76fea9810013b638c40da9c33cced9c75ceb0",
+          "x5_commit": "6f949c531856f7b9567d7e7ae48bfa401b40af6b"
+        }
+      ]
+    },
+    {
+      "c": 1,
+      "lambda": 0.05,
+      "mean": 76.09320010904288,
+      "sd": 2.1788626881521256,
+      "fits": [
+        {
+          "seed": 1001,
+          "count": 73.84772760005372,
+          "path": "week3_c4/p5/cifar10_resnet18/batch128/eps_0.0/run_0/layer4.1/c1_lambda0.05/seed_1001/fit.json",
+          "sha256": "ba6285b7511b7e2649bd288924dd9ffc72e008d139cc4e668538b77acbccae48",
+          "x5_commit": "6f949c531856f7b9567d7e7ae48bfa401b40af6b"
+        },
+        {
+          "seed": 1002,
+          "count": 77.02439252064107,
+          "path": "week3_c4/p5/cifar10_resnet18/batch128/eps_0.0/run_0/layer4.1/c1_lambda0.05/seed_1002/fit.json",
+          "sha256": "5adc27f70e329c2a5e8555adc840de4d47389e1995012ee580b1596008fc95bd",
+          "x5_commit": "6f949c531856f7b9567d7e7ae48bfa401b40af6b"
+        },
+        {
+          "seed": 1003,
+          "count": 75.40344163217877,
+          "path": "week3_c4/p5/cifar10_resnet18/batch128/eps_0.0/run_0/layer4.1/c1_lambda0.05/seed_1003/fit.json",
+          "sha256": "d183c0271846683fe44ed54f680bdf905546fd3a7db45ad7c0db2dc3dac936b4",
+          "x5_commit": "6f949c531856f7b9567d7e7ae48bfa401b40af6b"
+        },
+        {
+          "seed": 1004,
+          "count": 79.39702871704007,
+          "path": "week3_c4/p5/cifar10_resnet18/batch128/eps_0.0/run_0/layer4.1/c1_lambda0.05/seed_1004/fit.json",
+          "sha256": "55872349db43b09e201517e526e479eb46f7bea105872d67f2e3dafa533a3fe6",
+          "x5_commit": "6f949c531856f7b9567d7e7ae48bfa401b40af6b"
+        },
+        {
+          "seed": 1005,
+          "count": 74.79341007530077,
+          "path": "week3_c4/p5/cifar10_resnet18/batch128/eps_0.0/run_0/layer4.1/c1_lambda0.05/seed_1005/fit.json",
+          "sha256": "02487b5e257e9d4441573b2c4d4efa8fcb464d20620fc9fb96bedc5eeff759a7",
+          "x5_commit": "6f949c531856f7b9567d7e7ae48bfa401b40af6b"
+        }
+      ]
+    },
+    {
+      "c": 1,
+      "lambda": 0.025,
+      "mean": 106.28336044104802,
+      "sd": 4.975883238993977,
+      "fits": [
+        {
+          "seed": 1001,
+          "count": 100.4293756283522,
+          "path": "week3_c4/p5/cifar10_resnet18/batch128/eps_0.0/run_0/layer4.1/c1_lambda0.025/seed_1001/fit.json",
+          "sha256": "eada7c8a973cbbef1b5b62587f3f87cf3a3e11d8906dec3db77cf325d0d10f37",
+          "x5_commit": "6f949c531856f7b9567d7e7ae48bfa401b40af6b"
+        },
+        {
+          "seed": 1002,
+          "count": 109.3284737401314,
+          "path": "week3_c4/p5/cifar10_resnet18/batch128/eps_0.0/run_0/layer4.1/c1_lambda0.025/seed_1002/fit.json",
+          "sha256": "4a2c5e9079992614b18a4672440b770c4557f7e3209bb4618b5dafd0b202130f",
+          "x5_commit": "6f949c531856f7b9567d7e7ae48bfa401b40af6b"
+        },
+        {
+          "seed": 1003,
+          "count": 101.47381609639446,
+          "path": "week3_c4/p5/cifar10_resnet18/batch128/eps_0.0/run_0/layer4.1/c1_lambda0.025/seed_1003/fit.json",
+          "sha256": "4c30610cb30701d6edf6a420d8eed34031e9ad1199462db605f093ac1bfdc9a3",
+          "x5_commit": "6f949c531856f7b9567d7e7ae48bfa401b40af6b"
+        },
+        {
+          "seed": 1004,
+          "count": 108.79951849818296,
+          "path": "week3_c4/p5/cifar10_resnet18/batch128/eps_0.0/run_0/layer4.1/c1_lambda0.025/seed_1004/fit.json",
+          "sha256": "e9b938693594e38391dad5375e95e36e3f154acda1a4050001c0cf2d0b9f1633",
+          "x5_commit": "6f949c531856f7b9567d7e7ae48bfa401b40af6b"
+        },
+        {
+          "seed": 1005,
+          "count": 111.38561824217909,
+          "path": "week3_c4/p5/cifar10_resnet18/batch128/eps_0.0/run_0/layer4.1/c1_lambda0.025/seed_1005/fit.json",
+          "sha256": "1fae216852a032796eaa34df5af6e7e61af04b6d3aa488ff0d38c09cbec17d1d",
+          "x5_commit": "6f949c531856f7b9567d7e7ae48bfa401b40af6b"
+        }
+      ]
+    }
+  ],
+  "x5_comparison": [
+    {
+      "scale": 0.5,
+      "predicted": 42.86587515264018,
+      "observed": 35.39012021210236,
+      "relative_error": 0.1743987475799237,
+      "tolerance": 0.05,
+      "passed": false
+    },
+    {
+      "scale": 2.0,
+      "predicted": 57.08267363111465,
+      "observed": 74.7993703276387,
+      "relative_error": 0.31036907645592515,
+      "tolerance": 0.05,
+      "passed": false
+    },
+    {
+      "scale": 4.0,
+      "predicted": 60.31275090171248,
+      "observed": 103.98247811102858,
+      "relative_error": 0.7240546411235933,
+      "tolerance": 0.05,
+      "passed": false
+    }
+  ],
+  "all_three_passed": false,
+  "limitations": "Saved fit-record arithmetic/provenance check; no refitting or independent count recomputation from the 30 target SAE weights. One CNN and layer, five SAE seeds.",
+  "followup_weight_replay": "target_weight_replay.json independently replays all 35 counts, maximum absolute discrepancy 6.198638260457301e-7; supersedes saved-record-only limitation"
+}
