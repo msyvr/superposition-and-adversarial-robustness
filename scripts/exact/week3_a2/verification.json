@@ -1,0 +1,82 @@
+{
+  "all_900_geometries_match_B8": true,
+  "max_cosine_discrepancy": 3.3306690738754696e-16,
+  "welch_intervals_checked": 12,
+  "max_welch_interval_discrepancy": 2.1538326677728037e-14,
+  "max_independent_mean_discrepancy": 7.105427357601002e-15,
+  "actual_weight_detector_fixtures": [
+    {
+      "arm": "standard",
+      "sparsity_index": 0,
+      "restart": 1,
+      "examples": 256,
+      "noise_levels": 4,
+      "all_decisions_match": true
+    },
+    {
+      "arm": "standard",
+      "sparsity_index": 7,
+      "restart": 1,
+      "examples": 256,
+      "noise_levels": 4,
+      "all_decisions_match": true
+    },
+    {
+      "arm": "standard",
+      "sparsity_index": 29,
+      "restart": 1,
+      "examples": 256,
+      "noise_levels": 4,
+      "all_decisions_match": true
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 0,
+      "restart": 1,
+      "examples": 256,
+      "noise_levels": 4,
+      "all_decisions_match": true
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 7,
+      "restart": 1,
+      "examples": 256,
+      "noise_levels": 4,
+      "all_decisions_match": true
+    },
+    {
+      "arm": "adversarial",
+      "sparsity_index": 29,
+      "restart": 1,
+      "examples": 256,
+      "noise_levels": 4,
+      "all_decisions_match": true
+    },
+    {
+      "arm": "penalty",
+      "sparsity_index": 0,
+      "restart": 1,
+      "examples": 256,
+      "noise_levels": 4,
+      "all_decisions_match": true
+    },
+    {
+      "arm": "penalty",
+      "sparsity_index": 7,
+      "restart": 1,
+      "examples": 256,
+      "noise_levels": 4,
+      "all_decisions_match": true
+    },
+    {
+      "arm": "penalty",
+      "sparsity_index": 29,
+      "restart": 1,
+      "examples": 256,
+      "noise_levels": 4,
+      "all_decisions_match": true
+    }
+  ],
+  "limits": "Geometry checked for all 900. Detector implementation independently checked on 9 fixed checkpoints x 256 examples x 4 levels, not an independent rerun of all90M inputs."
+}

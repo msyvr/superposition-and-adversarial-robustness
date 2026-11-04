@@ -1,0 +1,66 @@
+{
+  "freeze": {
+    "commit": "a0564d79b3cd0c1a3fb540cd9337b4fb0e02c79d",
+    "prereg_sha256": "3c332cd6dcd393156a7a9db0868f9dad39b001ad9256df3de58758f57b804738",
+    "limitation": "Operator must supply the agreed freeze commit; absence of placeholders alone is not mentor approval."
+  },
+  "arms": [
+    {
+      "arm": "standard",
+      "models": 300,
+      "source_sha256": "11124f2b89169c7267de9cfd2a0be7cb520cbd0234edf3f81a07d4b79014d9d9",
+      "hash_metadata_dimensions_fpd_checks": "pass"
+    },
+    {
+      "arm": "adversarial",
+      "models": 300,
+      "source_sha256": "dc92cbaa6cad96bc1be9df5c8473fad416b765fb6568f0c376d7448cff179dfd",
+      "hash_metadata_dimensions_fpd_checks": "pass"
+    },
+    {
+      "arm": "penalty",
+      "models": 300,
+      "source_sha256": "8e19325fcc6047eadd7f160281537477b4d6a443ca4fc0eda5b050a36c8a563e",
+      "hash_metadata_dimensions_fpd_checks": "pass"
+    }
+  ],
+  "inclusion": {
+    "kept_sparsity_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+    ],
+    "excluded_sparsity_indices": [],
+    "fixed_before_other_readouts": true,
+    "evidence": "Mahesh B7 commit dd8b2bf and posted inclusion before other penalty readouts; source snapshot fbf6a73809eff6353174557bed00d04dcc36089e",
+    "source_inclusion_sha256": "712fa9a7fef853d0831db6b5795bb669c085353678142867662eba3e9d3accd5",
+    "limitation": "Preserves the committed/reported timing; does not inspect private uncommitted activity."
+  }
+}
