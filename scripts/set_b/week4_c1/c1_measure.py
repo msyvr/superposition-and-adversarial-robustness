@@ -202,6 +202,14 @@ def stage_acts(setb: SetB, model, eps: float, stage: str, adv_images):
     return clean, adv
 
 
+def platform() -> dict:
+    """The GPU, torch version and TF32 flags as they are set, recorded in every result file."""
+    import torch
+    return {"gpu": torch.cuda.get_device_name(0), "torch": torch.__version__,
+            "allow_tf32_matmul": torch.backends.cuda.matmul.allow_tf32,
+            "allow_tf32_cudnn": torch.backends.cudnn.allow_tf32}
+
+
 def norms_pass(a, hub: Hub, setb: SetB, group: str) -> list[dict]:
     """Per-model mean activation norms at every stage (clean and adversarial) for a reference group."""
     records = []
@@ -220,7 +228,7 @@ def norms_pass(a, hub: Hub, setb: SetB, group: str) -> list[dict]:
             rec[stage] = {"clean": count.mean_activation_norm(clean), "adversarial": count.mean_activation_norm(adv)}
             del clean, adv
         hub.write_json({"group": group, "epsilon": eps, "run": run, "model": path, "norms": rec,
-                        "images_fingerprint": setb.fingerprint}, p)
+                        "images_fingerprint": setb.fingerprint, **platform()}, p)
         records.append(rec)
         del model
     return records
@@ -246,8 +254,7 @@ def measure(a, hub: Hub, setb: SetB, refs: dict, seeds) -> None:
             base = {"group": group, "epsilon": eps, "run": run, "training_seed": 42 + run, "model": path,
                     "reference_group": a.reference, "images_fingerprint": setb.fingerprint,
                     "adversarial_inputs": None if eps == 0 else setb.attack_record(eps),
-                    "authors_commit": AUTHORS_COMMIT, "torch": torch.__version__,
-                    "gpu": torch.cuda.get_device_name(0), "allow_tf32": False,
+                    "authors_commit": AUTHORS_COMMIT, **platform(),
                     "count_version": count.VERSION, "comparison_version": comparison.VERSION}
             acc = {"clean": setb.accuracy(model, setb.images),
                    "adversarial": None if eps == 0 else setb.accuracy(model, adv_images)}
@@ -379,12 +386,13 @@ def main() -> None:
     missing = sorted(p for p in needed if p not in hub.files)
     if missing:
         sys.exit("missing models: " + ", ".join(missing))
-    print(f"GPU: {torch.cuda.get_device_name(0)}", flush=True)
+    print(f"GPU: {torch.cuda.get_device_name(0)}; torch {torch.__version__}; TF32 matmul "
+          f"{torch.backends.cuda.matmul.allow_tf32}, cudnn {torch.backends.cudnn.allow_tf32}", flush=True)
     print(f"seeds (config.toml [seeds] autoencoder): {seeds}; groups {a.groups}; epsilons "
           f"{a.epsilons or 'all'}; conditions {a.conditions}; reference {a.reference}; stages {a.stages}", flush=True)
     setb = SetB(hub, a.work)
     refs = reference_norms(norms_pass(a, hub, setb, a.reference))
-    hub.write_json({"reference_group": a.reference, "reference_norms": refs,
+    hub.write_json({"reference_group": a.reference, "reference_norms": refs, **platform(),
                     "models": [p for _, _, p in GROUPS[a.reference]]}, f"week4_c1/{a.reference}_ref/reference.json")
     print("reference norms:", json.dumps(refs), flush=True)
     measure(a, hub, setb, refs, seeds)
