@@ -14,14 +14,15 @@ for clean and adversarial inputs: the T4 models (registered) or, for A7's second
 
 Model groups (--groups): t4 (the registered epsilon = 0 models, week 2 C1), adversarial (the nine, week 3 C2),
 ncsa (A7's epsilon = 0 controls). Results go to Hugging Face under week4_c1/<reference>_ref/<group>/eps_<e>/
-run_<i>/<stage>/ as they finish; a rerun skips finished files. --report collects them into c1_values.csv and
-c1_values.md next to this script.
+run_<i>/<stage>/ as they finish; a rerun skips finished files. --report collects them into a table: with
+--stages layer4.1, c1_values_<reference>_ref.csv/.md (C1); with --stages layer3.1 layer2.1 layer1.1 relu,
+c5_values_<reference>_ref.csv/.md (C5); with every stage (the default), c1_c5_values_<reference>_ref.csv/.md.
 
 From the repository root, on a machine with a GPU, HF_TOKEN set:
   uv run --with torchvision --with nnsight --with huggingface_hub \
       python scripts/set_b/week4_c1/c1_measure.py --groups t4 adversarial --stages layer4.1
   (C6 and C3 first: --groups t4 adversarial --epsilons 0 0.03 --stages layer4.1 --conditions raw)
-  uv run --with huggingface_hub python scripts/set_b/week4_c1/c1_measure.py --report
+  uv run --with huggingface_hub python scripts/set_b/week4_c1/c1_measure.py --report --stages layer4.1
 """
 
 import argparse
@@ -303,11 +304,22 @@ def measure(a, hub: Hub, setb: SetB, refs: dict, seeds) -> None:
             del model
 
 
+def report_name(stages) -> tuple[str, str]:
+    """The table's file prefix and task: c1 for layer4.1 alone, c5 for C5's four stages, c1_c5 for any other mix."""
+    chosen = set(stages)
+    if chosen == {STAGES[0]}:
+        return "c1", "C1"
+    if chosen == set(STAGES[1:]):
+        return "c5", "C5"
+    return "c1_c5", "C1/C5"
+
+
 def report(a, hub: Hub) -> None:
+    prefix, task = report_name(a.stages)
     rows = []
     for group, models in GROUPS.items():
         for eps, run, _ in models:
-            for stage in STAGES:
+            for stage in (s for s in STAGES if s in a.stages):
                 d = result_dir(a.reference, group, eps, run, stage)
                 for cond in CONDITIONS:
                     cp, kp = f"{d}/count_{cond}.json", f"{d}/comparison_{cond}.json"
@@ -326,8 +338,8 @@ def report(a, hub: Hub) -> None:
                         "comparison_adversarial": (k.get("adversarial") or {}).get("statistic"),
                     })
     if not rows:
-        sys.exit(f"no results yet for reference {a.reference}")
-    out = a.out / f"c1_values_{a.reference}_ref.csv"
+        sys.exit(f"no results yet for reference {a.reference} at stages {a.stages}")
+    out = a.out / f"{prefix}_values_{a.reference}_ref.csv"
     with out.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()
@@ -335,7 +347,7 @@ def report(a, hub: Hub) -> None:
 
     def fmt(v):
         return "" if v is None else f"{v:.2f}"
-    lines = [f"# Week 4 C1/C5: count and comparison statistic (global rescale to the {a.reference} models)", ""]
+    lines = [f"# Week 4 {task}: count and comparison statistic (global rescale to the {a.reference} models)", ""]
     for stage in STAGES:
         sr = [r for r in rows if r["stage"] == stage]
         if not sr:
@@ -345,7 +357,7 @@ def report(a, hub: Hub) -> None:
         lines += [f"| {r['group']} | {r['epsilon']:g} | {r['run']} | {r['condition']} | {fmt(r['count'])} | "
                   f"{fmt(r['comparison'])} |" for r in sr]
         lines.append("")
-    (a.out / f"c1_values_{a.reference}_ref.md").write_text("\n".join(lines), encoding="utf-8")
+    (a.out / f"{prefix}_values_{a.reference}_ref.md").write_text("\n".join(lines), encoding="utf-8")
     print("\n".join(lines))
     print(f"wrote {out.name} and its .md in {a.out}")
 
@@ -360,7 +372,8 @@ def main() -> None:
                     help="only the models at these epsilons, e.g. 0 0.03 (default: every model in the groups)")
     ap.add_argument("--reference", choices=("t4", "ncsa"), default="t4",
                     help="whose epsilon = 0 mean norms the global rescale uses: t4 (registered) or ncsa (A7)")
-    ap.add_argument("--report", action="store_true", help="collect the finished results into c1_values_*.csv/md")
+    ap.add_argument("--report", action="store_true",
+                    help="collect the finished results at --stages into a table (no GPU)")
     ap.add_argument("--work", type=Path, default=Path.home() / "c1_work")
     ap.add_argument("--out", type=Path, default=HERE)
     a = ap.parse_args()
