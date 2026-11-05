@@ -6,6 +6,11 @@ measure, with no rescaling). The three per-seed ratios, their mean and standard 
 value at 1x width (week 2 C4's reading, fig8b_1x_layer4_read_values.csv), for clean inputs, adversarial inputs and
 their average (the model's count).
 
+The task's rule (week 4 C6, X4's architecture from Figure 8b): if Bereska et al. have not said which network their
+1x denotes, compare the raw layer4.1 count ratio (epsilon = 0.03 over epsilon = 0, clean inputs) with Figure 8b's 1x
+value at epsilon = 0.03. If their value lies within the range of set (b)'s three runs (a convention), their 1x is the
+standard ResNet-18. The verdict below applies that rule to the per-seed ratios and is recorded for week 6.
+
 Reads C1's results from Hugging Face (week4_c1/t4_ref/...; c1_measure.py writes them), so it needs no GPU.
 epsilon = 0 is the T4 group (the registered epsilon = 0 models). Writes c6_ratio.json and c6_ratio.md next to this
 script. An epsilon whose six count files are not all there yet is skipped and listed.
@@ -17,6 +22,7 @@ From the repository root, HF_TOKEN set:
 import argparse
 import csv
 import json
+import math
 import os
 import statistics
 import sys
@@ -75,6 +81,24 @@ def compare(eps: float, r: dict, fig: dict | None) -> dict:
     return out
 
 
+def x4_verdict(results: list[dict]) -> dict | None:
+    """The task's rule on the epsilon = 0.03, clean-input row: is Figure 8b's value within the three runs' range?"""
+    row = next((r["comparison"]["clean"] for r in results if math.isclose(r["epsilon"], 0.03)), None)
+    if row is None or "fig8b" not in row:
+        return None
+    lo, hi = min(row["ours_per_seed"]), max(row["ours_per_seed"])
+    inside = lo <= row["fig8b"] <= hi
+    return {
+        "rule": ("if Figure 8b's 1x value at epsilon = 0.03 lies within the range of set (b)'s three runs (raw "
+                 "layer4.1 count ratio, clean inputs), their 1x is the standard ResNet-18 (a convention)"),
+        "applies_because": "Bereska et al. have not said which network their 1x denotes",
+        "fig8b": row["fig8b"], "runs": row["ours_per_seed"], "range": [lo, hi], "inside_range": inside,
+        "conclusion": ("Figure 8b's 1x is the standard ResNet-18" if inside else
+                       "Figure 8b's value lies outside the range of set (b)'s three runs, so the rule does not "
+                       "identify their 1x as the standard ResNet-18"),
+    }
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--stage", default="layer4.1")
@@ -118,15 +142,28 @@ def main() -> None:
     summary = {"stage": a.stage, "condition": a.condition, "reference_folder": f"{a.reference}_ref",
                "pairing": "run r of epsilon = 0 (T4) with run r of each epsilon; training seed 42 + r",
                "fig8b_source": str(a.fig8b.relative_to(ROOT)) if a.fig8b.is_relative_to(ROOT) else str(a.fig8b),
-               "count_files": base_paths, "results": results, "skipped_epsilons": skipped}
+               "count_files": base_paths, "x4_verdict": x4_verdict(results), "results": results,
+               "skipped_epsilons": skipped}
     a.out.mkdir(parents=True, exist_ok=True)
     (a.out / "c6_ratio.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
 
-    lines = [f"# Week 4 C6: count ratio against Figure 8b ({a.stage}, {a.condition})", "",
-             ("Ratio = count of the model trained at epsilon over the epsilon = 0 model with the same training "
-              "seed. Figure 8b's value is week 2 C4's reading at 1x width."), "",
-             "| epsilon | input | run 0 | run 1 | run 2 | mean (sd) | Figure 8b | difference | relative |",
-             "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+    lines = [f"# Week 4 C6: count ratio against Figure 8b ({a.stage}, {a.condition})", ""]
+    v = summary["x4_verdict"]
+    if v is not None:
+        lo, hi = v["range"]
+        lines += [("Rule (week 4 C6, applies because Bereska et al. have not said which network their 1x denotes): "
+                   "if Figure 8b's 1x value at epsilon = 0.03 lies within the range of set (b)'s three runs (raw "
+                   "layer4.1 count ratio, clean inputs), their 1x is the standard ResNet-18."), "",
+                  (f"Figure 8b at epsilon = 0.03: {v['fig8b']:.4f}. Set (b)'s three runs: "
+                   f"{', '.join(f'{x:.4f}' for x in v['runs'])} (range {lo:.4f} to {hi:.4f}). "
+                   f"Inside the range: **{'yes' if v['inside_range'] else 'no'}**."), "",
+                  f"**Conclusion (recorded for week 6): {v['conclusion']}.**", ""]
+    else:
+        lines += ["The rule needs the epsilon = 0.03 row, not measured yet.", ""]
+    lines += [("Ratio = count of the model trained at epsilon over the epsilon = 0 model with the same training "
+               "seed. Figure 8b's value is week 2 C4's reading at 1x width."), "",
+              "| epsilon | input | run 0 | run 1 | run 2 | mean (sd) | Figure 8b | difference | relative |",
+              "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
     for res in results:
         for name, row in res["comparison"].items():
             ps = " | ".join(f"{x:.4f}" for x in row["ours_per_seed"])
