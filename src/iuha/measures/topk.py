@@ -17,11 +17,26 @@ Autoencoder
     x_hat = W_dec · TopK_k(W_enc (x - b_pre) + b_enc) + b_pre, with b_pre initialized to the per-channel mean of the
     training rows. Expansion 8 (latents = 8 x channels), batch 4096, Adam at 5e-4, until the mean training loss
     changes by less than 1 percent between epochs, at most 50 epochs; k in {8, 16, 32}, 16 primary.
-    The registration does not say more. As in Gao et al. (2024)'s TopK autoencoder: the k largest pre-activations
-    pass through a ReLU, so at most k latents are active and none is negative; W_dec's columns start as random unit
-    vectors and W_enc as W_dec's transpose; b_enc starts at zero; the loss is the mean squared error. Unlike Gao et
-    al., there is no auxiliary loss for dead latents and W_dec's columns are not held at unit norm, since the
-    registration names neither; each fit records its dead latents instead.
+    Gorton and Lewis's Appendix B where it states a setting, Gao et al. (2024) where it is silent (Monica's review of
+    PR #22):
+    - the k largest pre-activations pass through a ReLU, so at most k latents are active and none is negative;
+      W_dec's columns start as random unit vectors and W_enc as W_dec's transpose; b_enc starts at zero.
+    - Unit-norm decoder (Gao et al.'s released code, train.py at 4965b94, lines 585-586): after every backward pass
+      W_dec's columns are set back to unit norm and each column's gradient component along it is removed.
+    - Loss: the squared error scaled by the rows' variance (Gao et al.'s mse_scale), so it is the fraction of
+      variance unexplained and the auxiliary weight means the same at every activation scale; plus AuxK.
+    - AuxK (Appendix B: "top-k_aux was 512 and the auxiliary loss weight was 1", capped at the dictionary size): the
+      aux_k largest pre-activations of the dead latents, through a ReLU, reconstruct the main residual e = x - x_hat;
+      the term is sum ||e - e_hat||^2 / sum ||e - e_bar||^2 over the batch, Gao et al.'s normalized_mse. Its value
+      is their code's: b_pre, which their code adds to both sides of the term, cancels. The one difference is that
+      their code then gives b_pre a gradient through the reconstruction side, which this term does not (b_pre still
+      gets AuxK's gradient through the encoder's input, x - b_pre, as in theirs).
+    - Dead: a latent that fired (was positive) on no training row in the previous epoch, so AuxK starts at epoch 2
+      (Monica's window: an average latent fires rows x k / latents times an epoch, ~625 at set (b)'s deepest stage).
+      One that fires again leaves the dead set at once, as in Gao et al.'s code, so AuxK never counts a latent the
+      main TopK uses.
+    The stopping rule reads the reconstruction term; the auxiliary term, which starts at epoch 2, is recorded beside
+    it. Each fit records its dead latents per epoch and after training.
 Rows
     Trained and scored on every row: clean inputs, all positions of the 10,000 images.
 Error
@@ -49,32 +64,42 @@ from torch import nn
 
 from .count import _check, apply_condition, to_rows
 
-VERSION = "topk.py 2026-11-01 v1"
+VERSION = "topk.py 2026-11-03 v2"
 K_VALUES = (8, 16, 32)
 PRIMARY_K = 16
 CONDITIONS = ("standardize", "rescale")  # the registered ones; count.apply_condition also takes "raw"
 CHUNK = 8192
 
-__all__ = ["CONDITIONS", "K_VALUES", "PRIMARY_K", "TopKConfig", "TopKSAE", "fit_topk", "fraction_unexplained",
-           "measure_topk", "model_topk", "reconstruction_error", "score", "to_rows"]
+__all__ = ["CONDITIONS", "K_VALUES", "PRIMARY_K", "TopKConfig", "TopKSAE", "auxiliary_loss", "fit_topk",
+           "fraction_unexplained", "measure_topk", "model_topk", "reconstruction_error", "score", "stopping_epoch",
+           "to_rows", "unit_norm_decoder_"]
 
 
 @dataclass(frozen=True)
 class TopKConfig:
-    """Training settings. Defaults are the registration's."""
+    """Training settings. Defaults are the registration's and Gorton and Lewis's Appendix B's."""
     expansion: int = 8
     batch_size: int = 4096
     learning_rate: float = 5e-4
     max_epochs: int = 50
-    tolerance: float = 0.01  # stop once the epoch's mean loss changes by less than this, relative
+    tolerance: float = 0.01  # stop once the epoch's mean reconstruction loss changes by less than this, relative
+    aux_k: int = 512  # Appendix B's top-k_aux; a fit caps it at its dictionary size
+    aux_coefficient: float = 1.0  # Appendix B's auxiliary-loss weight; 0 turns AuxK off
+    stop_early: bool = True  # False runs every epoch and records where the rule would have stopped
 
     def __post_init__(self) -> None:
-        if not (self.expansion >= 1 and self.batch_size >= 1 and self.max_epochs >= 1):
-            raise ValueError(f"expansion, batch_size and max_epochs must be at least 1: {self}")
-        if not self.learning_rate >= 0:
-            raise ValueError(f"learning_rate must be non-negative, got {self.learning_rate}")
+        if not (self.expansion >= 1 and self.batch_size >= 1 and self.max_epochs >= 1 and self.aux_k >= 1):
+            raise ValueError(f"expansion, batch_size, max_epochs and aux_k must be at least 1: {self}")
+        if not (self.learning_rate >= 0 and self.aux_coefficient >= 0):
+            raise ValueError(f"learning_rate and aux_coefficient must be non-negative: {self}")
         if not 0 < self.tolerance < 1:
             raise ValueError(f"tolerance must be in (0, 1), got {self.tolerance}")
+
+
+def _top(pre: torch.Tensor, k: int) -> torch.Tensor:
+    """The k largest of each row through a ReLU, every other entry zero."""
+    kept = pre.topk(k, dim=1)
+    return torch.zeros_like(pre).scatter(1, kept.indices, F.relu(kept.values))
 
 
 class TopKSAE(nn.Module):
@@ -90,13 +115,51 @@ class TopKSAE(nn.Module):
         self.b_enc = nn.Parameter(torch.zeros(n_latents))
         self.b_pre = nn.Parameter(b_pre.detach().clone().float())
 
+    def pre_activations(self, x: torch.Tensor) -> torch.Tensor:
+        return (x - self.b_pre) @ self.w_enc.t() + self.b_enc
+
     def encode(self, x: torch.Tensor) -> torch.Tensor:
-        pre = (x - self.b_pre) @ self.w_enc.t() + self.b_enc
-        kept = pre.topk(self.k, dim=1)
-        return torch.zeros_like(pre).scatter(1, kept.indices, F.relu(kept.values))
+        return _top(self.pre_activations(x), self.k)
+
+    def decode(self, z: torch.Tensor) -> torch.Tensor:
+        return z @ self.w_dec.t() + self.b_pre
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        return self.encode(x) @ self.w_dec.t() + self.b_pre
+        return self.decode(self.encode(x))
+
+
+def auxiliary_loss(sae: TopKSAE, x: torch.Tensor, x_hat: torch.Tensor, pre: torch.Tensor, dead: torch.Tensor,
+                   aux_k: int) -> torch.Tensor:
+    """Gao et al.'s AuxK on one batch: the aux_k largest pre-activations of the dead latents, through a ReLU,
+    reconstruct the residual e = x - x_hat (held fixed); sum ||e - e_hat||^2 / sum ||e - e_bar||^2. Live latents'
+    pre-activations are zeroed first, as Gao et al.'s mask does, so only a dead latent with a positive pre-activation
+    contributes. A residual with no variance gives 0 (their nan_to_num(0) gives 0 only when the squared error is 0
+    too), so a batch of one row adds nothing; their loader drops a last partial batch, and this one trains on it."""
+    e = (x - x_hat).detach()
+    e_hat = _top(pre * dead.to(pre.dtype), aux_k) @ sae.w_dec.t()
+    total = ((e - e.mean(dim=0)) ** 2).sum()
+    loss = ((e - e_hat) ** 2).sum() / total.clamp_min(torch.finfo(total.dtype).tiny)
+    return torch.where(total > 0, loss, torch.zeros_like(loss))
+
+
+@torch.no_grad()
+def unit_norm_decoder_(sae: TopKSAE) -> None:
+    """Gao et al.'s step after every backward pass (train.py at 4965b94, lines 585-586): W_dec's columns back to unit
+    norm, then each column's gradient component along that column removed."""
+    w = sae.w_dec
+    w.div_(w.norm(dim=0, keepdim=True))
+    if w.grad is not None:
+        w.grad.sub_((w * w.grad).sum(dim=0, keepdim=True) * w)
+
+
+def stopping_epoch(losses: Sequence[float], tolerance: float) -> int | None:
+    """The first epoch (counting from 1) at which the rule stops: its loss changed by less than tolerance, relative,
+    from the epoch before. None if no epoch does."""
+    for epoch in range(1, len(losses)):
+        change = abs(losses[epoch] - losses[epoch - 1])
+        if change == 0 or (losses[epoch - 1] != 0 and change / abs(losses[epoch - 1]) < tolerance):
+            return epoch + 1
+    return None
 
 
 def _ratio(residual: float, total: float) -> float:
@@ -131,7 +194,7 @@ def score(sae: TopKSAE, rows: torch.Tensor, device: torch.device, chunk: int = C
     for i in range(0, rows.shape[0], chunk):
         x = rows[i:i + chunk].to(device).float()
         z = sae.encode(x)
-        x_hat = (z @ sae.w_dec.t() + sae.b_pre).cpu().double()
+        x_hat = sae.decode(z).cpu().double()
         x = x.cpu().double()
         residual += ((x - x_hat) ** 2).sum().item()
         total += ((x - mean) ** 2).sum().item()
@@ -143,44 +206,87 @@ def reconstruction_error(sae: TopKSAE, rows: torch.Tensor, device: torch.device,
     return score(sae, rows, device, chunk)["error"]
 
 
+def _row_variance(rows: torch.Tensor, mean: torch.Tensor, chunk: int = CHUNK) -> float:
+    """The mean over rows and channels of (x - x_bar)^2, in float64 a chunk at a time: Gao et al.'s 1 / mse_scale."""
+    total = 0.0
+    for i in range(0, rows.shape[0], chunk):
+        total += ((rows[i:i + chunk].cpu().double() - mean) ** 2).sum().item()
+    variance = total / rows.numel()
+    if not (math.isfinite(variance) and variance > 0):
+        raise ValueError(f"the rows' variance must be finite and positive, got {variance}")
+    return variance
+
+
+def _epoch(sae: TopKSAE, optimizer, x_all: torch.Tensor, cfg: TopKConfig, dead: torch.Tensor, aux_k: int,
+           mse_scale: float) -> tuple[float, float, torch.Tensor]:
+    """One pass over the rows in a fresh order. Returns the mean reconstruction and auxiliary losses, and which
+    latents fired on some row. AuxK runs only when some latent is dead. A dead latent that fires, in this batch or an
+    earlier one of the epoch, leaves the dead set at once, as in Gao et al.'s code, which updates its firing record
+    before the mask: AuxK never counts a latent the main TopK already uses."""
+    sae.train()
+    n = x_all.shape[0]
+    order = torch.randperm(n).to(x_all.device)
+    sums = torch.zeros(2, dtype=torch.float64, device="cpu" if x_all.device.type == "mps" else x_all.device)
+    fired = torch.zeros_like(dead)
+    use_aux = cfg.aux_coefficient > 0 and bool(dead.any())
+    for i in range(0, n, cfg.batch_size):
+        x = x_all[order[i:i + cfg.batch_size]]
+        pre = sae.pre_activations(x)
+        z = _top(pre, sae.k)
+        x_hat = sae.decode(z)
+        fired |= (z.detach() > 0).any(dim=0)
+        recon = F.mse_loss(x_hat, x) * mse_scale
+        aux = (auxiliary_loss(sae, x, x_hat, pre, dead & ~fired, aux_k) if use_aux else torch.zeros_like(recon))
+        optimizer.zero_grad()
+        (recon + cfg.aux_coefficient * aux).backward()
+        unit_norm_decoder_(sae)
+        optimizer.step()
+        # move, then cast: on MPS, .to("cpu", torch.float64) in one call returns zeros
+        sums += torch.stack([recon.detach(), aux.detach()]).to(sums.device).double() * x.shape[0]
+    recon_mean, aux_mean = (sums / n).tolist()  # one sync per epoch, not per step
+    return recon_mean, aux_mean, fired
+
+
 def fit_topk(rows: torch.Tensor, k: int, seed: int, cfg: TopKConfig | None = None,
-             device: torch.device | None = None, log: Callable = print):
+             device: torch.device | None = None, log: Callable = print, track_error: bool = False):
     """Train one TopK autoencoder on rows [rows, channels]. Returns (the trained autoencoder, a record). A loss that
-    is not finite raises."""
+    is not finite raises. track_error scores every row after every epoch (the stopping check)."""
     cfg = cfg or TopKConfig()
     device = device or torch.device("cuda" if torch.cuda.is_available() else "cpu")
     t0 = time.perf_counter()
     torch.manual_seed(seed)  # initialization and each epoch's order
     x_all = rows.to(device).float()
-    b_pre = _row_mean(rows).float()
-    sae = TopKSAE(x_all.shape[1], int(cfg.expansion * x_all.shape[1]), k, b_pre).to(device)
+    mean = _row_mean(rows)
+    mse_scale = 1 / _row_variance(rows, mean)
+    sae = TopKSAE(x_all.shape[1], int(cfg.expansion * x_all.shape[1]), k, mean.float()).to(device)
     optimizer = torch.optim.Adam(sae.parameters(), lr=cfg.learning_rate)
-    n = x_all.shape[0]
+    aux_k = min(cfg.aux_k, sae.n_latents)
+    dead = torch.zeros(sae.n_latents, dtype=torch.bool, device=device)  # nothing is dead before the first epoch
 
-    losses, stopped_early = [], False
-    for _ in range(cfg.max_epochs):
-        sae.train()
-        order = torch.randperm(n).to(device)
-        squared = torch.zeros((), dtype=torch.float64, device="cpu" if device.type == "mps" else device)
-        for i in range(0, n, cfg.batch_size):
-            x = x_all[order[i:i + cfg.batch_size]]
-            loss = F.mse_loss(sae(x), x)
-            optimizer.zero_grad()
-            loss.backward()
-            optimizer.step()
-            squared += loss.detach().to(squared.device, torch.float64) * x.numel()
-        losses.append(squared.item() / (n * x_all.shape[1]))  # one sync per epoch, not per step
-        if not math.isfinite(losses[-1]):
-            raise ValueError(f"k {k}, seed {seed}: the training loss is not finite at epoch {len(losses)}")
-        if len(losses) > 1 and abs(losses[-1] / losses[-2] - 1) < cfg.tolerance:
-            stopped_early = True
+    history = {"epoch_losses": [], "epoch_aux_losses": [], "epoch_dead_latents": [], "epoch_scores": []}
+    rule_epoch = None
+    for epoch in range(1, cfg.max_epochs + 1):
+        recon, aux, fired = _epoch(sae, optimizer, x_all, cfg, dead, aux_k, mse_scale)
+        if not (math.isfinite(recon) and math.isfinite(aux)):
+            raise ValueError(f"k {k}, seed {seed}: the training loss is not finite at epoch {epoch}")
+        dead = ~fired
+        history["epoch_losses"].append(recon)
+        history["epoch_aux_losses"].append(aux)
+        history["epoch_dead_latents"].append(int(dead.sum().item()))
+        if track_error:
+            history["epoch_scores"].append(score(sae, rows, device))
+        if rule_epoch is None and stopping_epoch(history["epoch_losses"][-2:], cfg.tolerance):
+            rule_epoch = epoch
+        if rule_epoch is not None and cfg.stop_early:
             break
-    record = {
-        "k": k, "seed": seed, "n_latents": sae.n_latents, "rows": n, "epochs_run": len(losses),
-        "stopped_early": stopped_early, "epoch_losses": losses, "seconds": time.perf_counter() - t0,
-    }
-    log(f"\tk {k}, seed {seed}: {len(losses)} epochs ({'stopped' if stopped_early else 'at the limit'}), "
-        f"final loss {losses[-1]:.6g}")
+    epochs_run = len(history["epoch_losses"])
+    record = {"k": k, "seed": seed, "n_latents": sae.n_latents, "aux_k": aux_k, "rows": rows.shape[0],
+              "epochs_run": epochs_run, "stopped_early": cfg.stop_early and rule_epoch is not None,
+              "rule_epoch": rule_epoch, **history, "seconds": time.perf_counter() - t0}
+    if not track_error:
+        del record["epoch_scores"]
+    log(f"\tk {k}, seed {seed}: {epochs_run} epochs ({'stopped' if record['stopped_early'] else 'at the limit'}), "
+        f"final loss {history['epoch_losses'][-1]:.6g}, {history['epoch_dead_latents'][-1]} dead")
     return sae, record
 
 
