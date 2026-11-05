@@ -82,7 +82,7 @@ def apply_rule(predicted: float, observed: float) -> dict:
         "predicted_change": predicted, "observed_change": observed, "fraction": fraction, "threshold": HALF,
         "scale_accounts_at_most_for_sign": sign_only,
         "conclusion": ("scale accounts at most for the sign of the published result; the paper says so"
-                       if sign_only else "the predicted change is at least half the observed change"),
+                       if sign_only else "scale can account for the size of the published rise; the paper says so"),
     }
 
 
