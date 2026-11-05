@@ -29,7 +29,7 @@ The rule stops at epoch 16 (seed 1001) and 14 (seed 1002), where the errors are 
 
 ## Set (a)
 
-Ashlesha runs the same script on one set (a) model at its deepest stage, as the first step of week 3's C6, with `--out` naming a file in her task's folder.
+Not needed. With every scientific TopK fit at 50 epochs (the dated section of November 5, 2026), a check on a set (a) model would decide nothing (Monica, PR #40).
 
 ## Tests
 
