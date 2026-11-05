@@ -23,6 +23,10 @@ uv run python scripts/set_b/week3_b3_stopping/stopping_check.py \
 
 `stopping_check.json` holds the input's sha256 (check it against the manifest's), the commit, the configuration, each fit's per-epoch reconstruction and auxiliary losses, dead latents and errors, its time, and the summary.
 
+### Result (November 5, 2026)
+
+The rule stops at epoch 16 (seed 1001) and 14 (seed 1002), where the errors are 0.03348 and 0.03544; at epoch 50 they are 0.02082 and 0.02127. The mean gap, 0.01342, is about 30 times the spread between the seeds at epoch 50 (0.00045), so the 1 percent rule does not stand. `docs/prereg.md`'s dated section of November 5, 2026 gives the reasons and proposes all 50 epochs for every scientific TopK fit.
+
 ## Set (a)
 
 Ashlesha runs the same script on one set (a) model at its deepest stage, as the first step of week 3's C6, with `--out` naming a file in her task's folder.
