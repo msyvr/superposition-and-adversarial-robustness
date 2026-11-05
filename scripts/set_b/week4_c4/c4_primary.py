@@ -23,9 +23,12 @@ Reads C1's results from Hugging Face (no GPU). Writes, next to this script, for 
   c4_primary_<reference>_ref.md     the same, as a table
   c4_slopes_<reference>_ref.png     per measure, the normalized P and G values against epsilon with both fitted slopes
 
+--stage repeats the computation at one of C5's stages (relu, layer1.1, layer2.1, layer3.1), as secondary results:
+the files are then c5_*_<stage>_<reference>_ref.* in scripts/set_b/week4_c5/.
+
 From the repository root, HF_TOKEN set:
   uv run --with huggingface_hub --with matplotlib --with scipy python scripts/set_b/week4_c4/c4_primary.py
-  (A7, once the NCSA controls are measured: add --reference ncsa)
+  (A7, once the NCSA controls are measured: add --reference ncsa; C5: add --stage layer3.1, and so on)
 """
 
 import argparse
@@ -38,7 +41,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 HF_REPO = "algoverse-iua/week2-c1-checkpoints"
-STAGE = "layer4.1"
+STAGES = ("layer4.1", "layer3.1", "layer2.1", "layer1.1", "relu")   # C4's stage, then C5's
 RUNS = (0, 1, 2)
 ADV_EPSILONS = (0.01, 0.02, 0.03)
 TOPK_K = "16"
@@ -61,9 +64,9 @@ def models(reference: str) -> list[tuple[str, float, int]]:
     return [(reference, 0.0, r) for r in RUNS] + [("adversarial", e, r) for e in ADV_EPSILONS for r in RUNS]
 
 
-def model_dir(reference: str, group: str, eps: float, run: int) -> str:
+def model_dir(reference: str, group: str, eps: float, run: int, stage: str) -> str:
     """c1_measure.py's result folder."""
-    return f"week4_c1/{reference}_ref/{group}/eps_{eps}/run_{run}/{STAGE}"
+    return f"week4_c1/{reference}_ref/{group}/eps_{eps}/run_{run}/{stage}"
 
 
 def value_file(measure: str, condition: str) -> str:
@@ -76,7 +79,12 @@ def value_of(measure: str, record: dict) -> float:
     return record["count"] if measure == "count" else record["error"][TOPK_K]
 
 
-def plot(path: Path, results: dict, reference: str) -> None:
+def task_name(stage: str) -> str:
+    """C4 at layer4.1; C5 (secondary) at the other stages."""
+    return "C4" if stage == STAGES[0] else "C5 (secondary)"
+
+
+def plot(path: Path, results: dict, reference: str, stage: str) -> None:
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -103,7 +111,7 @@ def plot(path: Path, results: dict, reference: str) -> None:
     if not measured:
         axes[0][0].text(0.5, 0.5, "no measure computed yet", ha="center", va="center")
         axes[0][0].set_axis_off()
-    fig.suptitle(f"Week 4 C4: set (b), {STAGE}, ε = 0 baseline: {reference} models", fontsize=11)
+    fig.suptitle(f"Week 4 {task_name(stage)}: set (b), {stage}, ε = 0 baseline: {reference} models", fontsize=11)
     fig.tight_layout()
     fig.savefig(path, dpi=150)
     plt.close(fig)
@@ -113,8 +121,13 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--reference", choices=("t4", "ncsa"), default="t4",
                     help="the epsilon = 0 baseline: t4 (registered) or ncsa (A7, reported beside it)")
-    ap.add_argument("--out", type=Path, default=HERE)
+    ap.add_argument("--stage", choices=STAGES, default=STAGES[0],
+                    help="layer4.1 is C4's primary; the other stages are C5's secondary results")
+    ap.add_argument("--out", type=Path, default=None,
+                    help="default: next to this script for layer4.1, scripts/set_b/week4_c5 for the other stages")
     a = ap.parse_args()
+    if a.out is None:
+        a.out = HERE if a.stage == STAGES[0] else ROOT / "scripts/set_b/week4_c5"
 
     sys.path.insert(0, str(ROOT / "src"))
     from huggingface_hub import HfApi, hf_hub_download
@@ -127,7 +140,7 @@ def main() -> None:
         return json.loads(Path(hf_hub_download(HF_REPO, path, token=token)).read_text(encoding="utf-8"))
 
     group = models(a.reference)
-    dirs = [model_dir(a.reference, g, e, r) for g, e, r in group]
+    dirs = [model_dir(a.reference, g, e, r, a.stage) for g, e, r in group]
     epsilons = [e for _, e, _ in group]
 
     # the endpoints rule, and the clean-input norms every measure's norm ratio uses
@@ -170,25 +183,27 @@ def main() -> None:
                   "g_condition": gc, "g_value": gv, "g_normalized": gnv, "clean_mean_norm": n}
                  for (grp, e, r), pv, pnv, gv, gnv, n in zip(group, p, pn, g, gn, clean_norms, strict=True)]
 
-    tag = f"{a.reference}_ref"
+    prefix = "c4" if a.stage == STAGES[0] else "c5"
+    tag = f"{a.reference}_ref" if a.stage == STAGES[0] else f"{a.stage}_{a.reference}_ref"
     a.out.mkdir(parents=True, exist_ok=True)
-    summary = {"stage": STAGE, "reference": a.reference,
+    summary = {"stage": a.stage, "task": task_name(a.stage), "reference": a.reference,
                "role": "registered outcome" if a.reference == "t4" else "A7: reported beside the registered outcome",
                "models": [{"group": g, "epsilon": e, "run": r, "dir": d} for (g, e, r), d in zip(group, dirs,
                                                                                                   strict=True)],
                "clean_mean_norms": clean_norms, "gpus": gpus, "level": decision.LEVEL,
                "status": "to be posted once B2 confirms", "measures": results}
-    (a.out / f"c4_primary_{tag}.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
+    (a.out / f"{prefix}_primary_{tag}.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
     if rows:
-        with (a.out / f"c4_values_{tag}.csv").open("w", newline="", encoding="utf-8") as f:
+        with (a.out / f"{prefix}_values_{tag}.csv").open("w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=list(rows[0]))
             w.writeheader()
             w.writerows(rows)
-    plot(a.out / f"c4_slopes_{tag}.png", results, a.reference)
+    plot(a.out / f"{prefix}_slopes_{tag}.png", results, a.reference, a.stage)
 
     def iv(d):
         return f"{d['estimate']:+.3f} [{d['low']:+.3f}, {d['high']:+.3f}]"
-    lines = [f"# Week 4 C4: the primary, set (b), {STAGE} (ε = 0 baseline: {a.reference} models)", "",
+    lines = [(f"# Week 4 {task_name(a.stage)}: decision.py on set (b), {a.stage} "
+              f"(ε = 0 baseline: {a.reference} models)"), "",
              f"Role: {summary['role']}. Status: {summary['status']}.", "",
              ("Slopes on ε of each condition's values normalized by its own ε = 0 mean; 95% t intervals, "
               f"{len(dirs) - 2} degrees of freedom. Δ is the slope of the per-model difference P - G."), "",
@@ -205,9 +220,9 @@ def main() -> None:
     for r in results.values():
         if r.get("outcome") == "uncovered":
             lines += ["", f"**{r['measure']}:** {r['uncovered_reason']}"]
-    lines += ["", (f"GPU: {', '.join(gpus) or 'not recorded'}. Figure: c4_slopes_{tag}.png. "
-                   f"Per-model values: c4_values_{tag}.csv.")]
-    (a.out / f"c4_primary_{tag}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    lines += ["", (f"GPU: {', '.join(gpus) or 'not recorded'}. Figure: {prefix}_slopes_{tag}.png. "
+                   f"Per-model values: {prefix}_values_{tag}.csv.")]
+    (a.out / f"{prefix}_primary_{tag}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
 
 
