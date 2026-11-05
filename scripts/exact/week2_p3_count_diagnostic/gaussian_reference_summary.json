@@ -1,0 +1,361 @@
+{
+  "panel": {
+    "status": "posthoc_gaussian_reference_no_fitted_parameters",
+    "assumptions": [
+      "Gaussian hidden input",
+      "isotropic centered covariance",
+      "unit orthonormal signed dictionary",
+      "one basis axis aligned with code mean",
+      "zero encoder bias",
+      "population mean activation shares"
+    ],
+    "actual_input_law": "100 independent uniform active amplitudes with Bernoulli masks, encoded by checkpoint W",
+    "cases": [
+      {
+        "index": 0,
+        "sparsity": 0.0,
+        "sigma": 0.29041587358218285,
+        "mean_norm": 4.970916709427881,
+        "t": 17.11654617260855,
+        "positive_mean": 4.970916709427881,
+        "negative_mean": 9.41325425698564e-68,
+        "each_transverse_mean": 0.11585917087165022,
+        "count_without_smoothing": 11.021390155996986,
+        "count_with_original_smoothing": 11.021394074953873,
+        "largest_activity_share": 0.5303122773472863,
+        "observed_counts": [
+          11.3940221748516,
+          11.370590000249722
+        ],
+        "actual_dictionary_gaussian": [
+          {
+            "seed": 1001,
+            "gaussian_moment_count": 11.45156795191524,
+            "observed_count": 11.3940221748516,
+            "observed_minus_gaussian": -0.05754577706364117,
+            "gaussian_largest_atom_share": 0.5202729009635924
+          },
+          {
+            "seed": 1002,
+            "gaussian_moment_count": 11.435961596132485,
+            "observed_count": 11.370590000249722,
+            "observed_minus_gaussian": -0.06537159588276253,
+            "gaussian_largest_atom_share": 0.5206570837508888
+          }
+        ],
+        "observed_minus_reference": [
+          0.3726280998977263,
+          0.34919592529584875
+        ],
+        "plus_mean_quadrature_error": 0.0,
+        "minus_mean_quadrature_error": 4.338997197995263e-76,
+        "fitting_status": "verified"
+      },
+      {
+        "index": 4,
+        "sparsity": 0.27210461560168486,
+        "sigma": 0.35170987559504086,
+        "mean_norm": 1.8283799874040063,
+        "t": 5.198546058198278,
+        "positive_mean": 1.828379993769537,
+        "negative_mean": 6.365530574569217e-09,
+        "each_transverse_mean": 0.1403119398095898,
+        "count_without_smoothing": 26.492460133082673,
+        "count_with_original_smoothing": 26.492469035473146,
+        "largest_activity_share": 0.25535199926164825,
+        "observed_counts": [
+          26.802864328450163,
+          26.782033329635556
+        ],
+        "actual_dictionary_gaussian": [
+          {
+            "seed": 1001,
+            "gaussian_moment_count": 26.896292232872064,
+            "observed_count": 26.802864328450163,
+            "observed_minus_gaussian": -0.09342790442190108,
+            "gaussian_largest_atom_share": 0.2503152692976051
+          },
+          {
+            "seed": 1002,
+            "gaussian_moment_count": 26.884320387227564,
+            "observed_count": 26.782033329635556,
+            "observed_minus_gaussian": -0.10228705759200807,
+            "gaussian_largest_atom_share": 0.2503928458633815
+          }
+        ],
+        "observed_minus_reference": [
+          0.3103952929770166,
+          0.28956429416241036
+        ],
+        "plus_mean_quadrature_error": 2.220446049250313e-16,
+        "minus_mean_quadrature_error": 1.8576165373950498e-15,
+        "fitting_status": "verified"
+      },
+      {
+        "index": 5,
+        "sparsity": 0.3276642463500663,
+        "sigma": 0.36284131668435426,
+        "mean_norm": 0.033044319831394935,
+        "t": 0.09107099525862736,
+        "positive_mean": 0.16187477194798897,
+        "negative_mean": 0.12883045211659402,
+        "each_transverse_mean": 0.1447527423019147,
+        "count_without_smoothing": 39.98698613615613,
+        "count_with_original_smoothing": 39.986999147897464,
+        "largest_activity_share": 0.027951324974362188,
+        "observed_counts": [
+          39.98861471011742,
+          39.98847820264409
+        ],
+        "actual_dictionary_gaussian": [
+          {
+            "seed": 1001,
+            "gaussian_moment_count": 40.087107252318845,
+            "observed_count": 39.98861471011742,
+            "observed_minus_gaussian": -0.09849254220142711,
+            "gaussian_largest_atom_share": 0.02640812096082991
+          },
+          {
+            "seed": 1002,
+            "gaussian_moment_count": 40.08957047061165,
+            "observed_count": 39.98847820264409,
+            "observed_minus_gaussian": -0.10109226796755877,
+            "gaussian_largest_atom_share": 0.026225379556019023
+          }
+        ],
+        "observed_minus_reference": [
+          0.0016155622199534037,
+          0.0014790547466247972
+        ],
+        "plus_mean_quadrature_error": 1.942890293094024e-16,
+        "minus_mean_quadrature_error": 2.220446049250313e-16,
+        "fitting_status": "verified"
+      },
+      {
+        "index": 6,
+        "sparsity": 0.37898305810843835,
+        "sigma": 0.3797363290122102,
+        "mean_norm": 0.4357193672841846,
+        "t": 1.147426079610556,
+        "positive_mean": 0.459424844618189,
+        "negative_mean": 0.023705477334004445,
+        "each_transverse_mean": 0.1514928770473999,
+        "count_without_smoothing": 38.2267665124089,
+        "count_with_original_smoothing": 38.22677899307284,
+        "largest_activity_share": 0.0736274324112957,
+        "observed_counts": [
+          38.385462205172296,
+          38.351458200293294
+        ],
+        "actual_dictionary_gaussian": [
+          {
+            "seed": 1001,
+            "gaussian_moment_count": 38.57421588383723,
+            "observed_count": 38.385462205172296,
+            "observed_minus_gaussian": -0.18875367866493775,
+            "gaussian_largest_atom_share": 0.04090382057786364
+          },
+          {
+            "seed": 1002,
+            "gaussian_moment_count": 38.524133155289896,
+            "observed_count": 38.351458200293294,
+            "observed_minus_gaussian": -0.17267495499660157,
+            "gaussian_largest_atom_share": 0.04075884813069359
+          }
+        ],
+        "observed_minus_reference": [
+          0.15868321209945435,
+          0.12467920722045278
+        ],
+        "plus_mean_quadrature_error": 1.4988010832439613e-15,
+        "minus_mean_quadrature_error": 3.469446951953614e-18,
+        "fitting_status": "verified"
+      },
+      {
+        "index": 7,
+        "sparsity": 0.426384748955132,
+        "sigma": 0.4215139489599433,
+        "mean_norm": 0.025816991830248853,
+        "t": 0.06124825025114947,
+        "positive_mean": 0.18138354622729236,
+        "negative_mean": 0.1555665543970435,
+        "each_transverse_mean": 0.1681597360190929,
+        "count_without_smoothing": 39.9941103042166,
+        "count_with_original_smoothing": 39.99412331810516,
+        "largest_activity_share": 0.026963431706369535,
+        "observed_counts": [
+          39.993074927752616,
+          39.9929794273002
+        ],
+        "actual_dictionary_gaussian": [
+          {
+            "seed": 1001,
+            "gaussian_moment_count": 40.06756807904063,
+            "observed_count": 39.993074927752616,
+            "observed_minus_gaussian": -0.07449315128801715,
+            "gaussian_largest_atom_share": 0.02589442453244776
+          },
+          {
+            "seed": 1002,
+            "gaussian_moment_count": 40.05939507487586,
+            "observed_count": 39.9929794273002,
+            "observed_minus_gaussian": -0.06641564757565988,
+            "gaussian_largest_atom_share": 0.026077793046964722
+          }
+        ],
+        "observed_minus_reference": [
+          -0.0010483903525440041,
+          -0.001143890804961245
+        ],
+        "plus_mean_quadrature_error": 1.942890293094024e-16,
+        "minus_mean_quadrature_error": 2.498001805406602e-16,
+        "fitting_status": "verified"
+      },
+      {
+        "index": 29,
+        "sparsity": 0.9,
+        "sigma": 0.38706075176884763,
+        "mean_norm": 0.02476142316222689,
+        "t": 0.0639729630272986,
+        "positive_mean": 0.16711147740339496,
+        "negative_mean": 0.1423500542411681,
+        "each_transverse_mean": 0.15441489896455696,
+        "count_without_smoothing": 39.99357491419183,
+        "count_with_original_smoothing": 39.99358792791906,
+        "largest_activity_share": 0.02705282785864656,
+        "observed_counts": [
+          39.99290285078909,
+          39.99183046547
+        ],
+        "actual_dictionary_gaussian": [
+          {
+            "seed": 1001,
+            "gaussian_moment_count": 40.01089812696485,
+            "observed_count": 39.99290285078909,
+            "observed_minus_gaussian": -0.01799527617575336,
+            "gaussian_largest_atom_share": 0.025909127070204117
+          },
+          {
+            "seed": 1002,
+            "gaussian_moment_count": 40.01101732774055,
+            "observed_count": 39.99183046547,
+            "observed_minus_gaussian": -0.019186862270544225,
+            "gaussian_largest_atom_share": 0.026201621285531888
+          }
+        ],
+        "observed_minus_reference": [
+          -0.0006850771299653502,
+          -0.0017574624490563906
+        ],
+        "plus_mean_quadrature_error": 2.220446049250313e-16,
+        "minus_mean_quadrature_error": 2.220446049250313e-16,
+        "fitting_status": "verified"
+      }
+    ]
+  },
+  "dip": {
+    "status": "posthoc_gaussian_reference_no_fitted_parameters",
+    "assumptions": [
+      "Gaussian hidden input",
+      "isotropic centered covariance",
+      "unit orthonormal signed dictionary",
+      "one basis axis aligned with code mean",
+      "zero encoder bias",
+      "population mean activation shares"
+    ],
+    "actual_input_law": "100 independent uniform active amplitudes with Bernoulli masks, encoded by checkpoint W",
+    "cases": [
+      {
+        "index": 7,
+        "sparsity": 0.426384748955132,
+        "sigma": 0.41371436146931995,
+        "mean_norm": 1.7791661532300638,
+        "t": 4.300469886786859,
+        "positive_mean": 1.779166901885371,
+        "negative_mean": 7.486553072975668e-07,
+        "each_transverse_mean": 0.16504815079939314,
+        "count_without_smoothing": 28.84342733721066,
+        "count_with_original_smoothing": 28.843436962775947,
+        "largest_activity_share": 0.22098714205302464,
+        "observed_counts": [
+          29.31908356445655,
+          29.286172765065473
+        ],
+        "actual_dictionary_gaussian": [
+          {
+            "seed": 1001,
+            "gaussian_moment_count": 29.419886348802034,
+            "observed_count": 29.31908356445655,
+            "observed_minus_gaussian": -0.10080278434548262,
+            "gaussian_largest_atom_share": 0.21331678658249062
+          },
+          {
+            "seed": 1002,
+            "gaussian_moment_count": 29.410569259922237,
+            "observed_count": 29.286172765065473,
+            "observed_minus_gaussian": -0.1243964948567644,
+            "gaussian_largest_atom_share": 0.2134368492153423
+          }
+        ],
+        "observed_minus_reference": [
+          0.47564660168060513,
+          0.44273580228952625
+        ],
+        "plus_mean_quadrature_error": 2.220446049250313e-16,
+        "minus_mean_quadrature_error": 4.646137804973415e-13,
+        "fitting_status": "verified"
+      }
+    ]
+  },
+  "exact_input_moments": {
+    "scope": "Exact moments under the original independent Bernoulli-times-uniform law; Gaussian entropy remains approximate.",
+    "cases": [
+      {
+        "restart": 1,
+        "sparsity": 0.426384748955132,
+        "presence": 0.573615251044868,
+        "exact_mean_energy_fraction": 0.0001273299927494892,
+        "sampled_mean_energy_fraction": 0.0001875322330065211,
+        "exact_covariance_effective_rank": 19.999062765231837,
+        "sampled_covariance_effective_rank": 19.978516481662865,
+        "exact_max_eigenvalue_fraction": 0.05085695100583026,
+        "sampled_max_eigenvalue_fraction": 0.05364918763798272,
+        "exact_gaussian_aligned_reference": {
+          "sigma": 0.42103491850667946,
+          "mean_norm": 0.021248394535169298,
+          "t": 0.050467060096898365,
+          "positive_mean": 0.1788066840787102,
+          "negative_mean": 0.1575582895435409,
+          "each_transverse_mean": 0.1679686305176861,
+          "count_without_smoothing": 39.996000641665525,
+          "count_with_original_smoothing": 39.99601365612385,
+          "largest_activity_share": 0.026611412722048162
+        },
+        "original_effective_count": 39.99277639900937
+      },
+      {
+        "restart": 6,
+        "sparsity": 0.426384748955132,
+        "presence": 0.573615251044868,
+        "exact_mean_energy_fraction": 0.4802356807758576,
+        "sampled_mean_energy_fraction": 0.4804390666185184,
+        "exact_covariance_effective_rank": 19.88016555532224,
+        "sampled_covariance_effective_rank": 19.852583991712475,
+        "exact_max_eigenvalue_fraction": 0.05307050321851868,
+        "sampled_max_eigenvalue_fraction": 0.05604915849220072,
+        "exact_gaussian_aligned_reference": {
+          "sigma": 0.4131875168164768,
+          "mean_norm": 1.7761767087840081,
+          "t": 4.298718224764091,
+          "positive_mean": 1.776177462678171,
+          "negative_mean": 7.538941628886895e-07,
+          "each_transverse_mean": 0.16483797019217059,
+          "count_without_smoothing": 28.848236876023666,
+          "count_with_original_smoothing": 28.848246503064797,
+          "largest_activity_share": 0.22091701553376503
+        },
+        "original_effective_count": 29.302468739681807
+      }
+    ]
+  }
+}

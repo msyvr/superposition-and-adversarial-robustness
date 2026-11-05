@@ -1,0 +1,19 @@
+{
+  "checked_utc": "2026-11-03T18:24:24.020395+00:00",
+  "ruff": "passed",
+  "full_suite_latest": {
+    "passed": 122,
+    "elapsed_seconds": 11.39
+  },
+  "final_focused_suite_after_precision_validation": {
+    "passed": 13,
+    "elapsed_seconds": 7.51
+  },
+  "scientific_fits_run_before_protocol_commit": 0,
+  "execution_authority": "Explicit user instruction, user-authorized-branch mode",
+  "mentor_review_status": "pending; no approval claimed",
+  "owner_attestation": "not received; HF absence claim bounded to metadata snapshot",
+  "protocol_sha256": "dfa8ab558aad31a5303e31fea435fcb3169610a2c6d6fd1c9ca076ef02432853",
+  "matmul_and_cudnn_tf32": false,
+  "unchanged_shared_count_source": true
+}

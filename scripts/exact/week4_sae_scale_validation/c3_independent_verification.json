@@ -1,0 +1,183 @@
+{
+  "checked_utc": "2026-11-03T18:50:03.046239+00:00",
+  "phase": "complete",
+  "method": "Independent rowwise encoder forward and explicit share smoothing/entropy, without count.py import; CPU inference only",
+  "reference_mean": 90.95936870557767,
+  "max_absolute_count_replay_difference": 4.5485442967674317e-07,
+  "records": [
+    {
+      "stage": "references",
+      "seed": 1001,
+      "saved_count": 87.42146305633025,
+      "replayed_count": 87.42146290314274,
+      "absolute_count_difference": 1.5318751422910282e-07,
+      "fit_sha256": "defdc386f6321a966f2d781ef58858363784808aae3c9e58772c6340db952b51",
+      "weights_sha256": "f1cffd49c9458d67f924ea0df3718b34aecf570c6e4660e1c899408e69195a6b",
+      "fit_created_utc": "2026-11-03T18:27:55.917770+00:00",
+      "prediction_commit": null,
+      "epochs_run": 698,
+      "best_epoch": 648
+    },
+    {
+      "stage": "references",
+      "seed": 1002,
+      "saved_count": 97.03422233578945,
+      "replayed_count": 97.03422211907528,
+      "absolute_count_difference": 2.167141701647779e-07,
+      "fit_sha256": "a4370c8fc92d0ed0ad4d1e29b00f5afb2727b33053b3bb86ece0ec444df653d8",
+      "weights_sha256": "b88f617d464edb27662b63ffe64b295e99c7103d9ca467ae589ff2fd0f7148df",
+      "fit_created_utc": "2026-11-03T18:29:37.565839+00:00",
+      "prediction_commit": null,
+      "epochs_run": 610,
+      "best_epoch": 560
+    },
+    {
+      "stage": "references",
+      "seed": 1003,
+      "saved_count": 88.72632637148325,
+      "replayed_count": 88.72632682633768,
+      "absolute_count_difference": 4.5485442967674317e-07,
+      "fit_sha256": "9f7ce289eb9a0396d80de3948ae72d91259f3563bc767bc2c2e059e36098be7b",
+      "weights_sha256": "e226b0ad8ec372dcaca9e556f8df0c0e98c02c68b02746d371fb4832387fbd84",
+      "fit_created_utc": "2026-11-03T18:31:48.173679+00:00",
+      "prediction_commit": null,
+      "epochs_run": 800,
+      "best_epoch": 769
+    },
+    {
+      "stage": "references",
+      "seed": 1004,
+      "saved_count": 94.43174387102066,
+      "replayed_count": 94.4317439579711,
+      "absolute_count_difference": 8.695043618445197e-08,
+      "fit_sha256": "6e9fdf0a72e8e247cd4f7ba4f0d3bcc5590ed78b03066086e3609958ca8aeb73",
+      "weights_sha256": "e7f2fc965fc3443477a302931fb8c7c9305f88567fd2938d4a56b9d802aec119",
+      "fit_created_utc": "2026-11-03T18:33:39.352901+00:00",
+      "prediction_commit": null,
+      "epochs_run": 677,
+      "best_epoch": 627
+    },
+    {
+      "stage": "references",
+      "seed": 1005,
+      "saved_count": 87.18308789326476,
+      "replayed_count": 87.1830876509807,
+      "absolute_count_difference": 2.422840594817899e-07,
+      "fit_sha256": "ac3e53ac861c9820a9cea3b37cc67715cb25f476a5a1e752ed470b4cf25bf774",
+      "weights_sha256": "7af13f36e9b5632338f7c44ea654f957bce204b3227e208cbb16691a900da5e9",
+      "fit_created_utc": "2026-11-03T18:35:50.706928+00:00",
+      "prediction_commit": null,
+      "epochs_run": 800,
+      "best_epoch": 757
+    },
+    {
+      "stage": "targets",
+      "seed": 1001,
+      "saved_count": 88.29455004937343,
+      "replayed_count": 88.29455028349963,
+      "absolute_count_difference": 2.3412620464569045e-07,
+      "fit_sha256": "3ec67aca68b8dd024a921e73d6a1ba3a4b8918c95f1c876edf46c54be5801776",
+      "weights_sha256": "1c1d5114c1048c50bb38d7ab5c5db7c2d986fbea92c779741e53d7d2c9991ef0",
+      "fit_created_utc": "2026-11-03T18:40:01.917160+00:00",
+      "prediction_commit": "e5639834fd710f9869a2bf650c3f91b25d50afd3",
+      "epochs_run": 763,
+      "best_epoch": 713
+    },
+    {
+      "stage": "targets",
+      "seed": 1002,
+      "saved_count": 90.32472415978603,
+      "replayed_count": 90.32472412888067,
+      "absolute_count_difference": 3.090535471983458e-08,
+      "fit_sha256": "7c666d590d897095cea8804869d54a714a362883791372c3bff0c1550f82d54f",
+      "weights_sha256": "9cdf0de710a76bb17b9a24a6fc1fd96d14b9528642b2dac9bc0a4a3c8e3a8557",
+      "fit_created_utc": "2026-11-03T18:41:49.183786+00:00",
+      "prediction_commit": "e5639834fd710f9869a2bf650c3f91b25d50afd3",
+      "epochs_run": 672,
+      "best_epoch": 622
+    },
+    {
+      "stage": "targets",
+      "seed": 1003,
+      "saved_count": 86.49752164444612,
+      "replayed_count": 86.49752145792768,
+      "absolute_count_difference": 1.8651844868600165e-07,
+      "fit_sha256": "84bdca23415c19669c7093fd641618a80536dce9ff5d98c34ba05ee8d850b16c",
+      "weights_sha256": "ed427ed004286117f22394d3236bfe018cc5275bd8357691e07e012640560131",
+      "fit_created_utc": "2026-11-03T18:44:03.217468+00:00",
+      "prediction_commit": "e5639834fd710f9869a2bf650c3f91b25d50afd3",
+      "epochs_run": 800,
+      "best_epoch": 797
+    },
+    {
+      "stage": "targets",
+      "seed": 1004,
+      "saved_count": 93.26940649224031,
+      "replayed_count": 93.2694069160066,
+      "absolute_count_difference": 4.2376629494356166e-07,
+      "fit_sha256": "6ebd3ed2733e3ed3961cd08fa01294ae2e22fddf6d0541883a9acbc2f9b69e14",
+      "weights_sha256": "c9654787fc5fdfc9986c185f717f6aa6648db7acbf1f1393bf8ca18586969f48",
+      "fit_created_utc": "2026-11-03T18:46:01.388572+00:00",
+      "prediction_commit": "e5639834fd710f9869a2bf650c3f91b25d50afd3",
+      "epochs_run": 738,
+      "best_epoch": 688
+    },
+    {
+      "stage": "targets",
+      "seed": 1005,
+      "saved_count": 86.31425695393946,
+      "replayed_count": 86.31425701120786,
+      "absolute_count_difference": 5.726839447106613e-08,
+      "fit_sha256": "81f82296a4b2dab8702524c8666d692726a436b4b493e695d0a71208e4340922",
+      "weights_sha256": "37391978f500ce70fdfb4ed13ad3b127b89837cf6cf565721ad93ea59be266f5",
+      "fit_created_utc": "2026-11-03T18:48:06.915434+00:00",
+      "prediction_commit": "e5639834fd710f9869a2bf650c3f91b25d50afd3",
+      "epochs_run": 758,
+      "best_epoch": 708
+    }
+  ],
+  "scientific_fits_run_by_auditor": 0,
+  "team_review_status": "pending; explicit user-authorized branch execution",
+  "unseen_scope": "Targets were held from this execution until its forecast commit; absence of private/local runs elsewhere is not established.",
+  "prediction_commit": "e5639834fd710f9869a2bf650c3f91b25d50afd3",
+  "forecast_created_utc": "2026-11-03T18:36:23.695445+00:00",
+  "target_mean": 88.94009185995706,
+  "reference_sd": 4.492348693622295,
+  "target_sd": 2.9128188336903427,
+  "absolute_relative_error": 0.022199767592458966,
+  "relative_tolerance": 0.05,
+  "passed": true,
+  "all_target_records_after_forecast": true,
+  "paired": [
+    {
+      "seed": 1001,
+      "reference_count": 87.42146305633025,
+      "target_count": 88.29455004937343,
+      "relative_residual": 0.009987101136486331
+    },
+    {
+      "seed": 1002,
+      "reference_count": 97.03422233578945,
+      "target_count": 90.32472415978603,
+      "relative_residual": -0.0691456891650559
+    },
+    {
+      "seed": 1003,
+      "reference_count": 88.72632637148325,
+      "target_count": 86.49752164444612,
+      "relative_residual": -0.025119993334396292
+    },
+    {
+      "seed": 1004,
+      "reference_count": 94.43174387102066,
+      "target_count": 93.26940649224031,
+      "relative_residual": -0.012308756898188025
+    },
+    {
+      "seed": 1005,
+      "reference_count": 87.18308789326476,
+      "target_count": 86.31425695393946,
+      "relative_residual": -0.009965590349231172
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "file": "elimadi_2608.22155v1.pdf",
+    "url": "https://arxiv.org/pdf/2608.22155v1",
+    "sha256": "a4ef9adff7c1bd85296a3e67b0da46c22ee350201f3df88ab735970d77c6970e",
+    "bytes": 518310
+  },
+  {
+    "file": "stevinson_2510.11709v1.pdf",
+    "url": "https://arxiv.org/pdf/2510.11709v1",
+    "sha256": "60463a5541f7b922d54f79365353fec82672980c1037c27be5c2c7ba4828d15b",
+    "bytes": 14200943
+  },
+  {
+    "file": "stevinson_2510.11709v2.pdf",
+    "url": "https://arxiv.org/pdf/2510.11709v2",
+    "sha256": "050db783eba0198aeb67201456e693c0e5ca263de17a84d56361d04a77c09692",
+    "bytes": 13958569
+  }
+]

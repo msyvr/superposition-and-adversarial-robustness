@@ -1,0 +1,28 @@
+{
+  "time_ns": 1791526995617242300,
+  "hashes": {
+    "development_images.npz": "6f312921662c16f0b1f282c2a63e5d30406a5b05d0b378c2ee1c82edea678d9a",
+    "mono_calibration.npz": "ad38a56fead1767bd16833874033e8b759aeb79aa8e0c72846178a033f8bedc1",
+    "mono_history.json": "693be0911f6ca0c3bd66ab5dd3d8c0320320b55dbe40da8c6019ee6464d0c5d1",
+    "mono_model.pt": "474845363cccb9bef08f5b8765027ed9b0ef7654ba8e4f1ebee944eeaa0337a0",
+    "mono_spec.npz": "2ca992851d1d0abb4b84159b997e34ca6dbfeced6b8e99bea624382102d2ef95",
+    "prediction.json": "05d63bd36677b22e445f70ca62a2f491ccd69a8ea5b32bb23dc0cd44b58055a7",
+    "prediction.npz": "168fdfacc8187bfea9ee950d7bca72fd7b6bb6a3d3c9b07fa1c00a365f531afa",
+    "pretraining_prediction.json": "f54af0c86590f7265879bfca122fede7b0aa79b7c0b2bbed499729661297d4c4",
+    "PROTOCOL.md": "ac4a22bf636c6a2f39375857d6fbe6081985a8f580ebc3a40d7d72157d893045",
+    "sharing0_calibration.npz": "9d4a8e0525e64a4f740da31faf4f8f28ad0ca554a60bfe5de644534b0ebaf7d4",
+    "sharing0_history.json": "a2c671fbdcfd1d78e6fde93605a711e0a408a24b8c2a689a3e7d4b7c62dac9f0",
+    "sharing0_model.pt": "eba5e4203b723330241360a2f6e911ba0baa6fc4827959d492d30aff6bedf6b8",
+    "sharing0_spec.npz": "44670d1b4b055a8997d6f0f6c6e49b92c3aa8a3796c62e035c3996541a2da02d",
+    "sharing1_calibration.npz": "a1812b14898e32b664933c60ad0b07d8a42e47c32f4a1f44eb1bdab85f72dd3d",
+    "sharing1_history.json": "9b11ed66df8cd20253643797c6726a2ad137e7a11ffc7421189c445316df4607",
+    "sharing1_model.pt": "7fca3aa125c57ba752f6951f01423caf9550547a0d70d1f46ffe162587c6cdc0",
+    "sharing1_spec.npz": "1c84cb30304f2dfe686e4606b4a24278a3f6ecabf420d2e67d57d72faaff79e7",
+    "sharing2_calibration.npz": "5ae3a5a74c15de12e1b01adc735064d943d111a9f03c720372bb4a52284dfd3e",
+    "sharing2_history.json": "62fbf11adb04806e398d8855e2fe3594e06b81794a28296d789208a751a409bf",
+    "sharing2_model.pt": "40d0ae03112cee2408e1614adeb0b8a1d09c05e73a1c72f95e959e96fcc7725b",
+    "sharing2_spec.npz": "6ea8eff8a52849c3cf9ca1fe3690cb104e0a7298df19a40353a3650f2c3944f2",
+    "source_snapshot.py": "74771e7b74997345f790f9d1d114ea2efe0569cd94525991edfad914d910d362",
+    "split_ids.npz": "5a5b9776a100773ebf242cc5dbfc483ab6dc58de3cf64b75ef5d6c1f4854b552"
+  }
+}

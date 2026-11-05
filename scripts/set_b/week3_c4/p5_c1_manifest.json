@@ -1,0 +1,73 @@
+{
+ "purpose": "P5's unscaled fit (c = 1, lambda = 0.1), shared for X5's prediction (A4)",
+ "repo": "algoverse-iua/week2-c1-checkpoints",
+ "model": "week2_c1/cifar10_resnet18/batch128/eps_0.0/run_0/model.pt",
+ "layer": "layer4.1",
+ "images": {
+  "split": "test",
+  "n": 10000,
+  "seed": 42,
+  "index_fingerprint": "a903dedb0eb5cfd3"
+ },
+ "activations": {
+  "path": "week3_c4/p5/cifar10_resnet18/batch128/eps_0.0/run_0/layer4.1/activations_clean.pt",
+  "sha256": "fcdeb675e82d0aca4eff9877bbafcf2a22d6f58ce000390eee4b39baf023abff",
+  "shape": [
+   10000,
+   512,
+   16
+  ]
+ },
+ "autoencoders": [
+  {
+   "seed": 1001,
+   "path": "week3_c4/p5/cifar10_resnet18/batch128/eps_0.0/run_0/layer4.1/c1_lambda0.1/seed_1001/sae.pt",
+   "sha256": "e9babb68defd905f7a3a39439e4a858382814269dc933f6de46851643214de21",
+   "count": 52.366096958810516
+  },
+  {
+   "seed": 1002,
+   "path": "week3_c4/p5/cifar10_resnet18/batch128/eps_0.0/run_0/layer4.1/c1_lambda0.1/seed_1002/sae.pt",
+   "sha256": "9dced6d14c324949a94e3c0971bd31267ac05eea880a4f3bb4b5cf75e684bba8",
+   "count": 55.067202265186815
+  },
+  {
+   "seed": 1003,
+   "path": "week3_c4/p5/cifar10_resnet18/batch128/eps_0.0/run_0/layer4.1/c1_lambda0.1/seed_1003/sae.pt",
+   "sha256": "687285046fa380cc1efe4a23c6490425afa68d69717fa6eeb2674b29863fe682",
+   "count": 56.10292344757536
+  },
+  {
+   "seed": 1004,
+   "path": "week3_c4/p5/cifar10_resnet18/batch128/eps_0.0/run_0/layer4.1/c1_lambda0.1/seed_1004/sae.pt",
+   "sha256": "8d86d55f0ac1de2db8a5af43befab157c25c7c533cbdf3352fccff57250eeeb4",
+   "count": 54.40127812041707
+  },
+  {
+   "seed": 1005,
+   "path": "week3_c4/p5/cifar10_resnet18/batch128/eps_0.0/run_0/layer4.1/c1_lambda0.1/seed_1005/sae.pt",
+   "sha256": "78d4ebad37850d42464156867195c16d01a014b08f04b27c966b43e4a3c9b101",
+   "count": 55.02646084454567
+  }
+ ],
+ "autoencoder_keys": "encoder.weight [dictionary, channels], encoder.bias [dictionary]; tied decoder = encoder.weight transposed",
+ "ae_config": {
+  "l1_lambda": 0.1,
+  "expansion": 4.0,
+  "learning_rate": 0.001,
+  "batch_size": 128,
+  "max_epochs": 800,
+  "patience": 50,
+  "n_fit_rows": 10000
+ },
+ "count_version": "count.py 2026-10-28 v2",
+ "seeds": [
+  1001,
+  1002,
+  1003,
+  1004,
+  1005
+ ],
+ "seeds_source": "config.toml exact.week3_a1.sae_seeds",
+ "config_sha256": "00188ee55da2e583391f980f094336797d8393f091f654f6810ab8c2f70e77b3"
+}

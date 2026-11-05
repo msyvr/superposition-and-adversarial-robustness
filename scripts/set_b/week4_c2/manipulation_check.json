@@ -1,0 +1,119 @@
+{
+ "check": "PGD-20 accuracy at l-inf epsilon = 0.03, CIFAR-10 test set",
+ "passes_if": "mean(epsilon = 0.03 models) - mean(epsilon = 0 models) >= 20 points",
+ "mean_pgd20_eps0": 0.0,
+ "mean_pgd20_eps0.03": 37.29,
+ "difference_points": 37.29,
+ "passed": true,
+ "attack": {
+  "epsilon": 0.03,
+  "steps": 20,
+  "alpha": 0.00784313725490196,
+  "random_start": true,
+  "seed": 0,
+  "norm": "l-inf"
+ },
+ "test_images": 10000,
+ "allow_tf32": false,
+ "authors_commit": "acd8e776a7a484488726378724f4b1b047837947",
+ "torch": "2.11.0+cu130",
+ "gpu": "Tesla T4",
+ "models": [
+  {
+   "training_epsilon": 0.0,
+   "run": 0,
+   "training_seed": 42,
+   "model": "week2_c1/cifar10_resnet18/batch128/eps_0.0/run_0/model.pt",
+   "clean_accuracy": 88.57,
+   "pgd20_accuracy": 0.0
+  },
+  {
+   "training_epsilon": 0.0,
+   "run": 1,
+   "training_seed": 43,
+   "model": "week2_c1/cifar10_resnet18/batch128/eps_0.0/run_1/model.pt",
+   "clean_accuracy": 88.93,
+   "pgd20_accuracy": 0.0
+  },
+  {
+   "training_epsilon": 0.0,
+   "run": 2,
+   "training_seed": 44,
+   "model": "week2_c1/cifar10_resnet18/batch128/eps_0.0/run_2/model.pt",
+   "clean_accuracy": 89.36,
+   "pgd20_accuracy": 0.0
+  },
+  {
+   "training_epsilon": 0.01,
+   "run": 0,
+   "training_seed": 42,
+   "model": "set_b/cifar10_resnet18/batch128/eps_0.01/run_0/model.pt",
+   "clean_accuracy": 84.36,
+   "pgd20_accuracy": 25.06
+  },
+  {
+   "training_epsilon": 0.01,
+   "run": 1,
+   "training_seed": 43,
+   "model": "set_b/cifar10_resnet18/batch128/eps_0.01/run_1/model.pt",
+   "clean_accuracy": 84.26,
+   "pgd20_accuracy": 23.95
+  },
+  {
+   "training_epsilon": 0.01,
+   "run": 2,
+   "training_seed": 44,
+   "model": "set_b/cifar10_resnet18/batch128/eps_0.01/run_2/model.pt",
+   "clean_accuracy": 84.9,
+   "pgd20_accuracy": 24.7
+  },
+  {
+   "training_epsilon": 0.02,
+   "run": 0,
+   "training_seed": 42,
+   "model": "set_b/cifar10_resnet18/batch128/eps_0.02/run_0/model.pt",
+   "clean_accuracy": 80.8,
+   "pgd20_accuracy": 34.18
+  },
+  {
+   "training_epsilon": 0.02,
+   "run": 1,
+   "training_seed": 43,
+   "model": "set_b/cifar10_resnet18/batch128/eps_0.02/run_1/model.pt",
+   "clean_accuracy": 81.22,
+   "pgd20_accuracy": 34.56
+  },
+  {
+   "training_epsilon": 0.02,
+   "run": 2,
+   "training_seed": 44,
+   "model": "set_b/cifar10_resnet18/batch128/eps_0.02/run_2/model.pt",
+   "clean_accuracy": 80.71,
+   "pgd20_accuracy": 34.43
+  },
+  {
+   "training_epsilon": 0.03,
+   "run": 0,
+   "training_seed": 42,
+   "model": "set_b/cifar10_resnet18/batch128/eps_0.03/run_0/model.pt",
+   "clean_accuracy": 77.9,
+   "pgd20_accuracy": 37.45
+  },
+  {
+   "training_epsilon": 0.03,
+   "run": 1,
+   "training_seed": 43,
+   "model": "set_b/cifar10_resnet18/batch128/eps_0.03/run_1/model.pt",
+   "clean_accuracy": 78.4,
+   "pgd20_accuracy": 37.26
+  },
+  {
+   "training_epsilon": 0.03,
+   "run": 2,
+   "training_seed": 44,
+   "model": "set_b/cifar10_resnet18/batch128/eps_0.03/run_2/model.pt",
+   "clean_accuracy": 78.16,
+   "pgd20_accuracy": 37.16
+  }
+ ]
+}

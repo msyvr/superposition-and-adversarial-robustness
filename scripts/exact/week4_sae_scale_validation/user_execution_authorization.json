@@ -1,0 +1,13 @@
+{
+  "user_authorized": true,
+  "protocol_sha256": "dfa8ab558aad31a5303e31fea435fcb3169610a2c6d6fd1c9ca076ef02432853",
+  "authority": "Explicit user instruction in the Codex research conversation, relayed to this implementation agent by the parent",
+  "instruction_excerpt_as_reported_by_parent": "did you run the unseen check ... if not run it and then update it. that was entirepoint",
+  "scope": "Execute the one supplementary c=3 validation on this research branch; commit the numerical reference forecast before target fitting and update the write-up with the retained result",
+  "team_review_status": "pending",
+  "mentor_approval_received": false,
+  "owner_confirmation_received": false,
+  "unseen_scope": "No matching fits in the accessible HF metadata snapshot and no actual c=3 or lambda=0.1/3 fit results inspected by this agent. Absence of private/local runs elsewhere is not established.",
+  "prospective_claim_limit": "Prospective relative to this branch execution and its accessible inputs, not a claim of universal unseen status or completed team preregistration review",
+  "original_P3_and_X5_gates": "unchanged"
+}
