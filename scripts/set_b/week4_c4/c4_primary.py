@@ -3,11 +3,13 @@
 Measures (decision.activation_outcome, one model set, the twelve models' per-model values):
   count  raw (the authors' condition, P) against global rescale (G); published sign +1 (it rises with epsilon);
   topk   the TopK error at k = 16, standardized (P) against global rescale (G); published sign -1. Its values come from
-         C1's TopK stage (topk.py, #22); until they exist this measure is reported as not yet measured.
-Each model's value is C1's model value (the mean of its clean-input and adversarial-input means). decision.py divides
-each condition by its own epsilon = 0 mean, takes the slopes on epsilon (R_P, R_G) and the slope of the paired
-difference (Delta), with 95 percent t intervals on models minus two degrees of freedom, and classifies the outcome.
-norm_ratio uses each model's clean-input mean activation norm (C1's stats_all.json).
+         C1's TopK stage (c1_measure.py --topk, topk.py v2, PR #37); until they exist this measure is reported as
+         not yet measured.
+Each model's value is C1's model value: for the count, the mean of its clean-input and adversarial-input means; for
+the TopK error, its clean-input error (topk.py fits and scores clean inputs), the mean of seeds s1 and s2.
+decision.py divides each condition by its own epsilon = 0 mean, takes the slopes on epsilon (R_P, R_G) and the slope
+of the paired difference (Delta), with 95 percent t intervals on models minus two degrees of freedom, and classifies
+the outcome. norm_ratio uses each model's clean-input mean activation norm (C1's stats_all.json).
 
 --reference t4 (default) is the registered outcome: the T4 models are the epsilon = 0 baseline, the reference for the
 normalization and the global rescale. --reference ncsa is A7's computation (added November 3): the three NCSA epsilon
