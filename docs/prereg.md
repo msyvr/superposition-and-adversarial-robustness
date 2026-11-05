@@ -227,6 +227,14 @@ Copied from the proposal (Appendix A).
 
 Dated sections only, newest last. Each states what changed, why, and whether any data had been seen.
 
+### 2026-11-01: decision.py merged (B, Mahesh)
+
+**What changed.** `src/iuha/decision.py` merged in PR #20, merge commit `8187f7e3438de20f5317132d93d14bdbf30fd881` (31 October, 03:47 UTC), after the freeze. Section 7 lists it as not merged at the freeze; this section records the merge. The specification above still governs, and the module implements it. Before merging, one line was changed so the code matches the frozen wording of the toy's scale-artifact condition (section 3, weight measures): an adversarial-minus-penalty interval that "includes zero or lies on the side of higher vulnerability" (commit `8cb670b`). The module had required the interval to include zero, so an adversarial arm clearly more vulnerable than the penalty arm returned "inconclusive"; it now returns "scale artifact", provided the penalty-minus-standard interval lies below zero. No rule changed.
+
+**Why.** Section 7 asks for each module's merge reference in a dated section once it merges after the freeze.
+
+**Data seen.** None that the rule decides on. No outcome had been computed with decision.py, and the toy's adversarial and penalty arms had not been trained. `topk.py` is in review (PR #22); its merge reference follows in its own section.
+
 ### 2026-11-02: constructed-case TopK setting and input/fit seeds (A, Indranil; proposed for review)
 
 **What changes.** For the constructed cases only (Week 3 A1 / Week 4 A4), use TopK k = 1 for both the pentagon (hidden width 2, 16 latents) and the trained toy (hidden width 20, 160 latents). Expansion remains 8. This does not change the real-network primary k = 16 or its secondary k values. The five constructed-case autoencoder seeds are 1001, 1002, 1003, 1004 and 1005; the fifth seed was not specified at the freeze. Each code receives 10,000 generated input rows, using input seed 2026102803 with the base-code index as the second NumPy SeedSequence component. Reuse the same underlying concept samples across the four changes of each base code, as the exporter records.
