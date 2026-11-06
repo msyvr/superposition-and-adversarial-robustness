@@ -1,5 +1,5 @@
-"""Week 4 C1 and C5: activation statistics, the count and the comparison statistic on set (b)'s models, at layer4.1
-(C1) and at relu, layer1.1, layer2.1 and layer3.1 (C5, secondary). TopK is added once topk.py (#22) is merged.
+"""Week 4 C1 and C5: activation statistics, the count, the comparison statistic and the TopK error on set (b)'s
+models, at layer4.1 (C1) and at relu, layer1.1, layer2.1 and layer3.1 (C5, secondary).
 
 Per model and stage:
   * activation statistics (as week 2 C2: mean, per-channel mean and std, mean row norm; plus the fraction of zeros
@@ -8,7 +8,10 @@ Per model and stage:
     s2 and on adversarial inputs from the model's own training attack at its own epsilon at s1, s2 (at epsilon = 0,
     where adversarial inputs equal clean ones, s3, s4 on the clean activations); the model's count is the mean of
     its clean and adversarial means;
-  * the comparison statistic (comparison.py) in the same three conditions, from the same activations.
+  * the comparison statistic (comparison.py) in the same three conditions, from the same activations;
+  * with --topk, the TopK error (topk.py v2, PR #37) at k = 8, 16 and 32, standardized and globally rescaled, on
+    clean inputs (every image x position row), at seeds s1 and s2; the model's error at each k is the mean of the
+    two. It refuses to run with a topk.py older than v2.
 The global rescale brings each model to the mean norm of the reference group's three epsilon = 0 models, separately
 for clean and adversarial inputs: the T4 models (registered) or, for A7's second primary, the NCSA controls.
 
@@ -22,6 +25,7 @@ From the repository root, on a machine with a GPU, HF_TOKEN set:
   uv run --with torchvision --with nnsight --with huggingface_hub \
       python scripts/set_b/week4_c1/c1_measure.py --groups t4 adversarial --stages layer4.1
   (C6 and C3 first: --groups t4 adversarial --epsilons 0 0.03 --stages layer4.1 --conditions raw)
+  TopK, once topk.py v2 (#37) is on main: add --topk; finished count and comparison files are skipped.
   uv run --with huggingface_hub python scripts/set_b/week4_c1/c1_measure.py --report --stages layer4.1
 """
 
@@ -44,6 +48,8 @@ AUTHORS_REPO = "https://github.com/leonardbereska/superposition-measurement"
 AUTHORS_COMMIT = "acd8e776a7a484488726378724f4b1b047837947"
 STAGES = ("layer4.1", "layer3.1", "layer2.1", "layer1.1", "relu")   # C1's stage first, then C5's
 CONDITIONS = ("raw", "rescale", "standardize")
+TOPK_CONDITIONS = ("standardize", "rescale")      # the TopK error's registered conditions (P and G)
+TOPK_MIN_VERSION = 2                              # topk.py 2026-11-03 v2 (PR #37): AuxK and the unit-norm decoder
 RUNS = (0, 1, 2)
 IMAGE_SEED = 42                # the C2/C3 order of the 10,000 test images
 ATTACK_SEED = 0                # the adversarial inputs' random start, the same for every model
@@ -197,10 +203,25 @@ class SetB:
 
 
 def stage_acts(setb: SetB, model, eps: float, stage: str, adv_images):
+    """Clean and adversarial activations; adversarial is None when no adversarial images were made (TopK only)."""
     from iuha.measures import count
     clean = count.extract_activations(model, setb.images, stage)
-    adv = clean if eps == 0 else count.extract_activations(model, adv_images, stage)
+    if eps == 0:
+        return clean, clean
+    adv = None if adv_images is None else count.extract_activations(model, adv_images, stage)
     return clean, adv
+
+
+def load_topk():
+    """topk.py, refusing any version older than v2 (PR #37): main's v1 lacks AuxK and the unit-norm decoder."""
+    from iuha.measures import topk
+    version = getattr(topk, "VERSION", "")
+    last = version.split()[-1] if version else ""
+    number = int(last[1:]) if last[:1] == "v" and last[1:].isdigit() else 0
+    if number < TOPK_MIN_VERSION:
+        sys.exit(f"topk.py is {version or 'unversioned'!r}; the TopK fits need v{TOPK_MIN_VERSION} or later (PR #37). "
+                 "Wait for #37 to merge, then bring main into this branch.")
+    return topk
 
 
 def platform() -> dict:
@@ -239,26 +260,33 @@ def measure(a, hub: Hub, setb: SetB, refs: dict, seeds) -> None:
     import torch
 
     from iuha.measures import comparison, count
+    topk = load_topk() if a.topk else None
     s1, s2, s3, s4 = seeds
     t0 = time.perf_counter()
+    kinds = [("stats", ("all",)), ("count", a.conditions), ("comparison", a.conditions)]
+    if a.topk:
+        kinds.append(("topk", TOPK_CONDITIONS))
     for group in a.groups:
         for eps, run, path in selected(group, a.epsilons):
-            todo = [(st, what, cond) for st in a.stages for what in ("stats", "count", "comparison")
-                    for cond in (("all",) if what == "stats" else a.conditions)
+            todo = [(st, what, cond) for st in a.stages for what, conds in kinds for cond in conds
                     if f"{result_dir(a.reference, group, eps, run, st)}/{what}_{cond}.json" not in hub.files]
             if not todo:
                 print(f"{group} eps {eps} run {run}: all done", flush=True)
                 continue
             print(f"\n=== {group} eps {eps} run {run} ({path}) ===", flush=True)
             model = setb.load(path)
-            adv_images = None if eps == 0 else setb.adversarial(model, eps)
+            needs_adv = eps != 0 and any(what != "topk" for _, what, _ in todo)   # TopK uses clean inputs only
+            adv_images = setb.adversarial(model, eps) if needs_adv else None
             base = {"group": group, "epsilon": eps, "run": run, "training_seed": 42 + run, "model": path,
                     "reference_group": a.reference, "images_fingerprint": setb.fingerprint,
                     "adversarial_inputs": None if eps == 0 else setb.attack_record(eps),
                     "authors_commit": AUTHORS_COMMIT, **platform(),
-                    "count_version": count.VERSION, "comparison_version": comparison.VERSION}
-            acc = {"clean": setb.accuracy(model, setb.images),
-                   "adversarial": None if eps == 0 else setb.accuracy(model, adv_images)}
+                    "count_version": count.VERSION, "comparison_version": comparison.VERSION,
+                    **({"topk_version": topk.VERSION} if topk else {})}
+            acc = None
+            if any(what == "stats" for _, what, _ in todo):
+                acc = {"clean": setb.accuracy(model, setb.images),
+                       "adversarial": None if eps == 0 else setb.accuracy(model, adv_images)}
             for stage in a.stages:
                 need = [t for t in todo if t[0] == stage]
                 if not need:
@@ -271,6 +299,14 @@ def measure(a, hub: Hub, setb: SetB, refs: dict, seeds) -> None:
                     if what == "stats":
                         out = {**info, "accuracy": acc, "clean": activation_stats(clean),
                                "adversarial": None if eps == 0 else activation_stats(adv)}
+                    elif what == "topk":
+                        r = topk.model_topk(clean, (s1, s2), topk.K_VALUES, cond,
+                                            ref["clean"] if cond == "rescale" else None)
+                        out = {**info, "condition": cond, "inputs": "clean",
+                               "error": {str(k): v for k, v in r["error"].items()}, "seeds": [s1, s2],
+                               "reference_norm": ref["clean"] if cond == "rescale" else None,
+                               "rows": r["rows"], "transform": r["transform"], "topk_config": r["config"],
+                               "fits": r["fits"]}
                     elif what == "count":
                         r_clean = ref["clean"] if cond == "rescale" else None
                         r_adv = ref["adversarial"] if cond == "rescale" else None
@@ -297,8 +333,9 @@ def measure(a, hub: Hub, setb: SetB, refs: dict, seeds) -> None:
                         out = {**info, "condition": cond, **r}
                     hub.write_json(out, f"{d}/{what}_{cond}.json")
                     if what != "stats":
-                        print(f"  {what} {cond}: {out.get('count', out.get('statistic')):.3f} "
-                              f"| {(time.perf_counter() - t0) / 60:.0f} min", flush=True)
+                        value = out["error"][str(topk.PRIMARY_K)] if what == "topk" else out.get(
+                            "count", out.get("statistic"))
+                        print(f"  {what} {cond}: {value:.4f} | {(time.perf_counter() - t0) / 60:.0f} min", flush=True)
                 del clean, adv
                 torch.cuda.empty_cache()
             del model
@@ -314,19 +351,37 @@ def report_name(stages) -> tuple[str, str]:
     return "c1_c5", "C1/C5"
 
 
+def rescale_inputs(record: dict) -> dict:
+    """The global rescale's inputs for one model, from its count_rescale.json: the reference norms, the model's own
+    clean and adversarial mean norms, and the scale factors applied (reference / own)."""
+    out = {}
+    for label in ("clean", "adversarial"):
+        fit = next((f for f in record.get("fits", []) if f.get("input") == label), None)
+        t = (fit or {}).get("transform", {})
+        out[f"reference_norm_{label}"] = t.get("reference_norm")
+        out[f"mean_norm_{label}"] = t.get("mean_activation_norm")
+        out[f"scale_{label}"] = t.get("scale")
+    return out
+
+
 def report(a, hub: Hub) -> None:
     prefix, task = report_name(a.stages)
-    rows = []
+    rows, rescale = [], []
     for group, models in GROUPS.items():
         for eps, run, _ in models:
             for stage in (s for s in STAGES if s in a.stages):
                 d = result_dir(a.reference, group, eps, run, stage)
+                rp = f"{d}/count_rescale.json"
+                scale = rescale_inputs(hub.read_json(rp)) if rp in hub.files else {}
+                if scale:
+                    rescale.append({"group": group, "epsilon": eps, "run": run, "stage": stage, **scale})
                 for cond in CONDITIONS:
-                    cp, kp = f"{d}/count_{cond}.json", f"{d}/comparison_{cond}.json"
-                    if cp not in hub.files and kp not in hub.files:
+                    cp, kp, tp = f"{d}/count_{cond}.json", f"{d}/comparison_{cond}.json", f"{d}/topk_{cond}.json"
+                    if cp not in hub.files and kp not in hub.files and tp not in hub.files:
                         continue
                     c = hub.read_json(cp) if cp in hub.files else {}
                     k = hub.read_json(kp) if kp in hub.files else {}
+                    t = (hub.read_json(tp) if tp in hub.files else {}).get("error", {})
                     rows.append({
                         "reference": a.reference, "group": group, "epsilon": eps, "run": run,
                         "training_seed": 42 + run, "stage": stage, "condition": cond,
@@ -336,6 +391,10 @@ def report(a, hub: Hub) -> None:
                         "comparison": k.get("statistic"),
                         "comparison_clean": (k.get("clean") or {}).get("statistic"),
                         "comparison_adversarial": (k.get("adversarial") or {}).get("statistic"),
+                        "topk_k8": t.get("8"), "topk_k16": t.get("16"), "topk_k32": t.get("32"),
+                        **{k: scale.get(k) for k in ("reference_norm_clean", "reference_norm_adversarial",
+                                                     "mean_norm_clean", "mean_norm_adversarial",
+                                                     "scale_clean", "scale_adversarial")},
                     })
     if not rows:
         sys.exit(f"no results yet for reference {a.reference} at stages {a.stages}")
@@ -345,6 +404,26 @@ def report(a, hub: Hub) -> None:
         w.writeheader()
         w.writerows(rows)
 
+    # the rescale's inputs, committed beside the values so B2 and the calibration can be checked without Hugging Face
+    ref_path = f"week4_c1/{a.reference}_ref/reference.json"
+    reference = hub.read_json(ref_path) if ref_path in hub.files else None
+    ref_norm_files = [f"week4_c1/norms/{g}/eps_{e}/run_{r}.json" for g, (e, r, _) in
+                      ((a.reference, m) for m in GROUPS[a.reference])]
+    ref_models = [hub.read_json(p) for p in ref_norm_files if p in hub.files]
+    (a.out / f"{prefix}_rescale_{a.reference}_ref.json").write_text(json.dumps({
+        "reference_group": a.reference,
+        "reference_norms": (reference or {}).get("reference_norms"),
+        "reference_definition": "per stage and input, the mean over the reference group's three epsilon = 0 models "
+                                "of their mean activation norm (count.mean_activation_norm)",
+        "reference_models": [{"model": m.get("model"), "run": m.get("run"), "norms": m.get("norms")}
+                             for m in ref_models],
+        "models": rescale,
+        "scale_definition": "scale = reference_norm / the model's own mean norm, applied separately to clean and "
+                            "adversarial activations (count.apply_condition, 'rescale')",
+        "sources": {"reference": ref_path, "reference_model_norms": ref_norm_files,
+                    "per_model": "week4_c1/<reference>_ref/<group>/eps_<e>/run_<r>/<stage>/count_rescale.json"},
+    }, indent=1) + "\n", encoding="utf-8")
+
     def fmt(v):
         return "" if v is None else f"{v:.2f}"
     lines = [f"# Week 4 {task}: count and comparison statistic (global rescale to the {a.reference} models)", ""]
@@ -352,14 +431,20 @@ def report(a, hub: Hub) -> None:
         sr = [r for r in rows if r["stage"] == stage]
         if not sr:
             continue
-        lines += [f"## {stage}", "", "| group | epsilon | run | condition | count | comparison |",
-                  "| --- | --- | --- | --- | --- | --- |"]
-        lines += [f"| {r['group']} | {r['epsilon']:g} | {r['run']} | {r['condition']} | {fmt(r['count'])} | "
-                  f"{fmt(r['comparison'])} |" for r in sr]
+        has_topk = any(r["topk_k16"] is not None for r in sr)
+        head = "| group | epsilon | run | condition | count | comparison |"
+        lines += [f"## {stage}", "", head + (" TopK error, k = 16 |" if has_topk else ""),
+                  "| --- " * (7 if has_topk else 6) + "|"]
+        for r in sr:
+            line = (f"| {r['group']} | {r['epsilon']:g} | {r['run']} | {r['condition']} | {fmt(r['count'])} | "
+                    f"{fmt(r['comparison'])} |")
+            if has_topk:
+                line += f" {'' if r['topk_k16'] is None else format(r['topk_k16'], '.4f')} |"
+            lines.append(line)
         lines.append("")
     (a.out / f"{prefix}_values_{a.reference}_ref.md").write_text("\n".join(lines), encoding="utf-8")
     print("\n".join(lines))
-    print(f"wrote {out.name} and its .md in {a.out}")
+    print(f"wrote {out.name}, its .md and {prefix}_rescale_{a.reference}_ref.json in {a.out}")
 
 
 def main() -> None:
@@ -372,6 +457,9 @@ def main() -> None:
                     help="only the models at these epsilons, e.g. 0 0.03 (default: every model in the groups)")
     ap.add_argument("--reference", choices=("t4", "ncsa"), default="t4",
                     help="whose epsilon = 0 mean norms the global rescale uses: t4 (registered) or ncsa (A7)")
+    ap.add_argument("--topk", action="store_true",
+                    help="also fit the TopK error (k = 8, 16, 32; standardize and rescale; clean inputs); "
+                         "needs topk.py v2 (PR #37)")
     ap.add_argument("--report", action="store_true",
                     help="collect the finished results at --stages into a table (no GPU)")
     ap.add_argument("--work", type=Path, default=Path.home() / "c1_work")
