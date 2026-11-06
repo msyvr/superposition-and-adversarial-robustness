@@ -55,7 +55,7 @@ def test_the_error_falls_near_zero_at_the_dictionarys_k():
     20,000 rows need more steps, so this trains longer at a higher rate. A few atoms stay unrecovered, with AuxK as
     without it (the residual left is small), so the error at k = 3 settles near 0.025 (k = 1 near 0.40)."""
     acts = sparse_codes(20000, 32, 48, 3, seed=0)
-    cfg = TopKConfig(batch_size=512, learning_rate=2e-3, max_epochs=150, tolerance=1e-4)
+    cfg = TopKConfig(batch_size=512, learning_rate=2e-3, max_epochs=150, tolerance=1e-4, stop_early=True)
     at_k = measure_topk(acts, 1, 3, "raw", cfg=cfg, **QUIET)["error"]
     below_k = measure_topk(acts, 1, 1, "raw", cfg=cfg, **QUIET)["error"]
     assert at_k < 0.05
@@ -125,9 +125,10 @@ def test_k_must_be_between_one_and_the_latent_count(k):
 # --- training -------------------------------------------------------------------------------------------------------
 
 
-def test_training_stops_when_the_loss_changes_by_less_than_the_tolerance():
+def test_with_early_stopping_training_stops_when_the_loss_changes_by_less_than_the_tolerance():
     acts = sparse_codes(2000, 8, 16, 2, seed=4)
-    _, record = fit_topk(topk.to_rows(acts), 2, seed=1, cfg=TopKConfig(batch_size=128, tolerance=0.5), **QUIET)
+    cfg = TopKConfig(batch_size=128, tolerance=0.5, stop_early=True)
+    _, record = fit_topk(topk.to_rows(acts), 2, seed=1, cfg=cfg, **QUIET)
     losses = record["epoch_losses"]
     assert record["stopped_early"] and record["epochs_run"] == len(losses) < 50
     assert abs(losses[-1] / losses[-2] - 1) < 0.5
@@ -140,6 +141,23 @@ def test_training_runs_at_most_max_epochs():
     assert record["epochs_run"] == 3 and not record["stopped_early"]
 
 
+def test_by_default_every_epoch_runs_and_the_rules_epoch_is_only_recorded():
+    """docs/prereg.md, November 5, 2026: the 1 percent rule stops no scientific fit. A tolerance this loss crosses
+    early shows that the default config runs on past it."""
+    acts = sparse_codes(2000, 8, 16, 2, seed=4)
+    _, record = fit_topk(topk.to_rows(acts), 2, seed=1, cfg=TopKConfig(batch_size=128, tolerance=0.5, max_epochs=6),
+                         **QUIET)
+    assert record["epochs_run"] == 6 and not record["stopped_early"]
+    assert record["rule_epoch"] is not None and record["rule_epoch"] < 6
+
+
+def test_a_fit_given_no_config_runs_all_50_epochs():
+    """The path a scientific caller takes: measure_topk and model_topk with cfg=None build TopKConfig()."""
+    acts = sparse_codes(500, 8, 16, 2, seed=4)
+    fit = measure_topk(acts, 1, 2, "raw", **QUIET)["fit"]
+    assert fit["epochs_run"] == 50 and not fit["stopped_early"]
+
+
 def test_a_seed_gives_the_same_fit_twice():
     acts = sparse_codes(800, 8, 16, 2, seed=5)
     first, second = (measure_topk(acts, 7, 2, "raw", cfg=TopKConfig(max_epochs=3), **QUIET) for _ in range(2))
@@ -150,7 +168,8 @@ def test_the_contract_defaults():
     cfg = TopKConfig()
     assert (cfg.expansion, cfg.batch_size, cfg.learning_rate, cfg.max_epochs, cfg.tolerance) == (8, 4096, 5e-4, 50,
                                                                                                   0.01)
-    assert (cfg.aux_k, cfg.aux_coefficient, cfg.stop_early) == (512, 1.0, True)  # Appendix B: 512 and 1
+    assert (cfg.aux_k, cfg.aux_coefficient) == (512, 1.0)  # Appendix B: 512 and 1
+    assert cfg.stop_early is False  # docs/prereg.md, November 5, 2026: every scientific fit runs all 50 epochs
     assert topk.K_VALUES == (8, 16, 32) and topk.PRIMARY_K == 16
     assert topk.CONDITIONS == ("standardize", "rescale")
 

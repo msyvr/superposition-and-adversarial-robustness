@@ -44,6 +44,11 @@ uv run pytest
 4. Values the code runs on are kept in `config.toml`, read by every script through `iuha.config.load()`; it changes only by pull request, reviewed against the research doc.
 5. `docs/prereg.md` is the preregistration. It is committed before the sweeps run, because the commit timestamp is the evidence of what was registered and when, and it is not edited after the freeze; a later change is a new dated section.
 6. Everything written in the repo (docs, READMEs, code comments, commit messages, and pull requests) uses US English: US spelling ("analyze," "labeled") and month-first dates ("November 2, 2026").
+7. AI agents (Claude Code or any other) can write code, open pull requests, push to their owner's branches, and reply to reviews. They never merge a pull request and never push to `main`; their owner merges, by hand, once item 1's conditions are met. Further:
+   - A pull request with changes requested is merged only after the reviewer who requested them approves it or says the changes are addressed.
+   - Code that computes a registered measure or result (`src/iuha/measures/`, `decision.py`), `config.toml`, and `docs/prereg.md` are merged only after the mentor approves.
+   - Anything an agent posts in a pull request or in Slack says so at the start (for example, "From my agent: …"), and its owner checks any claim it makes about the repo (that commits are pushed, tests pass, a result exists) before it is posted.
+   - A pull request merged without meeting these conditions is reviewed after the fact, any fix comes in a follow-up pull request, and no result computed with its code is used until that review is done.
 
 ## Repo layout
 
