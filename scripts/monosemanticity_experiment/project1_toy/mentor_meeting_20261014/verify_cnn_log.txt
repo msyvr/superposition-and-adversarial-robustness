@@ -1,0 +1,6 @@
+{
+  "status": "verified",
+  "seeds": 3,
+  "pixel_hashes": 33,
+  "sampled_inference_checks": 18
+}

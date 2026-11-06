@@ -1,0 +1,19 @@
+p0.10_start0 verified; calibrated gradient 1.157385819128276e-17
+p0.10_start1 verified; calibrated gradient 0.2693514203403487
+p0.10_start2 verified; calibrated gradient 0.31674337115824036
+p0.20_start0 verified; calibrated gradient 6.928051882182373e-17
+p0.20_start1 verified; calibrated gradient 0.008450178776851778
+p0.20_start2 verified; calibrated gradient 0.017272090031922607
+p0.35_start0 verified; calibrated gradient 1.1276793041026245e-10
+p0.35_start1 verified; calibrated gradient 0.312757326748589
+p0.35_start2 verified; calibrated gradient 0.23526971755222015
+p0.50_start0 verified; calibrated gradient 1.1289059910516655e-15
+p0.50_start1 verified; calibrated gradient 0.14923222341670528
+p0.50_start2 verified; calibrated gradient 4.7537820092955624e-07
+p0.65_start0 verified; calibrated gradient 4.5727310826748635e-15
+p0.65_start1 verified; calibrated gradient 0.008348845535150345
+p0.65_start2 verified; calibrated gradient 0.07077121291565794
+p0.80_start0 verified; calibrated gradient 4.615839886847443e-17
+p0.80_start1 verified; calibrated gradient 0.422062841657902
+p0.80_start2 verified; calibrated gradient 0.3882408630248031
+{"status": "positive-noise verified; original zero-noise replay criterion failed", "max_formula_difference": 7.105427357601002e-15, "max_raw_replay_difference": 0.033299999999999996, "max_positive_noise_replay_difference": 0.0, "max_energy_difference": 4.440892098500626e-16, "frozen_hashes_match": true, "prediction_precedes_test_draws": true, "notes": "Original failed verifier and log preserved. Zero-noise threshold ties depend on floating-point multiplication order; 1e-12 margin envelopes diagnose sign robustness, not interval-arithmetic certification. Finite differences near piecewise boundaries are diagnostic. Calibration does not establish joint optimality. Original results and plots are unchanged."}

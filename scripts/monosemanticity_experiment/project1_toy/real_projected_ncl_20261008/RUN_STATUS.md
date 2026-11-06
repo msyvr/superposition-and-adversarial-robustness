@@ -81,3 +81,10 @@ Run the fixed validation prediction and applicability checks, freeze successful 
 - No new forwards. Replacing the zero-noise derivative with the saved actual logit change at sigma .04, scaled linearly on the existing grid, predicts no ordering reversal. This post-outcome candidate fails its declared qualitative screen; no anchor or exponent search follows.
 - Individual responses at the anchor agree by construction, not as evidence of a predictive law. Population prediction still uses the registered clean-baseline/increment construction.
 - The approximation, its affine-ray assumption, failed points and stopping decision are added to Section 8.37. Original frozen prediction and native outcomes remain unchanged.
+
+
+## Fixed within-network sharing follow-up
+
+The registered clean-to-corrupted reversal criterion fails. This run does not establish the requested mono-versus-sharing boundary.
+
+Raw output and independent verification: outputs/within_network_v1/. No new subset or noise search.

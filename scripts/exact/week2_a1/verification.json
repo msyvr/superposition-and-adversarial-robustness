@@ -1,0 +1,22 @@
+{
+  "status": "verified",
+  "exact_pentagon_risk_entries": 16,
+  "max_scalar_replay_difference": 6.661338147750939e-16,
+  "mean_code_norm": 0.4439745414157093,
+  "rotation_frame_potential": 1.9999999999999998,
+  "rotation_universal_lower_bound": 2.0,
+  "rotation_gap": -2.220446049250313e-16,
+  "scale_identities_pass": true,
+  "drop_counterexample_confirmed": true,
+  "trained_checkpoint_status": "computed_from_verified_checkpoint",
+  "trained_verification": {
+    "status": "independently_replayed",
+    "risk_entries": 16,
+    "maximum_metric_difference": 2.220446049250313e-16,
+    "maximum_risk_difference": 0.0,
+    "maximum_standard_error_difference": 0.0,
+    "sample_count": 100000,
+    "method": "scalar Gram and data @ Gram detector replay"
+  },
+  "limits": "No real-network measurement; fixed binary pentagon and trained uniform-amplitude toy use different data laws. Midpoint presence detection is an explicit convention, not the reconstruction objective or a Bayes-optimal rule."
+}

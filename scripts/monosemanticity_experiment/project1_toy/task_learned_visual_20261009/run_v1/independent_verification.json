@@ -1,0 +1,24 @@
+{
+  "status": "verified",
+  "all_frozen_hashes_match": true,
+  "prediction_before_test": true,
+  "prior_background_disjointness": [
+    true,
+    true
+  ],
+  "raw_replay_max_error": 0.0,
+  "heatmap_replay_max_error": 0.0,
+  "gaussian_actual_norm_max_difference": 2.3108481794764657e-09,
+  "calibration_actual_norm_max_difference": 2.3063840837167504e-09,
+  "maximum_shared_head_norm_deviation": 2.3425309469971012e-08,
+  "normalized_training_energy": {
+    "shared": 2.0,
+    "mono": 1.9999999999999998
+  },
+  "bootstrap_exact_replay": true,
+  "saved_model_to_test_code_max_error": {
+    "shared": 0.0,
+    "mono": 0.0
+  },
+  "limitation": "Float32 trigonometric heads are approximately unit; exact actual-norm Gaussian discrepancy recorded. One seed and semi-synthetic visual task; no causal monosemanticity proof."
+}

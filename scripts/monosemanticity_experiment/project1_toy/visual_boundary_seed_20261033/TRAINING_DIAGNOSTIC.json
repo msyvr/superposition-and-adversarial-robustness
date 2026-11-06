@@ -1,0 +1,13 @@
+{
+  "status": "post-run descriptive field; not a gate; frozen prediction untouched",
+  "values": {
+    "sharing": {
+      "previous10": 0.000284712350639893,
+      "final10": 0.00019275165345788992
+    },
+    "mono": {
+      "previous10": 0.00018656564629964122,
+      "final10": 0.00011932196293855668
+    }
+  }
+}

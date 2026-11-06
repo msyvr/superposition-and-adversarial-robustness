@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-02",
+  "task": "Week 4 A6; focused source and constructed-dataset check",
+  "read_scope": {
+    "elimadi_2608.22155v1": "Main text, references and Appendix A read; PDF and HTML cross-checked",
+    "stevinson_2510.11709v1": "Main text and appendices read from PDF text; HTML cross-checks",
+    "stevinson_2510.11709v2": "Revised title, main setup/methods and code/publication links checked; not claimed a second complete appendix read"
+  },
+  "primary_sources": [
+    "https://arxiv.org/html/2608.22155v1",
+    "https://arxiv.org/html/2510.11709v1",
+    "https://arxiv.org/html/2510.11709v2",
+    "https://github.com/Stevinson/adversarial-mechinterp",
+    "https://circle-group.github.io/research/AdversarialSuperposition/",
+    "https://github.com/MadryLab/constructed-datasets"
+  ],
+  "searches": [
+    {"query": "superposition robust_CIFAR", "method": "web search; dataset name quoted"},
+    {"query": "superposition non_robust_CIFAR", "method": "web search; dataset name quoted"},
+    {"query": "superposition constructed datasets Ilyas", "method": "web search"},
+    {"query": "superposition measurement Ilyas datasets robust nonrobust", "domains": ["arxiv.org", "openreview.net", "proceedings.mlr.press"]},
+    {"query": "sparse autoencoder robust_CIFAR", "method": "web search; quoted terms"},
+    {"query": "superposition constructed-datasets", "method": "web search; quoted terms"},
+    {"query": "superposition non-robust dataset", "method": "web search; quoted terms"},
+    {"query": "superposition robust constructed Ilyas", "domains": ["arxiv.org"]},
+    {"query": "superposition non-robust features dataset", "domains": ["openreview.net"]}
+  ],
+  "screening": "No inspected result established superposition measurements on classifiers trained on the two named released datasets. Irrelevant quantum/image-overlay uses, generic Ilyas citations, and training-on-generated-data papers without superposition measurements do not qualify.",
+  "stopping_rule": "Stop after the named papers, their linked primary code/dataset sources and exact-name/descriptive search batches. No new experiments or unrestricted survey.",
+  "limitations": "Search engines have incomplete indexing. No systematic forward-citation database export, new reproduction or proof of novelty. Source PDFs stay local, not committed."
+}

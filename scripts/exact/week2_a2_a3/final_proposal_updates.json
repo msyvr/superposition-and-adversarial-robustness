@@ -1,0 +1,203 @@
+{
+  "document_id": "1l40HgqjdO-aip3DEtDA4KS8MZklCL_Dn9DM0VPPO2lc",
+  "tab_id": "t.itpz4hcr2hqi",
+  "revision_id": "AHj4eMR9H2DAjkBjf-MsDF30p8iKdXviP5lIwBvlmAaSc3dbCvnXWYkLTnN7gt3ixXg4sUS6YEcLlUP5F1uSs0glt-2c3uXURe-c6FTG2Q",
+  "retrieved_on": "2026-10-30",
+  "source": "Native Google Docs get_document_text; final proposal tab, read-only",
+  "formatting": "Paragraph wording copied verbatim; Markdown table separators and the comparison-statistic entry heading are presentation only.",
+  "updates": [
+    {
+      "key": "decision_rule",
+      "start": "Copied from the proposal (Methods, \"The decision rule, per measure\").\n\n",
+      "end": "\n\n## 4.",
+      "text": "**Activation measures** (Bereska et al.’s count; Gorton and Lewis’s TopK error). For a measure on a model set at one stage, let P be its authors’ input condition (raw for the count, per-channel standardized for the TopK error) and G the global rescale. R_P and R_G are its responses to adversarial training in the two conditions, each with a 95 percent t interval from the least-squares fit across model runs (degrees of freedom: runs minus two). Δ is the slope of the per-model difference between the two normalized values, with its t interval, so the comparison is paired by model. An interval with an endpoint exactly at zero includes zero.\n\n- **Not reproduced.** R_P’s interval includes zero or lies on the side opposite the published sign. Reported; it counts toward no explanation.\n\n- **Changes under the control.** R_P reproduces the published sign; R_G’s interval includes zero or lies on the opposite side; and Δ’s interval excludes zero. For the count this outcome is a scale artifact. For the TopK error it means the published sign depends on per-channel standardization, since a global scale cannot change that measure.\n\n- **Remains.** R_P reproduces the published sign and R_G’s interval excludes zero on the same side. The share Δ / R_P is reported beside it.\n\n- **Inconclusive.** R_P reproduces the published sign, R_G’s interval includes zero, and Δ’s interval includes zero: the control did not measurably change the response, and the controlled response cannot be told from zero.\n\nThe published signs: the count rises with ε at the deepest stage of set (b) (Bereska et al.); the TopK error falls with ε (Gorton and Lewis, on set (a); on sets (b) and (c) the same sign is tested on models they did not measure). Beside every outcome the paper reports the ratio of clean-input mean activation norms between the largest-ε and the ε = 0 models (for the count, the adversarial-input ratio beside it): a result under the control is evidence about scale only where that ratio differs from 1. Set (c) has no ε, so there the slopes are replaced by the difference between the robust-data and non-robust-data models’ means of the normalized values (each normalized by the non-robust group’s mean), with Welch t intervals across the three seeds per group, and Δ is the per-model difference between the normalized P and G values, compared between the groups. The TopK error’s published sign maps to lower for the robust-data models; the count has no published sign on set (c), so its differences are reported without an outcome.\n\n**Weight measures in the toy** (FPD and squared-dot interference). They cannot be rescaled as activations are, so their control is the weight-penalty arm, which has the adversarial arm’s FPD by construction. Each weight measure is judged on its own. Differences between arms are computed on restart values averaged over the superposition range, less any sparsities the tuning excludes, with Welch t intervals across the ten restarts.\n\n- **Not reproduced.** The measure’s own adversarial-minus-standard difference has an interval that includes zero or lies above it.\n\n- **Scale artifact.** Reproduced; the adversarial-minus-penalty difference in vulnerability has an interval that does not exclude zero on the side of lower vulnerability (it includes zero or lies on the side of higher vulnerability); and the penalty-minus-standard difference in vulnerability has an interval that excludes zero on the side of lower vulnerability, so matching the norm alone gives at least the gain adversarial training gives.\n\n- **Remains.** Reproduced, and the adversarial-minus-penalty difference in vulnerability excludes zero on the side of lower vulnerability: adversarial training lowers vulnerability beyond what matching the norm does.\n\n- **Inconclusive.** Otherwise.\n\nThe adversarial-minus-penalty difference in fixed-energy interference is reported beside every outcome, with the same difference in stored count. Where the arms’ stored counts agree, the fixed-energy difference says whether adversarial training changes the arrangement of features beyond what the norm change does; where they differ, a dropped feature can move it in either direction, and the paper reports the two together.\n\n**The count in the toy** has no published sign there, so it is read against the stored count: its adversarial-minus-standard difference in each input condition, beside the same difference in stored count and in fixed-energy interference, and Δ between the raw and globally rescaled conditions. Each is averaged over the same superposition range, less any excluded sparsities, as for the weight measures; each arm’s count at every sparsity in that range is plotted, and no outcome is computed per sparsity. P3 found the count near 40 over most of that range, so the paper reports the average with that plot.",
+      "indices": [
+        101,
+        113
+      ],
+      "source_paragraphs": [
+        {
+          "text": "Activation measures (Bereska et al.’s count; Gorton and Lewis’s TopK error). For a measure on a model set at one stage, let P be its authors’ input condition (raw for the count, per-channel standardized for the TopK error) and G the global rescale. R_P and R_G are its responses to adversarial training in the two conditions, each with a 95 percent t interval from the least-squares fit across model runs (degrees of freedom: runs minus two). Δ is the slope of the per-model difference between the two normalized values, with its t interval, so the comparison is paired by model. An interval with an endpoint exactly at zero includes zero.",
+          "startIndex": 29593,
+          "endIndex": 30232
+        },
+        {
+          "text": "Not reproduced. R_P’s interval includes zero or lies on the side opposite the published sign. Reported; it counts toward no explanation.",
+          "startIndex": 30233,
+          "endIndex": 30369
+        },
+        {
+          "text": "Changes under the control. R_P reproduces the published sign; R_G’s interval includes zero or lies on the opposite side; and Δ’s interval excludes zero. For the count this outcome is a scale artifact. For the TopK error it means the published sign depends on per-channel standardization, since a global scale cannot change that measure.",
+          "startIndex": 30370,
+          "endIndex": 30706
+        },
+        {
+          "text": "Remains. R_P reproduces the published sign and R_G’s interval excludes zero on the same side. The share Δ / R_P is reported beside it.",
+          "startIndex": 30707,
+          "endIndex": 30841
+        },
+        {
+          "text": "Inconclusive. R_P reproduces the published sign, R_G’s interval includes zero, and Δ’s interval includes zero: the control did not measurably change the response, and the controlled response cannot be told from zero.",
+          "startIndex": 30842,
+          "endIndex": 31058
+        },
+        {
+          "text": "The published signs: the count rises with ε at the deepest stage of set (b) (Bereska et al.); the TopK error falls with ε (Gorton and Lewis, on set (a); on sets (b) and (c) the same sign is tested on models they did not measure). Beside every outcome the paper reports the ratio of clean-input mean activation norms between the largest-ε and the ε = 0 models (for the count, the adversarial-input ratio beside it): a result under the control is evidence about scale only where that ratio differs from 1. Set (c) has no ε, so there the slopes are replaced by the difference between the robust-data and non-robust-data models’ means of the normalized values (each normalized by the non-robust group’s mean), with Welch t intervals across the three seeds per group, and Δ is the per-model difference between the normalized P and G values, compared between the groups. The TopK error’s published sign maps to lower for the robust-data models; the count has no published sign on set (c), so its differences are reported without an outcome.",
+          "startIndex": 31059,
+          "endIndex": 32093
+        },
+        {
+          "text": "Weight measures in the toy (FPD and squared-dot interference). They cannot be rescaled as activations are, so their control is the weight-penalty arm, which has the adversarial arm’s FPD by construction. Each weight measure is judged on its own. Differences between arms are computed on restart values averaged over the superposition range, less any sparsities the tuning excludes, with Welch t intervals across the ten restarts.",
+          "startIndex": 32094,
+          "endIndex": 32523
+        },
+        {
+          "text": "Not reproduced. The measure’s own adversarial-minus-standard difference has an interval that includes zero or lies above it.",
+          "startIndex": 32524,
+          "endIndex": 32648
+        },
+        {
+          "text": "Scale artifact. Reproduced; the adversarial-minus-penalty difference in vulnerability has an interval that does not exclude zero on the side of lower vulnerability (it includes zero or lies on the side of higher vulnerability); and the penalty-minus-standard difference in vulnerability has an interval that excludes zero on the side of lower vulnerability, so matching the norm alone gives at least the gain adversarial training gives.",
+          "startIndex": 32649,
+          "endIndex": 33085
+        },
+        {
+          "text": "Remains. Reproduced, and the adversarial-minus-penalty difference in vulnerability excludes zero on the side of lower vulnerability: adversarial training lowers vulnerability beyond what matching the norm does.",
+          "startIndex": 33086,
+          "endIndex": 33296
+        },
+        {
+          "text": "Inconclusive. Otherwise.",
+          "startIndex": 33297,
+          "endIndex": 33321
+        },
+        {
+          "text": "The adversarial-minus-penalty difference in fixed-energy interference is reported beside every outcome, with the same difference in stored count. Where the arms’ stored counts agree, the fixed-energy difference says whether adversarial training changes the arrangement of features beyond what the norm change does; where they differ, a dropped feature can move it in either direction, and the paper reports the two together.",
+          "startIndex": 33322,
+          "endIndex": 33746
+        },
+        {
+          "text": "The count in the toy has no published sign there, so it is read against the stored count: its adversarial-minus-standard difference in each input condition, beside the same difference in stored count and in fixed-energy interference, and Δ between the raw and globally rescaled conditions. Each is averaged over the same superposition range, less any excluded sparsities, as for the weight measures; each arm’s count at every sparsity in that range is plotted, and no outcome is computed per sparsity. P3 found the count near 40 over most of that range, so the paper reports the average with that plot.",
+          "startIndex": 33747,
+          "endIndex": 34349
+        }
+      ]
+    },
+    {
+      "key": "secondaries",
+      "prefix": "**Secondary, ranked.**",
+      "text": "**Secondary, ranked.** (1) The toy outcomes for FPD and squared-dot interference, and the fixed-energy interference difference between the adversarial and penalty arms. (2) The count against the stored count in the toy. (3) Set (a) at the deepest stage. (4) Set (c): both measures, robust against non-robust training data, in all conditions. (5) The other stages of every set. (6) The constructed cases against their table. (7) The robustness readouts beside each measure, and the matched-detector error and worst-case cosine in the toy. (8) The comparison statistic’s agreement with the count on set (b): the Spearman rank correlation across the models, within each input condition, each model’s autoencoder fits averaged first, with scatter plots; it tests whether the two order the models the same way, not whether their values are equal.",
+      "indices": [
+        125,
+        125
+      ],
+      "source_paragraphs": [
+        {
+          "text": "Secondary, ranked. (1) The toy outcomes for FPD and squared-dot interference, and the fixed-energy interference difference between the adversarial and penalty arms. (2) The count against the stored count in the toy. (3) Set (a) at the deepest stage. (4) Set (c): both measures, robust against non-robust training data, in all conditions. (5) The other stages of every set. (6) The constructed cases against their table. (7) The robustness readouts beside each measure, and the matched-detector error and worst-case cosine in the toy. (8) The comparison statistic’s agreement with the count on set (b): the Spearman rank correlation across the models, within each input condition, each model’s autoencoder fits averaged first, with scatter plots; it tests whether the two order the models the same way, not whether their values are equal.",
+          "startIndex": 38755,
+          "endIndex": 39592
+        }
+      ]
+    },
+    {
+      "key": "sizing",
+      "prefix": "Three runs per ε is",
+      "text": "Three runs per ε is Bereska et al.’s number; with twelve models, the slopes’ t intervals have ten degrees of freedom. The three ε = 0 models of set (b) (seeds 42, 43, and 44) train first, on a free tier, at a few T4-hours each. In week 2, σ, the standard deviation across them of the count normalized by its mean under the global rescale, gives the projected half-width of R_G’s interval. Three models estimate σ poorly, so the projection uses σ’s upper 80 percent bound, 2.12σ (a convention): about 122σ at three runs per ε and 89σ at five. If the three-run projection exceeds a quarter of the published response (a convention; Bereska et al.’s Figure 8b, read at layer 4 in its 1× panel, gives a normalized slope of 59.16 per unit ε, read in week 2, so 14.79), the primary is registered at five runs per ε from the start and X2’s runs move into weeks 3 to 5; if the five-run projection also exceeds it, the mentor decides before the freeze. The preregistration records the values. Ten toy restarts and two autoencoder seeds are conventions.",
+      "indices": [
+        129,
+        129
+      ],
+      "source_paragraphs": [
+        {
+          "text": "Three runs per ε is Bereska et al.’s number; with twelve models, the slopes’ t intervals have ten degrees of freedom. The three ε = 0 models of set (b) (seeds 42, 43, and 44) train first, on a free tier, at a few T4-hours each. In week 2, σ, the standard deviation across them of the count normalized by its mean under the global rescale, gives the projected half-width of R_G’s interval. Three models estimate σ poorly, so the projection uses σ’s upper 80 percent bound, 2.12σ (a convention): about 122σ at three runs per ε and 89σ at five. If the three-run projection exceeds a quarter of the published response (a convention; Bereska et al.’s Figure 8b, read at layer 4 in its 1× panel, gives a normalized slope of 59.16 per unit ε, read in week 2, so 14.79), the primary is registered at five runs per ε from the start and X2’s runs move into weeks 3 to 5; if the five-run projection also exceeds it, the mentor decides before the freeze. The preregistration records the values. Ten toy restarts and two autoencoder seeds are conventions.",
+          "startIndex": 40490,
+          "endIndex": 41532
+        }
+      ]
+    },
+    {
+      "key": "paper_code_differences",
+      "prefix": "**Where Bereska",
+      "text": "**Where Bereska et al.’s paper and released code differ.** Training batch size (128 in the paper’s Appendix B.5.2, 256 in the code), the count autoencoder’s samples (10,000 test images in Appendix B.6, training images in the code), and early-stopping patience (50 and 10). The code also sets four defaults the paper does not state, which this project keeps: a training loss half clean and half adversarial, ε raised from 0.33ε to 0.66ε to ε at 20 and 50 percent of the epochs, run seeds of 42 plus the run index, and the model after the last of the 200 epochs, since their CIFAR-10 configuration turns early stopping off (use_early_stopping: False) and the best-epoch copy their training loop keeps is shallow, so it holds the final weights in any case. The code’s default configuration also trains on classes 0 and 1 only; this project uses all ten, and the message to the authors asks which their figure used. The paper’s stated values govern, since the published figures are what is reproduced, and the code’s defaults govern everything the paper does not state. One exception: the paper’s Equation 5 sums the reconstruction error and the ℓ1 penalty over each input, while the code averages each term, so a penalty λ in the code’s form equals λ·d/K in the paper’s, with d the activation dimension and K the number of autoencoder units. This project uses the code’s form at λ = 0.1, as the released adversarial-training code does: the paper’s form at 0.025 at set (b)’s deepest stage, and at 0.01 in the toy. The set (b) owner writes to the authors in week 1 to confirm the settings behind their Figure 8b and the architecture of their width sweep (X4). An answer received before set (b)’s adversarial runs start replaces these choices, and the preregistration records the final values.",
+      "indices": [
+        91,
+        91
+      ],
+      "source_paragraphs": [
+        {
+          "text": "Where Bereska et al.’s paper and released code differ. Training batch size (128 in the paper’s Appendix B.5.2, 256 in the code), the count autoencoder’s samples (10,000 test images in Appendix B.6, training images in the code), and early-stopping patience (50 and 10). The code also sets four defaults the paper does not state, which this project keeps: a training loss half clean and half adversarial, ε raised from 0.33ε to 0.66ε to ε at 20 and 50 percent of the epochs, run seeds of 42 plus the run index, and the model after the last of the 200 epochs, since their CIFAR-10 configuration turns early stopping off (use_early_stopping: False) and the best-epoch copy their training loop keeps is shallow, so it holds the final weights in any case. The code’s default configuration also trains on classes 0 and 1 only; this project uses all ten, and the message to the authors asks which their figure used. The paper’s stated values govern, since the published figures are what is reproduced, and the code’s defaults govern everything the paper does not state. One exception: the paper’s Equation 5 sums the reconstruction error and the ℓ1 penalty over each input, while the code averages each term, so a penalty λ in the code’s form equals λ·d/K in the paper’s, with d the activation dimension and K the number of autoencoder units. This project uses the code’s form at λ = 0.1, as the released adversarial-training code does: the paper’s form at 0.025 at set (b)’s deepest stage, and at 0.01 in the toy. The set (b) owner writes to the authors in week 1 to confirm the settings behind their Figure 8b and the architecture of their width sweep (X4). An answer received before set (b)’s adversarial runs start replaces these choices, and the preregistration records the final values.",
+          "startIndex": 24884,
+          "endIndex": 26668
+        }
+      ]
+    },
+    {
+      "key": "appendix_count_autoencoder",
+      "prefix": "| Count autoencoder |",
+      "text": "| Count autoencoder | Tied, ReLU, ℓ1 λ = 0.1 on averaged terms (the code’s form; the paper’s summed form at 0.025 at set (b)’s deepest stage), expansion 4, Adam 10⁻³, batch 128, up to 800 epochs, patience 50, 10,000 test images, fit on 10,000 rows drawn by seed | Bereska et al.’s Appendix B.6; the row count from their code |",
+      "indices": [
+        245,
+        247
+      ],
+      "source_paragraphs": [
+        {
+          "text": "Count autoencoder",
+          "startIndex": 57828,
+          "endIndex": 57845
+        },
+        {
+          "text": "Tied, ReLU, ℓ1 λ = 0.1 on averaged terms (the code’s form; the paper’s summed form at 0.025 at set (b)’s deepest stage), expansion 4, Adam 10⁻³, batch 128, up to 800 epochs, patience 50, 10,000 test images, fit on 10,000 rows drawn by seed",
+          "startIndex": 57847,
+          "endIndex": 58086
+        },
+        {
+          "text": "Bereska et al.’s Appendix B.6; the row count from their code",
+          "startIndex": 58088,
+          "endIndex": 58148
+        }
+      ]
+    },
+    {
+      "key": "appendix_resolution",
+      "prefix": "| Resolution |",
+      "text": "| Resolution | σ from the three ε = 0 runs under the global rescale; upper 80 percent bound 2.12σ; half-width about 122σ at three runs, 89σ at five; five runs from the start if the three-run value exceeds a quarter of the published response (14.79, from a slope of 59.16 read from Figure 8b in week 2) | Conventions for the bound and the quarter |",
+      "indices": [
+        275,
+        277
+      ],
+      "source_paragraphs": [
+        {
+          "text": "Resolution",
+          "startIndex": 59826,
+          "endIndex": 59836
+        },
+        {
+          "text": "σ from the three ε = 0 runs under the global rescale; upper 80 percent bound 2.12σ; half-width about 122σ at three runs, 89σ at five; five runs from the start if the three-run value exceeds a quarter of the published response (14.79, from a slope of 59.16 read from Figure 8b in week 2)",
+          "startIndex": 59838,
+          "endIndex": 60124
+        },
+        {
+          "text": "Conventions for the bound and the quarter",
+          "startIndex": 60126,
+          "endIndex": 60167
+        }
+      ]
+    },
+    {
+      "key": "comparison_statistic",
+      "insert_before": "**The normalized TopK error.**",
+      "text": "**Comparison statistic.** Copied from the final proposal's Methods list of measures (added after P3).\n\na comparison statistic for the count, which needs no autoencoder, added after the count’s toy validation (P3) failed and stated as such in the paper: with M = (1/N) Σ x xᵀ the uncentered second-moment matrix of the activations, over the same image × position rows the count’s activity is summed over, and u_1, …, u_d its eigenvectors, the totals a_k,+ = Σ max(u_kᵀx, 0) and a_k,− = Σ max(−u_kᵀx, 0) over those rows, their shares s among the 2d totals, and exp(−Σ s log s), in each input condition. M = Σ + μμᵀ includes the activations’ mean μ; the mean direction is one of M’s eigenvectors only when it is one of the covariance Σ’s;",
+      "indices": [
+        96,
+        96
+      ],
+      "source_paragraphs": [
+        {
+          "text": "a comparison statistic for the count, which needs no autoencoder, added after the count’s toy validation (P3) failed and stated as such in the paper: with M = (1/N) Σ x xᵀ the uncentered second-moment matrix of the activations, over the same image × position rows the count’s activity is summed over, and u_1, …, u_d its eigenvectors, the totals a_k,+ = Σ max(u_kᵀx, 0) and a_k,− = Σ max(−u_kᵀx, 0) over those rows, their shares s among the 2d totals, and exp(−Σ s log s), in each input condition. M = Σ + μμᵀ includes the activations’ mean μ; the mean direction is one of M’s eigenvectors only when it is one of the covariance Σ’s;",
+          "startIndex": 28321,
+          "endIndex": 28953
+        }
+      ]
+    }
+  ]
+}

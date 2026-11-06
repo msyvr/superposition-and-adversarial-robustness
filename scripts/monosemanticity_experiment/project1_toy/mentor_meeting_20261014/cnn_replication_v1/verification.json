@@ -1,0 +1,283 @@
+{
+  "status": "verified",
+  "hashes": true,
+  "predictions_before_test": true,
+  "bottleneck": [
+    {
+      "seed": 20261110,
+      "raw_code_noise_replay": "exact",
+      "calibration_replay": true,
+      "clean_saved_weight_replay": "exact first128images"
+    },
+    {
+      "seed": 2026101420,
+      "raw_code_noise_replay": "exact",
+      "calibration_replay": true,
+      "clean_saved_weight_replay": "exact first128images"
+    },
+    {
+      "seed": 2026101430,
+      "raw_code_noise_replay": "exact",
+      "calibration_replay": true,
+      "clean_saved_weight_replay": "exact first128images"
+    }
+  ],
+  "pixel_input_hashes": 33,
+  "pixel_saved_code_risks": "all replayed",
+  "sampled_pixel_saved_weight_inference": [
+    {
+      "key": "s20261110_shared",
+      "level_index": 0,
+      "max_error": 0.0
+    },
+    {
+      "key": "s20261110_mono",
+      "level_index": 0,
+      "max_error": 0.0
+    },
+    {
+      "key": "s2026101420_shared",
+      "level_index": 0,
+      "max_error": 0.0
+    },
+    {
+      "key": "s2026101420_mono",
+      "level_index": 0,
+      "max_error": 0.0
+    },
+    {
+      "key": "s2026101430_shared",
+      "level_index": 0,
+      "max_error": 0.0
+    },
+    {
+      "key": "s2026101430_mono",
+      "level_index": 0,
+      "max_error": 0.0
+    },
+    {
+      "key": "s20261110_shared",
+      "level_index": 4,
+      "max_error": 0.0
+    },
+    {
+      "key": "s20261110_mono",
+      "level_index": 4,
+      "max_error": 0.0
+    },
+    {
+      "key": "s2026101420_shared",
+      "level_index": 4,
+      "max_error": 0.0
+    },
+    {
+      "key": "s2026101420_mono",
+      "level_index": 4,
+      "max_error": 0.0
+    },
+    {
+      "key": "s2026101430_shared",
+      "level_index": 4,
+      "max_error": 0.0
+    },
+    {
+      "key": "s2026101430_mono",
+      "level_index": 4,
+      "max_error": 0.0
+    },
+    {
+      "key": "s20261110_shared",
+      "level_index": 8,
+      "max_error": 0.0
+    },
+    {
+      "key": "s20261110_mono",
+      "level_index": 8,
+      "max_error": 0.0
+    },
+    {
+      "key": "s2026101420_shared",
+      "level_index": 8,
+      "max_error": 0.0
+    },
+    {
+      "key": "s2026101420_mono",
+      "level_index": 8,
+      "max_error": 0.0
+    },
+    {
+      "key": "s2026101430_shared",
+      "level_index": 8,
+      "max_error": 0.0
+    },
+    {
+      "key": "s2026101430_mono",
+      "level_index": 8,
+      "max_error": 0.0
+    }
+  ],
+  "pixel_absolute_risks": [
+    {
+      "seed": 20261110,
+      "sigma": 0.0,
+      "shared_risk": 0.33148000000000016,
+      "mono_risk": 0.6000000000000002
+    },
+    {
+      "seed": 2026101420,
+      "sigma": 0.0,
+      "shared_risk": 0.3322100000000001,
+      "mono_risk": 0.6000000000000002
+    },
+    {
+      "seed": 2026101430,
+      "sigma": 0.0,
+      "shared_risk": 0.34255000000000013,
+      "mono_risk": 0.6000000000000002
+    },
+    {
+      "seed": 20261110,
+      "sigma": 0.01,
+      "shared_risk": 0.3312250000000001,
+      "mono_risk": 0.6000000000000002
+    },
+    {
+      "seed": 2026101420,
+      "sigma": 0.01,
+      "shared_risk": 0.3321150000000001,
+      "mono_risk": 0.6000000000000002
+    },
+    {
+      "seed": 2026101430,
+      "sigma": 0.01,
+      "shared_risk": 0.3431050000000001,
+      "mono_risk": 0.6000000000000002
+    },
+    {
+      "seed": 20261110,
+      "sigma": 0.02,
+      "shared_risk": 0.33032000000000017,
+      "mono_risk": 0.6000000000000002
+    },
+    {
+      "seed": 2026101420,
+      "sigma": 0.02,
+      "shared_risk": 0.33285000000000015,
+      "mono_risk": 0.6000000000000002
+    },
+    {
+      "seed": 2026101430,
+      "sigma": 0.02,
+      "shared_risk": 0.34266500000000016,
+      "mono_risk": 0.6000000000000002
+    },
+    {
+      "seed": 20261110,
+      "sigma": 0.04,
+      "shared_risk": 0.33011500000000016,
+      "mono_risk": 0.6000000000000002
+    },
+    {
+      "seed": 2026101420,
+      "sigma": 0.04,
+      "shared_risk": 0.33384250000000015,
+      "mono_risk": 0.6000000000000002
+    },
+    {
+      "seed": 2026101430,
+      "sigma": 0.04,
+      "shared_risk": 0.34270750000000016,
+      "mono_risk": 0.6000000000000002
+    },
+    {
+      "seed": 20261110,
+      "sigma": 0.08,
+      "shared_risk": 0.3372250000000001,
+      "mono_risk": 0.6000000000000002
+    },
+    {
+      "seed": 2026101420,
+      "sigma": 0.08,
+      "shared_risk": 0.3358125000000002,
+      "mono_risk": 0.6000000000000002
+    },
+    {
+      "seed": 2026101430,
+      "sigma": 0.08,
+      "shared_risk": 0.3440606250000002,
+      "mono_risk": 0.6000000000000002
+    },
+    {
+      "seed": 20261110,
+      "sigma": 0.12,
+      "shared_risk": 0.3581925000000002,
+      "mono_risk": 0.6000000000000002
+    },
+    {
+      "seed": 2026101420,
+      "sigma": 0.12,
+      "shared_risk": 0.3503668750000002,
+      "mono_risk": 0.6000000000000002
+    },
+    {
+      "seed": 2026101430,
+      "sigma": 0.12,
+      "shared_risk": 0.3495506250000001,
+      "mono_risk": 0.6000000000000002
+    },
+    {
+      "seed": 20261110,
+      "sigma": 0.2,
+      "shared_risk": 0.42361937500000024,
+      "mono_risk": 0.6000000000000002
+    },
+    {
+      "seed": 2026101420,
+      "sigma": 0.2,
+      "shared_risk": 0.43021500000000024,
+      "mono_risk": 0.6000000000000002
+    },
+    {
+      "seed": 2026101430,
+      "sigma": 0.2,
+      "shared_risk": 0.3893650000000002,
+      "mono_risk": 0.6000400000000001
+    },
+    {
+      "seed": 20261110,
+      "sigma": 0.3,
+      "shared_risk": 0.5495718750000003,
+      "mono_risk": 0.6153725000000002
+    },
+    {
+      "seed": 2026101420,
+      "sigma": 0.3,
+      "shared_risk": 0.5607975000000004,
+      "mono_risk": 0.6014425000000001
+    },
+    {
+      "seed": 2026101430,
+      "sigma": 0.3,
+      "shared_risk": 0.4693037500000003,
+      "mono_risk": 0.6035943750000002
+    },
+    {
+      "seed": 20261110,
+      "sigma": 0.4,
+      "shared_risk": 0.7014806250000003,
+      "mono_risk": 0.7392625000000003
+    },
+    {
+      "seed": 2026101420,
+      "sigma": 0.4,
+      "shared_risk": 0.6933550000000004,
+      "mono_risk": 0.6088825000000002
+    },
+    {
+      "seed": 2026101430,
+      "sigma": 0.4,
+      "shared_risk": 0.5869362500000002,
+      "mono_risk": 0.6325531250000003
+    }
+  ]
+}

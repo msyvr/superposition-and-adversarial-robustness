@@ -1,0 +1,72 @@
+{
+  "0.03:0": {
+    "job_id": "12015332",
+    "epsilon": 0.03,
+    "run_index": 0,
+    "seed": 42
+  },
+  "0.03:1": {
+    "job_id": "12018132",
+    "epsilon": 0.03,
+    "run_index": 1,
+    "seed": 43,
+    "dependency": "afterok:12015325",
+    "wall_time": "24:00:00"
+  },
+  "0.03:2": {
+    "job_id": "12018133",
+    "epsilon": 0.03,
+    "run_index": 2,
+    "seed": 44,
+    "dependency": "afterok:12015325",
+    "wall_time": "24:00:00"
+  },
+  "0.02:0": {
+    "job_id": "12018135",
+    "epsilon": 0.02,
+    "run_index": 0,
+    "seed": 42,
+    "dependency": "afterok:12015325",
+    "wall_time": "24:00:00"
+  },
+  "0.02:1": {
+    "job_id": "12018136",
+    "epsilon": 0.02,
+    "run_index": 1,
+    "seed": 43,
+    "dependency": "afterok:12015325",
+    "wall_time": "24:00:00"
+  },
+  "0.02:2": {
+    "job_id": "12018141",
+    "epsilon": 0.02,
+    "run_index": 2,
+    "seed": 44,
+    "dependency": "afterok:12015325",
+    "wall_time": "24:00:00"
+  },
+  "0.01:0": {
+    "job_id": "12018142",
+    "epsilon": 0.01,
+    "run_index": 0,
+    "seed": 42,
+    "dependency": "afterok:12015325",
+    "wall_time": "24:00:00"
+  },
+  "0.01:1": {
+    "job_id": "12018144",
+    "epsilon": 0.01,
+    "run_index": 1,
+    "seed": 43,
+    "dependency": "afterok:12015325",
+    "wall_time": "24:00:00"
+  },
+  "0.01:2": {
+    "job_id": "12018146",
+    "epsilon": 0.01,
+    "run_index": 2,
+    "seed": 44,
+    "dependency": "afterok:12015325",
+    "wall_time": "24:00:00"
+  }
+}

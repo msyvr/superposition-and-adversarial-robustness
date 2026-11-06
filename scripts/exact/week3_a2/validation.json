@@ -1,0 +1,48 @@
+{
+  "status": "implementation_validation_passed",
+  "research_outcome": "none; synthetic controls only",
+  "runtime": {
+    "python": "3.13.16",
+    "numpy": "2.5.3"
+  },
+  "source_sha256": {
+    "run.py": "e664949939797a9d3a54aba3d365650919946f3858d922b8aa6b1c254bf8c8a5",
+    "readout.py": "37eb1e2a18cf3057b6be6857f32c40fe2cd27e82bab43b3da642c49551a4a2cf",
+    "config.toml": "00188ee55da2e583391f980f094336797d8393f091f654f6810ab8c2f70e77b3"
+  },
+  "settings": {
+    "seed": 2026102802,
+    "samples": 100000,
+    "batch_size": 2000,
+    "presence": 0.2,
+    "absolute_sigma": 0.25,
+    "z_tolerance": 5.0,
+    "absolute_tolerance": 1e-05
+  },
+  "checks": [
+    {
+      "case": "one_orthogonal_feature",
+      "expected": 0.11820010555854336,
+      "observed": 0.11905,
+      "mc_standard_error": 0.0010241003187259675,
+      "tolerance": 0.005130501593629837,
+      "pass": true
+    },
+    {
+      "case": "one_stored_one_omitted",
+      "expected": 0.3182001055585434,
+      "observed": 0.32027,
+      "mc_standard_error": 0.0016342576231976982,
+      "tolerance": 0.00818128811598849,
+      "pass": true
+    },
+    {
+      "case": "scale_covariance_of_detection",
+      "pass": true
+    },
+    {
+      "case": "batch_size_independent_random_streams",
+      "pass": true
+    }
+  ]
+}
