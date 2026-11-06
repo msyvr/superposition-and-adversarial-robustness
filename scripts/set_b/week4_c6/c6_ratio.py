@@ -1,15 +1,16 @@
 """Week 4 C6: set (b)'s count ratio against Bereska et al.'s Figure 8b.
 
-For each training epsilon, the ratio of the adversarially trained models' count to the epsilon = 0 models' count,
-paired by training seed (run r of each, training seed 42 + r), at layer4.1, raw condition (the paper's own
-measure, with no rescaling). The three per-seed ratios, their mean and standard deviation, are set beside Figure 8b's
+For each training epsilon, each adversarially trained model's count divided by the mean count of the three epsilon = 0
+models, at layer4.1, raw condition (the paper's own measure, with no rescaling). This is the registered normalization
+(docs/prereg.md, section 2; decision.normalize): separately trained models are not paired by seed. The three runs'
+ratios, their mean and standard deviation, are set beside Figure 8b's
 value at 1x width (week 2 C4's reading, fig8b_1x_layer4_read_values.csv), for clean inputs, adversarial inputs and
 their average (the model's count).
 
 The task's rule (week 4 C6, X4's architecture from Figure 8b): if Bereska et al. have not said which network their
 1x denotes, compare the raw layer4.1 count ratio (epsilon = 0.03 over epsilon = 0, clean inputs) with Figure 8b's 1x
 value at epsilon = 0.03. If their value lies within the range of set (b)'s three runs (a convention), their 1x is the
-standard ResNet-18. The verdict below applies that rule to the per-seed ratios and is recorded for week 6.
+standard ResNet-18. The verdict below applies that rule to the three runs' ratios and is recorded for week 6.
 
 Reads C1's results from Hugging Face (week4_c1/t4_ref/...; c1_measure.py writes them), so it needs no GPU.
 epsilon = 0 is the T4 group (the registered epsilon = 0 models). Writes c6_ratio.json and c6_ratio.md next to this
@@ -59,24 +60,25 @@ def read_fig8b(path: Path) -> dict:
 
 
 def ratios(base: list[dict], adv: list[dict]) -> dict:
-    """Per-seed ratios adv[r] / base[r] for each input, with their mean and sd."""
+    """Each run's ratio adv[r] / mean(base) for each input (the registered normalization), with their mean and sd."""
     out = {}
     for name, (field, _) in INPUTS.items():
-        per_seed = [a[field] / b[field] for a, b in zip(adv, base, strict=True)]
-        out[name] = {"per_seed": per_seed, "mean": statistics.mean(per_seed), "sd": statistics.stdev(per_seed)}
+        denominator = statistics.mean(b[field] for b in base)
+        per_run = [a[field] / denominator for a in adv]
+        out[name] = {"per_run": per_run, "mean": statistics.mean(per_run), "sd": statistics.stdev(per_run)}
     return out
 
 
 def compare(eps: float, r: dict, fig: dict | None) -> dict:
-    """Each input's mean ratio beside Figure 8b's value: difference, relative difference, inside the seeds' range."""
+    """Each input's mean ratio beside Figure 8b's value: difference, relative difference, inside the runs' range."""
     out = {}
     for name, (_, col) in INPUTS.items():
         v = r[name]
-        row = {"ours_mean": v["mean"], "ours_sd": v["sd"], "ours_per_seed": v["per_seed"]}
+        row = {"ours_mean": v["mean"], "ours_sd": v["sd"], "ours_per_run": v["per_run"]}
         if fig is not None:
             f = fig[col]
             row.update(fig8b=f, difference=v["mean"] - f, relative_difference=v["mean"] / f - 1,
-                       fig8b_inside_seed_range=min(v["per_seed"]) <= f <= max(v["per_seed"]))
+                       fig8b_inside_run_range=min(v["per_run"]) <= f <= max(v["per_run"]))
         out[name] = row
     return out
 
@@ -86,13 +88,13 @@ def x4_verdict(results: list[dict]) -> dict | None:
     row = next((r["comparison"]["clean"] for r in results if math.isclose(r["epsilon"], 0.03)), None)
     if row is None or "fig8b" not in row:
         return None
-    lo, hi = min(row["ours_per_seed"]), max(row["ours_per_seed"])
+    lo, hi = min(row["ours_per_run"]), max(row["ours_per_run"])
     inside = lo <= row["fig8b"] <= hi
     return {
         "rule": ("if Figure 8b's 1x value at epsilon = 0.03 lies within the range of set (b)'s three runs (raw "
                  "layer4.1 count ratio, clean inputs), their 1x is the standard ResNet-18 (a convention)"),
         "applies_because": "Bereska et al. have not said which network their 1x denotes",
-        "fig8b": row["fig8b"], "runs": row["ours_per_seed"], "range": [lo, hi], "inside_range": inside,
+        "fig8b": row["fig8b"], "runs": row["ours_per_run"], "range": [lo, hi], "inside_range": inside,
         "conclusion": ("Figure 8b's 1x is the standard ResNet-18" if inside else
                        "Figure 8b's value lies outside the range of set (b)'s three runs, so the rule does not "
                        "identify their 1x as the standard ResNet-18"),
@@ -140,7 +142,8 @@ def main() -> None:
         sys.exit(f"no epsilon has all three counts yet (skipped {skipped})")
 
     summary = {"stage": a.stage, "condition": a.condition, "reference_folder": f"{a.reference}_ref",
-               "pairing": "run r of epsilon = 0 (T4) with run r of each epsilon; training seed 42 + r",
+               "normalization": ("each run's count over the mean of the three epsilon = 0 (T4) models' counts "
+                                 "(docs/prereg.md section 2; decision.normalize); runs are not paired by seed"),
                "fig8b_source": str(a.fig8b.relative_to(ROOT)) if a.fig8b.is_relative_to(ROOT) else str(a.fig8b),
                "count_files": base_paths, "x4_verdict": x4_verdict(results), "results": results,
                "skipped_epsilons": skipped}
@@ -160,13 +163,13 @@ def main() -> None:
                   f"**Conclusion (recorded for week 6): {v['conclusion']}.**", ""]
     else:
         lines += ["The rule needs the epsilon = 0.03 row, not measured yet.", ""]
-    lines += [("Ratio = count of the model trained at epsilon over the epsilon = 0 model with the same training "
-               "seed. Figure 8b's value is week 2 C4's reading at 1x width."), "",
+    lines += [("Ratio = each run's count over the mean count of the three epsilon = 0 models (the registered "
+               "normalization). Figure 8b's value is week 2 C4's reading at 1x width."), "",
               "| epsilon | input | run 0 | run 1 | run 2 | mean (sd) | Figure 8b | difference | relative |",
               "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
     for res in results:
         for name, row in res["comparison"].items():
-            ps = " | ".join(f"{x:.4f}" for x in row["ours_per_seed"])
+            ps = " | ".join(f"{x:.4f}" for x in row["ours_per_run"])
             fig = (f"{row['fig8b']:.4f} | {row['difference']:+.4f} | {100 * row['relative_difference']:+.1f}%"
                    if "fig8b" in row else "| |")
             lines.append(f"| {res['epsilon']:g} | {name} | {ps} | {row['ours_mean']:.4f} ({row['ours_sd']:.4f}) "
