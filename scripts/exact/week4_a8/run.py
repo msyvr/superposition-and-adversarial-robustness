@@ -116,6 +116,8 @@ def main():
     parser.add_argument("--token-file", type=Path)
     parser.add_argument("--protocol-commit")
     args = parser.parse_args()
+    # The authors' main module changes the process working directory on import.
+    args.work = args.work.resolve()
     args.work.mkdir(parents=True, exist_ok=True)
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = False
