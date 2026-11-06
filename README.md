@@ -44,10 +44,16 @@ uv run pytest
 4. Values the code runs on are kept in `config.toml`, read by every script through `iuha.config.load()`; it changes only by pull request, reviewed against the research doc.
 5. `docs/prereg.md` is the preregistration. It is committed before the sweeps run, because the commit timestamp is the evidence of what was registered and when, and it is not edited after the freeze; a later change is a new dated section.
 6. Everything written in the repo (docs, READMEs, code comments, commit messages, and pull requests) uses US English: US spelling ("analyze," "labeled") and month-first dates ("November 2, 2026").
+7. AI agents (Claude Code or any other) can write code, open pull requests, push to their owner's branches, and reply to reviews. They never merge a pull request and never push to `main`; their owner merges, by hand, once item 1's conditions are met. Further:
+   - A pull request with changes requested is merged only after the reviewer who requested them approves it or says the changes are addressed.
+   - Code that computes a registered measure or result (`src/iuha/measures/`, `decision.py`), `config.toml`, and `docs/prereg.md` are merged only after the mentor approves.
+   - Anything an agent posts in a pull request or in Slack says so at the start (for example, "From my agent: …"), and its owner checks any claim it makes about the repo (that commits are pushed, tests pass, a result exists) before it is posted.
+   - A pull request merged without meeting these conditions is reviewed after the fact, any fix comes in a follow-up pull request, and no result computed with its code is used until that review is done.
 
 ## Repo layout
 
 - `src/iuha/`: shared code (risk formulas, measures, config loader)
+- `src/iuha/toy/`: the toy model of Gorton and Lewis (2025), Section 3. Its training and metric code is copied from [Brokttv/Robustness-Superposition-causality](https://github.com/Brokttv/Robustness-Superposition-causality) (MIT license, commit `26fadfa8`), with the license notice kept at the top of each copied file; `src/iuha/toy/__init__.py` lists every change made to it. The [fpernice-google/superposition-adversarial-toy](https://github.com/fpernice-google/superposition-adversarial-toy) reproduction has no license, so its code is read and never copied
 - `scripts/`: runnable entry points, one folder per track or model set: `scripts/exact/` (Track A), `scripts/toy/` (Track B), `scripts/set_b/` and `scripts/set_a/` (Track C), and `scripts/set_c/` (set (c)). Within a folder, one subfolder per task, named by week and task (for example `scripts/set_b/week1_c2/`). `scripts/monosemanticity_experiment/` is Indranil's earlier code and small result files, imported from [niluiuc/monosemanticity_experiment](https://github.com/niluiuc/monosemanticity_experiment) (branch `nil-research`, commit `ec7349b1`); arrays, archives, and files over 1 MB stay in that repository and are listed in its `IMPORT_MANIFEST.md`
 - `tests/`: `uv run pytest`; `test_reference_boundaries.py` recomputes the Overleaf's two-concept and five-concept crossings
 - `docs/`: `github-from-zero.md`, `lit-review-how-to.md`, `prereg.md`

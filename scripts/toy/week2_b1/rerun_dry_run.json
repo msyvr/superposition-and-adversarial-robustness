@@ -1,0 +1,32 @@
+{
+  "task": "Week 2 B1: rerun of week 1's restart-0 standard model at S = 0.9 on the corrected code",
+  "arm": "standard",
+  "sparsity": 0.9,
+  "restart": 0,
+  "torch": "2.14.1",
+  "torch_threads": 1,
+  "train_seconds": 137.791781582986,
+  "readouts": {
+    "fpd": {
+      "week1": 4.8716796875,
+      "rerun": 4.8716796875,
+      "identical": true
+    },
+    "interference": {
+      "week1": 0.03795747831463814,
+      "rerun": 0.03795747831463814,
+      "identical": true
+    },
+    "clean_error": {
+      "week1": 0.016422561518847942,
+      "rerun": 0.016422561518847942,
+      "identical": true
+    },
+    "attacked_error": {
+      "week1": 0.021848238762468098,
+      "rerun": 0.021848238762468098,
+      "identical": true
+    }
+  },
+  "all_identical": true
+}
