@@ -2,7 +2,121 @@
 # Placeholders until the team chooses between the two plans; the chosen plan's design fixes them.
 
 [toy]
-restarts = 3
+# Gorton and Lewis (2025), "Adversarial Examples Are Not Bugs, They Are Superposition", arXiv:2508.17456.
+# Read by iuha.toy.settings.ToySettings, which rejects a missing, extra, or out-of-range value.
+
+# Section 3.1.1: "Our data consists of n = 100 features. They are linearly projected into a m = 20 hidden units".
+n_features = 100
+n_hidden = 20
+# Not stated in Section 3: W starts normal with this standard deviation and b at zero, as in Brokttv's code.
+init_std = 0.01
+
+# The sparsity grid is in Section 3.2, not 3.1: "we vary the feature density (1 − sparsity) exponentially from
+# 1.0 to 0.1, training 30 models simultaneously with different sparsity levels". Section 3.1.4 trains the
+# adversarial arm "over the same range of feature densities". So S = 1 − density, with density log-spaced
+# from density_max to density_min in grid_points steps: S runs from 0 to 0.9.
+density_max = 1.0
+density_min = 0.1
+grid_points = 30
+
+# The attack. Section 3.1.3: "We add a small amount of noise to avoid gradient issues, and then do a one-step
+# gradient L2 attack." One gradient step, in the L2 ball of radius attack_radius times an input norm.
+attack_radius = 0.1
+# Which norm: Section 3 gives two answers, one per use.
+#   Section 3.1.3, the attack that measures vulnerability: "We set ϵ to 10% of the average input norm."
+#     That is the mean input norm, the same radius for every input in a batch.
+#   Section 3.1.4, the attack inside adversarial training: "We use L2 attack with ϵ = 0.1∥x∥2 ."
+#     That is each input's own norm.
+# Each is applied where the paper states it. "mean" or "own".
+attack_norm_measure = "mean"
+attack_norm_train = "own"
+# Section 3.1.3 says only "a small amount of noise"; 1e-4 (standard deviation) is Brokttv's value.
+attack_noise = 1e-4
+
+# Section 3.1.4: "Ladv = α · L(x) + (1 − α) · L(xadv) where α = 0.5 balances clean and robust accuracy."
+# Equal parts clean and attacked.
+adversarial_mix = 0.5
+
+# Section 3.1.4: "We train a model with the same configuration as the model used in Section 3.1.1 for 150,000
+# steps with a learning rate 10−3." The sentence is about the adversarial arm, and its next sentence says
+# adversarial models are trained "for extended periods compared to standard training"; the standard arm's step
+# count is not given, so both arms use 150,000. The optimizer is not named in Section 3; the code uses Adam
+# without weight decay, as the task brief (B2) sets.
+steps = 150000
+learning_rate = 1e-3
+# Section 3 does not state the toy model's batch size (Appendix B's 4096 is for the sparse autoencoders).
+# 1024 is the default of Elhage et al. (2022)'s code, whose setup Section 3.1.1 says it simplifies.
+batch_size = 1024
+
+# Not from the paper: how clean and attacked error are read out after training. Each model is measured on
+# measure_batches fresh batches of batch_size inputs, drawn from seed measure_seed_offset + restart, so the
+# two arms at one sparsity and restart are measured on the same inputs, none of which training drew.
+measure_batches = 100
+measure_seed_offset = 1000000
+
+# Not from the paper: the stored count, the ground truth the measures are checked against, is the number of
+# columns w[:, i] with norm at least stored_norm (the proposal's "The terms" and Appendix A; a convention).
+stored_norm = 0.5
+
+# Restart 0 is the dry run (task B3), outside the grid: its numbers check the code and enter no result.
+# The sweep's restarts are 1 to restarts.
+restarts = 10
+# The dry run's sparsity, a convention: S = 0.9 is inside the range where the standard arm stores more features
+# than dimensions (features per dimension above 1). Appendix A, Figure 7 puts the onset of superposition at
+# 1/(1 − S) ≈ 1.7; S = 0.9 gives 10. It is the last point of the grid.
+dry_run_sparsity = 0.9
+
+[toy_checks]
+# The toy's checks before the preregistration (week 2). Read by iuha.toy.p4.CheckSettings.
+
+# P4 (the proposal's Preconditions and checks; task B2): the standard arm's mean FPD against the fpernice
+# reproduction's saved values. That repository has no license, so its data/metrics.npz is read and none of its code
+# is copied; the file is pinned to a commit and checked against its sha256. Its values come from one seed at 10,000
+# steps with batch 4,096.
+p4_reference = "https://raw.githubusercontent.com/fpernice-google/superposition-adversarial-toy/89d6c1d19c0ade0dfbdcae4a62c661b8570d40ba/data/metrics.npz"
+p4_reference_sha256 = "4c828664d7cbbb1c5c9cdfe6ad5e5fe28f7a6d5d0a1bddc4da77c314eb743ff5"
+# Conventions (task B2): P4 passes if every gap is within p4_pass_gap; it passes with gaps recorded if every gap is
+# within p4_gap_limit, with gaps of both signs; the code differs from the proposal's toy if any gap exceeds
+# p4_gap_limit, or every gap exceeds p4_pass_gap in the same direction.
+p4_pass_gap = 0.10
+p4_gap_limit = 0.20
+
+# The superposition range: the sparsities at which the standard arm's mean FPD exceeds superposition_fpd (the
+# proposal's Toy sweep and Appendix A; a convention). Fixed from the standard arm before the other arms are read.
+superposition_fpd = 1.1
+
+[toy_p3]
+# P3 (the proposal's Preconditions and checks; task B3): the count autoencoder, count.py (task C3), on the toy's
+# standard arm, in count.py's three conditions. Read by iuha.toy.p3.P3Settings.
+
+# Each model's hidden codes h = W x, one row per input: the first count_codes of the inputs B1's code statistics read
+# (seed measure_seed_offset + restart, batches of batch_size in order). Task B3: "trained on 10,000 hidden codes per
+# model drawn by seed". count.py fits on 10,000 rows drawn from them by the autoencoder's seed, and counts over all.
+count_codes = 10000
+# Task B3: "a 200-atom dictionary".
+count_dictionary_size = 200
+# Task B3: "Two autoencoder seeds per model": the team's s1 and s2 (task C3's README: s1 to s4 are 1001 to 1004).
+count_seeds = [1001, 1002]
+# P3 passes if the raw count's Spearman correlation with the stored count, across all sparsities and restarts, is at
+# least p3_spearman (a convention near Bereska et al.'s 0.94).
+p3_spearman = 0.9
+
+[toy_penalty]
+# The weight-penalty arm (the proposal's Toy sweep and decision rule; task B4): the standard loss plus a coefficient
+# times ||W||_F^2, the coefficient tuned at each sparsity so the arm's FPD matches the adversarial arm's. It is the
+# control for the weight measures. Read by iuha.toy.penalty.PenaltySettings. Every value is a convention (task B4).
+
+# Tuning: bisection on the log of the coefficient over the bracket, at most max_steps steps, until the mean FPD over
+# the tuning seeds is within tuning_tolerance (relative) of the adversarial arm's ten-restart mean FPD.
+bracket = [1e-5, 1e-1]
+max_steps = 20
+tuning_seeds = [101, 102, 103]
+tuning_tolerance = 0.02
+
+# Inclusion: a sparsity is kept if the penalty arm's ten-restart mean FPD is within inclusion_tolerance (relative) of
+# the adversarial arm's, wider than the tuning target because ten other seeds spread. Checked and posted before any
+# other readout is computed on a penalty-arm grid model; excluded sparsities are dropped from every arm.
+inclusion_tolerance = 0.05
 
 [real_network]
 sae_seeds = 2

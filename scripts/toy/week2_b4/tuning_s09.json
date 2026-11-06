@@ -1,0 +1,103 @@
+{
+  "task": "Week 2 B4: the penalty arm's tuning rule, tested at S = 0.9 against the restart-0 adversarial model",
+  "code": {
+    "git_head": "f02a6829db2c32360e1eb12f8863b6e842e4b317",
+    "uncommitted_changes": false
+  },
+  "environment": {
+    "python": "3.13.9",
+    "torch": "2.14.1",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "torch_threads_per_process": 1
+  },
+  "settings": {
+    "n_features": 100,
+    "n_hidden": 20,
+    "init_std": 0.01,
+    "density_max": 1.0,
+    "density_min": 0.1,
+    "grid_points": 30,
+    "attack_radius": 0.1,
+    "attack_norm_measure": "mean",
+    "attack_norm_train": "own",
+    "attack_noise": 0.0001,
+    "adversarial_mix": 0.5,
+    "steps": 150000,
+    "learning_rate": 0.001,
+    "batch_size": 1024,
+    "measure_batches": 100,
+    "measure_seed_offset": 1000000,
+    "stored_norm": 0.5,
+    "restarts": 10,
+    "dry_run_sparsity": 0.9
+  },
+  "penalty_settings": {
+    "bracket": [
+      1e-05,
+      0.1
+    ],
+    "max_steps": 20,
+    "tuning_seeds": [
+      101,
+      102,
+      103
+    ],
+    "tuning_tolerance": 0.02,
+    "inclusion_tolerance": 0.05
+  },
+  "target": {
+    "job": {
+      "arm": "adversarial",
+      "sparsity_index": 29,
+      "sparsity": 0.9,
+      "restart": 0
+    },
+    "weights_sha256": "cb1a062bc1e2d6b1a36674474c8b94e5b7709dbe3501beb690160803e934f5ea",
+    "fpd": 3.7642471313476564,
+    "dry_run_fpd": 3.7642471313476564,
+    "matches_dry_run": true
+  },
+  "tuning": {
+    "converged": true,
+    "coefficient": 3.1622776601683795e-05,
+    "mean_fpd": 3.8185248057047527,
+    "gap": 0.014419264321166914,
+    "steps": [
+      {
+        "step": 1,
+        "coefficient": 0.001,
+        "fpd_by_seed": {
+          "101": 1.5820653061382472e-06,
+          "102": 1.3299537386046723e-06,
+          "103": 3.2234005630016326e-06
+        },
+        "mean_fpd": 2.0451398692481843e-06,
+        "gap": -0.9999994566935172
+      },
+      {
+        "step": 2,
+        "coefficient": 0.0001,
+        "fpd_by_seed": {
+          "101": 2.422197723388672,
+          "102": 2.3634958267211914,
+          "103": 2.4024097442626955
+        },
+        "mean_fpd": 2.3960344314575193,
+        "gap": -0.3634757900181481
+      },
+      {
+        "step": 3,
+        "coefficient": 3.1622776601683795e-05,
+        "fpd_by_seed": {
+          "101": 3.8164234161376953,
+          "102": 3.807991790771484,
+          "103": 3.831159210205078
+        },
+        "mean_fpd": 3.8185248057047527,
+        "gap": 0.014419264321166914
+      }
+    ]
+  },
+  "recorded_on_tuning_models": "FPD only; vulnerability beside the adversarial model's would be the comparison the preregistration precedes",
+  "inclusion": "not applied: it needs the penalty and adversarial arms' ten-restart means, which exist only in week 3; the rule is iuha.toy.penalty.inclusion, tested in tests/test_toy_penalty.py"
+}
