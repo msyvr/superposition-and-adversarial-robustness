@@ -17,8 +17,9 @@ Results go to Hugging Face (algoverse-iua/week2-c1-checkpoints) under set_a_c6/<
 rerun skips finished files. --report writes set_a_c6_<arch>.json, .md and .csv next to this script. --arch resnet18
 is C7's repeat on the released ResNet-18s.
 
-From the repository root, on a GPU with plenty of CPU memory (Colab A100, High-RAM), HF_TOKEN set (the ImageNet terms
-accepted):
+From the repository root, on a GPU with plenty of CPU memory (Colab A100, High-RAM), HF_TOKEN set (a token that can
+write to algoverse-iua/week2-c1-checkpoints) and, if that token's account has not accepted the ImageNet terms,
+HF_TOKEN_IMAGENET (a read token that has; used only to read ImageNet and MadryLab's models):
   uv run --with torchvision --with huggingface_hub --with pyarrow --with pillow --with scipy \\
       python scripts/set_a/week3_c6/set_a_measure.py
   uv run --with huggingface_hub --with scipy python scripts/set_a/week3_c6/set_a_measure.py --report
@@ -27,6 +28,7 @@ accepted):
 import argparse
 import csv
 import json
+import os
 import sys
 import time
 import tomllib
@@ -278,14 +280,15 @@ def main() -> None:
     ap.add_argument("--report", action="store_true", help="collect the results and apply decision.py (no GPU)")
     ap.add_argument("--work", type=Path, default=Path.home() / "set_a_work")
     a = ap.parse_args()
-    token = base.hf_token()
+    token = base.hf_token()                                   # writes the results (algoverse-iua)
+    read_token = os.environ.get("HF_TOKEN_IMAGENET") or token # reads ImageNet and MadryLab's models
     a.work.mkdir(parents=True, exist_ok=True)
     hub = Hub(token, a.work)
     if a.report:
         report(a, hub)
         return
     seeds = tuple(tomllib.loads((ROOT / "config.toml").read_text(encoding="utf-8"))["seeds"]["autoencoder"])[:2]
-    measure(a, hub, token, seeds)
+    measure(a, hub, read_token, seeds)
 
 
 if __name__ == "__main__":
