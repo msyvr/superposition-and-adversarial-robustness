@@ -2,12 +2,11 @@
 
 For each of set (b)'s twelve CIFAR-10 ResNet-18 models (training ε = 0, 0.01, 0.02, 0.03; three runs each), at the
 deepest stage (layer4.1): the count (`src/iuha/measures/count.py`) and the comparison statistic
-(`src/iuha/measures/comparison.py`), each in the three conditions (raw, global rescale, standardize), with the
-activation statistics. These are the values the primary (C4) reads. `c1_measure.py` also measures C5's four earlier
-stages; their table is C5's.
+(`src/iuha/measures/comparison.py`), each in the three conditions (raw, global rescale, standardize), the TopK error
+(`src/iuha/measures/topk.py`, standardize and global rescale), and the activation statistics. These are the values the
+primary (C4) reads. `c1_measure.py` also measures C5's four earlier stages; their table is C5's.
 
-**Still to come in C1:** A7's three NCSA ε = 0 controls, measured in this same setup (waiting for their final paths),
-and the TopK count (waiting for `topk.py`, #22).
+**Still to come in C1:** A7's three NCSA ε = 0 controls, measured in this same setup (waiting for their final paths).
 
 ## Values (layer4.1, global rescale to the T4 models)
 
@@ -26,6 +25,25 @@ Checks:
 - The ε = 0 raw counts (53.70–54.89) agree with P5's count at c = 1 (54.59), which used one of these models.
 - The ε = 0.03 raw counts sit just below C3's clean-input counts, since a model's count averages its clean and
   adversarial fits.
+
+## TopK error (layer4.1)
+
+The TopK error at k = 16 (fraction of variance unexplained), mean over the three runs (standard deviation in brackets).
+k = 8 and 32 are in `c1_values_t4_ref.csv`.
+
+| Training ε | Standardize (P) | Global rescale (G) |
+| --- | --- | --- |
+| 0 | 0.0206 (0.0005) | 0.0193 (0.0002) |
+| 0.01 | 0.0700 (0.0062) | 0.0622 (0.0042) |
+| 0.02 | 0.0833 (0.0070) | 0.0737 (0.0062) |
+| 0.03 | 0.0912 (0.0013) | 0.0752 (0.0026) |
+
+`topk.py` v2 (`topk.py 2026-11-03 v2`), its defaults: expansion 8, batch 4,096, Adam at 5e-4, AuxK, a unit-norm
+decoder, and every fit run for all 50 epochs (`stop_early=False`, docs/prereg.md, November 5; each fit records the
+epoch at which the 1 percent rule would have stopped). Clean inputs only, every image x position row (160,000), k = 8,
+16 and 32, seeds 1001 and 1002 averaged. The global rescale uses the same clean reference norm as the count. Measured
+on the same Colab A100-SXM4-80GB and torch (2.11.0+cu130) as the count, TF32 off; about 5 minutes per model. The
+outcome is C4's.
 
 ## What is measured
 
@@ -73,6 +91,7 @@ the GPU and the torch version.
 | `stats_all.json` | activation statistics on clean (and adversarial) inputs; clean and adversarial accuracy |
 | `count_<condition>.json` | the count, the clean and adversarial means, every fit's record, the seeds, the reference norms |
 | `comparison_<condition>.json` | the comparison statistic, clean and adversarial |
+| `topk_<condition>.json` | the TopK error at k = 8, 16, 32 (standardize, rescale), every fit's record with its per-epoch losses and rule epoch, the reference norm |
 
 Also `week4_c1/norms/` (each reference model's mean norms) and `week4_c1/t4_ref/reference.json`. A7's second primary
 (rescale to the NCSA trio) will go under `week4_c1/ncsa_ref/`.
@@ -82,8 +101,9 @@ Also `week4_c1/norms/` (each reference model's mean norms) and `week4_c1/t4_ref/
 | File | What it is |
 | --- | --- |
 | `c1_measure.py` | measures and uploads; `--report` collects the results into the table |
-| `c1_values_t4_ref.csv` | every model and condition at layer4.1: count (and its clean and adversarial means, each fit), comparison (clean and adversarial) |
-| `c1_values_t4_ref.md` | the same, as a table |
+| `c1_values_t4_ref.csv` | every model and condition at layer4.1: count (and its clean and adversarial means, each fit), comparison (clean and adversarial), TopK error at k = 8, 16, 32, and the rescale's inputs (reference norm, the model's own norm and scale factor, clean and adversarial) |
+| `c1_values_t4_ref.md` | count, comparison and TopK error at k = 16, as a table |
+| `c1_rescale_t4_ref.json` | the global rescale's inputs: the reference norms per stage, the three T4 models' norms they average, every model's norms and scale factors (reference / own) |
 
 ## Running it
 
@@ -95,11 +115,17 @@ uv run --with torchvision --with nnsight --with huggingface_hub \
     python scripts/set_b/week4_c1/c1_measure.py --groups t4 adversarial --stages layer4.1
 ```
 
+The TopK error, on the same GPU (finished count and comparison files are skipped; no attack is run for TopK alone):
+
+```bash
+python scripts/set_b/week4_c1/c1_measure.py --groups t4 adversarial --stages layer4.1 --topk
+```
+
 A7's controls, when available, in the same setup:
 
 ```bash
-python scripts/set_b/week4_c1/c1_measure.py --groups ncsa --stages layer4.1
-python scripts/set_b/week4_c1/c1_measure.py --groups ncsa adversarial --reference ncsa --stages layer4.1
+python scripts/set_b/week4_c1/c1_measure.py --groups ncsa --stages layer4.1 --topk
+python scripts/set_b/week4_c1/c1_measure.py --groups ncsa adversarial --reference ncsa --stages layer4.1 --topk
 ```
 
 The table (no GPU):
@@ -108,5 +134,5 @@ The table (no GPU):
 uv run --with huggingface_hub python scripts/set_b/week4_c1/c1_measure.py --report --stages layer4.1
 ```
 
-Options: `--groups` (t4, adversarial, ncsa), `--stages`, `--conditions`, `--epsilons`, `--reference` (t4 or ncsa),
+Options: `--groups` (t4, adversarial, ncsa), `--stages`, `--conditions`, `--epsilons`, `--reference` (t4 or ncsa), `--topk`,
 `--work` (outside the repository: the authors' code, CIFAR-10), `--out`.
