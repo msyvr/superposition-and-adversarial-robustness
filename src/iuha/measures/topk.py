@@ -15,8 +15,9 @@ Conditions
     cases.
 Autoencoder
     x_hat = W_dec · TopK_k(W_enc (x - b_pre) + b_enc) + b_pre, with b_pre initialized to the per-channel mean of the
-    training rows. Expansion 8 (latents = 8 x channels), batch 4096, Adam at 5e-4, until the mean training loss
-    changes by less than 1 percent between epochs, at most 50 epochs; k in {8, 16, 32}, 16 primary.
+    training rows. Expansion 8 (latents = 8 x channels), batch 4096, Adam at 5e-4, all 50 epochs; k in {8, 16, 32},
+    16 primary. The registered 1 percent rule stopped too early (docs/prereg.md, November 5, 2026), so each fit
+    records the epoch at which it would have stopped and it stops none; stop_early=True restores it.
     Gorton and Lewis's Appendix B where it states a setting, Gao et al. (2024) where it is silent (Monica's review of
     PR #22):
     - the k largest pre-activations pass through a ReLU, so at most k latents are active and none is negative;
@@ -82,10 +83,10 @@ class TopKConfig:
     batch_size: int = 4096
     learning_rate: float = 5e-4
     max_epochs: int = 50
-    tolerance: float = 0.01  # stop once the epoch's mean reconstruction loss changes by less than this, relative
+    tolerance: float = 0.01  # the rule: the epoch's mean reconstruction loss changes by less than this, relative
     aux_k: int = 512  # Appendix B's top-k_aux; a fit caps it at its dictionary size
     aux_coefficient: float = 1.0  # Appendix B's auxiliary-loss weight; 0 turns AuxK off
-    stop_early: bool = True  # False runs every epoch and records where the rule would have stopped
+    stop_early: bool = False  # docs/prereg.md, November 5, 2026: every epoch runs; the rule's epoch is recorded
 
     def __post_init__(self) -> None:
         if not (self.expansion >= 1 and self.batch_size >= 1 and self.max_epochs >= 1 and self.aux_k >= 1):
