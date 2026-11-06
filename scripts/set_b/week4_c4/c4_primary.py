@@ -189,11 +189,14 @@ def main() -> None:
     tag = f"{a.reference}_ref" if a.stage == STAGES[0] else f"{a.stage}_{a.reference}_ref"
     a.out.mkdir(parents=True, exist_ok=True)
     summary = {"stage": a.stage, "task": task_name(a.stage), "reference": a.reference,
-               "role": "registered outcome" if a.reference == "t4" else "A7: reported beside the registered outcome",
+               "role": (("registered outcome" if a.reference == "t4" else "A7: reported beside the registered outcome")
+                        if a.stage == STAGES[0] else "C5: secondary result"),
                "models": [{"group": g, "epsilon": e, "run": r, "dir": d} for (g, e, r), d in zip(group, dirs,
                                                                                                   strict=True)],
                "clean_mean_norms": clean_norms, "gpus": gpus, "level": decision.LEVEL,
-               "status": "to be posted once B2 confirms", "measures": results}
+               "status": ("to be posted once B2 confirms" if a.stage == STAGES[0]
+                          else "secondary (B2 rechecks the primary only)"),
+               "measures": results}
     (a.out / f"{prefix}_primary_{tag}.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
     if rows:
         with (a.out / f"{prefix}_values_{tag}.csv").open("w", newline="", encoding="utf-8") as f:
