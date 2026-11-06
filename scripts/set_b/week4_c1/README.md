@@ -15,10 +15,10 @@ Mean over the three runs (standard deviation in brackets). Every model's value i
 
 | Training ε | Count, raw | Count, rescale | Count, standardize | Comparison, raw = rescale | Comparison, standardize |
 | --- | --- | --- | --- | --- | --- |
-| 0 | 54.19 (0.62) | 54.35 (0.90) | 196.31 (4.07) | 195.39 (0.46) | 297.74 (4.11) |
+| 0 | 54.19 (0.62) | 54.34 (0.89) | 196.31 (4.07) | 195.39 (0.46) | 297.73 (4.11) |
 | 0.01 | 181.13 (9.78) | 167.99 (8.08) | 517.01 (20.97) | 361.26 (3.46) | 612.89 (27.25) |
-| 0.02 | 265.09 (23.28) | 243.12 (21.25) | 579.19 (23.53) | 422.63 (10.24) | 633.19 (7.29) |
-| 0.03 | 311.38 (20.91) | 287.97 (20.96) | 609.91 (4.07) | 461.66 (12.73) | 651.59 (10.53) |
+| 0.02 | 265.09 (23.28) | 243.12 (21.26) | 579.19 (23.53) | 422.63 (10.24) | 633.18 (7.28) |
+| 0.03 | 311.38 (20.92) | 287.97 (20.96) | 609.91 (4.08) | 461.67 (12.73) | 651.59 (10.53) |
 
 Checks:
 - The comparison statistic is identical in raw and rescale for every model, as it must be by construction.
@@ -33,10 +33,10 @@ k = 8 and 32 are in `c1_values_t4_ref.csv`.
 
 | Training ε | Standardize (P) | Global rescale (G) |
 | --- | --- | --- |
-| 0 | 0.0206 (0.0005) | 0.0193 (0.0002) |
+| 0 | 0.0207 (0.0005) | 0.0193 (0.0002) |
 | 0.01 | 0.0700 (0.0062) | 0.0622 (0.0042) |
-| 0.02 | 0.0833 (0.0070) | 0.0737 (0.0062) |
-| 0.03 | 0.0912 (0.0013) | 0.0752 (0.0026) |
+| 0.02 | 0.0833 (0.0070) | 0.0737 (0.0061) |
+| 0.03 | 0.0912 (0.0013) | 0.0752 (0.0027) |
 
 `topk.py` v2 (`topk.py 2026-11-03 v2`), its defaults: expansion 8, batch 4,096, Adam at 5e-4, AuxK, a unit-norm
 decoder, and every fit run for all 50 epochs (`stop_early=False`, docs/prereg.md, November 5; each fit records the
