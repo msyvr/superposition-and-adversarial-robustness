@@ -1,0 +1,292 @@
+"""Week 3 C6 (moved to early week 4): set (a), four models, deepest stage.
+
+The four released MadryLab ImageNet models (l2 epsilon 0, 1, 3, 5), on the 10,000-image validation subset (week 3
+C5), at the deepest stage (layer4's output, [images, 2048, 7 x 7] for ResNet-50):
+  * activation statistics (mean norm, per-channel mean and std, zeros, dead channels) and top-1 accuracy;
+  * the count (count.py) in all three conditions (raw, global rescale, standardize), the global rescale to the
+    epsilon = 0 model's mean norm;
+  * the TopK error (topk.py v2, PR #37) at k = 8, 16 and 32, standardized and globally rescaled;
+  * two seeds each (config.toml [seeds] autoencoder, s1 and s2), averaged.
+All on clean inputs. Loading and preprocessing as set_a_stats.py (this folder): torchvision's architecture with the
+checkpoint's module.model. weights, resize 256, center crop 224, ImageNet's mean and std.
+
+Then --report applies decision.py: the count (raw against global rescale) and the TopK error at k = 16
+(standardized against global rescale). Four models and no seeds, so the outcome is read as a trend.
+
+Results go to Hugging Face (algoverse-iua/week2-c1-checkpoints) under set_a_c6/<arch>/eps_<e>/ as they finish; a
+rerun skips finished files. --report writes set_a_c6_<arch>.json, .md and .csv next to this script. --arch resnet18
+is C7's repeat on the released ResNet-18s.
+
+From the repository root, on a GPU with plenty of CPU memory (Colab A100, High-RAM), HF_TOKEN set (the ImageNet terms
+accepted):
+  uv run --with torchvision --with huggingface_hub --with pyarrow --with pillow --with scipy \\
+      python scripts/set_a/week3_c6/set_a_measure.py
+  uv run --with huggingface_hub --with scipy python scripts/set_a/week3_c6/set_a_measure.py --report
+"""
+
+import argparse
+import csv
+import json
+import sys
+import time
+import tomllib
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(ROOT / "src"))
+import set_a_stats as base
+
+RESULTS_REPO = "algoverse-iua/week2-c1-checkpoints"
+EPSILONS = (0, 1, 3, 5)
+STAGE = "layer4"
+COUNT_CONDITIONS = ("raw", "rescale", "standardize")
+TOPK_CONDITIONS = ("standardize", "rescale")
+TOPK_MIN_VERSION = 2
+
+
+def result_dir(arch: str, eps: int) -> str:
+    return f"set_a_c6/{arch}/eps_{eps}/{STAGE}"
+
+
+def files_for(arch: str, eps: int) -> list[str]:
+    d = result_dir(arch, eps)
+    return ([f"{d}/stats.json"] + [f"{d}/count_{c}.json" for c in COUNT_CONDITIONS]
+            + [f"{d}/topk_{c}.json" for c in TOPK_CONDITIONS])
+
+
+def load_topk():
+    from iuha.measures import topk
+    version = getattr(topk, "VERSION", "")
+    last = version.split()[-1] if version else ""
+    number = int(last[1:]) if last[:1] == "v" and last[1:].isdigit() else 0
+    if number < TOPK_MIN_VERSION:
+        sys.exit(f"topk.py is {version or 'unversioned'!r}; C6 needs v{TOPK_MIN_VERSION} or later (PR #37), "
+                 "since it starts once both measures are merged.")
+    return topk
+
+
+class Hub:
+    def __init__(self, token: str, work: Path):
+        from huggingface_hub import HfApi
+        self.token, self.work = token, work
+        self.api = HfApi(token=token)
+        self.files = set(self.api.list_repo_files(RESULTS_REPO))
+
+    def read_json(self, path: str):
+        from huggingface_hub import hf_hub_download
+        return json.loads(Path(hf_hub_download(RESULTS_REPO, path, repo_type="model", token=self.token))
+                          .read_text(encoding="utf-8"))
+
+    def write_json(self, obj, path: str) -> None:
+        local = self.work / "results" / path
+        local.parent.mkdir(parents=True, exist_ok=True)
+        local.write_text(json.dumps(obj, indent=1) + "\n", encoding="utf-8")
+        self.api.upload_file(path_or_fileobj=str(local), path_in_repo=path, repo_id=RESULTS_REPO, repo_type="model",
+                             commit_message=f"set (a) C6 {path}")
+        self.files.add(path)
+
+
+def normalized(model):
+    """The classifier with ImageNet's normalization in front, taking uint8 images; layer4 is net.layer4."""
+    import torch
+    from torch import nn
+
+    class Normalized(nn.Module):
+        def __init__(self, net):
+            super().__init__()
+            self.net = net
+            self.register_buffer("mean", torch.tensor(base.MEAN).view(1, 3, 1, 1))
+            self.register_buffer("std", torch.tensor(base.STD).view(1, 3, 1, 1))
+
+        def forward(self, x):
+            return self.net((x.float() / 255 - self.mean) / self.std)
+
+    return Normalized(model)
+
+
+def accuracy(model, images, labels, device, batch: int = 100) -> float:
+    import torch
+    correct = 0
+    with torch.no_grad():
+        for i in range(0, len(images), batch):
+            correct += int((model(images[i:i + batch].to(device)).argmax(1).cpu() == labels[i:i + batch]).sum())
+    return 100.0 * correct / len(images)
+
+
+def activation_stats(acts, chunk: int = 500) -> dict:
+    import torch
+
+    from iuha.measures import count
+    mean_c, std_c = count.channel_stats(acts, chunk)
+    zeros, total, ch_max = 0, 0, None
+    for i in range(0, acts.shape[0], chunk):
+        a = acts[i:i + chunk]
+        zeros += int((a == 0).sum())
+        total += a.numel()
+        m = a.amax(dim=(0, 2))
+        ch_max = m if ch_max is None else torch.maximum(ch_max, m)
+    return {"channels": acts.shape[1], "positions": acts.shape[2], "rows": acts.shape[0] * acts.shape[2],
+            "mean": float(mean_c.mean()), "mean_norm": count.mean_activation_norm(acts, chunk),
+            "per_channel_mean": mean_c.tolist(), "per_channel_std": std_c.tolist(),
+            "fraction_zero": zeros / total, "dead_channels": int((ch_max <= 0).sum())}
+
+
+def measure(a, hub: Hub, token: str, seeds) -> None:
+    import torch
+
+    from iuha.measures import count
+    topk = load_topk()
+    if not torch.cuda.is_available():
+        sys.exit("no GPU")
+    torch.backends.cuda.matmul.allow_tf32 = False
+    torch.backends.cudnn.allow_tf32 = False
+    device = torch.device("cuda")
+    gpu = torch.cuda.get_device_name(0)
+    print(f"GPU: {gpu}; torch {torch.__version__}; TF32 off; count {count.VERSION}; topk {topk.VERSION}; "
+          f"seeds {seeds}", flush=True)
+    images, labels, ids = base.load_subset_images(token, a.work)
+    s1, s2 = seeds
+    reference = None
+    t0 = time.perf_counter()
+    for eps in EPSILONS:                         # epsilon = 0 first: its mean norm is the rescale's reference
+        d = result_dir(a.arch, eps)
+        todo = [p for p in files_for(a.arch, eps) if p not in hub.files]
+        if not todo and eps != 0:
+            print(f"{a.arch} eps {eps}: all done", flush=True)
+            continue
+        if not todo:                             # epsilon = 0 done: read its reference norm
+            reference = hub.read_json(f"{d}/stats.json")["clean"]["mean_norm"]
+            print(f"{a.arch} eps 0: all done; reference mean norm {reference:.4f}", flush=True)
+            continue
+        print(f"\n=== {a.arch} l2 eps {eps} ===", flush=True)
+        model, info = base.load_model(token, a.arch, eps, a.work)
+        wrapped = count.load_for_measurement(normalized(model).to(device))
+        acts = count.extract_activations(wrapped, images, f"net.{STAGE}", batch_size=100)
+        record = {"arch": a.arch, "l2_epsilon": eps, "stage": STAGE, "checkpoint": info,
+                  "models_repo": base.MODELS_REPO, "models_revision": base.MODELS_REVISION, "images": len(ids),
+                  "gpu": gpu, "torch": torch.__version__, "allow_tf32": False, "count_version": count.VERSION,
+                  "topk_version": topk.VERSION}
+        if f"{d}/stats.json" in todo:
+            st = activation_stats(acts)
+            hub.write_json({**record, "top1_accuracy": accuracy(wrapped, images, labels, device), "clean": st},
+                           f"{d}/stats.json")
+            own_norm = st["mean_norm"]
+        else:
+            own_norm = hub.read_json(f"{d}/stats.json")["clean"]["mean_norm"]
+        del wrapped, model
+        torch.cuda.empty_cache()
+        if eps == 0:
+            reference = own_norm
+        if reference is None:
+            sys.exit("the epsilon = 0 model's mean norm is needed first")
+        print(f"mean norm {own_norm:.4f}; reference (eps 0) {reference:.4f}", flush=True)
+
+        for cond in COUNT_CONDITIONS:
+            path = f"{d}/count_{cond}.json"
+            if path not in todo:
+                continue
+            ref = reference if cond == "rescale" else None
+            fits = []
+            for s in (s1, s2):
+                print(f"count | {cond} | seed {s}", flush=True)
+                fits.append(count.measure_count(acts, s, cond, ref))
+            value = sum(f["count"] for f in fits) / len(fits)
+            hub.write_json({**record, "condition": cond, "count": value, "fit_counts": [f["count"] for f in fits],
+                            "seeds": [s1, s2], "reference_norm": ref, "fits": fits}, path)
+            print(f"  count {cond}: {value:.3f} | {(time.perf_counter() - t0) / 60:.0f} min", flush=True)
+        for cond in TOPK_CONDITIONS:
+            path = f"{d}/topk_{cond}.json"
+            if path not in todo:
+                continue
+            ref = reference if cond == "rescale" else None
+            r = topk.model_topk(acts, (s1, s2), topk.K_VALUES, cond, ref, device=device)
+            hub.write_json({**record, "condition": cond, "error": {str(k): v for k, v in r["error"].items()},
+                            "seeds": [s1, s2], "reference_norm": ref, "rows": r["rows"], "transform": r["transform"],
+                            "topk_config": r["config"], "fits": r["fits"]}, path)
+            print(f"  topk {cond}: k=16 {r['error'][16]:.5f} | {(time.perf_counter() - t0) / 60:.0f} min",
+                  flush=True)
+        del acts
+    print("\ndone; run with --report", flush=True)
+
+
+def report(a, hub: Hub) -> None:
+    from iuha import decision
+    missing = [p for eps in EPSILONS for p in files_for(a.arch, eps) if p not in hub.files]
+    if missing:
+        sys.exit("results missing:\n  " + "\n  ".join(missing))
+    rec = {eps: {Path(p).stem: hub.read_json(p) for p in files_for(a.arch, eps)} for eps in EPSILONS}
+    eps = list(EPSILONS)
+    norms = [rec[e]["stats"]["clean"]["mean_norm"] for e in eps]
+    values = {f"count_{c}": [rec[e][f"count_{c}"]["count"] for e in eps] for c in COUNT_CONDITIONS}
+    for c in TOPK_CONDITIONS:
+        for k in ("8", "16", "32"):
+            values[f"topk_{c}_k{k}"] = [rec[e][f"topk_{c}"]["error"][k] for e in eps]
+
+    outcomes = {}
+    for name, p_key, g_key, sign_key in (("count", "count_raw", "count_rescale", "count"),
+                                         ("topk", "topk_standardize_k16", "topk_rescale_k16", "topk")):
+        try:
+            r = decision.activation_outcome(values[p_key], values[g_key], eps, decision.PUBLISHED_SIGN[sign_key],
+                                            norms)
+            outcomes[name] = {"p": p_key, "g": g_key, "r_p": vars(r.r_p), "r_g": vars(r.r_g),
+                              "delta": vars(r.delta), "norm_ratio": r.norm_ratio, "outcome": r.outcome,
+                              "share": r.share, "models": r.models}
+        except decision.UncoveredOutcome as err:
+            outcomes[name] = {"p": p_key, "g": g_key, "outcome": "uncovered", "reason": str(err)}
+
+    summary = {"arch": a.arch, "stage": STAGE, "epsilons": eps, "reading": "a trend: four models, one per epsilon",
+               "clean_mean_norms": norms, "top1_accuracy": [rec[e]["stats"]["top1_accuracy"] for e in eps],
+               "values": values, "outcomes": outcomes, "gpus": sorted({rec[e]["stats"]["gpu"] for e in eps})}
+    (HERE / f"set_a_c6_{a.arch}.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
+    with (HERE / f"set_a_c6_{a.arch}.csv").open("w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["l2_epsilon", "top1_accuracy", "clean_mean_norm", *values])
+        for i, e in enumerate(eps):
+            w.writerow([e, summary["top1_accuracy"][i], norms[i], *(v[i] for v in values.values())])
+
+    def iv(d):
+        return f"{d['estimate']:+.4f} [{d['low']:+.4f}, {d['high']:+.4f}]"
+    lines = [f"# Set (a), {a.arch}, deepest stage ({STAGE}): week 3 C6", "",
+             ("| l2 ε | top-1 % | mean norm | count raw | count rescale | count standardize | "
+              "TopK std k=8 / 16 / 32 | TopK rescale k=8 / 16 / 32 |"),
+             "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+    for i, e in enumerate(eps):
+        ts = " / ".join(f"{values[f'topk_standardize_k{k}'][i]:.4f}" for k in ("8", "16", "32"))
+        tr = " / ".join(f"{values[f'topk_rescale_k{k}'][i]:.4f}" for k in ("8", "16", "32"))
+        lines.append(f"| {e} | {summary['top1_accuracy'][i]:.2f} | {norms[i]:.4f} | {values['count_raw'][i]:.2f} | "
+                     f"{values['count_rescale'][i]:.2f} | {values['count_standardize'][i]:.2f} | {ts} | {tr} |")
+    lines += ["", "## decision.py (four models and no seeds: read as a trend)", "",
+              "| measure | P | G | R_P | R_G | Δ | norm ratio | outcome |",
+              "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+    for name, o in outcomes.items():
+        if o["outcome"] == "uncovered":
+            lines.append(f"| {name} | {o['p']} | {o['g']} | | | | | uncovered: {o['reason']} |")
+        else:
+            lines.append(f"| {name} | {o['p']} | {o['g']} | {iv(o['r_p'])} | {iv(o['r_g'])} | {iv(o['delta'])} | "
+                         f"{o['norm_ratio']:.4f} | {o['outcome']} (trend) |")
+    lines += ["", f"GPU: {', '.join(summary['gpus'])}. Two seeds per value (config.toml [seeds] autoencoder s1, s2)."]
+    (HERE / f"set_a_c6_{a.arch}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print("\n".join(lines))
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--arch", choices=("resnet50", "resnet18"), default="resnet50",
+                    help="resnet50 (week 1's architecture); resnet18 is C7's repeat")
+    ap.add_argument("--report", action="store_true", help="collect the results and apply decision.py (no GPU)")
+    ap.add_argument("--work", type=Path, default=Path.home() / "set_a_work")
+    a = ap.parse_args()
+    token = base.hf_token()
+    a.work.mkdir(parents=True, exist_ok=True)
+    hub = Hub(token, a.work)
+    if a.report:
+        report(a, hub)
+        return
+    seeds = tuple(tomllib.loads((ROOT / "config.toml").read_text(encoding="utf-8"))["seeds"]["autoencoder"])[:2]
+    measure(a, hub, token, seeds)
+
+
+if __name__ == "__main__":
+    main()
