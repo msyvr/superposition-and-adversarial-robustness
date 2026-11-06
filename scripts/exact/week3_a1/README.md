@@ -1,65 +1,28 @@
-# Week 3 A1: constructed-case autoencoder preparation
+# Week 3 A1 constructed-case readouts
 
-## What is completed
+Figure 1 compares the exact weight readouts with the two fitted SAE measures on the saved pentagon and trained toy. Each base has three paired interventions: uniform shrinkage, reduced overlap by rotation, and dropping a feature. The figure plots changed minus base. Dots for fitted measures pair the same SAE seed, and black marks show means. The seed spread describes variation in fitting a fixed code.
 
-The input exporter and result collector are ready. Existing Week-2 A1 weights are reused, not reoptimized or redesigned. Local preparation produced **eight inputs** (pentagon and trained toy, each at base/scale/reduced-overlap/drop) and **80 pending jobs** (two measures x five SAE seeds x eight cases). No SAE was trained and no measured count or TopK result was invented. `preparation.json` is the small plan/provenance record, not an experimental outcome table. Large activation arrays remain ignored under `results/`.
+## Inputs and fit settings
 
-This task completes the autoencoder columns of the existing constructed-case table: which measurements react to uniform scale, changed overlap and dropped concepts. The exact weight-based entries already exist in Week-2 A1. It is a diagnostic for what each measurement reads, not proof of a general causal effect of monosemanticity.
+- The source is the saved Week 2 A1 output specified in `config.toml`. The exporter checks the source weights and records their hashes in the plan. It draws 10,000 rows per base with seed 2026102803, reusing the concept samples across all four cases for that base.
+- The pentagon has five concepts in two dimensions with independent binary presence at probability 0.2. The toy has 100 concepts in 20 dimensions with independent presence at probability 0.1 and uniform active amplitudes.
+- We fitted both measures on raw activations so the scale intervention reached the fit. The count dictionaries had 10 and 200 atoms. TopK used k=1 with 16 and 160 latents, following the November 2 section, and all 50 epochs, following the shared stopping-check budget. Both measures used seeds 1001–1005. Execution used CPU Torch 2.14.1+cpu with two OpenMP and MKL threads.
+- The fit records identify the pre-fit code commit and activation hashes. The committed inputs are the small execution plan and fit records. The generated activation arrays can be recreated from the A1 source.
 
-## Inputs and conventions
+## Results
 
-The exporter consumes the existing A1 `results.json` produced by the pinned A1 source (source commit/path in `[exact.week3_a1]`). It checks shapes, case names and agreement of each saved code's energy with the actual weights. It records the source-file hash and each code's canonical float64 weight hash. Reproduction can use the local original A1 output, or regenerate it with that task's source and original verified toy checkpoint. This preparation does not duplicate the source algorithm.
+- Halving the weights reduced FPD and squared-dot interference and left fixed-energy interference unchanged in both cases. The effective-count changes were +0.00180 for the pentagon and −0.000121 for the toy, with little movement at the original counts of about 4 and 40.
+- Pentagon TopK error rose by 0.01063 on average under scale reduction, from 0.02737 to 0.03801, with all five differences positive. Rotation and dropping also raised the mean error, with mixed seed directions. The toy scale and rotation changes were about +0.0000064 and −0.0000121. Dropping lowered the toy error by 0.000512, with all five differences negative.
+- The effective count fell when a feature was dropped in both cases, by 0.122 for the pentagon and 0.0197 for the toy. Pentagon rotation raised the mean by 0.407, concentrated in two of the five fits. The toy rotation mean changed by about +0.000066.
+- Training loss declined from epoch 41 to 50 in 34 of 40 TopK fits. The toy declines ranged from about 0.54% to 0.59%. Pentagon changes ranged from a 14.55% increase to a 19.96% decrease. These are finite-budget errors, and the late losses do not establish convergence. We stopped at the specified 80 fits.
 
-- Pentagon: five concepts in two dimensions, independent binary presence probability 0.2.
-- Toy: 100 concepts in 20 dimensions, independent presence probability 0.1 and Uniform[0,1] active amplitudes.
-- Each code receives 10,000 generated rows in `[rows, channels, positions=1]` layout. The same underlying source inputs are reused across its four changes. Input seed 2026102803 is an explicit new implementation convention for review.
-- Count dictionary: twice the number of concepts, hence 10 atoms for the pentagon and 200 for the toy.
-- TopK: expansion eight times hidden width, k=1 for these constructed cases only, proposed in the November 2 dated preregistration addition. This gives 16 latents for the pentagon and 160 for the toy.
-- Five SAE seeds: 1001–1005. The first four were already selected for the shared count measure; 1005 is the proposed fifth seed for the five-seed A1 task, documented in the same dated addition and subject to review before fitting.
+## Reproduction
 
-**Resolved for proposal, not yet registered:** the earlier k=16 plan retained all pentagon latents. The new plan uses k=1 in both bases, as proposed in `docs/prereg.md`'s November 2 dated addition. It imposes truncation but does not match the real-network active fraction exactly or guarantee any ordering. The change must be reviewed and merged before fitting. The shared TopK auxiliary loss and stopping rule remain subject to PR #22; no alternative implementation is supplied here.
-
-## Run the preparation
-
-```sh
-uv run --locked python scripts/exact/week3_a1/prepare.py prepare \
-  --a1-results PATH_TO_EXISTING_WEEK2_A1_RESULTS.json \
-  --out results/week3_a1_inputs
-```
-
-Inputs are saved as eight NPZ files and a `jobs.json`; the directory must be new. The original local preparation used the previously checked `project1_toy/week2_track_a_20261026/constructed/results.json` outside the team checkout. That machine-specific path is not required by the program.
-
-## What still depends on the shared modules
-
-The actual five-seed measurement sweep must use the shared `count.py` and Mahesh's `topk.py`, with their agreed settings; this is not a replacement implementation of either autoencoder. The TopK module is in PR #22 and is not yet merged; its auxiliary-loss and stopping-check review must be resolved first. When both APIs are merged and the conventions above are reviewed, connect them to the job list. The exporter is not described as a completed SAE execution runner.
-
-After measurements, provide a JSON list with one row per job:
-
-```json
-[{"case":"pentagon_base", "measure":"effective_count", "sae_seed":1001, "value":0.0}]
-```
-
-The number above is a schema placeholder, **not an observed value**. The collector rejects incomplete/duplicate jobs and nonfinite or negative measurements, so the illustrative single row cannot stand in for the full 80-row result.
+Set `A1_RESULTS` to the saved Week 2 A1 JSON and use fresh output paths for regenerated inputs and the figure. The committed fit records can be passed directly to the collector to replay the summary and figure without refitting.
 
 ```sh
-uv run --locked python scripts/exact/week3_a1/prepare.py collect \
-  --plan results/week3_a1_inputs/jobs.json \
-  --measurements results/ACTUAL_MEASUREMENTS.json \
-  --out results/week3_a1_collected.json
+uv run --locked python scripts/exact/week3_a1/prepare.py prepare --a1-results "$A1_RESULTS" --out results/week3_a1_inputs
+OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 uv run --locked python scripts/exact/week3_a1/measure.py --plan results/week3_a1_inputs/jobs.json --out results/week3_a1_fits
+uv run --locked python scripts/exact/week3_a1/prepare.py collect --plan results/week3_a1_inputs/jobs.json --measurements results/week3_a1_fits/measurements.json --out results/week3_a1_summary.json
+uv run --locked python scripts/exact/week3_a1/figure.py --a1-results "$A1_RESULTS" --measured-summary results/week3_a1_summary.json --out results/week3_a1_figure1.png --table results/week3_a1_figure1.csv
 ```
-
-It reports every measured seed, mean and sample SD; SAE seed spread on a fixed code is not a confidence interval across independent trained networks. The Figure-1 renderer and comparison-table builder are also prepared. Once actual measurements are collected:
-
-```sh
-uv run --locked python scripts/exact/week3_a1/figure.py \
-  --a1-results PATH_TO_EXISTING_WEEK2_A1_RESULTS.json \
-  --measured-summary results/week3_a1_collected.json \
-  --out results/week3_a1_figure1.png \
-  --table results/week3_a1_figure1.csv
-```
-
-The five panels show FPD, squared-dot interference, fixed-energy interference, effective count and normalized TopK error. Rows are the three changes for each base code. The x-axis is changed minus base; measured SAE dots are paired by seed, with a separate mean mark, not an independent-network confidence interval. The CSV includes each prediction and the actual values without converting a small numerical deviation into a claimed scientific effect. Collector seed IDs are explicitly retained and sorted. Figure-table arithmetic is covered by synthetic unit fixtures. The renderer has no real SAE measurements yet, so no actual Figure 1 has been generated and no fake plotted values are supplied.
-
-## Stopping decision and relation to the freeze
-
-Preparation is finished; stop before parameter changes, SAE fitting or new research experiments. The original preregistration is frozen at `a0564d7`; the November 2 constructed-case addition is proposed and is not registered until reviewed and merged. P5 and the registered toy/adversarial comparisons are not run by this preparation. After the shared modules arrive, the next bounded task is the specified 80-fit A1 sweep and figure, not a search for a favorable code or penalty.
