@@ -1,0 +1,15 @@
+# Optional A4/X5: prospective count rule, prepared 26 October 2026
+
+Question: can a fully specified scale-1 input rule produce a numerical effective-count curve before the other P5 scales are fitted? This is the optional A4 task, not a replacement for required Week 2 work.
+
+Scope: derive the exact rule for a fixed orthogonal decoder with independently optimized nonnegative codes under the paper's mean-MSE plus mean-L1 normalization. Implement the same rule as a declared diagonal-Gram approximation for the actual overcomplete, learned tied SAE. The latter is not asserted to be exact. Do not fit or inspect the other P5 scales to adjust the formula. The earlier Oct14 pilot is not a prospective test of this new rule.
+
+Smallest checks: independent scalar convex minimization at fixed test points; exact integration of a zero/uniform coefficient law; one invariant-count example and one decreasing-count example showing that increasing count is not a general theorem; dormant-code ambiguity. No SAE training and no new model experiment.
+
+Frozen illustrative settings: nonnegative latent feature activity probabilities [0.02,0.05,0.1,0.2,0.4], equal nonzero amplitude U(0,1) for invariance; a two-feature example with activity probabilities [0.8,0.1], amplitudes U(0,0.5), U(0,2), respectively. Threshold theta=0.2. Plot and evaluate scales [0.5,1,2,4]. These examples are analytic controls, not P5 forecasts. Convex solver tolerance 1e-10; integral tolerance 1e-10; finite-difference derivative check is not needed.
+
+Prediction interface: consume ONLY the actual scale-1 input activation rows, dictionary/tied encoder weights and encoder bias for each of five scale-1 SAE seeds. Freeze input and code hashes, use the proposed P5 lambda=0.1 and scales [0.5,1,2,4], and record predicted counts before other-scale fits. A baseline applicability gate compares surrogate count at c=1 with the actual count from the supplied scale-1 SAE: relative error <=5% for every seed. This is a proposed convention requiring preregistration, not an already approved mentor setting. If the gate fails, keep the failure, make no claim that this forecast is applicable, and do not change the formula using later-scale outcomes. Passing this count gate does not prove an orthogonal geometry or correct latent recovery.
+
+Proposed quantitative success gate: for each c in [0.5,2,4], abs(mean actual count - mean predicted count)/mean predicted count <=5%; all three must pass. Also report paired-seed discrepancies and confidence intervals, without using them to erase a missed 5% gate. This is distinct from the existing P5 scale-vs-penalty 5% comparison. The team must commit this added convention before any target-scale results are inspected.
+
+Stop decision: deliver derivation, executable prediction rule, analytic controls and explicit prerequisites. If scale-1 real inputs or P5 timing cannot be verified, mark actual numerical prediction and prospective eligibility blocked; do not synthesize a fake baseline, run P5, or substitute an old pilot. No external message is sent by this work.

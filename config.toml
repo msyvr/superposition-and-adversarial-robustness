@@ -264,6 +264,18 @@ max_epochs = 800
 patience = 50
 n_fit_rows = 10000
 
+[exact.week3_x5]
+l1_lambda = 0.1
+scales = [0.5, 1.0, 2.0, 4.0]
+required_baselines = 5
+row_batch_size = 512
+baseline_relative_tolerance = 0.05
+forecast_relative_tolerance = 0.05
+orthogonality_diagnostic_tolerance = 1e-10
+toy_threshold = 0.2
+solver_tolerance = 1e-10
+sae_seeds = [1001, 1002, 1003, 1004, 1005]
+
 [exact.week4_a8]
 lambda = 0.4
 epsilons = [0.0, 0.03]
