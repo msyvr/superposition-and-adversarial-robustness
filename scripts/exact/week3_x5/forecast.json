@@ -1,0 +1,258 @@
+{
+  "created_utc": "2026-11-03T05:18:50.160620+00:00",
+  "status": "baseline_gate_failed_no_applicable_quantitative_forecast",
+  "rule_precommitted_at": "8470b09",
+  "target_results_read": false,
+  "hf_revision": "628480bdc872429e635bf6f36d18f58aa684dbcb",
+  "manifest_sha256": "e550e2175e7dcd1e29901e8e81b1e70d02bebe3c8fd13524c90e82bb73a6d663",
+  "activation_sha256": "fcdeb675e82d0aca4eff9877bbafcf2a22d6f58ce000390eee4b39baf023abff",
+  "code_sha256": {
+    "predict.py": "cc6eda1cd17273821a14765748c928e5cd04ff70f0dafccba51ee70d385a3b23",
+    "run.py": "a0577b9337a56593567d1d049b37955660225aef1778513207c0c98b7745908f"
+  },
+  "execution_commit": "b3234d88cb775935f71b4409ebb4b16754b94115",
+  "environment": {
+    "python": "3.13.16",
+    "torch": "2.14.1+cpu",
+    "numpy": "2.5.3"
+  },
+  "settings": {
+    "l1_lambda": 0.1,
+    "scales": [
+      0.5,
+      1.0,
+      2.0,
+      4.0
+    ],
+    "required_baselines": 5,
+    "row_batch_size": 512,
+    "baseline_relative_tolerance": 0.05,
+    "forecast_relative_tolerance": 0.05,
+    "orthogonality_diagnostic_tolerance": 1e-10,
+    "toy_threshold": 0.2,
+    "solver_tolerance": 1e-10,
+    "sae_seeds": [
+      1001,
+      1002,
+      1003,
+      1004,
+      1005
+    ]
+  },
+  "baseline_reports": [
+    {
+      "rows": 160000,
+      "input_dim": 512,
+      "dictionary_dim": 2048,
+      "model": "fixed-dictionary diagonal-Gram nonnegative sparse-coding approximation",
+      "actual_scale1_tied_relu_count": 52.36593624971655,
+      "predictions": [
+        {
+          "scale": 0.5,
+          "predicted_count": 40.94998968095216
+        },
+        {
+          "scale": 1.0,
+          "predicted_count": 49.29805164785262
+        },
+        {
+          "scale": 2.0,
+          "predicted_count": 54.73446987668112
+        },
+        {
+          "scale": 4.0,
+          "predicted_count": 57.848328859288735
+        }
+      ],
+      "baseline_relative_error": 0.05858550083462963,
+      "baseline_gate_passed": false,
+      "gram_offdiagonal_over_diagonal_frobenius_ratio": 2.0250666361748983,
+      "can_be_mutually_orthogonal": false,
+      "numerically_orthogonal": false,
+      "zero_dictionary_columns": 0,
+      "bias_role": "Used to compute actual c=1 tied-ReLU count; future learned biases are not known or forecast exactly.",
+      "exact_real_sae_prediction": false,
+      "seed": 1001,
+      "weights_sha256": "e9babb68defd905f7a3a39439e4a858382814269dc933f6de46851643214de21",
+      "supplied_count": 52.366096958810516,
+      "independently_recomputed_count": 52.36609711848018,
+      "atoms_firing": 1019,
+      "elapsed_seconds": 66.5060115000233
+    },
+    {
+      "rows": 160000,
+      "input_dim": 512,
+      "dictionary_dim": 2048,
+      "model": "fixed-dictionary diagonal-Gram nonnegative sparse-coding approximation",
+      "actual_scale1_tied_relu_count": 55.06703496205341,
+      "predictions": [
+        {
+          "scale": 0.5,
+          "predicted_count": 43.99629986461864
+        },
+        {
+          "scale": 1.0,
+          "predicted_count": 53.309776583163426
+        },
+        {
+          "scale": 2.0,
+          "predicted_count": 59.3910199937321
+        },
+        {
+          "scale": 4.0,
+          "predicted_count": 62.87479649327579
+        }
+      ],
+      "baseline_relative_error": 0.03191125834359721,
+      "baseline_gate_passed": true,
+      "gram_offdiagonal_over_diagonal_frobenius_ratio": 2.029943787714053,
+      "can_be_mutually_orthogonal": false,
+      "numerically_orthogonal": false,
+      "zero_dictionary_columns": 0,
+      "bias_role": "Used to compute actual c=1 tied-ReLU count; future learned biases are not known or forecast exactly.",
+      "exact_real_sae_prediction": false,
+      "seed": 1002,
+      "weights_sha256": "9dced6d14c324949a94e3c0971bd31267ac05eea880a4f3bb4b5cf75e684bba8",
+      "supplied_count": 55.067202265186815,
+      "independently_recomputed_count": 55.06720220342752,
+      "atoms_firing": 1035,
+      "elapsed_seconds": 63.138795900158584
+    },
+    {
+      "rows": 160000,
+      "input_dim": 512,
+      "dictionary_dim": 2048,
+      "model": "fixed-dictionary diagonal-Gram nonnegative sparse-coding approximation",
+      "actual_scale1_tied_relu_count": 56.102753297676855,
+      "predictions": [
+        {
+          "scale": 0.5,
+          "predicted_count": 44.67425247447373
+        },
+        {
+          "scale": 1.0,
+          "predicted_count": 53.36479811324622
+        },
+        {
+          "scale": 2.0,
+          "predicted_count": 59.02092131221712
+        },
+        {
+          "scale": 4.0,
+          "predicted_count": 62.27384682327919
+        }
+      ],
+      "baseline_relative_error": 0.04880251009969608,
+      "baseline_gate_passed": true,
+      "gram_offdiagonal_over_diagonal_frobenius_ratio": 2.0076162906903074,
+      "can_be_mutually_orthogonal": false,
+      "numerically_orthogonal": false,
+      "zero_dictionary_columns": 0,
+      "bias_role": "Used to compute actual c=1 tied-ReLU count; future learned biases are not known or forecast exactly.",
+      "exact_real_sae_prediction": false,
+      "seed": 1003,
+      "weights_sha256": "687285046fa380cc1efe4a23c6490425afa68d69717fa6eeb2674b29863fe682",
+      "supplied_count": 56.10292344757536,
+      "independently_recomputed_count": 56.102924197776446,
+      "atoms_firing": 1024,
+      "elapsed_seconds": 62.40690079983324
+    },
+    {
+      "rows": 160000,
+      "input_dim": 512,
+      "dictionary_dim": 2048,
+      "model": "fixed-dictionary diagonal-Gram nonnegative sparse-coding approximation",
+      "actual_scale1_tied_relu_count": 54.401112563393895,
+      "predictions": [
+        {
+          "scale": 0.5,
+          "predicted_count": 41.030801960743524
+        },
+        {
+          "scale": 1.0,
+          "predicted_count": 48.98913175683706
+        },
+        {
+          "scale": 2.0,
+          "predicted_count": 54.23948101425619
+        },
+        {
+          "scale": 4.0,
+          "predicted_count": 57.27505006632464
+        }
+      ],
+      "baseline_relative_error": 0.0994829067190533,
+      "baseline_gate_passed": false,
+      "gram_offdiagonal_over_diagonal_frobenius_ratio": 2.0309992402143124,
+      "can_be_mutually_orthogonal": false,
+      "numerically_orthogonal": false,
+      "zero_dictionary_columns": 0,
+      "bias_role": "Used to compute actual c=1 tied-ReLU count; future learned biases are not known or forecast exactly.",
+      "exact_real_sae_prediction": false,
+      "seed": 1004,
+      "weights_sha256": "8d86d55f0ac1de2db8a5af43befab157c25c7c533cbdf3352fccff57250eeeb4",
+      "supplied_count": 54.40127812041707,
+      "independently_recomputed_count": 54.40127851843674,
+      "atoms_firing": 1045,
+      "elapsed_seconds": 64.72620089980774
+    },
+    {
+      "rows": 160000,
+      "input_dim": 512,
+      "dictionary_dim": 2048,
+      "model": "fixed-dictionary diagonal-Gram nonnegative sparse-coding approximation",
+      "actual_scale1_tied_relu_count": 55.026294128291376,
+      "predictions": [
+        {
+          "scale": 0.5,
+          "predicted_count": 43.67803178241284
+        },
+        {
+          "scale": 1.0,
+          "predicted_count": 52.36926847170738
+        },
+        {
+          "scale": 2.0,
+          "predicted_count": 58.02747595868671
+        },
+        {
+          "scale": 4.0,
+          "predicted_count": 61.291732266394064
+        }
+      ],
+      "baseline_relative_error": 0.04828647283404655,
+      "baseline_gate_passed": true,
+      "gram_offdiagonal_over_diagonal_frobenius_ratio": 1.9999157959278921,
+      "can_be_mutually_orthogonal": false,
+      "numerically_orthogonal": false,
+      "zero_dictionary_columns": 0,
+      "bias_role": "Used to compute actual c=1 tied-ReLU count; future learned biases are not known or forecast exactly.",
+      "exact_real_sae_prediction": false,
+      "seed": 1005,
+      "weights_sha256": "78d4ebad37850d42464156867195c16d01a014b08f04b27c966b43e4a3c9b101",
+      "supplied_count": 55.02646084454567,
+      "independently_recomputed_count": 55.02646042630768,
+      "atoms_firing": 1055,
+      "elapsed_seconds": 62.32989319995977
+    }
+  ],
+  "mean_predictions": [
+    {
+      "scale": 0.5,
+      "mean_predicted_count": 42.86587515264018
+    },
+    {
+      "scale": 1.0,
+      "mean_predicted_count": 51.46620531456134
+    },
+    {
+      "scale": 2.0,
+      "mean_predicted_count": 57.08267363111465
+    },
+    {
+      "scale": 4.0,
+      "mean_predicted_count": 60.31275090171248
+    }
+  ],
+  "limitation": "Exact orthogonal fixed-decoder law applied as an unvalidated diagonal-Gram approximation to an overcomplete tied SAE. Proposed tolerances require mentor review. A failed baseline gate is retained; no replacement predictor is selected."
+}

@@ -1,8 +1,8 @@
 {
   "source_hash_encoding": "SHA256 of UTF-8 text bytes with CRLF normalized to LF",
   "source_hashes": {
-    "training_logs.json": "086e7e4a6444e35b18eb9154cf7bbc0470e5855d5c5feddc6c678bf4cde76806",
-    "run_info_history.json": "d79bccafe2093c688e46decefdabc6522141c70ec1be370c8f7672b318a869b1",
+    "training_logs.json": "74a3ada6e79e594af9632564ab1af62612bef641d2f39ee3b6b5995b64a45e66",
+    "run_info_history.json": "8c15ae1bb3055e3f37f2e6f10b78eb016bb596a8d497f4030b3d1685922577d2",
     "jobs.json": "b5035a72433f0a8abf5803d334025d0b6e76731b669154302c10fe294a0faf9f"
   },
   "segments": [
@@ -12,7 +12,22 @@
       "segment": 1,
       "resume_checkpoint_epoch": 0,
       "first_logged_epoch": 1,
-      "last_logged_epoch": 102,
+      "last_logged_epoch": 168,
+      "gpu": "Quadro RTX 6000",
+      "torch": "2.6.0+cu124",
+      "repo_commit": "485a9362e61b3ffc24b9f212a00f44df6d6eee6c",
+      "tf32": false,
+      "training_seed": 42,
+      "hf_metadata_commits": "3cf314fe9fbfc6f2e2b37e875288cb701e36e007",
+      "metadata_matches_launch": true
+    },
+    {
+      "run": "0.03:0",
+      "job_id": "12015332",
+      "segment": 2,
+      "resume_checkpoint_epoch": 160,
+      "first_logged_epoch": 161,
+      "last_logged_epoch": 200,
       "gpu": "Quadro RTX 6000",
       "torch": "2.6.0+cu124",
       "repo_commit": "485a9362e61b3ffc24b9f212a00f44df6d6eee6c",
@@ -37,6 +52,21 @@
       "metadata_matches_launch": true
     },
     {
+      "run": "0.03:1",
+      "job_id": "12018132",
+      "segment": 2,
+      "resume_checkpoint_epoch": 60,
+      "first_logged_epoch": 61,
+      "last_logged_epoch": 200,
+      "gpu": "Quadro RTX 6000",
+      "torch": "2.6.0+cu124",
+      "repo_commit": "485a9362e61b3ffc24b9f212a00f44df6d6eee6c",
+      "tf32": false,
+      "training_seed": 43,
+      "hf_metadata_commits": "5f72a0a25ccdf4298e430746c3f2784c993541c7",
+      "metadata_matches_launch": true
+    },
+    {
       "run": "0.03:2",
       "job_id": "12018133",
       "segment": 1,
@@ -52,12 +82,42 @@
       "metadata_matches_launch": true
     },
     {
+      "run": "0.03:2",
+      "job_id": "12018133",
+      "segment": 2,
+      "resume_checkpoint_epoch": 30,
+      "first_logged_epoch": 31,
+      "last_logged_epoch": 200,
+      "gpu": "Quadro RTX 6000",
+      "torch": "2.6.0+cu124",
+      "repo_commit": "485a9362e61b3ffc24b9f212a00f44df6d6eee6c",
+      "tf32": false,
+      "training_seed": 44,
+      "hf_metadata_commits": "c2c7395fe02dd0fbfec2b2d095942c145a4f7001",
+      "metadata_matches_launch": true
+    },
+    {
       "run": "0.02:0",
       "job_id": "12018135",
       "segment": 1,
       "resume_checkpoint_epoch": 0,
       "first_logged_epoch": 1,
       "last_logged_epoch": 38,
+      "gpu": "Quadro RTX 6000",
+      "torch": "2.6.0+cu124",
+      "repo_commit": "485a9362e61b3ffc24b9f212a00f44df6d6eee6c",
+      "tf32": false,
+      "training_seed": 42,
+      "hf_metadata_commits": "28b42260e3551ce456de0bdae8ec0260b00d86e7",
+      "metadata_matches_launch": true
+    },
+    {
+      "run": "0.02:0",
+      "job_id": "12018135",
+      "segment": 2,
+      "resume_checkpoint_epoch": 30,
+      "first_logged_epoch": 31,
+      "last_logged_epoch": 200,
       "gpu": "Quadro RTX 6000",
       "torch": "2.6.0+cu124",
       "repo_commit": "485a9362e61b3ffc24b9f212a00f44df6d6eee6c",
@@ -97,6 +157,21 @@
       "metadata_matches_launch": true
     },
     {
+      "run": "0.02:1",
+      "job_id": "12018136",
+      "segment": 3,
+      "resume_checkpoint_epoch": 30,
+      "first_logged_epoch": 31,
+      "last_logged_epoch": 200,
+      "gpu": "Quadro RTX 6000",
+      "torch": "2.6.0+cu124",
+      "repo_commit": "485a9362e61b3ffc24b9f212a00f44df6d6eee6c",
+      "tf32": false,
+      "training_seed": 43,
+      "hf_metadata_commits": "b14e724ea0c3aec9169f5db18dd3b3994aa4063c",
+      "metadata_matches_launch": true
+    },
+    {
       "run": "0.02:2",
       "job_id": "12018141",
       "segment": 1,
@@ -108,7 +183,37 @@
       "repo_commit": "485a9362e61b3ffc24b9f212a00f44df6d6eee6c",
       "tf32": false,
       "training_seed": 44,
-      "hf_metadata_commits": "de730f8fd8b4b840ce7b5f1c7866af43a0018e9f",
+      "hf_metadata_commits": "b7eaccd93c0acd93396b8e34db9fa29c44475da8;de730f8fd8b4b840ce7b5f1c7866af43a0018e9f",
+      "metadata_matches_launch": true
+    },
+    {
+      "run": "0.02:2",
+      "job_id": "12018141",
+      "segment": 2,
+      "resume_checkpoint_epoch": 30,
+      "first_logged_epoch": 31,
+      "last_logged_epoch": 66,
+      "gpu": "NVIDIA L40S",
+      "torch": "2.6.0+cu124",
+      "repo_commit": "485a9362e61b3ffc24b9f212a00f44df6d6eee6c",
+      "tf32": false,
+      "training_seed": 44,
+      "hf_metadata_commits": "0195acb2099d42603cbbfe3e6b139e0ca232e124",
+      "metadata_matches_launch": true
+    },
+    {
+      "run": "0.02:2",
+      "job_id": "12018141",
+      "segment": 3,
+      "resume_checkpoint_epoch": 60,
+      "first_logged_epoch": 61,
+      "last_logged_epoch": 200,
+      "gpu": "Quadro RTX 6000",
+      "torch": "2.6.0+cu124",
+      "repo_commit": "485a9362e61b3ffc24b9f212a00f44df6d6eee6c",
+      "tf32": false,
+      "training_seed": 44,
+      "hf_metadata_commits": "b7eaccd93c0acd93396b8e34db9fa29c44475da8;de730f8fd8b4b840ce7b5f1c7866af43a0018e9f",
       "metadata_matches_launch": true
     },
     {
@@ -118,6 +223,21 @@
       "resume_checkpoint_epoch": 0,
       "first_logged_epoch": 1,
       "last_logged_epoch": 30,
+      "gpu": "Quadro RTX 6000",
+      "torch": "2.6.0+cu124",
+      "repo_commit": "485a9362e61b3ffc24b9f212a00f44df6d6eee6c",
+      "tf32": false,
+      "training_seed": 42,
+      "hf_metadata_commits": "bc2f39d25cf6be8b20bbfe9caccb3f2cb92ae049",
+      "metadata_matches_launch": true
+    },
+    {
+      "run": "0.01:0",
+      "job_id": "12018142",
+      "segment": 2,
+      "resume_checkpoint_epoch": 30,
+      "first_logged_epoch": 31,
+      "last_logged_epoch": 200,
       "gpu": "Quadro RTX 6000",
       "torch": "2.6.0+cu124",
       "repo_commit": "485a9362e61b3ffc24b9f212a00f44df6d6eee6c",
@@ -142,6 +262,21 @@
       "metadata_matches_launch": true
     },
     {
+      "run": "0.01:1",
+      "job_id": "12018144",
+      "segment": 2,
+      "resume_checkpoint_epoch": 20,
+      "first_logged_epoch": 21,
+      "last_logged_epoch": 200,
+      "gpu": "Quadro RTX 6000",
+      "torch": "2.6.0+cu124",
+      "repo_commit": "485a9362e61b3ffc24b9f212a00f44df6d6eee6c",
+      "tf32": false,
+      "training_seed": 43,
+      "hf_metadata_commits": "7452a3579a75ba1c6eb056b3d2c5590bf1412535",
+      "metadata_matches_launch": true
+    },
+    {
       "run": "0.01:2",
       "job_id": "12018146",
       "segment": 1,
@@ -155,11 +290,383 @@
       "training_seed": 44,
       "hf_metadata_commits": "c0804dd74135bea06707a0ad92d1ae7492be7a2f",
       "metadata_matches_launch": true
+    },
+    {
+      "run": "0.01:2",
+      "job_id": "12018146",
+      "segment": 2,
+      "resume_checkpoint_epoch": 30,
+      "first_logged_epoch": 31,
+      "last_logged_epoch": 200,
+      "gpu": "Quadro RTX 6000",
+      "torch": "2.6.0+cu124",
+      "repo_commit": "485a9362e61b3ffc24b9f212a00f44df6d6eee6c",
+      "tf32": false,
+      "training_seed": 44,
+      "hf_metadata_commits": "c0804dd74135bea06707a0ad92d1ae7492be7a2f",
+      "metadata_matches_launch": true
     }
   ],
   "resume_checks": [
     {
+      "run": "0.03:0",
+      "segment": 2,
+      "resume_checkpoint_epoch": 160,
+      "first_repeated_epoch": 161,
+      "status": "available",
+      "before": {
+        "epoch": 161,
+        "train_loss": 0.0041,
+        "val_loss": 0.7377,
+        "val_accuracy_percent": 77.96,
+        "learning_rate": 0.001,
+        "clean_accuracy_percent": 78.3,
+        "pgd_accuracy_percent": 38.2,
+        "seconds": 177.0
+      },
+      "after": {
+        "epoch": 161,
+        "train_loss": 0.0041,
+        "val_loss": 0.7379,
+        "val_accuracy_percent": 77.96,
+        "learning_rate": 0.001,
+        "clean_accuracy_percent": 78.3,
+        "pgd_accuracy_percent": 38.1,
+        "seconds": 176.0
+      },
+      "differences": {
+        "train_loss": 0.0,
+        "val_loss": 0.00019999999999997797,
+        "val_accuracy_percent": 0.0,
+        "learning_rate": 0.0,
+        "clean_accuracy_percent": 0.0,
+        "pgd_accuracy_percent": -0.10000000000000142,
+        "seconds": -1.0
+      },
+      "same_epsilon_first_observation_ranges": {
+        "train_loss": 0.0003999999999999993,
+        "val_loss": 0.027200000000000002,
+        "val_accuracy_percent": 0.6199999999999903,
+        "learning_rate": 0.0,
+        "clean_accuracy_percent": 1.7999999999999972,
+        "pgd_accuracy_percent": 1.0999999999999943,
+        "seconds": 2.0
+      },
+      "comparator_runs": 3,
+      "scientific_fields_equal_at_logged_precision": false,
+      "interpretation": "Compare differences with seed ranges by mentor judgment; no new numerical acceptance threshold is imposed."
+    },
+    {
+      "run": "0.03:1",
+      "segment": 2,
+      "resume_checkpoint_epoch": 60,
+      "first_repeated_epoch": 61,
+      "status": "available",
+      "before": {
+        "epoch": 61,
+        "train_loss": 0.3088,
+        "val_loss": 0.7239,
+        "val_accuracy_percent": 76.23,
+        "learning_rate": 0.1,
+        "clean_accuracy_percent": 78.1,
+        "pgd_accuracy_percent": 27.9,
+        "seconds": 176.0
+      },
+      "after": {
+        "epoch": 61,
+        "train_loss": 0.3038,
+        "val_loss": 0.723,
+        "val_accuracy_percent": 76.18,
+        "learning_rate": 0.1,
+        "clean_accuracy_percent": 77.9,
+        "pgd_accuracy_percent": 30.8,
+        "seconds": 176.0
+      },
+      "differences": {
+        "train_loss": -0.0050000000000000044,
+        "val_loss": -0.0009000000000000119,
+        "val_accuracy_percent": -0.04999999999999716,
+        "learning_rate": 0.0,
+        "clean_accuracy_percent": -0.19999999999998863,
+        "pgd_accuracy_percent": 2.900000000000002,
+        "seconds": 0.0
+      },
+      "same_epsilon_first_observation_ranges": {
+        "train_loss": 0.004200000000000037,
+        "val_loss": 0.05030000000000001,
+        "val_accuracy_percent": 1.289999999999992,
+        "learning_rate": 0.0,
+        "clean_accuracy_percent": 1.4000000000000057,
+        "pgd_accuracy_percent": 5.0,
+        "seconds": 1.0
+      },
+      "comparator_runs": 3,
+      "scientific_fields_equal_at_logged_precision": false,
+      "interpretation": "Compare differences with seed ranges by mentor judgment; no new numerical acceptance threshold is imposed."
+    },
+    {
+      "run": "0.03:2",
+      "segment": 2,
+      "resume_checkpoint_epoch": 30,
+      "first_repeated_epoch": 31,
+      "status": "available",
+      "before": {
+        "epoch": 31,
+        "train_loss": 0.2382,
+        "val_loss": 0.634,
+        "val_accuracy_percent": 79.07,
+        "learning_rate": 0.1,
+        "clean_accuracy_percent": 80.3,
+        "pgd_accuracy_percent": 23.9,
+        "seconds": 179.0
+      },
+      "after": {
+        "epoch": 31,
+        "train_loss": 0.2372,
+        "val_loss": 0.6392,
+        "val_accuracy_percent": 78.85,
+        "learning_rate": 0.1,
+        "clean_accuracy_percent": 80.0,
+        "pgd_accuracy_percent": 21.3,
+        "seconds": 175.0
+      },
+      "differences": {
+        "train_loss": -0.0010000000000000009,
+        "val_loss": 0.005199999999999982,
+        "val_accuracy_percent": -0.21999999999999886,
+        "learning_rate": 0.0,
+        "clean_accuracy_percent": -0.29999999999999716,
+        "pgd_accuracy_percent": -2.599999999999998,
+        "seconds": -4.0
+      },
+      "same_epsilon_first_observation_ranges": {
+        "train_loss": 0.005599999999999994,
+        "val_loss": 0.03479999999999994,
+        "val_accuracy_percent": 1.3599999999999994,
+        "learning_rate": 0.0,
+        "clean_accuracy_percent": 1.9000000000000057,
+        "pgd_accuracy_percent": 4.699999999999999,
+        "seconds": 2.0
+      },
+      "comparator_runs": 3,
+      "scientific_fields_equal_at_logged_precision": false,
+      "interpretation": "Compare differences with seed ranges by mentor judgment; no new numerical acceptance threshold is imposed."
+    },
+    {
+      "run": "0.02:0",
+      "segment": 2,
+      "resume_checkpoint_epoch": 30,
+      "first_repeated_epoch": 31,
+      "status": "available",
+      "before": {
+        "epoch": 31,
+        "train_loss": 0.2209,
+        "val_loss": 0.5861,
+        "val_accuracy_percent": 80.82,
+        "learning_rate": 0.1,
+        "clean_accuracy_percent": 81.1,
+        "pgd_accuracy_percent": 28.7,
+        "seconds": 177.0
+      },
+      "after": {
+        "epoch": 31,
+        "train_loss": 0.2189,
+        "val_loss": 0.5668,
+        "val_accuracy_percent": 80.74,
+        "learning_rate": 0.1,
+        "clean_accuracy_percent": 81.8,
+        "pgd_accuracy_percent": 29.1,
+        "seconds": 177.0
+      },
+      "differences": {
+        "train_loss": -0.0020000000000000018,
+        "val_loss": -0.019299999999999984,
+        "val_accuracy_percent": -0.0799999999999983,
+        "learning_rate": 0.0,
+        "clean_accuracy_percent": 0.7000000000000028,
+        "pgd_accuracy_percent": 0.40000000000000213,
+        "seconds": 0.0
+      },
+      "same_epsilon_first_observation_ranges": {
+        "train_loss": 0.010199999999999987,
+        "val_loss": 0.0606000000000001,
+        "val_accuracy_percent": 1.6899999999999977,
+        "learning_rate": 0.0,
+        "clean_accuracy_percent": 1.2999999999999972,
+        "pgd_accuracy_percent": 1.0,
+        "seconds": 94.0
+      },
+      "comparator_runs": 3,
+      "scientific_fields_equal_at_logged_precision": false,
+      "interpretation": "Compare differences with seed ranges by mentor judgment; no new numerical acceptance threshold is imposed."
+    },
+    {
       "run": "0.02:1",
+      "segment": 2,
+      "resume_checkpoint_epoch": 30,
+      "first_repeated_epoch": null,
+      "status": "no_completed_repeated_epoch_available"
+    },
+    {
+      "run": "0.02:1",
+      "segment": 3,
+      "resume_checkpoint_epoch": 30,
+      "first_repeated_epoch": 31,
+      "status": "available",
+      "before": {
+        "epoch": 31,
+        "train_loss": 0.2221,
+        "val_loss": 0.6304,
+        "val_accuracy_percent": 79.97,
+        "learning_rate": 0.1,
+        "clean_accuracy_percent": 79.9,
+        "pgd_accuracy_percent": 29.4,
+        "seconds": 177.0
+      },
+      "after": {
+        "epoch": 31,
+        "train_loss": 0.2178,
+        "val_loss": 0.6308,
+        "val_accuracy_percent": 79.78,
+        "learning_rate": 0.1,
+        "clean_accuracy_percent": 81.0,
+        "pgd_accuracy_percent": 29.8,
+        "seconds": 177.0
+      },
+      "differences": {
+        "train_loss": -0.004299999999999998,
+        "val_loss": 0.00040000000000006697,
+        "val_accuracy_percent": -0.18999999999999773,
+        "learning_rate": 0.0,
+        "clean_accuracy_percent": 1.0999999999999943,
+        "pgd_accuracy_percent": 0.40000000000000213,
+        "seconds": 0.0
+      },
+      "same_epsilon_first_observation_ranges": {
+        "train_loss": 0.010199999999999987,
+        "val_loss": 0.0606000000000001,
+        "val_accuracy_percent": 1.6899999999999977,
+        "learning_rate": 0.0,
+        "clean_accuracy_percent": 1.2999999999999972,
+        "pgd_accuracy_percent": 1.0,
+        "seconds": 94.0
+      },
+      "comparator_runs": 3,
+      "scientific_fields_equal_at_logged_precision": false,
+      "interpretation": "Compare differences with seed ranges by mentor judgment; no new numerical acceptance threshold is imposed."
+    },
+    {
+      "run": "0.02:2",
+      "segment": 2,
+      "resume_checkpoint_epoch": 30,
+      "first_repeated_epoch": null,
+      "status": "no_completed_repeated_epoch_available"
+    },
+    {
+      "run": "0.02:2",
+      "segment": 3,
+      "resume_checkpoint_epoch": 60,
+      "first_repeated_epoch": 61,
+      "status": "available",
+      "before": {
+        "epoch": 61,
+        "train_loss": 0.2391,
+        "val_loss": 0.6647,
+        "val_accuracy_percent": 78.11,
+        "learning_rate": 0.1,
+        "clean_accuracy_percent": 77.8,
+        "pgd_accuracy_percent": 39.6,
+        "seconds": 81.0
+      },
+      "after": {
+        "epoch": 61,
+        "train_loss": 0.2361,
+        "val_loss": 0.6731,
+        "val_accuracy_percent": 77.56,
+        "learning_rate": 0.1,
+        "clean_accuracy_percent": 79.0,
+        "pgd_accuracy_percent": 40.7,
+        "seconds": 178.0
+      },
+      "differences": {
+        "train_loss": -0.0030000000000000027,
+        "val_loss": 0.008400000000000074,
+        "val_accuracy_percent": -0.5499999999999972,
+        "learning_rate": 0.0,
+        "clean_accuracy_percent": 1.2000000000000028,
+        "pgd_accuracy_percent": 1.1000000000000014,
+        "seconds": 97.0
+      },
+      "same_epsilon_first_observation_ranges": {
+        "train_loss": 0.0005000000000000004,
+        "val_loss": 0.02949999999999997,
+        "val_accuracy_percent": 0.9300000000000068,
+        "learning_rate": 0.0,
+        "clean_accuracy_percent": 1.6000000000000085,
+        "pgd_accuracy_percent": 3.6999999999999957,
+        "seconds": 97.0
+      },
+      "comparator_runs": 3,
+      "scientific_fields_equal_at_logged_precision": false,
+      "interpretation": "Compare differences with seed ranges by mentor judgment; no new numerical acceptance threshold is imposed."
+    },
+    {
+      "run": "0.01:0",
+      "segment": 2,
+      "resume_checkpoint_epoch": 30,
+      "first_repeated_epoch": null,
+      "status": "no_completed_repeated_epoch_available"
+    },
+    {
+      "run": "0.01:1",
+      "segment": 2,
+      "resume_checkpoint_epoch": 20,
+      "first_repeated_epoch": 21,
+      "status": "available",
+      "before": {
+        "epoch": 21,
+        "train_loss": 0.2329,
+        "val_loss": 0.6195,
+        "val_accuracy_percent": 80.4,
+        "learning_rate": 0.1,
+        "clean_accuracy_percent": 79.9,
+        "pgd_accuracy_percent": 46.3,
+        "seconds": 178.0
+      },
+      "after": {
+        "epoch": 21,
+        "train_loss": 0.2346,
+        "val_loss": 0.584,
+        "val_accuracy_percent": 81.36,
+        "learning_rate": 0.1,
+        "clean_accuracy_percent": 81.4,
+        "pgd_accuracy_percent": 46.6,
+        "seconds": 176.0
+      },
+      "differences": {
+        "train_loss": 0.001700000000000007,
+        "val_loss": -0.03550000000000009,
+        "val_accuracy_percent": 0.9599999999999937,
+        "learning_rate": 0.0,
+        "clean_accuracy_percent": 1.5,
+        "pgd_accuracy_percent": 0.30000000000000426,
+        "seconds": -2.0
+      },
+      "same_epsilon_first_observation_ranges": {
+        "train_loss": 0.03879999999999997,
+        "val_loss": 0.09260000000000002,
+        "val_accuracy_percent": 1.9799999999999898,
+        "learning_rate": 0.0,
+        "clean_accuracy_percent": 2.5999999999999943,
+        "pgd_accuracy_percent": 1.0,
+        "seconds": 2.0
+      },
+      "comparator_runs": 3,
+      "scientific_fields_equal_at_logged_precision": false,
+      "interpretation": "Compare differences with seed ranges by mentor judgment; no new numerical acceptance threshold is imposed."
+    },
+    {
+      "run": "0.01:2",
       "segment": 2,
       "resume_checkpoint_epoch": 30,
       "first_repeated_epoch": null,
