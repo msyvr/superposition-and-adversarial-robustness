@@ -1,0 +1,805 @@
+{
+  "status": "inputs_and_job_plan_only; no SAE measurements",
+  "source_sha256": "4497e6a56d462ccbe58dcd643700be35bf07d54d0421296b5205eb83445ba0c9",
+  "settings": {
+    "sae_seeds": [
+      1001,
+      1002,
+      1003,
+      1004,
+      1005
+    ],
+    "count_atoms_per_concept": 2,
+    "topk_expansion": 8,
+    "topk_k": 1,
+    "source_a1_commit": "e7cf576",
+    "source_a1_path": "scripts/exact/week2_a1/run.py",
+    "changes": [
+      "scale",
+      "rotation",
+      "drop"
+    ],
+    "input_rows": 10000,
+    "input_seed": 2026102803
+  },
+  "cases": [
+    {
+      "case": "pentagon_base",
+      "base": "pentagon",
+      "change": "base",
+      "shape": [
+        2,
+        5
+      ],
+      "presence": 0.2,
+      "input_law": "Bernoulli binary",
+      "weights_float64_sha256": "6e93a2f8310bf0a9bf7ac63da73e7dfe95274489e783bdc9f5ceaabcb5ca155e",
+      "energy": 2.0,
+      "count_atoms": 10,
+      "topk_atoms": 16,
+      "topk_k": 1
+    },
+    {
+      "case": "pentagon_scale",
+      "base": "pentagon",
+      "change": "scale",
+      "shape": [
+        2,
+        5
+      ],
+      "presence": 0.2,
+      "input_law": "Bernoulli binary",
+      "weights_float64_sha256": "f2bbd640abef78072f931b65f6331a631b8dfac9f92c5b5ceb8b760021174d31",
+      "energy": 0.5,
+      "count_atoms": 10,
+      "topk_atoms": 16,
+      "topk_k": 1
+    },
+    {
+      "case": "pentagon_rotation",
+      "base": "pentagon",
+      "change": "rotation",
+      "shape": [
+        2,
+        5
+      ],
+      "presence": 0.2,
+      "input_law": "Bernoulli binary",
+      "weights_float64_sha256": "11697539204a28041e9f0d4bf1f9405bb3397c08fd66e5a0c51c199365e7b7c9",
+      "energy": 2.0,
+      "count_atoms": 10,
+      "topk_atoms": 16,
+      "topk_k": 1
+    },
+    {
+      "case": "pentagon_drop",
+      "base": "pentagon",
+      "change": "drop",
+      "shape": [
+        2,
+        5
+      ],
+      "presence": 0.2,
+      "input_law": "Bernoulli binary",
+      "weights_float64_sha256": "50867fbac4f9c1ab29d17ea3ddc4e513aa8bf071947496e4a7d2dbe7a996906a",
+      "energy": 1.6,
+      "count_atoms": 10,
+      "topk_atoms": 16,
+      "topk_k": 1
+    },
+    {
+      "case": "toy_base",
+      "base": "toy",
+      "change": "base",
+      "shape": [
+        20,
+        100
+      ],
+      "presence": 0.09999999999999998,
+      "input_law": "Bernoulli times independent Uniform[0,1]",
+      "weights_float64_sha256": "fa671d94233ff0714b93061f0b1627dbfc186bb27f59853dac09a61a895c873f",
+      "energy": 97.4477223940728,
+      "count_atoms": 200,
+      "topk_atoms": 160,
+      "topk_k": 1
+    },
+    {
+      "case": "toy_scale",
+      "base": "toy",
+      "change": "scale",
+      "shape": [
+        20,
+        100
+      ],
+      "presence": 0.09999999999999998,
+      "input_law": "Bernoulli times independent Uniform[0,1]",
+      "weights_float64_sha256": "326ad42039c57003b2be7a466e5e4a94262b4c31b7fffcb22f4adfc575ed03f4",
+      "energy": 24.3619305985182,
+      "count_atoms": 200,
+      "topk_atoms": 160,
+      "topk_k": 1
+    },
+    {
+      "case": "toy_rotation",
+      "base": "toy",
+      "change": "rotation",
+      "shape": [
+        20,
+        100
+      ],
+      "presence": 0.09999999999999998,
+      "input_law": "Bernoulli times independent Uniform[0,1]",
+      "weights_float64_sha256": "ac87a69ab7e29e164e3db233cb15b2c9f8d0006eef9b84a8eca7de226b107f2a",
+      "energy": 97.4477223940728,
+      "count_atoms": 200,
+      "topk_atoms": 160,
+      "topk_k": 1
+    },
+    {
+      "case": "toy_drop",
+      "base": "toy",
+      "change": "drop",
+      "shape": [
+        20,
+        100
+      ],
+      "presence": 0.09999999999999998,
+      "input_law": "Bernoulli times independent Uniform[0,1]",
+      "weights_float64_sha256": "d8765705de57c3ac1def2bd7662662e3839266df6b426347c151f8fb1d55ee1b",
+      "energy": 96.64093053945075,
+      "count_atoms": 200,
+      "topk_atoms": 160,
+      "topk_k": 1
+    }
+  ],
+  "jobs": [
+    {
+      "case": "pentagon_base",
+      "measure": "effective_count",
+      "sae_seed": 1001,
+      "input_file": "pentagon_base.npz",
+      "dictionary_atoms": 10,
+      "k": null
+    },
+    {
+      "case": "pentagon_base",
+      "measure": "effective_count",
+      "sae_seed": 1002,
+      "input_file": "pentagon_base.npz",
+      "dictionary_atoms": 10,
+      "k": null
+    },
+    {
+      "case": "pentagon_base",
+      "measure": "effective_count",
+      "sae_seed": 1003,
+      "input_file": "pentagon_base.npz",
+      "dictionary_atoms": 10,
+      "k": null
+    },
+    {
+      "case": "pentagon_base",
+      "measure": "effective_count",
+      "sae_seed": 1004,
+      "input_file": "pentagon_base.npz",
+      "dictionary_atoms": 10,
+      "k": null
+    },
+    {
+      "case": "pentagon_base",
+      "measure": "effective_count",
+      "sae_seed": 1005,
+      "input_file": "pentagon_base.npz",
+      "dictionary_atoms": 10,
+      "k": null
+    },
+    {
+      "case": "pentagon_base",
+      "measure": "normalized_topk_error",
+      "sae_seed": 1001,
+      "input_file": "pentagon_base.npz",
+      "dictionary_atoms": 16,
+      "k": 1
+    },
+    {
+      "case": "pentagon_base",
+      "measure": "normalized_topk_error",
+      "sae_seed": 1002,
+      "input_file": "pentagon_base.npz",
+      "dictionary_atoms": 16,
+      "k": 1
+    },
+    {
+      "case": "pentagon_base",
+      "measure": "normalized_topk_error",
+      "sae_seed": 1003,
+      "input_file": "pentagon_base.npz",
+      "dictionary_atoms": 16,
+      "k": 1
+    },
+    {
+      "case": "pentagon_base",
+      "measure": "normalized_topk_error",
+      "sae_seed": 1004,
+      "input_file": "pentagon_base.npz",
+      "dictionary_atoms": 16,
+      "k": 1
+    },
+    {
+      "case": "pentagon_base",
+      "measure": "normalized_topk_error",
+      "sae_seed": 1005,
+      "input_file": "pentagon_base.npz",
+      "dictionary_atoms": 16,
+      "k": 1
+    },
+    {
+      "case": "pentagon_scale",
+      "measure": "effective_count",
+      "sae_seed": 1001,
+      "input_file": "pentagon_scale.npz",
+      "dictionary_atoms": 10,
+      "k": null
+    },
+    {
+      "case": "pentagon_scale",
+      "measure": "effective_count",
+      "sae_seed": 1002,
+      "input_file": "pentagon_scale.npz",
+      "dictionary_atoms": 10,
+      "k": null
+    },
+    {
+      "case": "pentagon_scale",
+      "measure": "effective_count",
+      "sae_seed": 1003,
+      "input_file": "pentagon_scale.npz",
+      "dictionary_atoms": 10,
+      "k": null
+    },
+    {
+      "case": "pentagon_scale",
+      "measure": "effective_count",
+      "sae_seed": 1004,
+      "input_file": "pentagon_scale.npz",
+      "dictionary_atoms": 10,
+      "k": null
+    },
+    {
+      "case": "pentagon_scale",
+      "measure": "effective_count",
+      "sae_seed": 1005,
+      "input_file": "pentagon_scale.npz",
+      "dictionary_atoms": 10,
+      "k": null
+    },
+    {
+      "case": "pentagon_scale",
+      "measure": "normalized_topk_error",
+      "sae_seed": 1001,
+      "input_file": "pentagon_scale.npz",
+      "dictionary_atoms": 16,
+      "k": 1
+    },
+    {
+      "case": "pentagon_scale",
+      "measure": "normalized_topk_error",
+      "sae_seed": 1002,
+      "input_file": "pentagon_scale.npz",
+      "dictionary_atoms": 16,
+      "k": 1
+    },
+    {
+      "case": "pentagon_scale",
+      "measure": "normalized_topk_error",
+      "sae_seed": 1003,
+      "input_file": "pentagon_scale.npz",
+      "dictionary_atoms": 16,
+      "k": 1
+    },
+    {
+      "case": "pentagon_scale",
+      "measure": "normalized_topk_error",
+      "sae_seed": 1004,
+      "input_file": "pentagon_scale.npz",
+      "dictionary_atoms": 16,
+      "k": 1
+    },
+    {
+      "case": "pentagon_scale",
+      "measure": "normalized_topk_error",
+      "sae_seed": 1005,
+      "input_file": "pentagon_scale.npz",
+      "dictionary_atoms": 16,
+      "k": 1
+    },
+    {
+      "case": "pentagon_rotation",
+      "measure": "effective_count",
+      "sae_seed": 1001,
+      "input_file": "pentagon_rotation.npz",
+      "dictionary_atoms": 10,
+      "k": null
+    },
+    {
+      "case": "pentagon_rotation",
+      "measure": "effective_count",
+      "sae_seed": 1002,
+      "input_file": "pentagon_rotation.npz",
+      "dictionary_atoms": 10,
+      "k": null
+    },
+    {
+      "case": "pentagon_rotation",
+      "measure": "effective_count",
+      "sae_seed": 1003,
+      "input_file": "pentagon_rotation.npz",
+      "dictionary_atoms": 10,
+      "k": null
+    },
+    {
+      "case": "pentagon_rotation",
+      "measure": "effective_count",
+      "sae_seed": 1004,
+      "input_file": "pentagon_rotation.npz",
+      "dictionary_atoms": 10,
+      "k": null
+    },
+    {
+      "case": "pentagon_rotation",
+      "measure": "effective_count",
+      "sae_seed": 1005,
+      "input_file": "pentagon_rotation.npz",
+      "dictionary_atoms": 10,
+      "k": null
+    },
+    {
+      "case": "pentagon_rotation",
+      "measure": "normalized_topk_error",
+      "sae_seed": 1001,
+      "input_file": "pentagon_rotation.npz",
+      "dictionary_atoms": 16,
+      "k": 1
+    },
+    {
+      "case": "pentagon_rotation",
+      "measure": "normalized_topk_error",
+      "sae_seed": 1002,
+      "input_file": "pentagon_rotation.npz",
+      "dictionary_atoms": 16,
+      "k": 1
+    },
+    {
+      "case": "pentagon_rotation",
+      "measure": "normalized_topk_error",
+      "sae_seed": 1003,
+      "input_file": "pentagon_rotation.npz",
+      "dictionary_atoms": 16,
+      "k": 1
+    },
+    {
+      "case": "pentagon_rotation",
+      "measure": "normalized_topk_error",
+      "sae_seed": 1004,
+      "input_file": "pentagon_rotation.npz",
+      "dictionary_atoms": 16,
+      "k": 1
+    },
+    {
+      "case": "pentagon_rotation",
+      "measure": "normalized_topk_error",
+      "sae_seed": 1005,
+      "input_file": "pentagon_rotation.npz",
+      "dictionary_atoms": 16,
+      "k": 1
+    },
+    {
+      "case": "pentagon_drop",
+      "measure": "effective_count",
+      "sae_seed": 1001,
+      "input_file": "pentagon_drop.npz",
+      "dictionary_atoms": 10,
+      "k": null
+    },
+    {
+      "case": "pentagon_drop",
+      "measure": "effective_count",
+      "sae_seed": 1002,
+      "input_file": "pentagon_drop.npz",
+      "dictionary_atoms": 10,
+      "k": null
+    },
+    {
+      "case": "pentagon_drop",
+      "measure": "effective_count",
+      "sae_seed": 1003,
+      "input_file": "pentagon_drop.npz",
+      "dictionary_atoms": 10,
+      "k": null
+    },
+    {
+      "case": "pentagon_drop",
+      "measure": "effective_count",
+      "sae_seed": 1004,
+      "input_file": "pentagon_drop.npz",
+      "dictionary_atoms": 10,
+      "k": null
+    },
+    {
+      "case": "pentagon_drop",
+      "measure": "effective_count",
+      "sae_seed": 1005,
+      "input_file": "pentagon_drop.npz",
+      "dictionary_atoms": 10,
+      "k": null
+    },
+    {
+      "case": "pentagon_drop",
+      "measure": "normalized_topk_error",
+      "sae_seed": 1001,
+      "input_file": "pentagon_drop.npz",
+      "dictionary_atoms": 16,
+      "k": 1
+    },
+    {
+      "case": "pentagon_drop",
+      "measure": "normalized_topk_error",
+      "sae_seed": 1002,
+      "input_file": "pentagon_drop.npz",
+      "dictionary_atoms": 16,
+      "k": 1
+    },
+    {
+      "case": "pentagon_drop",
+      "measure": "normalized_topk_error",
+      "sae_seed": 1003,
+      "input_file": "pentagon_drop.npz",
+      "dictionary_atoms": 16,
+      "k": 1
+    },
+    {
+      "case": "pentagon_drop",
+      "measure": "normalized_topk_error",
+      "sae_seed": 1004,
+      "input_file": "pentagon_drop.npz",
+      "dictionary_atoms": 16,
+      "k": 1
+    },
+    {
+      "case": "pentagon_drop",
+      "measure": "normalized_topk_error",
+      "sae_seed": 1005,
+      "input_file": "pentagon_drop.npz",
+      "dictionary_atoms": 16,
+      "k": 1
+    },
+    {
+      "case": "toy_base",
+      "measure": "effective_count",
+      "sae_seed": 1001,
+      "input_file": "toy_base.npz",
+      "dictionary_atoms": 200,
+      "k": null
+    },
+    {
+      "case": "toy_base",
+      "measure": "effective_count",
+      "sae_seed": 1002,
+      "input_file": "toy_base.npz",
+      "dictionary_atoms": 200,
+      "k": null
+    },
+    {
+      "case": "toy_base",
+      "measure": "effective_count",
+      "sae_seed": 1003,
+      "input_file": "toy_base.npz",
+      "dictionary_atoms": 200,
+      "k": null
+    },
+    {
+      "case": "toy_base",
+      "measure": "effective_count",
+      "sae_seed": 1004,
+      "input_file": "toy_base.npz",
+      "dictionary_atoms": 200,
+      "k": null
+    },
+    {
+      "case": "toy_base",
+      "measure": "effective_count",
+      "sae_seed": 1005,
+      "input_file": "toy_base.npz",
+      "dictionary_atoms": 200,
+      "k": null
+    },
+    {
+      "case": "toy_base",
+      "measure": "normalized_topk_error",
+      "sae_seed": 1001,
+      "input_file": "toy_base.npz",
+      "dictionary_atoms": 160,
+      "k": 1
+    },
+    {
+      "case": "toy_base",
+      "measure": "normalized_topk_error",
+      "sae_seed": 1002,
+      "input_file": "toy_base.npz",
+      "dictionary_atoms": 160,
+      "k": 1
+    },
+    {
+      "case": "toy_base",
+      "measure": "normalized_topk_error",
+      "sae_seed": 1003,
+      "input_file": "toy_base.npz",
+      "dictionary_atoms": 160,
+      "k": 1
+    },
+    {
+      "case": "toy_base",
+      "measure": "normalized_topk_error",
+      "sae_seed": 1004,
+      "input_file": "toy_base.npz",
+      "dictionary_atoms": 160,
+      "k": 1
+    },
+    {
+      "case": "toy_base",
+      "measure": "normalized_topk_error",
+      "sae_seed": 1005,
+      "input_file": "toy_base.npz",
+      "dictionary_atoms": 160,
+      "k": 1
+    },
+    {
+      "case": "toy_scale",
+      "measure": "effective_count",
+      "sae_seed": 1001,
+      "input_file": "toy_scale.npz",
+      "dictionary_atoms": 200,
+      "k": null
+    },
+    {
+      "case": "toy_scale",
+      "measure": "effective_count",
+      "sae_seed": 1002,
+      "input_file": "toy_scale.npz",
+      "dictionary_atoms": 200,
+      "k": null
+    },
+    {
+      "case": "toy_scale",
+      "measure": "effective_count",
+      "sae_seed": 1003,
+      "input_file": "toy_scale.npz",
+      "dictionary_atoms": 200,
+      "k": null
+    },
+    {
+      "case": "toy_scale",
+      "measure": "effective_count",
+      "sae_seed": 1004,
+      "input_file": "toy_scale.npz",
+      "dictionary_atoms": 200,
+      "k": null
+    },
+    {
+      "case": "toy_scale",
+      "measure": "effective_count",
+      "sae_seed": 1005,
+      "input_file": "toy_scale.npz",
+      "dictionary_atoms": 200,
+      "k": null
+    },
+    {
+      "case": "toy_scale",
+      "measure": "normalized_topk_error",
+      "sae_seed": 1001,
+      "input_file": "toy_scale.npz",
+      "dictionary_atoms": 160,
+      "k": 1
+    },
+    {
+      "case": "toy_scale",
+      "measure": "normalized_topk_error",
+      "sae_seed": 1002,
+      "input_file": "toy_scale.npz",
+      "dictionary_atoms": 160,
+      "k": 1
+    },
+    {
+      "case": "toy_scale",
+      "measure": "normalized_topk_error",
+      "sae_seed": 1003,
+      "input_file": "toy_scale.npz",
+      "dictionary_atoms": 160,
+      "k": 1
+    },
+    {
+      "case": "toy_scale",
+      "measure": "normalized_topk_error",
+      "sae_seed": 1004,
+      "input_file": "toy_scale.npz",
+      "dictionary_atoms": 160,
+      "k": 1
+    },
+    {
+      "case": "toy_scale",
+      "measure": "normalized_topk_error",
+      "sae_seed": 1005,
+      "input_file": "toy_scale.npz",
+      "dictionary_atoms": 160,
+      "k": 1
+    },
+    {
+      "case": "toy_rotation",
+      "measure": "effective_count",
+      "sae_seed": 1001,
+      "input_file": "toy_rotation.npz",
+      "dictionary_atoms": 200,
+      "k": null
+    },
+    {
+      "case": "toy_rotation",
+      "measure": "effective_count",
+      "sae_seed": 1002,
+      "input_file": "toy_rotation.npz",
+      "dictionary_atoms": 200,
+      "k": null
+    },
+    {
+      "case": "toy_rotation",
+      "measure": "effective_count",
+      "sae_seed": 1003,
+      "input_file": "toy_rotation.npz",
+      "dictionary_atoms": 200,
+      "k": null
+    },
+    {
+      "case": "toy_rotation",
+      "measure": "effective_count",
+      "sae_seed": 1004,
+      "input_file": "toy_rotation.npz",
+      "dictionary_atoms": 200,
+      "k": null
+    },
+    {
+      "case": "toy_rotation",
+      "measure": "effective_count",
+      "sae_seed": 1005,
+      "input_file": "toy_rotation.npz",
+      "dictionary_atoms": 200,
+      "k": null
+    },
+    {
+      "case": "toy_rotation",
+      "measure": "normalized_topk_error",
+      "sae_seed": 1001,
+      "input_file": "toy_rotation.npz",
+      "dictionary_atoms": 160,
+      "k": 1
+    },
+    {
+      "case": "toy_rotation",
+      "measure": "normalized_topk_error",
+      "sae_seed": 1002,
+      "input_file": "toy_rotation.npz",
+      "dictionary_atoms": 160,
+      "k": 1
+    },
+    {
+      "case": "toy_rotation",
+      "measure": "normalized_topk_error",
+      "sae_seed": 1003,
+      "input_file": "toy_rotation.npz",
+      "dictionary_atoms": 160,
+      "k": 1
+    },
+    {
+      "case": "toy_rotation",
+      "measure": "normalized_topk_error",
+      "sae_seed": 1004,
+      "input_file": "toy_rotation.npz",
+      "dictionary_atoms": 160,
+      "k": 1
+    },
+    {
+      "case": "toy_rotation",
+      "measure": "normalized_topk_error",
+      "sae_seed": 1005,
+      "input_file": "toy_rotation.npz",
+      "dictionary_atoms": 160,
+      "k": 1
+    },
+    {
+      "case": "toy_drop",
+      "measure": "effective_count",
+      "sae_seed": 1001,
+      "input_file": "toy_drop.npz",
+      "dictionary_atoms": 200,
+      "k": null
+    },
+    {
+      "case": "toy_drop",
+      "measure": "effective_count",
+      "sae_seed": 1002,
+      "input_file": "toy_drop.npz",
+      "dictionary_atoms": 200,
+      "k": null
+    },
+    {
+      "case": "toy_drop",
+      "measure": "effective_count",
+      "sae_seed": 1003,
+      "input_file": "toy_drop.npz",
+      "dictionary_atoms": 200,
+      "k": null
+    },
+    {
+      "case": "toy_drop",
+      "measure": "effective_count",
+      "sae_seed": 1004,
+      "input_file": "toy_drop.npz",
+      "dictionary_atoms": 200,
+      "k": null
+    },
+    {
+      "case": "toy_drop",
+      "measure": "effective_count",
+      "sae_seed": 1005,
+      "input_file": "toy_drop.npz",
+      "dictionary_atoms": 200,
+      "k": null
+    },
+    {
+      "case": "toy_drop",
+      "measure": "normalized_topk_error",
+      "sae_seed": 1001,
+      "input_file": "toy_drop.npz",
+      "dictionary_atoms": 160,
+      "k": 1
+    },
+    {
+      "case": "toy_drop",
+      "measure": "normalized_topk_error",
+      "sae_seed": 1002,
+      "input_file": "toy_drop.npz",
+      "dictionary_atoms": 160,
+      "k": 1
+    },
+    {
+      "case": "toy_drop",
+      "measure": "normalized_topk_error",
+      "sae_seed": 1003,
+      "input_file": "toy_drop.npz",
+      "dictionary_atoms": 160,
+      "k": 1
+    },
+    {
+      "case": "toy_drop",
+      "measure": "normalized_topk_error",
+      "sae_seed": 1004,
+      "input_file": "toy_drop.npz",
+      "dictionary_atoms": 160,
+      "k": 1
+    },
+    {
+      "case": "toy_drop",
+      "measure": "normalized_topk_error",
+      "sae_seed": 1005,
+      "input_file": "toy_drop.npz",
+      "dictionary_atoms": 160,
+      "k": 1
+    }
+  ],
+  "cautions": [],
+  "results_schema": {
+    "case": "one case key",
+    "measure": "effective_count or normalized_topk_error",
+    "sae_seed": "one configured seed",
+    "value": "actual measured finite nonnegative number"
+  },
+  "dependencies": "Shared count/TopK implementations and mentor-reviewed seeds/settings; no P5 runs performed."
+}
