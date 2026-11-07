@@ -2,23 +2,35 @@
 
 This implements Monica's November 3 additions to Week 4 A0. It records training execution; it does not alter training, calculate the primary, or impose deterministic operations. Scavenger preemption and mixed GPU models remain permitted under the mentor's execution policy.
 
-## Current snapshot
+## Final snapshot
 
-The November 3 snapshot contains nine assigned runs and ten observed process starts. All ten segments record the approved launch commit `485a9362e61b3ffc24b9f212a00f44df6d6eee6c`, Torch `2.6.0+cu124` and TF32 off. All observed GPUs are Quadro RTX 6000.
+All nine assigned adversarial models finished 200 epochs. `final_verification.json` records completed scheduler attempts, matching epoch-200 checkpoint and final-model tensors, complete histories and logs, and matched HF artifact hashes. The HF revision is `0e9dd20059f7a4d15476eabd4e114f2e22b17cbe`.
 
-One segment resumes from epoch 30. Its previous segment ended at epoch 30, so the resumed segment's first completed epoch (31) is not present in the preceding segment. **There is no completed natural repeated-epoch comparison yet.** This absence is recorded, not counted as a passing check. Further restarts can provide the comparison without a duplicate training experiment.
+The uploaded logs contain 20 process starts and 11 resumes. Seven resumes permit comparison of the first completed repeated epoch. Every segment records the approved launch commit `485a9362e61b3ffc24b9f212a00f44df6d6eee6c` with TF32 off. The segment table retains the GPU changes.
 
-This is an interim snapshot, not proof that any model has finished 200 epochs. Inputs and output hashes allow the audit to be rerun after later segments arrive. Source text hashes normalize CRLF to LF, so Windows and Unix checkouts verify identically; binary checkpoint hashes elsewhere remain byte-exact. This provenance-only revision does not refresh the historical snapshot or change segment/resume decisions.
+Two repeated-epoch train-loss differences exceed the descriptive same-epoch range across the three seeds: 0.02:2 (seed 44) and 0.03:1 (seed 43). The former changes from an L40S to a Quadro RTX 6000. GPU-dependent PGD random starts can contribute to its discrepancy. The latter stays on the same GPU model and warrants the closer look described in the preemption note. The audit reports rounded log values without imposing a new acceptance threshold.
+
+| Run (epsilon:index) | Epoch | GPU before | GPU after | Absolute train-loss difference | Same-epoch seed range |
+| --- | ---: | --- | --- | ---: | ---: |
+| 0.03:0 | 161 | Quadro RTX 6000 | Quadro RTX 6000 | 0.0000 | 0.0004 |
+| 0.03:1 | 61 | Quadro RTX 6000 | Quadro RTX 6000 | 0.0050 | 0.0042 |
+| 0.03:2 | 31 | Quadro RTX 6000 | Quadro RTX 6000 | 0.0010 | 0.0056 |
+| 0.02:0 | 31 | Quadro RTX 6000 | Quadro RTX 6000 | 0.0020 | 0.0102 |
+| 0.02:1 | 31 | Quadro RTX 6000 | Quadro RTX 6000 | 0.0043 | 0.0102 |
+| 0.02:2 | 61 | NVIDIA L40S | Quadro RTX 6000 | 0.0030 | 0.0005 |
+| 0.01:1 | 21 | Quadro RTX 6000 | Quadro RTX 6000 | 0.0017 | 0.0388 |
+
+Source text hashes normalize CRLF to LF for portable replay. Binary checkpoint hashes remain byte-exact.
 
 ## Outputs
 
 - `results/segments.csv`: one row per observed process start, with stable Slurm job ID, segment index, checkpoint/first/last logged epochs, GPU, Torch, commit and TF32.
 - `results/resume_audit.json`: corresponding metadata, input hashes, and the first completed repeated epoch when available, compared field by field.
-- `inputs/training_logs.json`: live appended per-run logs retrieved from scratch through the existing authenticated SSH connection.
+- `inputs/training_logs.json`: pinned uploaded per-run logs covering all 200 epochs. The independent verification checked both local and uploaded logs.
 - `inputs/run_info_history.json`: run-info revisions retrieved from Hugging Face history. The collector scans back beyond the first production start.
 - `inputs/jobs.json`: the authoritative assignment mapping retrieved from scratch, including requeued jobs under their original IDs.
 
-Repeated identical metadata uploads can be deduplicated: nine run-info revisions were found while logs show ten starts. Consequently, the log's `run:` markers establish segment boundaries; matching HF revisions corroborate the values. A single HF revision must not be treated as proof that a run never restarted. Starts interrupted before their metadata log marker will require scheduler evidence and must not be invented by this parser.
+Repeated identical metadata uploads can be deduplicated: eleven run-info revisions were found while logs show twenty starts. Consequently, the log's `run:` markers establish segment boundaries; matching HF revisions corroborate the values. A single HF revision must not be treated as proof that a run never restarted. Starts interrupted before their metadata log marker will require scheduler evidence and must not be invented by this parser.
 
 ## Reproduce
 

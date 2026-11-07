@@ -1,0 +1,243 @@
+{
+  "source_commit": "40c0d5f",
+  "source_path": "scripts/set_b/week4_c1/c1_values_t4_ref.csv",
+  "source_sha256_lf": "cc83bb639177a5b0e2e672a8a6fad0a862426e266aeccf14937a3ce178170c0c",
+  "stage": "layer4.1",
+  "reference": "t4",
+  "conditions": {
+    "raw": {
+      "n_models": 12,
+      "spearman_rho": 0.9860139860139862,
+      "points": [
+        {
+          "epsilon": 0.0,
+          "run": 0,
+          "count": 53.98009818167847,
+          "comparison": 194.8615500018893
+        },
+        {
+          "epsilon": 0.0,
+          "run": 1,
+          "count": 54.88952313383505,
+          "comparison": 195.68547639526074
+        },
+        {
+          "epsilon": 0.0,
+          "run": 2,
+          "count": 53.702385284411314,
+          "comparison": 195.62712841467012
+        },
+        {
+          "epsilon": 0.01,
+          "run": 0,
+          "count": 188.56238818980168,
+          "comparison": 361.20349981189315
+        },
+        {
+          "epsilon": 0.01,
+          "run": 1,
+          "count": 184.7662827415306,
+          "comparison": 364.74964772368
+        },
+        {
+          "epsilon": 0.01,
+          "run": 2,
+          "count": 170.05142480442544,
+          "comparison": 357.83352291546635
+        },
+        {
+          "epsilon": 0.02,
+          "run": 0,
+          "count": 240.9000062899997,
+          "comparison": 411.8267173072716
+        },
+        {
+          "epsilon": 0.02,
+          "run": 1,
+          "count": 267.02994369666277,
+          "comparison": 423.86667872277854
+        },
+        {
+          "epsilon": 0.02,
+          "run": 2,
+          "count": 287.3427497647117,
+          "comparison": 432.1883668704646
+        },
+        {
+          "epsilon": 0.03,
+          "run": 0,
+          "count": 294.16631629168387,
+          "comparison": 448.4243942095484
+        },
+        {
+          "epsilon": 0.03,
+          "run": 1,
+          "count": 305.32057721220326,
+          "comparison": 462.75723273064114
+        },
+        {
+          "epsilon": 0.03,
+          "run": 2,
+          "count": 334.6616305839667,
+          "comparison": 473.81411192075507
+        }
+      ]
+    },
+    "rescale": {
+      "n_models": 12,
+      "spearman_rho": 0.9860139860139862,
+      "points": [
+        {
+          "epsilon": 0.0,
+          "run": 0,
+          "count": 54.35137558284001,
+          "comparison": 194.8615500280292
+        },
+        {
+          "epsilon": 0.0,
+          "run": 1,
+          "count": 55.23514143684031,
+          "comparison": 195.68547636923904
+        },
+        {
+          "epsilon": 0.0,
+          "run": 2,
+          "count": 53.445654195875754,
+          "comparison": 195.62712839314747
+        },
+        {
+          "epsilon": 0.01,
+          "run": 0,
+          "count": 174.87525055259442,
+          "comparison": 361.2034998599868
+        },
+        {
+          "epsilon": 0.01,
+          "run": 1,
+          "count": 169.98493470569835,
+          "comparison": 364.7496477159308
+        },
+        {
+          "epsilon": 0.01,
+          "run": 2,
+          "count": 159.0967758806467,
+          "comparison": 357.83352292895995
+        },
+        {
+          "epsilon": 0.02,
+          "run": 0,
+          "count": 221.08033006662197,
+          "comparison": 411.8267172998774
+        },
+        {
+          "epsilon": 0.02,
+          "run": 1,
+          "count": 244.79859628314202,
+          "comparison": 423.8666787217063
+        },
+        {
+          "epsilon": 0.02,
+          "run": 2,
+          "count": 263.49153392744677,
+          "comparison": 432.1883668453247
+        },
+        {
+          "epsilon": 0.03,
+          "run": 0,
+          "count": 268.61682111471873,
+          "comparison": 448.4242854235421
+        },
+        {
+          "epsilon": 0.03,
+          "run": 1,
+          "count": 285.04809056397096,
+          "comparison": 462.7572959015484
+        },
+        {
+          "epsilon": 0.03,
+          "run": 2,
+          "count": 310.2389868231227,
+          "comparison": 473.8137646242838
+        }
+      ]
+    },
+    "standardize": {
+      "n_models": 12,
+      "spearman_rho": 0.9790209790209792,
+      "points": [
+        {
+          "epsilon": 0.0,
+          "run": 0,
+          "count": 200.7610358718809,
+          "comparison": 296.53683186270814
+        },
+        {
+          "epsilon": 0.0,
+          "run": 1,
+          "count": 195.4085562429774,
+          "comparison": 302.30896808526177
+        },
+        {
+          "epsilon": 0.0,
+          "run": 2,
+          "count": 192.76883583059174,
+          "comparison": 294.3556237566879
+        },
+        {
+          "epsilon": 0.01,
+          "run": 0,
+          "count": 534.0090081433907,
+          "comparison": 632.7579613944627
+        },
+        {
+          "epsilon": 0.01,
+          "run": 1,
+          "count": 523.4451395289384,
+          "comparison": 624.0933328999336
+        },
+        {
+          "epsilon": 0.01,
+          "run": 2,
+          "count": 493.57914563586854,
+          "comparison": 581.8333275087627
+        },
+        {
+          "epsilon": 0.02,
+          "run": 0,
+          "count": 555.1498702970539,
+          "comparison": 624.9107261467893
+        },
+        {
+          "epsilon": 0.02,
+          "run": 1,
+          "count": 580.2371894586448,
+          "comparison": 638.6255858746435
+        },
+        {
+          "epsilon": 0.02,
+          "run": 2,
+          "count": 602.1822645408761,
+          "comparison": 636.0184358669692
+        },
+        {
+          "epsilon": 0.03,
+          "run": 0,
+          "count": 614.3824354565713,
+          "comparison": 660.3953885522454
+        },
+        {
+          "epsilon": 0.03,
+          "run": 1,
+          "count": 608.9265276516142,
+          "comparison": 654.4488129311783
+        },
+        {
+          "epsilon": 0.03,
+          "run": 2,
+          "count": 606.4111406156728,
+          "comparison": 639.9251516447855
+        }
+      ]
+    }
+  }
+}

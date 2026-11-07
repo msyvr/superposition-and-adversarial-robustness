@@ -1,0 +1,341 @@
+{
+  "status": "collected_actual_measurements",
+  "results": [
+    {
+      "case": "pentagon_base",
+      "measure": "effective_count",
+      "seed_values": [
+        3.9862143721112626,
+        3.9920072071129633,
+        3.98637490818809,
+        3.9914033262696007,
+        3.986395974833582
+      ],
+      "seed_ids": [
+        1001,
+        1002,
+        1003,
+        1004,
+        1005
+      ],
+      "mean": 3.9884791577030994,
+      "sample_sd": 0.0029535853259222674,
+      "interpretation": "SAE seed spread on a fixed code, not independent trained-model replication"
+    },
+    {
+      "case": "pentagon_base",
+      "measure": "normalized_topk_error",
+      "seed_values": [
+        0.031884989214580946,
+        0.034759924438127754,
+        0.017474520847622545,
+        0.030895457176374874,
+        0.021852728322550915
+      ],
+      "seed_ids": [
+        1001,
+        1002,
+        1003,
+        1004,
+        1005
+      ],
+      "mean": 0.027373523999851407,
+      "sample_sd": 0.007344822860976925,
+      "interpretation": "SAE seed spread on a fixed code, not independent trained-model replication"
+    },
+    {
+      "case": "pentagon_scale",
+      "measure": "effective_count",
+      "seed_values": [
+        3.9872421264428715,
+        3.992215041851256,
+        3.993204547975845,
+        3.9920672380288593,
+        3.986656249605491
+      ],
+      "seed_ids": [
+        1001,
+        1002,
+        1003,
+        1004,
+        1005
+      ],
+      "mean": 3.9902770407808648,
+      "sample_sd": 0.0030761902772280434,
+      "interpretation": "SAE seed spread on a fixed code, not independent trained-model replication"
+    },
+    {
+      "case": "pentagon_scale",
+      "measure": "normalized_topk_error",
+      "seed_values": [
+        0.04213274810804114,
+        0.05298823122222626,
+        0.023129470249137116,
+        0.04701649222241658,
+        0.024765145296765264
+      ],
+      "seed_ids": [
+        1001,
+        1002,
+        1003,
+        1004,
+        1005
+      ],
+      "mean": 0.038006417419717275,
+      "sample_sd": 0.01341004886515135,
+      "interpretation": "SAE seed spread on a fixed code, not independent trained-model replication"
+    },
+    {
+      "case": "pentagon_rotation",
+      "measure": "effective_count",
+      "seed_values": [
+        5.012148351419184,
+        4.971785107075945,
+        3.997708157769984,
+        3.9982408048265965,
+        3.9986786275110173
+      ],
+      "seed_ids": [
+        1001,
+        1002,
+        1003,
+        1004,
+        1005
+      ],
+      "mean": 4.395712209720545,
+      "sample_sd": 0.5444905665710182,
+      "interpretation": "SAE seed spread on a fixed code, not independent trained-model replication"
+    },
+    {
+      "case": "pentagon_rotation",
+      "measure": "normalized_topk_error",
+      "seed_values": [
+        0.04781382853507949,
+        0.030797267258671067,
+        0.05063909726724732,
+        0.0340183351507212,
+        0.014241129112183068
+      ],
+      "seed_ids": [
+        1001,
+        1002,
+        1003,
+        1004,
+        1005
+      ],
+      "mean": 0.03550193146478043,
+      "sample_sd": 0.014637906595484872,
+      "interpretation": "SAE seed spread on a fixed code, not independent trained-model replication"
+    },
+    {
+      "case": "pentagon_drop",
+      "measure": "effective_count",
+      "seed_values": [
+        3.837934332831335,
+        3.9791324342722407,
+        3.8462888177132726,
+        3.829804146380809,
+        3.837418454777531
+      ],
+      "seed_ids": [
+        1001,
+        1002,
+        1003,
+        1004,
+        1005
+      ],
+      "mean": 3.866115637195038,
+      "sample_sd": 0.06344709952363324,
+      "interpretation": "SAE seed spread on a fixed code, not independent trained-model replication"
+    },
+    {
+      "case": "pentagon_drop",
+      "measure": "normalized_topk_error",
+      "seed_values": [
+        0.04808489278111735,
+        0.024768009191236277,
+        0.012776787582142162,
+        0.0583078071164721,
+        0.03142551867075276
+      ],
+      "seed_ids": [
+        1001,
+        1002,
+        1003,
+        1004,
+        1005
+      ],
+      "mean": 0.03507260306834413,
+      "sample_sd": 0.018205656116282467,
+      "interpretation": "SAE seed spread on a fixed code, not independent trained-model replication"
+    },
+    {
+      "case": "toy_base",
+      "measure": "effective_count",
+      "seed_values": [
+        39.99628683227329,
+        39.995214484178845,
+        39.99540135423228,
+        39.99605488202971,
+        39.994952275897525
+      ],
+      "seed_ids": [
+        1001,
+        1002,
+        1003,
+        1004,
+        1005
+      ],
+      "mean": 39.99558196572234,
+      "sample_sd": 0.0005667140282044171,
+      "interpretation": "SAE seed spread on a fixed code, not independent trained-model replication"
+    },
+    {
+      "case": "toy_base",
+      "measure": "normalized_topk_error",
+      "seed_values": [
+        0.6572485230249204,
+        0.6554429934084142,
+        0.655601716037404,
+        0.6549231895994202,
+        0.6532641737093798
+      ],
+      "seed_ids": [
+        1001,
+        1002,
+        1003,
+        1004,
+        1005
+      ],
+      "mean": 0.6552961191559078,
+      "sample_sd": 0.0014313211658754969,
+      "interpretation": "SAE seed spread on a fixed code, not independent trained-model replication"
+    },
+    {
+      "case": "toy_scale",
+      "measure": "effective_count",
+      "seed_values": [
+        39.99624206090896,
+        39.99563279268767,
+        39.99498841889417,
+        39.99532642634556,
+        39.99511479438659
+      ],
+      "seed_ids": [
+        1001,
+        1002,
+        1003,
+        1004,
+        1005
+      ],
+      "mean": 39.99546089864459,
+      "sample_sd": 0.0005002174818268323,
+      "interpretation": "SAE seed spread on a fixed code, not independent trained-model replication"
+    },
+    {
+      "case": "toy_scale",
+      "measure": "normalized_topk_error",
+      "seed_values": [
+        0.657191446892157,
+        0.6554515046144012,
+        0.6556701943083685,
+        0.6549647299666365,
+        0.6532345494712579
+      ],
+      "seed_ids": [
+        1001,
+        1002,
+        1003,
+        1004,
+        1005
+      ],
+      "mean": 0.6553024850505642,
+      "sample_sd": 0.0014244323276795862,
+      "interpretation": "SAE seed spread on a fixed code, not independent trained-model replication"
+    },
+    {
+      "case": "toy_rotation",
+      "measure": "effective_count",
+      "seed_values": [
+        39.996218027565945,
+        39.99559282741675,
+        39.996129767268336,
+        39.995347143297316,
+        39.994952368703046
+      ],
+      "seed_ids": [
+        1001,
+        1002,
+        1003,
+        1004,
+        1005
+      ],
+      "mean": 39.99564802685028,
+      "sample_sd": 0.0005325628587232274,
+      "interpretation": "SAE seed spread on a fixed code, not independent trained-model replication"
+    },
+    {
+      "case": "toy_rotation",
+      "measure": "normalized_topk_error",
+      "seed_values": [
+        0.6572808913538518,
+        0.6553982231123937,
+        0.6556056968831153,
+        0.654918467558729,
+        0.6532165678811211
+      ],
+      "seed_ids": [
+        1001,
+        1002,
+        1003,
+        1004,
+        1005
+      ],
+      "mean": 0.6552839693578422,
+      "sample_sd": 0.0014587666374542157,
+      "interpretation": "SAE seed spread on a fixed code, not independent trained-model replication"
+    },
+    {
+      "case": "toy_drop",
+      "measure": "effective_count",
+      "seed_values": [
+        39.97594493920546,
+        39.974987990995054,
+        39.97731007201684,
+        39.976500619518916,
+        39.974542333898
+      ],
+      "seed_ids": [
+        1001,
+        1002,
+        1003,
+        1004,
+        1005
+      ],
+      "mean": 39.97585719112685,
+      "sample_sd": 0.0011199242276703379,
+      "interpretation": "SAE seed spread on a fixed code, not independent trained-model replication"
+    },
+    {
+      "case": "toy_drop",
+      "measure": "normalized_topk_error",
+      "seed_values": [
+        0.6566057728300109,
+        0.6548616473742395,
+        0.6551187166603756,
+        0.6544245609743241,
+        0.6529123261748097
+      ],
+      "seed_ids": [
+        1001,
+        1002,
+        1003,
+        1004,
+        1005
+      ],
+      "mean": 0.6547846048027519,
+      "sample_sd": 0.0013294057031033387,
+      "interpretation": "SAE seed spread on a fixed code, not independent trained-model replication"
+    }
+  ]
+}

@@ -85,6 +85,7 @@ def fit_model(setb, token, group, epsilon, run, model_path, seeds, reference):
         "model_sha256": digest(model_file), "c1_stats_sha256": digest(stats_path),
         "image_fingerprint": setb.fingerprint, "attack": attack,
         "c1_clean_mean_norm": stats["clean"]["mean_norm"],
+        "c1_adversarial_mean_norm": (stats["adversarial"] or stats["clean"])["mean_norm"],
         "regenerated_mean_norm": {label: count.mean_activation_norm(acts) for label, acts, _ in inputs},
         "outcomes": outcomes,
     }

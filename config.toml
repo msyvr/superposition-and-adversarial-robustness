@@ -275,3 +275,12 @@ orthogonality_diagnostic_tolerance = 1e-10
 toy_threshold = 0.2
 solver_tolerance = 1e-10
 sae_seeds = [1001, 1002, 1003, 1004, 1005]
+
+[exact.week4_a8]
+lambda = 0.4
+epsilons = [0.0, 0.03]
+run = 0
+layer = "layer4.1"
+c6_ratio = 5.52
+figure_ratio = 2.80
+hf_revision = "14837c5fc33644724a9408695747ed7760d11340"

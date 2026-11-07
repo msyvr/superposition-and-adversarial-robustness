@@ -1,0 +1,265 @@
+{
+  "lambda": 0.4,
+  "means": {
+    "0.0": 20.88159296047465,
+    "0.03": 84.97591003420173
+  },
+  "ratio": 4.069417031308237,
+  "C6_ratio_lambda_0.1": 5.52,
+  "figure_8b_ratio": 2.8,
+  "fits": [
+    {
+      "epsilon": 0.0,
+      "seed": 1001,
+      "protocol_commit": "7f1a2b7f3be3761f1282dfe15e3d3892b1ff4e09",
+      "source": {
+        "epsilon": 0.0,
+        "model": "week2_c1/cifar10_resnet18/batch128/eps_0.0/run_0/model.pt",
+        "model_sha256": "8e655acbda04341dee2ab221fe498419e47cc2aeebc786d4b1f461bed29c5ec0",
+        "activation_sha256": "9ae0df3b2d1d7f7df95f5580a04ffa866c5e0f398f91590dc0fb8ddd2a3492ce",
+        "shape": [
+          10000,
+          512,
+          16
+        ],
+        "images_fingerprint": "a903dedb0eb5cfd3",
+        "C1_stats_sha256": "70c6c06c6dbdda3892c1ca9d9326cb2f279b71c04866f9750bc2df398c8b4ca6",
+        "mean_norm": 5.011674230758817,
+        "C1_mean_norm": 5.011674191644094,
+        "torch": "2.11.0+cu130",
+        "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "tf32": false
+      },
+      "fit": {
+        "count": 20.989091030243124,
+        "entropy": 3.044002827999342,
+        "atoms_firing": 357,
+        "images": 10000,
+        "channels": 512,
+        "positions": 16,
+        "transform": {
+          "condition": "raw",
+          "mean_activation_norm": 5.0116742307588185
+        },
+        "fit": {
+          "seed": 1001,
+          "dictionary_size": 2048,
+          "fit_rows": 10000,
+          "epochs_run": 407,
+          "best_epoch": 357,
+          "stopped_early": true,
+          "best_epoch_mean_loss": 0.0022157715777925487,
+          "fit_reconstruction_loss": 0.0007825380889698863,
+          "fit_sparsity_loss": 0.0014370522694662213,
+          "best_state_checksum": 25985.895227475077,
+          "final_state_checksum": 25981.83410053471,
+          "loaded_state_checksum": 25985.895227475077,
+          "seconds": 89.50376039999537
+        },
+        "ae_config": {
+          "l1_lambda": 0.4,
+          "expansion": 4.0,
+          "learning_rate": 0.001,
+          "batch_size": 128,
+          "max_epochs": 800,
+          "patience": 50,
+          "n_fit_rows": 10000
+        },
+        "version": "count.py 2026-10-28 v2"
+      },
+      "torch": "2.11.0+cu130",
+      "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "tf32": false
+    },
+    {
+      "epsilon": 0.0,
+      "seed": 1002,
+      "protocol_commit": "7f1a2b7f3be3761f1282dfe15e3d3892b1ff4e09",
+      "source": {
+        "epsilon": 0.0,
+        "model": "week2_c1/cifar10_resnet18/batch128/eps_0.0/run_0/model.pt",
+        "model_sha256": "8e655acbda04341dee2ab221fe498419e47cc2aeebc786d4b1f461bed29c5ec0",
+        "activation_sha256": "9ae0df3b2d1d7f7df95f5580a04ffa866c5e0f398f91590dc0fb8ddd2a3492ce",
+        "shape": [
+          10000,
+          512,
+          16
+        ],
+        "images_fingerprint": "a903dedb0eb5cfd3",
+        "C1_stats_sha256": "70c6c06c6dbdda3892c1ca9d9326cb2f279b71c04866f9750bc2df398c8b4ca6",
+        "mean_norm": 5.011674230758817,
+        "C1_mean_norm": 5.011674191644094,
+        "torch": "2.11.0+cu130",
+        "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "tf32": false
+      },
+      "fit": {
+        "count": 20.774094890706177,
+        "entropy": 3.0337067725580726,
+        "atoms_firing": 349,
+        "images": 10000,
+        "channels": 512,
+        "positions": 16,
+        "transform": {
+          "condition": "raw",
+          "mean_activation_norm": 5.0116742307588185
+        },
+        "fit": {
+          "seed": 1002,
+          "dictionary_size": 2048,
+          "fit_rows": 10000,
+          "epochs_run": 244,
+          "best_epoch": 194,
+          "stopped_early": true,
+          "best_epoch_mean_loss": 0.0022129952801462215,
+          "fit_reconstruction_loss": 0.0008014531922526658,
+          "fit_sparsity_loss": 0.0014082397101446986,
+          "best_state_checksum": 25949.840784809767,
+          "final_state_checksum": 25944.714748204857,
+          "loaded_state_checksum": 25949.840784809767,
+          "seconds": 53.515027600107715
+        },
+        "ae_config": {
+          "l1_lambda": 0.4,
+          "expansion": 4.0,
+          "learning_rate": 0.001,
+          "batch_size": 128,
+          "max_epochs": 800,
+          "patience": 50,
+          "n_fit_rows": 10000
+        },
+        "version": "count.py 2026-10-28 v2"
+      },
+      "torch": "2.11.0+cu130",
+      "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "tf32": false
+    },
+    {
+      "epsilon": 0.03,
+      "seed": 1001,
+      "protocol_commit": "7f1a2b7f3be3761f1282dfe15e3d3892b1ff4e09",
+      "source": {
+        "epsilon": 0.03,
+        "model": "set_b/cifar10_resnet18/batch128/eps_0.03/run_0/model.pt",
+        "model_sha256": "d6dd7b33e17ce20cd394d7515b7bc03eaf1ea51dc6bd96cae4b712aca78fff63",
+        "activation_sha256": "8ac8b5ff06f076c25286323050907d206775cefc22f99d23ab6f2125f11e282d",
+        "shape": [
+          10000,
+          512,
+          16
+        ],
+        "images_fingerprint": "a903dedb0eb5cfd3",
+        "C1_stats_sha256": "cc57672afb3f25ebd273408e67cc42639592663acb7d47fe5bb8159f1e979daa",
+        "mean_norm": 6.332797244306639,
+        "C1_mean_norm": 6.332797166815963,
+        "torch": "2.11.0+cu130",
+        "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "tf32": false
+      },
+      "fit": {
+        "count": 83.31415500254033,
+        "entropy": 4.422618462738354,
+        "atoms_firing": 1848,
+        "images": 10000,
+        "channels": 512,
+        "positions": 16,
+        "transform": {
+          "condition": "raw",
+          "mean_activation_norm": 6.33279724430664
+        },
+        "fit": {
+          "seed": 1001,
+          "dictionary_size": 2048,
+          "fit_rows": 10000,
+          "epochs_run": 344,
+          "best_epoch": 294,
+          "stopped_early": true,
+          "best_epoch_mean_loss": 0.005965517338695405,
+          "fit_reconstruction_loss": 0.0024774703197181225,
+          "fit_sparsity_loss": 0.003449017181992531,
+          "best_state_checksum": 37749.307579591514,
+          "final_state_checksum": 37794.909371712034,
+          "loaded_state_checksum": 37749.307579591514,
+          "seconds": 57.7650385000743
+        },
+        "ae_config": {
+          "l1_lambda": 0.4,
+          "expansion": 4.0,
+          "learning_rate": 0.001,
+          "batch_size": 128,
+          "max_epochs": 800,
+          "patience": 50,
+          "n_fit_rows": 10000
+        },
+        "version": "count.py 2026-10-28 v2"
+      },
+      "torch": "2.11.0+cu130",
+      "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "tf32": false
+    },
+    {
+      "epsilon": 0.03,
+      "seed": 1002,
+      "protocol_commit": "7f1a2b7f3be3761f1282dfe15e3d3892b1ff4e09",
+      "source": {
+        "epsilon": 0.03,
+        "model": "set_b/cifar10_resnet18/batch128/eps_0.03/run_0/model.pt",
+        "model_sha256": "d6dd7b33e17ce20cd394d7515b7bc03eaf1ea51dc6bd96cae4b712aca78fff63",
+        "activation_sha256": "8ac8b5ff06f076c25286323050907d206775cefc22f99d23ab6f2125f11e282d",
+        "shape": [
+          10000,
+          512,
+          16
+        ],
+        "images_fingerprint": "a903dedb0eb5cfd3",
+        "C1_stats_sha256": "cc57672afb3f25ebd273408e67cc42639592663acb7d47fe5bb8159f1e979daa",
+        "mean_norm": 6.332797244306639,
+        "C1_mean_norm": 6.332797166815963,
+        "torch": "2.11.0+cu130",
+        "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "tf32": false
+      },
+      "fit": {
+        "count": 86.63766506586313,
+        "entropy": 4.46173465248959,
+        "atoms_firing": 1882,
+        "images": 10000,
+        "channels": 512,
+        "positions": 16,
+        "transform": {
+          "condition": "raw",
+          "mean_activation_norm": 6.33279724430664
+        },
+        "fit": {
+          "seed": 1002,
+          "dictionary_size": 2048,
+          "fit_rows": 10000,
+          "epochs_run": 292,
+          "best_epoch": 242,
+          "stopped_early": true,
+          "best_epoch_mean_loss": 0.005958592749047506,
+          "fit_reconstruction_loss": 0.002452944405376911,
+          "fit_sparsity_loss": 0.003480470273643732,
+          "best_state_checksum": 37363.63913894963,
+          "final_state_checksum": 37502.28684038189,
+          "loaded_state_checksum": 37363.63913894963,
+          "seconds": 68.20565290004015
+        },
+        "ae_config": {
+          "l1_lambda": 0.4,
+          "expansion": 4.0,
+          "learning_rate": 0.001,
+          "batch_size": 128,
+          "max_epochs": 800,
+          "patience": 50,
+          "n_fit_rows": 10000
+        },
+        "version": "count.py 2026-10-28 v2"
+      },
+      "torch": "2.11.0+cu130",
+      "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "tf32": false
+    }
+  ],
+  "interpretation": "Single model pair with two SAE seeds each. No decision threshold was registered."
+}
