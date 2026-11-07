@@ -8,7 +8,17 @@ All nine assigned adversarial models finished 200 epochs. `final_verification.js
 
 The uploaded logs contain 20 process starts and 11 resumes. Seven resumes permit comparison of the first completed repeated epoch. Every segment records the approved launch commit `485a9362e61b3ffc24b9f212a00f44df6d6eee6c` with TF32 off. The segment table retains the GPU changes.
 
-Some repeated-epoch differences warrant mentor judgment against the descriptive spread across seeds. At epsilon 0.02, seed 44's repeated epoch 61 has a train-loss difference of 0.003 versus a same-epoch range of 0.0005 across the three seeds. Its clean accuracy differs by 1.2 percentage points versus a 1.6-point seed range. These logged values are rounded and compare three seeds. The audit retains all runs and comparisons for review without defining a new threshold.
+Two repeated-epoch train-loss differences exceed the descriptive same-epoch range across the three seeds: 0.02:2 (seed 44) and 0.03:1 (seed 43). The former changes from an L40S to a Quadro RTX 6000. GPU-dependent PGD random starts can contribute to its discrepancy. The latter stays on the same GPU model and warrants the closer look described in the preemption note. The audit reports rounded log values without imposing a new acceptance threshold.
+
+| Run (epsilon:index) | Epoch | GPU before | GPU after | Absolute train-loss difference | Same-epoch seed range |
+| --- | ---: | --- | --- | ---: | ---: |
+| 0.03:0 | 161 | Quadro RTX 6000 | Quadro RTX 6000 | 0.0000 | 0.0004 |
+| 0.03:1 | 61 | Quadro RTX 6000 | Quadro RTX 6000 | 0.0050 | 0.0042 |
+| 0.03:2 | 31 | Quadro RTX 6000 | Quadro RTX 6000 | 0.0010 | 0.0056 |
+| 0.02:0 | 31 | Quadro RTX 6000 | Quadro RTX 6000 | 0.0020 | 0.0102 |
+| 0.02:1 | 31 | Quadro RTX 6000 | Quadro RTX 6000 | 0.0043 | 0.0102 |
+| 0.02:2 | 61 | NVIDIA L40S | Quadro RTX 6000 | 0.0030 | 0.0005 |
+| 0.01:1 | 21 | Quadro RTX 6000 | Quadro RTX 6000 | 0.0017 | 0.0388 |
 
 Source text hashes normalize CRLF to LF for portable replay. Binary checkpoint hashes remain byte-exact.
 
