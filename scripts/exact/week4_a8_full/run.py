@@ -10,7 +10,6 @@ from dataclasses import asdict
 from pathlib import Path
 
 import torch
-from huggingface_hub import hf_hub_download
 
 from iuha import decision
 from iuha.config import load
@@ -32,6 +31,8 @@ def git(*args):
 
 
 def pinned_file(path, token):
+    from huggingface_hub import hf_hub_download
+
     return Path(hf_hub_download(c1.HF_REPO, path, token=token, revision=HF_REVISION))
 
 
