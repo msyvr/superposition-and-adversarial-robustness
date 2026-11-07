@@ -5,11 +5,12 @@ import hashlib
 import json
 import subprocess
 import sys
+from dataclasses import asdict
 from pathlib import Path
 
 import torch
-from huggingface_hub import hf_hub_download
 
+from iuha import decision
 from iuha.config import load
 from iuha.measures import count
 
@@ -40,6 +41,8 @@ def center(acts):
 
 
 def read_hub(path, token):
+    from huggingface_hub import hf_hub_download
+
     return Path(hf_hub_download(c1.HF_REPO, path, token=token, revision=REVISION))
 
 
@@ -81,13 +84,28 @@ def run_model(setb, token, group, epsilon, run, model_path, seeds):
     return {
         "group": group, "epsilon": epsilon, "run": run, "model": model_path,
         "model_sha256": model_hash, "images_fingerprint": setb.fingerprint, "attack": attack,
-        "mean_energy_share": {"clean": clean_share, "adversarial": adv_share},
+        "mean_energy_share": {"clean": clean_share, "adversarial": adv_share, "mean": (clean_share + adv_share) / 2},
         "c1_channel_mean_max_abs_difference": {
             label: float((values - torch.tensor((stats[label] or stats["clean"])["per_channel_mean"], dtype=values.dtype)).abs().max())
             for label, values in (("clean", clean_mean), ("adversarial", adv_mean))
         },
         "c1_raw_count": {key: raw[key] for key in ("count", "clean_mean", "adversarial_mean")},
         "mean_removed_count": fit,
+    }
+
+
+def summarize(records):
+    epsilon = [r["epsilon"] for r in records]
+    raw = decision.normalize([r["c1_raw_count"]["count"] for r in records], epsilon)
+    centered = decision.normalize([r["mean_removed_count"]["count"] for r in records], epsilon)
+    delta = [c - r for c, r in zip(centered, raw, strict=True)]
+    share = [r["mean_energy_share"]["mean"] for r in records]
+    return {
+        label: asdict(decision.slope_interval(epsilon, values))
+        for label, values in (
+            ("raw_normalized", raw), ("centered_normalized", centered),
+            ("paired_centered_minus_raw", delta), ("mean_energy_share", share),
+        )
     }
 
 
@@ -126,6 +144,7 @@ def main():
             records.append(record)
             print(f"{group} ε={epsilon} run={run}: {record['mean_removed_count']['count']:.6f}", flush=True)
     write_record(work / "mean_removed_counts.json", records)
+    write_record(work / "mean_removed_slopes.json", summarize(records))
 
 
 if __name__ == "__main__":

@@ -9,3 +9,5 @@ uv run --with torchvision --with nnsight --with huggingface_hub python scripts/e
 ```
 
 The runner refuses to start from an uncommitted protocol or to mix saved results from different execution settings. A restart reuses completed model records, then writes the full twelve-model table. Use that table to compare the raw and centered count changes across ε and to report the mean-energy shares. Report any platform and activation-statistic discrepancies alongside the comparison.
+
+The slope summary normalizes each count by its own epsilon-zero mean, uses a paired centered-minus-raw slope, and reports the slope of the clean/adversarial mean energy share. The runner covers the initial 12 models. Extend its pinned manifest once X2 and their C1 measurements are available, retaining the initial output separately.
