@@ -16,6 +16,41 @@ Figure 1 compares the exact weight readouts with the two fitted SAE measures on 
 - The effective count fell when a feature was dropped in both cases, by 0.122 for the pentagon and 0.0197 for the toy. Pentagon rotation raised the mean by 0.407, concentrated in two of the five fits. The toy rotation mean changed by about +0.000066.
 - Training loss declined from epoch 41 to 50 in 34 of 40 TopK fits. The toy declines ranged from about 0.54% to 0.59%. Pentagon changes ranged from a 14.55% increase to a 19.96% decrease. These are finite-budget errors, and the late losses do not establish convergence. We stopped at the specified 80 fits.
 
+## Registered predictions and the finite-budget exception
+
+| Code and change | FPD | Squared-dot interference | Fixed-energy interference | Effective count | Normalized TopK error |
+| --- | --- | --- | --- | --- | --- |
+| Pentagon shrink | Fell, as predicted | Fell, as predicted | Unchanged, as predicted | Predicted fall absent, all five differences positive | Rose at 50 epochs. See optimizer check below |
+| Toy shrink | Fell, as predicted | Fell, as predicted | Unchanged, as predicted | Predicted fall unsupported, differences near zero and mixed | Near zero, consistent with the unchanged prediction |
+| Pentagon rotation | Unchanged, as predicted | Fell, as predicted | Fell, as predicted | Rose, with direction left open | Predicted fall absent, mean rose and seeds were mixed |
+| Toy rotation | Unchanged, as predicted | Fell, as predicted | Fell, as predicted | Near zero, with direction left open | Mean fell by about 0.000012, with mixed seeds |
+| Pentagon drop | Fell, as predicted | Fell, as allowed | Fell for this feature | Fell, as predicted | Predicted fall absent, mean rose and seeds were mixed |
+| Toy drop | Fell, as predicted | Fell, as allowed | Fell for this feature | Fell, as predicted | Fell in all five seeds, as predicted |
+
+In every base and shrunk count fit, the pentagon had four firing atoms
+and the toy had 40. This is consistent with the activity-count saturation
+seen in P3.
+
+![Constructed-case Figure 1](figure1.png)
+
+**Figure 1.** Changed minus base for each readout, with paired SAE-seed
+dots and mean marks. The pentagon TopK increase under shrink is a
+finite-budget optimizer effect. The registered scale invariance concerns
+corresponding minimizers. The plotted fits use the original shared
+learning rate and 50 epochs.
+
+In Monica's review check, under activation scaling by t, the initial
+mapping scales the encoder and pre-encoder biases by t and leaves the
+weights in correspondence. Equal Adam learning rates give the biases
+roughly equal absolute steps, so for t=0.5 the steps are about twice as
+large relative to the shrunk data. Setting only the shrunk biases'
+learning rate to t times the original rate reduced the paired TopK
+differences to within 0.00002 on four seeds and 0.0003 on the fifth.
+The review also observed that longer training reduced the original
+gap. These checks are supplementary review evidence. The 80 plotted
+fits retain their original settings. This does not change the primary,
+which uses standardized and globally rescaled activations.
+
 ## Reproduction
 
 Set `A1_RESULTS` to the saved Week 2 A1 JSON and use fresh output paths for regenerated inputs and the figure. The committed fit records can be passed directly to the collector to replay the summary and figure without refitting.
