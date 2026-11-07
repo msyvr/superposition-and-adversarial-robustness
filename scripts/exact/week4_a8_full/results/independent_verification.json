@@ -1,0 +1,64 @@
+{
+  "models": 12,
+  "fits": 96,
+  "execution": {
+    "commit": "94966be31c1fae97768bc7689e3e7fe399d1d1a1",
+    "hf_revision": "14837c5fc33644724a9408695747ed7760d11340",
+    "rescale_reference": {
+      "clean": 5.006533106020141,
+      "adversarial": 5.006533106020141
+    },
+    "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "torch": "2.11.0+cu130",
+    "allow_tf32_matmul": false,
+    "allow_tf32_cudnn": false
+  },
+  "max_abs_regenerated_norm_difference": {
+    "clean": 8.709359722303134e-08,
+    "adversarial": 0.00017717328058974857
+  },
+  "registered_count": {
+    "r_p": {
+      "estimate": 157.87602122643608,
+      "low": 129.72197276689863,
+      "high": 186.03006968597353,
+      "df": 10
+    },
+    "r_g": {
+      "estimate": 142.79566196287684,
+      "low": 118.0261283246825,
+      "high": 167.56519560107117,
+      "df": 10
+    },
+    "delta": {
+      "estimate": 15.080359263559256,
+      "low": 11.075816016191787,
+      "high": 19.084902510926725,
+      "df": 10
+    },
+    "outcome": "remains",
+    "share": 0.09552026423271727
+  },
+  "sensitivity_count": {
+    "r_p": {
+      "estimate": 105.10629683688275,
+      "low": 80.03767088247403,
+      "high": 130.17492279129146,
+      "df": 10
+    },
+    "r_g": {
+      "estimate": 76.71978208095643,
+      "low": 57.39282012624548,
+      "high": 96.04674403566739,
+      "df": 10
+    },
+    "delta": {
+      "estimate": 28.3865147559263,
+      "low": 21.908797134061455,
+      "high": 34.86423237779114,
+      "df": 10
+    },
+    "outcome": "remains",
+    "share": 0.27007434958896975
+  }
+}
