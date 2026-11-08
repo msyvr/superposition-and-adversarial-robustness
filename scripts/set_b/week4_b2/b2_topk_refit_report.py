@@ -17,7 +17,37 @@ CONDITIONS = ("standardize", "rescale")
 LOW, HIGH = ("t4", 0.0, 0), ("adversarial", 0.03, 0)
 SEEDS = (1001, 1002)
 EPOCHS = (50, 150)
+TRACK_EPOCHS = (50, 75, 100, 140, 150)
 K = 16
+SPIKE_JUMP = 1.2  # a spike starts where an epoch's error exceeds the previous epoch's by more than 20 percent
+RECOVERED = 1.05  # it ends at the first epoch within 5 percent of the lowest error of the five epochs before it
+
+
+def spike_windows(errors: list[float], dead: list[int]) -> list[dict]:
+    """Each episode in which the error jumps and then returns, with the dead latents before and at most (epochs from
+    1). An episode not over by the last epoch has recovered_at None."""
+    windows, i = [], 1
+    while i < len(errors):
+        if errors[i] <= SPIKE_JUMP * errors[i - 1]:
+            i += 1
+            continue
+        before = min(errors[max(0, i - 5):i])
+        end = next((j for j in range(i + 1, len(errors)) if errors[j] <= RECOVERED * before), None)
+        stop = len(errors) if end is None else end
+        peak = max(range(i, stop), key=errors.__getitem__)
+        windows.append({"start": i + 1, "peak": peak + 1, "error_before": before, "peak_error": errors[peak],
+                        "dead_before": min(dead[max(0, i - 5):i]), "dead_max": max(dead[i:stop]),
+                        "recovered_at": None if end is None else end + 1})
+        i = stop + 1
+    return windows
+
+
+def spikes(state: dict) -> dict:
+    return {key: spike_windows(f["epoch_errors"], f["epoch_dead_latents"]) for key, f in state["fits"].items()}
+
+
+def in_spike(windows: list[dict], epoch: int) -> bool:
+    return any(w["start"] <= epoch < (w["recovered_at"] or 10**9) for w in windows)
 
 
 def errors_at(state: dict, model: tuple, condition: str, epoch: int) -> list[float]:
@@ -49,7 +79,15 @@ def platform_check(state: dict, late_decline: dict) -> list[dict]:
     return rows
 
 
+def ratio_track(state: dict, windows: dict, condition: str) -> dict:
+    """The ratio at TRACK_EPOCHS, each flagged if any of the condition's fits is inside a spike then."""
+    mine = [w for key, w in windows.items() if f"/{condition}/" in key]
+    return {str(e): {"ratio": rise(state, condition, e)["ratio"], "in_spike": any(in_spike(w, e) for w in mine)}
+            for e in TRACK_EPOCHS}
+
+
 def summarize(state: dict, late_decline: dict) -> dict:
+    windows = spikes(state)
     by_condition = {}
     for condition in CONDITIONS:
         at = {str(e): rise(state, condition, e) for e in EPOCHS}
@@ -58,8 +96,9 @@ def summarize(state: dict, late_decline: dict) -> dict:
             "ratio_change": at["150"]["ratio"] / at["50"]["ratio"] - 1,
             "difference_change": at["150"]["difference"] / at["50"]["difference"] - 1,
             "eps0_error_change": at["150"]["eps0"] / at["50"]["eps0"] - 1,
-            "eps003_error_change": at["150"]["eps003"] / at["50"]["eps003"] - 1}
-    return {"by_condition": by_condition, "platform_check": platform_check(state, late_decline)}
+            "eps003_error_change": at["150"]["eps003"] / at["50"]["eps003"] - 1,
+            "ratio_track": ratio_track(state, windows, condition)}
+    return {"by_condition": by_condition, "spikes": windows, "platform_check": platform_check(state, late_decline)}
 
 
 def plot(path: Path, state: dict) -> None:
@@ -94,6 +133,21 @@ def plot(path: Path, state: dict) -> None:
     plt.close(fig)
 
 
+def spike_paragraph(windows: dict) -> str:
+    """One sentence per spike, and the fits that had none."""
+    parts = []
+    for key, found in windows.items():
+        for w in found:
+            end = f"recovered by epoch {w['recovered_at']}" if w["recovered_at"] else "not recovered by epoch 150"
+            parts.append(f"`{key}`: from epoch {w['start']}, peak {w['peak_error']:.4f} at epoch {w['peak']} "
+                         f"(from {w['error_before']:.4f}), dead latents {w['dead_before']} → {w['dead_max']}, {end}")
+    quiet = [key for key, found in windows.items() if not found]
+    head = (f"**Spikes** (an epoch's error more than {SPIKE_JUMP - 1:.0%} above the previous epoch's; over when within "
+            f"{RECOVERED - 1:.0%} of the lowest error of the five epochs before it). ")
+    return head + ("; ".join(parts) + ". " if parts else "None. ") + (
+        f"No spike: {', '.join(f'`{q}`' for q in quiet)}." if quiet else "")
+
+
 def markdown(summary: dict, state: dict) -> str:
     model = next(iter(state["models"].values()))
     lines = ["# Week 4 B2: run 0's ε = 0 and ε = 0.03 models refit for 150 epochs (k = 16)", "",
@@ -110,6 +164,13 @@ def markdown(summary: dict, state: dict) -> str:
         lines.append(f"- **{condition}:** the ε = 0 error changes {body['eps0_error_change']:+.1%}, the ε = 0.03 "
                      f"error {body['eps003_error_change']:+.1%}; the ratio {body['ratio_change']:+.1%}, the "
                      f"difference {body['difference_change']:+.1%}.")
+    lines += ["", "The ratio at other epochs (* where a fit of that condition is inside a spike):", "",
+              "| Condition | " + " | ".join(str(e) for e in TRACK_EPOCHS) + " |",
+              "| --- |" + " --- |" * len(TRACK_EPOCHS)]
+    for condition, body in summary["by_condition"].items():
+        cells = [f"{t['ratio']:.3f}{'*' if t['in_spike'] else ''}" for t in body["ratio_track"].values()]
+        lines.append(f"| {condition} | {' | '.join(cells)} |")
+    lines += ["", spike_paragraph(summary["spikes"])]
     worst = max(abs(r["relative_difference"]) for r in summary["platform_check"])
     lines += ["", (f"**Platform check.** Each fit's epoch-50 error here ({model['device']}, torch {model['torch']}) "
               f"against C1's 50-epoch fit (A100, TF32 off): largest relative difference {worst:.2%}."), ""]
