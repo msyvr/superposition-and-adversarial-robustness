@@ -9,7 +9,12 @@ Each model's value is C1's model value: for the count, the mean of its clean-inp
 the TopK error, its clean-input error (topk.py fits and scores clean inputs), the mean of seeds s1 and s2.
 decision.py divides each condition by its own epsilon = 0 mean, takes the slopes on epsilon (R_P, R_G) and the slope
 of the paired difference (Delta), with 95 percent t intervals on models minus two degrees of freedom, and classifies
-the outcome. norm_ratio uses each model's clean-input mean activation norm (C1's stats_all.json).
+the outcome. norm_ratio uses each model's clean-input mean activation norm (C1's stats_all.json); for the count, which
+also reads adversarial inputs, the adversarial-input norm ratio is reported beside it (preregistration section 3),
+from the adversarial mean norm count_rescale.json records for each model.
+
+The TopK outcome is marked pending until B2's convergence check is posted (week 4 B2); --topk-convergence-posted
+drops the mark once it is.
 
 --reference t4 (default) is the registered outcome: the T4 models are the epsilon = 0 baseline, the reference for the
 normalization and the global rescale. --reference ncsa is A7's computation (added November 3): the three NCSA epsilon
@@ -81,6 +86,14 @@ def value_of(measure: str, record: dict) -> float:
     return record["count"] if measure == "count" else record["error"][TOPK_K]
 
 
+def adversarial_norm(record: dict) -> float:
+    """The model's adversarial-input mean activation norm, as its count_rescale.json records it."""
+    fit = next((f for f in record.get("fits", []) if f.get("input") == "adversarial"), None)
+    if fit is None or "mean_activation_norm" not in fit.get("transform", {}):
+        sys.exit("count_rescale.json has no adversarial fit with a recorded mean_activation_norm")
+    return fit["transform"]["mean_activation_norm"]
+
+
 def task_name(stage: str) -> str:
     """C4 at layer4.1; C5 (secondary) at the other stages."""
     return "C4" if stage == STAGES[0] else "C5 (secondary)"
@@ -108,7 +121,8 @@ def plot(path: Path, results: dict, reference: str, stage: str) -> None:
         ax.axhline(1, color="#888", lw=0.8, ls=":")
         ax.set_xlabel("training ε (L-infinity)")
         ax.set_ylabel("value / mean of the ε = 0 models")
-        ax.set_title(f"{MEASURES[m][3]}: {r['outcome']}", fontsize=10)
+        ax.set_title(f"{MEASURES[m][3]}: {r['outcome']}" + (" (pending B2)" if r.get("pending") else ""),
+                     fontsize=10)
         ax.legend(fontsize=8, frameon=False)
     if not measured:
         axes[0][0].text(0.5, 0.5, "no measure computed yet", ha="center", va="center")
@@ -125,6 +139,8 @@ def main() -> None:
                     help="the epsilon = 0 baseline: t4 (registered) or ncsa (A7, reported beside it)")
     ap.add_argument("--stage", choices=STAGES, default=STAGES[0],
                     help="layer4.1 is C4's primary; the other stages are C5's secondary results")
+    ap.add_argument("--topk-convergence-posted", action="store_true",
+                    help="B2's TopK convergence check has been posted: drop the pending mark on TopK's outcome")
     ap.add_argument("--out", type=Path, default=None,
                     help="default: next to this script for layer4.1, scripts/set_b/week4_c5 for the other stages")
     a = ap.parse_args()
@@ -177,13 +193,22 @@ def main() -> None:
                     "delta": vars(decision.slope_interval(epsilons, [x - y for x, y in zip(pn, gn, strict=True)])),
                     "norm_ratio": decision.norm_ratio(clean_norms, epsilons), "outcome": "uncovered",
                     "uncovered_reason": str(err), "share": None, "models": len(epsilons)}
+        adv_norms = None
+        if m == "count":
+            adv_norms = [adversarial_norm(read(f"{d}/count_rescale.json")) for d in dirs]
+            body["norm_ratio_adversarial"] = decision.norm_ratio(adv_norms, epsilons)
+            body["adversarial_mean_norms"] = adv_norms
+        if m == "topk" and not a.topk_convergence_posted:
+            body["pending"] = "B2's convergence check (week 4 B2) not yet posted"
         results[m] = {"measure": label, "status": "computed", "published_sign": sign, "p_condition": pc,
                       "g_condition": gc, "epsilons": epsilons, "p_values": p, "g_values": g,
                       "p_normalized": list(pn), "g_normalized": list(gn), **body}
         rows += [{"measure": m, "group": grp, "epsilon": e, "run": r, "training_seed": 42 + r,
                   "p_condition": pc, "p_value": pv, "p_normalized": pnv,
-                  "g_condition": gc, "g_value": gv, "g_normalized": gnv, "clean_mean_norm": n}
-                 for (grp, e, r), pv, pnv, gv, gnv, n in zip(group, p, pn, g, gn, clean_norms, strict=True)]
+                  "g_condition": gc, "g_value": gv, "g_normalized": gnv, "clean_mean_norm": n,
+                  "adversarial_mean_norm": "" if adv_norms is None else adv_norms[i]}
+                 for i, ((grp, e, r), pv, pnv, gv, gnv, n) in enumerate(zip(group, p, pn, g, gn, clean_norms,
+                                                                             strict=True))]
 
     prefix = "c4" if a.stage == STAGES[0] else "c5"
     tag = f"{a.reference}_ref" if a.stage == STAGES[0] else f"{a.stage}_{a.reference}_ref"
@@ -212,7 +237,7 @@ def main() -> None:
              f"Role: {summary['role']}. Status: {summary['status']}.", "",
              ("Slopes on ε of each condition's values normalized by its own ε = 0 mean; 95% t intervals, "
               f"{len(dirs) - 2} degrees of freedom. Δ is the slope of the per-model difference P - G."), "",
-             "| measure | P | G | R_P | R_G | Δ | norm ratio | outcome | share Δ/R_P |",
+             "| measure | P | G | R_P | R_G | Δ | norm ratio, clean (adversarial) | outcome | share Δ/R_P |",
              "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
     for r in results.values():
         if r["status"] != "computed":
@@ -220,8 +245,11 @@ def main() -> None:
                          f"{r['status']} | |")
             continue
         share = "" if r["share"] is None else f"{r['share']:.3f}"
+        ratio = f"{r['norm_ratio']:.4f}" + (f" ({r['norm_ratio_adversarial']:.4f})" if "norm_ratio_adversarial" in r
+                                            else "")
+        outcome = f"**{r['outcome']}**" + (" (pending: B2's convergence check)" if r.get("pending") else "")
         lines.append(f"| {r['measure']} | {r['p_condition']} | {r['g_condition']} | {iv(r['r_p'])} | "
-                     f"{iv(r['r_g'])} | {iv(r['delta'])} | {r['norm_ratio']:.4f} | **{r['outcome']}** | {share} |")
+                     f"{iv(r['r_g'])} | {iv(r['delta'])} | {ratio} | {outcome} | {share} |")
     for r in results.values():
         if r.get("outcome") == "uncovered":
             lines += ["", f"**{r['measure']}:** {r['uncovered_reason']}"]

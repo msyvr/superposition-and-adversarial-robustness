@@ -1,0 +1,38 @@
+{
+  "0.0": {
+    "epsilon": 0.0,
+    "model": "week2_c1/cifar10_resnet18/batch128/eps_0.0/run_0/model.pt",
+    "model_sha256": "8e655acbda04341dee2ab221fe498419e47cc2aeebc786d4b1f461bed29c5ec0",
+    "activation_sha256": "9ae0df3b2d1d7f7df95f5580a04ffa866c5e0f398f91590dc0fb8ddd2a3492ce",
+    "shape": [
+      10000,
+      512,
+      16
+    ],
+    "images_fingerprint": "a903dedb0eb5cfd3",
+    "C1_stats_sha256": "70c6c06c6dbdda3892c1ca9d9326cb2f279b71c04866f9750bc2df398c8b4ca6",
+    "mean_norm": 5.011674230758817,
+    "C1_mean_norm": 5.011674191644094,
+    "torch": "2.11.0+cu130",
+    "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "tf32": false
+  },
+  "0.03": {
+    "epsilon": 0.03,
+    "model": "set_b/cifar10_resnet18/batch128/eps_0.03/run_0/model.pt",
+    "model_sha256": "d6dd7b33e17ce20cd394d7515b7bc03eaf1ea51dc6bd96cae4b712aca78fff63",
+    "activation_sha256": "8ac8b5ff06f076c25286323050907d206775cefc22f99d23ab6f2125f11e282d",
+    "shape": [
+      10000,
+      512,
+      16
+    ],
+    "images_fingerprint": "a903dedb0eb5cfd3",
+    "C1_stats_sha256": "cc57672afb3f25ebd273408e67cc42639592663acb7d47fe5bb8159f1e979daa",
+    "mean_norm": 6.332797244306639,
+    "C1_mean_norm": 6.332797166815963,
+    "torch": "2.11.0+cu130",
+    "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "tf32": false
+  }
+}

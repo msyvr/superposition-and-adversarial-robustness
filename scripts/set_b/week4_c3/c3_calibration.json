@@ -1,0 +1,77 @@
+{
+ "stage": "layer4.1",
+ "inputs": "clean",
+ "condition": "raw",
+ "models": {
+  "eps0": [
+   "week4_c1/t4_ref/t4/eps_0.0/run_0/layer4.1",
+   "week4_c1/t4_ref/t4/eps_0.0/run_1/layer4.1",
+   "week4_c1/t4_ref/t4/eps_0.0/run_2/layer4.1"
+  ],
+  "eps003": [
+   "week4_c1/t4_ref/adversarial/eps_0.03/run_0/layer4.1",
+   "week4_c1/t4_ref/adversarial/eps_0.03/run_1/layer4.1",
+   "week4_c1/t4_ref/adversarial/eps_0.03/run_2/layer4.1"
+  ]
+ },
+ "norms_clean": {
+  "eps0": [
+   5.011674191644094,
+   5.000990092743811,
+   5.006935033672519
+  ],
+  "eps003": [
+   6.332797166815963,
+   6.155950141996348,
+   6.297205929083531
+  ]
+ },
+ "counts_clean": {
+  "eps0": [
+   53.62602201695863,
+   55.112678165760684,
+   53.27754402806322
+  ],
+  "eps003": [
+   296.21319274207906,
+   306.4605653435808,
+   335.80585405289554
+  ]
+ },
+ "p5_curve": {
+  "0.5": 35.39012021210236,
+  "1.0": 54.59279232730709,
+  "2.0": 74.7993703276387,
+  "4.0": 103.98247811102858
+ },
+ "p5_source": "scripts\\set_b\\week3_c4\\p5_counts.csv",
+ "gpus": [
+  "NVIDIA A100-SXM4-80GB"
+ ],
+ "ratio": 1.2507626095795072,
+ "prediction": {
+  "ratio": 1.2507626095795072,
+  "grid": [
+   0.5,
+   1.0,
+   2.0,
+   4.0
+  ],
+  "inside_grid": true,
+  "curve_at_1": 54.59279232730709,
+  "predicted_count": 61.11563729686344,
+  "predicted_change": 6.522844969556353,
+  "predicted_relative_change": 0.11948179771514722,
+  "action": null
+ },
+ "observed_change": 258.821122642591,
+ "version": "calibration.py 2026-11-03 v1",
+ "rule": {
+  "predicted_change": 6.522844969556353,
+  "observed_change": 258.821122642591,
+  "fraction": 0.02520213537039565,
+  "threshold": 0.5,
+  "scale_accounts_at_most_for_sign": true,
+  "conclusion": "scale accounts at most for the sign of the published result; the paper says so"
+ }
+}

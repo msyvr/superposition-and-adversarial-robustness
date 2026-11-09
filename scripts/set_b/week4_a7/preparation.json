@@ -1,0 +1,28 @@
+{
+  "status": "Prepared; no control models trained or submitted",
+  "kit_commit": "485a9362e61b3ffc24b9f212a00f44df6d6eee6c",
+  "authors_commit": "acd8e776a7a484488726378724f4b1b047837947",
+  "scientific_config_changes": [
+    "runs.epsilons",
+    "storage.prefix"
+  ],
+  "new_hf_prefix": "set_b_ncsa_controls/cifar10_resnet18/batch128",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "kit_source_sha256_lf": {
+    "train_one.py": "d63f7bcdf7e9487a95c73f10bd62e37f23532ae39a4bb2206a906d71547232b9",
+    "ckpt_train.py": "a6e72b1d4c6dad46cb8e283efbc706012c6f150644f78c2b96da15205b0340cb",
+    "launch_a100.py": "537cc060c316a3b4d9e101a426cdfa70d86549233e7a232cb2de8106fe406318",
+    "a100.toml": "3800ad5d403576c81a461c3309fba1bcc1165df0db2d43b1d1ff623f2fe056e8"
+  },
+  "storage_note": "Execution wrapper must place work_dir/cache/output under scratch; do not modify the pinned kit checkout.",
+  "validation": {
+    "config_delta": "only runs.epsilons and storage.prefix",
+    "offline_dry_run": "three intended jobs; no preparation, network query or training",
+    "ruff": "pass",
+    "pytest_passed": 125
+  }
+}
