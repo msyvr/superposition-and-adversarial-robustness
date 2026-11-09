@@ -31,7 +31,9 @@ validation set, as expected for a 10,000-image subset: a check that every checkp
 | TopK error, k = 16 | standardize | rescale | −0.0057 [−0.0463, +0.0348] | −0.0042 [−0.0462, +0.0377] | −0.0015 [−0.0029, −0.0001] | 1.0246 | not reproduced (trend) |
 
 Both R_P intervals include zero, so neither published sign is reproduced as a trend. The norm ratio (ε = 5 over ε = 0
-mean norm) is 1.0246.
+mean norm) is 1.0246.So set (a)'s robust models are barely larger than the standard one (2.5 percent), yet the raw count still rises, from
+1296.92 at ε = 0 to 1640.56 at ε = 5 (27 percent); with four models (2 degrees of freedom) the trend interval
+includes zero.
 
 ## Method
 
@@ -51,6 +53,9 @@ mean norm) is 1.0246.
 | `set_a_stats.py` | loading, preprocessing and the subset's images (shared helpers); on its own, statistics and accuracy |
 | `set_a_measure.py` | the measurement (uploads each result to Hugging Face, `set_a_c6/resnet50/eps_<e>/layer4/`) and `--report` |
 | `set_a_c6_resnet50.csv` / `.json` / `.md` | the values above, the intervals and outcomes, the GPU |
+| `export_fits.py` | copies the per-seed values and the k = 16 fits' per-epoch losses from Hugging Face into the two files below |
+| `set_a_c6_resnet50_per_seed.csv` | every fit: the count per seed and condition; the TopK error per seed, condition and k, with epochs run, the 1 percent rule's epoch and dead latents |
+| `set_a_c6_resnet50_topk_k16_epochs.json` | the k = 16 fits' per-epoch losses, auxiliary losses, dead latents and scores (week 5 B2's late-decline check) |
 
 ## Running it
 
