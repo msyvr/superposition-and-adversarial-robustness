@@ -16,6 +16,10 @@ Writes noise_accuracy.json, .csv and .md next to this script. One GPU for all tw
 
 From the repository root, on a GPU, HF_TOKEN set:
   uv run --with torchvision --with nnsight --with huggingface_hub python scripts/set_b/week5_c1/noise_robustness.py
+On Colab, use Colab's own Python with torch pinned to 2.11.0 (uv run builds a fresh environment with the latest
+torch), and MPLBACKEND=Agg (the authors' loader imports matplotlib, which rejects Colab's inline backend):
+  pip install -q nnsight huggingface_hub
+  MPLBACKEND=Agg python scripts/set_b/week5_c1/noise_robustness.py
 """
 
 import argparse
