@@ -1,0 +1,36 @@
+{
+  "hf_revision": "3871ea6d6dc64f11a7ec93947acbe27fc75ad997",
+  "scheduler_status": "unavailable",
+  "runs": [
+    {
+      "epsilon": 0.01,
+      "seed": 45,
+      "epoch": 200,
+      "model": "set_b/cifar10_resnet18/batch128/eps_0.01/run_3/model.pt",
+      "tensor_match": true,
+      "log_epochs_complete": true,
+      "sha256": {
+        "model.pt": "a521b3f8390eca1a387897acc6bf94e3e4467361db41ed34fe50e8608e88765c",
+        "ckpt_epoch200.pt": "4480fc46aea4bb0ce8a49cc4693941023fc5043d2b163129550a2ce6cf598697",
+        "history.json": "659df1d56d7b6eb247d8a27f9b60e88e93ca3da798a44664a5f2a335a908c80e",
+        "run_info.json": "b1064933adf88601302a295a4605435848f50a3fd0f9be909a82b83690f5b198",
+        "eps_0.01_run_3.log": "57921b0333625a706d7074b8c6e2cf265a31f1935586fe0b2a4dd8cfca93a42f"
+      }
+    },
+    {
+      "epsilon": 0.01,
+      "seed": 46,
+      "epoch": 200,
+      "model": "set_b/cifar10_resnet18/batch128/eps_0.01/run_4/model.pt",
+      "tensor_match": true,
+      "log_epochs_complete": true,
+      "sha256": {
+        "model.pt": "69c64a6b95c2ff94515aae63f9aa0f4b934b2974279f32fdf6ea83cc7c10f14b",
+        "ckpt_epoch200.pt": "318a28fa13dfc3848ff9752415ef0a81c7c517d03dbd5bde063d614ebedab8ff",
+        "history.json": "e23cfdde58af17cbcdef1ee57cbc3af8ef101e92877c610f6b3ab1c33871c8de",
+        "run_info.json": "576de9a7f53e48270035913658b8acdf968fd5a114e23ee092461766f2efcc27",
+        "eps_0.01_run_4.log": "7ede775e9efc3b3f04ab54c143ddca93bd03e2d37702d67add74d479e0fb0d05"
+      }
+    }
+  ]
+}

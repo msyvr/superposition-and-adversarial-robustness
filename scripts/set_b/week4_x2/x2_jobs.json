@@ -1,0 +1,44 @@
+{
+  "0.01:3": {
+    "epsilon": 0.01,
+    "seed": 45,
+    "run_index": 3,
+    "job_id": "12193456",
+    "source_commit": "485a9362e61b3ffc24b9f212a00f44df6d6eee6c"
+  },
+  "0.01:4": {
+    "epsilon": 0.01,
+    "seed": 46,
+    "run_index": 4,
+    "job_id": "12193458",
+    "source_commit": "485a9362e61b3ffc24b9f212a00f44df6d6eee6c"
+  },
+  "0.02:3": {
+    "epsilon": 0.02,
+    "seed": 45,
+    "run_index": 3,
+    "job_id": "12193461",
+    "source_commit": "485a9362e61b3ffc24b9f212a00f44df6d6eee6c"
+  },
+  "0.02:4": {
+    "epsilon": 0.02,
+    "seed": 46,
+    "run_index": 4,
+    "job_id": "12193463",
+    "source_commit": "485a9362e61b3ffc24b9f212a00f44df6d6eee6c"
+  },
+  "0.03:3": {
+    "epsilon": 0.03,
+    "seed": 45,
+    "run_index": 3,
+    "job_id": "12193464",
+    "source_commit": "485a9362e61b3ffc24b9f212a00f44df6d6eee6c"
+  },
+  "0.03:4": {
+    "epsilon": 0.03,
+    "seed": 46,
+    "run_index": 4,
+    "job_id": "12193465",
+    "source_commit": "485a9362e61b3ffc24b9f212a00f44df6d6eee6c"
+  }
+}

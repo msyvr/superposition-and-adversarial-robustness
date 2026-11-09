@@ -1,0 +1,21 @@
+{
+  "hf_revision": "dc0c2bc79546dfd86db2e4d9f81b1841e4a1a1c7",
+  "scheduler_status": "unavailable",
+  "runs": [
+    {
+      "epsilon": 0.02,
+      "seed": 46,
+      "epoch": 200,
+      "model": "set_b/cifar10_resnet18/batch128/eps_0.02/run_4/model.pt",
+      "tensor_match": true,
+      "log_epochs_complete": true,
+      "sha256": {
+        "model.pt": "33f9c5968a86267e77cd7f4869429cb08dd55358a80d3b5fd931a303ead8ad6d",
+        "ckpt_epoch200.pt": "b1a7db69307b64ed63f01eb4efdb0552a3e408b5878c32716e121acaff6b229d",
+        "history.json": "25155a60105121e7c8153bb2f09997519adb3d57090bb25e2c135e78d703d526",
+        "run_info.json": "033b740b63169abb5ea359f6209c1c507f23f65a7f31adf0b389863322663d89",
+        "eps_0.02_run_4.log": "35688ec84b33cc6168a791f0a3ad529cfe6a374d66878f6093e3173f6245dc81"
+      }
+    }
+  ]
+}
