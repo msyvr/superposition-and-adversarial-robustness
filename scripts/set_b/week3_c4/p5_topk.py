@@ -64,7 +64,8 @@ def read_seeds(key: str):
     seeds = tuple(node)
     if len(seeds) != 5 or len(set(seeds)) != 5:
         sys.exit(f"P5 needs five distinct seeds; config.toml {key} has {seeds}")
-    return seeds, hashlib.sha256(data).hexdigest()
+    # Hash with LF line endings, so a Windows checkout (CRLF) gives the same hash as the fit records and the repository.
+    return seeds, hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest()
 
 
 def base_path(run: int) -> str:
@@ -157,11 +158,21 @@ def welch(hi, lo, level):
 
 
 def report(a, hub: Hub, seeds, config_sha: str) -> None:
-    errors = {c: [hub.read_json(fit_path(a.run, c, s))["error"] for s in seeds
-                  if fit_path(a.run, c, s) in hub.files] for c in SCALES}
-    missing = {c: len(seeds) - len(v) for c, v in errors.items() if len(v) < len(seeds)}
+    records = {c: [hub.read_json(fit_path(a.run, c, s)) for s in seeds if fit_path(a.run, c, s) in hub.files]
+               for c in SCALES}
+    missing = {c: len(seeds) - len(v) for c, v in records.items() if len(v) < len(seeds)}
     if missing:
         sys.exit(f"fits missing at c = {missing}; run --stage fit")
+    if any([r["seed"] for r in v] != list(seeds) for v in records.values()):
+        sys.exit("the fits' recorded seeds differ from config.toml's")
+    errors = {c: [r["error"] for r in v] for c, v in records.items()}
+    fit_shas = {r.get("config_sha256") for v in records.values() for r in v}
+    if len(fit_shas) != 1:
+        sys.exit(f"the fits record different config.toml hashes: {sorted(map(str, fit_shas))}")
+    fit_sha = fit_shas.pop()
+    if fit_sha != config_sha:
+        print(f"note: config.toml now hashes to {config_sha[:12]}…; the fits ran with {str(fit_sha)[:12]}… "
+              "(the seeds are read from the current file and match the fits' records)", flush=True)
     means = {c: statistics.mean(v) for c, v in errors.items()}
     rel = {c: means[c] / means[1.0] - 1 for c in SCALES}
     w = welch(errors[4.0], errors[0.5], a.confidence)
@@ -180,7 +191,8 @@ def report(a, hub: Hub, seeds, config_sha: str) -> None:
         wr.writerows(rows)
     (a.out / "p5_topk_outcome.json").write_text(json.dumps(
         {"outcome": outcome, "layer": LAYER, "k": K, "condition": "raw (scaled by c)", "run": a.run,
-         "seeds": list(seeds), "config_sha256": config_sha}, indent=1) + "\n", encoding="utf-8")
+         "seeds": list(seeds), "config_sha256": fit_sha, "config_sha256_at_report": config_sha},
+        indent=1) + "\n", encoding="utf-8")
 
     lines = [f"# P5, prediction 3: the normalized TopK error (k = {K}) against the activations' scale, {LAYER}", "",
              (f"epsilon = 0 model run {a.run}, clean inputs, every row; seeds {list(seeds)} (config.toml "
@@ -227,3 +239,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+    

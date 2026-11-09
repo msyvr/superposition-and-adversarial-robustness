@@ -27,7 +27,10 @@ multiplied by c.
 
 Described beside it (not the criterion): the Welch t interval for the error at c = 4 minus c = 0.5 is −0.000608
 [−0.001005, −0.000211], which excludes zero. Over the factor-of-eight range the error falls slightly but
-consistently, by about 3 percent, a change the 5 percent criterion treats as no change.
+consistently, by about 3 percent, a change the 5 percent criterion treats as no change. By inference, this small,
+consistent dependence on scale fits the optimizer effect described in
+[#47](https://github.com/msyvr/iuha/pull/47): Adam's bias steps make TopK fits depend slightly on the activations'
+scale.
 
 **How.** `p5_topk.py --stage fit`: P5's clean layer4.1 activations of the ε = 0 run 0 model (160,000 rows × 512
 channels, sha256 `fcdeb675…`), multiplied by c in {0.5, 1, 2, 4}, raw condition; `topk.measure_topk` at k = 16
@@ -41,6 +44,6 @@ As a cross-check, the c = 1 fits at seeds 1001 and 1002 average 0.01924, matchin
 (rescale condition, scale factor 0.999): 0.0192.
 
 ```bash
-uv run --with huggingface_hub --with scipy python scripts/set_b/week3_c4/p5_topk.py --stage fit   #(needs GPU)   
-uv run --with huggingface_hub --with scipy python scripts/set_b/week3_c4/p5_topk.py --stage report   #(no GPU needed)
+uv run --with huggingface_hub --with scipy python scripts/set_b/week3_c4/p5_topk.py --stage fit      # GPU
+uv run --with huggingface_hub --with scipy python scripts/set_b/week3_c4/p5_topk.py --stage report   # no GPU
 ```
