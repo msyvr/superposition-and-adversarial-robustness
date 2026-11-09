@@ -1,0 +1,20 @@
+{
+ "arch": "resnet50",
+ "k": 16,
+ "condition": "standardize",
+ "errors": {
+  "0": 0.19923098621902352,
+  "1": 0.2114101360964804,
+  "3": 0.2048787502864506,
+  "5": 0.19709972296903783
+ },
+ "falls_from_0_to_5": true,
+ "change": -0.002131263249985693,
+ "action": "P2 reproduced on resnet50: set (a) uses resnet50.",
+ "sources": [
+  "set_a_c6/resnet50/eps_0/layer4/topk_standardize.json",
+  "set_a_c6/resnet50/eps_1/layer4/topk_standardize.json",
+  "set_a_c6/resnet50/eps_3/layer4/topk_standardize.json",
+  "set_a_c6/resnet50/eps_5/layer4/topk_standardize.json"
+ ]
+}
