@@ -28,4 +28,16 @@ C1 measures these controls at layer4.1 with exactly the same procedure as set (b
 
 C4 reports the primary a second time with these three controls supplying the epsilon-zero baseline and the corresponding normalization/global-rescale reference, beside the registered primary that uses the T4 models. Keep the nonzero-epsilon models, decision rules and other settings fixed. The registered primary does not wait for A7. B2 independently checks both outcomes before they are posted. No new numerical threshold is added for this sensitivity analysis.
 
-The dated preregistration addition in this PR must be committed before C4 computes the primary. This preparation supplies configuration and documentation only; no result or future review is asserted. Indranil can provide the C1 execution fallback when the shared scripts and compute are available; this is not a duplicate measurement assignment.
+## Verified checkpoint handoff
+
+All three controls reached epoch 200. The final model tensors match the corresponding epoch-200 checkpoint, the histories and training logs cover the full run, and the local artifact hashes match Hugging Face. The independent checks and pinned Hub revision are in [final_verification.json](final_verification.json).
+
+All paths are in the team's model repository, `algoverse-iua/week2-c1-checkpoints`, under `set_b_ncsa_controls/cifar10_resnet18/batch128/eps_0.0/`.
+
+| Seed | Slurm job | Final path under that prefix |
+| --- | --- | --- |
+| 42 | 12189749 | `run_0/model.pt` |
+| 43 | 12189750 | `run_1/model.pt` |
+| 44 | 12189751 | `run_2/model.pt` |
+
+The dated protocol was committed November 3 in `67f8d5b`, before the adversarially trained set (b) models were measured. PR #32 merged November 6 in `a46d19e`, after the three-run T4-baseline calculation appeared on the C4 branch. The A7 alternate-baseline comparison uses the same C1 Colab measurement setup at layer4.1.

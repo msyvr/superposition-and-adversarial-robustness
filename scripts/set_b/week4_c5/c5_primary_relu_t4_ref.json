@@ -1,0 +1,208 @@
+{
+ "stage": "relu",
+ "task": "C5 (secondary)",
+ "reference": "t4",
+ "role": "C5: secondary result",
+ "models": [
+  {
+   "group": "t4",
+   "epsilon": 0.0,
+   "run": 0,
+   "dir": "week4_c1/t4_ref/t4/eps_0.0/run_0/relu"
+  },
+  {
+   "group": "t4",
+   "epsilon": 0.0,
+   "run": 1,
+   "dir": "week4_c1/t4_ref/t4/eps_0.0/run_1/relu"
+  },
+  {
+   "group": "t4",
+   "epsilon": 0.0,
+   "run": 2,
+   "dir": "week4_c1/t4_ref/t4/eps_0.0/run_2/relu"
+  },
+  {
+   "group": "adversarial",
+   "epsilon": 0.01,
+   "run": 0,
+   "dir": "week4_c1/t4_ref/adversarial/eps_0.01/run_0/relu"
+  },
+  {
+   "group": "adversarial",
+   "epsilon": 0.01,
+   "run": 1,
+   "dir": "week4_c1/t4_ref/adversarial/eps_0.01/run_1/relu"
+  },
+  {
+   "group": "adversarial",
+   "epsilon": 0.01,
+   "run": 2,
+   "dir": "week4_c1/t4_ref/adversarial/eps_0.01/run_2/relu"
+  },
+  {
+   "group": "adversarial",
+   "epsilon": 0.02,
+   "run": 0,
+   "dir": "week4_c1/t4_ref/adversarial/eps_0.02/run_0/relu"
+  },
+  {
+   "group": "adversarial",
+   "epsilon": 0.02,
+   "run": 1,
+   "dir": "week4_c1/t4_ref/adversarial/eps_0.02/run_1/relu"
+  },
+  {
+   "group": "adversarial",
+   "epsilon": 0.02,
+   "run": 2,
+   "dir": "week4_c1/t4_ref/adversarial/eps_0.02/run_2/relu"
+  },
+  {
+   "group": "adversarial",
+   "epsilon": 0.03,
+   "run": 0,
+   "dir": "week4_c1/t4_ref/adversarial/eps_0.03/run_0/relu"
+  },
+  {
+   "group": "adversarial",
+   "epsilon": 0.03,
+   "run": 1,
+   "dir": "week4_c1/t4_ref/adversarial/eps_0.03/run_1/relu"
+  },
+  {
+   "group": "adversarial",
+   "epsilon": 0.03,
+   "run": 2,
+   "dir": "week4_c1/t4_ref/adversarial/eps_0.03/run_2/relu"
+  }
+ ],
+ "clean_mean_norms": [
+  0.7488341221150252,
+  0.762503387507164,
+  0.7448120092858461,
+  1.2364802723820123,
+  1.2288663484663211,
+  1.2309222984532315,
+  1.2373429095341157,
+  1.289414261782461,
+  1.246612838451847,
+  1.2838105341375632,
+  1.2538942263898967,
+  1.2329833351677217
+ ],
+ "gpus": [
+  "NVIDIA A100-SXM4-40GB",
+  "NVIDIA A100-SXM4-80GB"
+ ],
+ "level": 0.95,
+ "status": "secondary (B2 rechecks the primary only)",
+ "measures": {
+  "count": {
+   "measure": "count",
+   "status": "computed",
+   "published_sign": 1,
+   "p_condition": "raw",
+   "g_condition": "rescale",
+   "epsilons": [
+    0.0,
+    0.0,
+    0.0,
+    0.01,
+    0.01,
+    0.01,
+    0.02,
+    0.02,
+    0.02,
+    0.03,
+    0.03,
+    0.03
+   ],
+   "p_values": [
+    11.054597465071318,
+    11.75378076743884,
+    10.03929195222848,
+    13.377256087621813,
+    11.573343233728497,
+    14.122534179326706,
+    15.106350023382213,
+    14.812347642213258,
+    15.067836887579759,
+    15.56905894147896,
+    15.389986191211998,
+    16.946666095425435
+   ],
+   "g_values": [
+    11.05332584224392,
+    11.745816869741882,
+    10.064101970750432,
+    11.993494272524668,
+    10.413238107862323,
+    12.509162333418963,
+    12.808034063242879,
+    12.809502960683847,
+    13.057334432376763,
+    13.329618400428622,
+    13.177550632667824,
+    14.670486345514096
+   ],
+   "p_normalized": [
+    1.0096238853074635,
+    1.0734807705996543,
+    0.9168953440928821,
+    1.2217538728670951,
+    1.0570012882471271,
+    1.2898206265376027,
+    1.3796731949410017,
+    1.3528217580340196,
+    1.3761557641229998,
+    1.4219327143067064,
+    1.4055778785518562,
+    1.5477505101685138
+   ],
+   "g_normalized": [
+    1.0090293227847769,
+    1.0722450247810325,
+    0.9187256524341907,
+    1.0948548496939903,
+    0.9505973809091912,
+    1.1419288436838644,
+    1.1692120653537792,
+    1.1693461571747619,
+    1.1919700466371836,
+    1.2168261407946996,
+    1.2029442704046451,
+    1.3392304826085066
+   ],
+   "r_p": {
+    "estimate": 15.552860795091423,
+    "low": 11.01609114526719,
+    "high": 20.089630444915656,
+    "df": 10
+   },
+   "r_g": {
+    "estimate": 8.733832921007444,
+    "low": 4.8858721081879715,
+    "high": 12.581793733826917,
+    "df": 10
+   },
+   "delta": {
+    "estimate": 6.819027874083977,
+    "low": 4.895883415858799,
+    "high": 8.742172332309154,
+    "df": 10
+   },
+   "norm_ratio": 1.6712935309004584,
+   "outcome": "remains",
+   "share": 0.438442030950094,
+   "models": 12
+  },
+  "topk": {
+   "measure": "TopK error, k = 16",
+   "status": "not yet measured",
+   "missing_files": 24,
+   "p_condition": "standardize",
+   "g_condition": "rescale"
+  }
+ }
+}

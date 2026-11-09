@@ -1,0 +1,38 @@
+{
+  "models": 12,
+  "fits": 48,
+  "execution": {
+    "commit": "7dcbfcc392d3575f7840a20ec39468351f402995",
+    "hf_revision": "14837c5fc33644724a9408695747ed7760d11340",
+    "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "torch": "2.11.0+cu130",
+    "allow_tf32_matmul": false,
+    "allow_tf32_cudnn": false
+  },
+  "independent_slope_replay": {
+    "raw_normalized": {
+      "estimate": 157.87602122643608,
+      "low": 129.72197276689863,
+      "high": 186.03006968597353,
+      "df": 10
+    },
+    "centered_normalized": {
+      "estimate": 116.09553377243051,
+      "low": 87.7995477171203,
+      "high": 144.39151982774072,
+      "df": 10
+    },
+    "paired_centered_minus_raw": {
+      "estimate": -41.78048745400557,
+      "low": -51.82977971847917,
+      "high": -31.73119518953197,
+      "df": 10
+    },
+    "mean_energy_share": {
+      "estimate": 2.3850198588107667,
+      "low": -1.3917943659978387,
+      "high": 6.161834083619372,
+      "df": 10
+    }
+  }
+}

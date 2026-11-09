@@ -321,6 +321,14 @@ For each model and input type, subtract the channel mean over all image-position
 
 This is exploratory and has no pass threshold. The initial twelve-model budget is 48 fits, four per model. Apply the same settings to X2's eight additional models once their C1 readouts are available, and repeat the same summaries for the full twenty-model grid with 80 total fits. Preserve the twelve-model result separately. No extra seeds or conditions are planned. The registered C1 counts were available before this section. No mean-removed fit or mean-energy share has been computed for this task.
 
+### 2026-11-07: A8 three-run penalty sensitivity (A, Indranil)
+
+The run-0 clean ratio moved from 5.52 to 4.07 when the code penalty changed from 0.1 to 0.4, toward Figure 8b's 2.80. The mentor requested a three-run sensitivity check on November 6. At layer4.1, code λ = 0.4 corresponds to the paper's summed-form λ = 0.1. Test whether changing this penalty changes the size or classification of the count response under the C4 scale control.
+
+Use the same twelve models and T4 baseline as the three-run C4 calculation, on the same clean and own-adversarial samples as C1. Fit the count at λ = 0.4, raw and globally rescaled to C1's fixed clean and adversarial reference norms. Keep the layer, model paths, attack, row draws, dictionary, optimizer and two seeds per input type fixed. At ε = 0 follow C1's clean-tensor reuse and four seed slots. Use one GPU platform with TF32 off. The runner regenerates activations and reruns PGD. A different GPU can change PGD random starts despite the same seed, so the sensitivity row can differ from C1 in adversarial samples as well as penalty. Within the sensitivity row, raw and rescaled fits use the same regenerated activations. Record the GPU and report regenerated clean and adversarial mean norms beside C1's.
+
+Compute the C4 count row with the same decision function, published sign, clean norm inputs and ε = 0 normalization for each condition. Report per-model values, slopes with their 95 percent intervals, paired slope difference and outcome beside λ = 0.1. This is a sensitivity analysis. Stop after the 96 planned fits, with no new criterion or change to the registered result. The initial four clean fits and the existing C1/C4 values were known before this section. No full-grid λ = 0.4 fit has run.
+
 ### 2026-11-08: P5's TopK readings (prediction 3): Criterion and condition(C, Ashlesha; proposed for review)
 Section 4 registers that "the normalized TopK error does not change with c" but gives no criterion for it. With the mentor's approval (Slack, November 6, 2026), this section fixes it before the first fit.
 
@@ -328,3 +336,4 @@ Section 4 registers that "the normalized TopK error does not change with c" but 
 - **Condition.** Raw: the activations multiplied by c, with neither per-channel standardization nor the global rescale applied, since both would remove c.
 - **Otherwise as registered.** The ε = 0 run 0 model of set (b), clean layer4.1 activations on the 10,000 test images (P5's, sha256 `fcdeb675e82d0aca4eff9877bbafcf2a22d6f58ce000390eee4b39baf023abff`), c in {0.5, 1, 2, 4}, k = 16, `topk.py` v2 with its defaults (every fit runs all 50 epochs, as the dated section of November 5 sets). Script: `scripts/set_b/week3_c4/p5_topk.py`.
 No TopK fit on P5's activations has run when this section is committed.
+
