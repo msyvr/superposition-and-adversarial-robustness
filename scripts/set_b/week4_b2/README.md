@@ -8,8 +8,8 @@ before TopK's outcome is read, each TopK fit's late decline by ε, then a 150-ep
 ## 1. The recheck: B2 and C4 agree
 
 `b2_recheck.py` reads C's files through git at pinned commits: `c4_values_t4_ref.csv` and `c4_primary_t4_ref.json`
-at #43's head (`2f4ef4f`), and `c1_values_t4_ref.csv` at #42's head (`2281ce8`), the copy that carries the TopK
-columns. It reaches every number in C4's file three ways:
+at #43's final head (`ee29c7a`, merged as `90ed4ef`), and `c1_values_t4_ref.csv` at #42's head (`2281ce8`), the
+copy that carries the TopK columns. It reaches every number in C4's file three ways:
 
 - **A.** C4's own input file through `decision.activation_outcome`, the recheck in C4's README.
 - **B.** decision.py's inputs rebuilt from C1's values file, not through `c4_primary.py` (which reads C1's Hugging
@@ -17,7 +17,10 @@ columns. It reaches every number in C4's file three ways:
 - **C.** Route B's inputs, normalized in the script, with each slope and interval from `scipy.stats.linregress`
   instead of `decision.slope_interval`.
 
-decision.py is byte-identical to its merge (`8187f7e`). All 19 checks pass (`b2_recheck_t4_ref.md`):
+The count's adversarial-input norm ratio, which C4 reports beside the clean-input one, and its 12 per-model
+adversarial norms go through the same three routes. A number in C4's file that no route reaches fails the recheck.
+
+decision.py is byte-identical to its merge (`8187f7e`). All 21 checks pass (`b2_recheck_t4_ref.md`):
 
 | Measure | R_P | R_G | Δ | Norm ratio | Outcome |
 | --- | --- | --- | --- | --- | --- |
@@ -33,6 +36,12 @@ checks):
 - each model's count is the mean of its clean and adversarial counts, and each of those is the mean of its two fits;
 - the rescale's reference norm is the mean of the three ε = 0 models' clean norms;
 - each model's scale is that reference over its own norm.
+
+**November 9: rerun against C4 as merged.** The first run (November 7) read #43 at `2f4ef4f`, with 19 checks. C4
+then added the count's adversarial-input norm ratio (1.2291), its per-model adversarial norms, and a note that
+TopK's outcome waits on this task's convergence check (`ee29c7a`). No number already in the file changed. The
+first version compared only the numbers it computed, so it would have passed without reaching the new ones. It
+now reaches both by every route, exactly, and checks that every number in C4's file is reached.
 
 ## 2. The TopK fits' late decline by ε
 
