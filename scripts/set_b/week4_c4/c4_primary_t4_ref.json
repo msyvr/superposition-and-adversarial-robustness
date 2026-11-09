@@ -194,7 +194,22 @@
    "norm_ratio": 1.2507626095795072,
    "outcome": "remains",
    "share": 0.09552026423271727,
-   "models": 12
+   "models": 12,
+   "norm_ratio_adversarial": 1.2290534162028732,
+   "adversarial_mean_norms": [
+    5.0116741916440946,
+    5.000990092743811,
+    5.006935033672519,
+    5.853770275863104,
+    5.764378382104036,
+    5.657442990408723,
+    6.009638990890576,
+    6.040726174105152,
+    6.140217795739006,
+    6.235724090968821,
+    6.0451556795686745,
+    6.1790100813230175
+   ]
   },
   "topk": {
    "measure": "TopK error, k = 16",
@@ -293,7 +308,8 @@
    "norm_ratio": 1.2507626095795072,
    "outcome": "not reproduced",
    "share": null,
-   "models": 12
+   "models": 12,
+   "pending": "B2's convergence check (week 4 B2) not yet posted"
   }
  }
 }

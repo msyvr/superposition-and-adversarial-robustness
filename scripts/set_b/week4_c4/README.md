@@ -14,22 +14,27 @@ registered result is the five-run one (week 9, X2) if X2 completes; this is the 
 Slopes on ε of each condition's values, normalized by its own ε = 0 mean; 95% t intervals, 10 degrees of freedom
 (12 models). Δ is the slope of the per-model difference P − G.
 
-| Measure | P | G | R_P | R_G | Δ | Norm ratio | Outcome | Share Δ/R_P |
+| Measure | P | G | R_P | R_G | Δ | Norm ratio, clean (adversarial) | Outcome | Share Δ/R_P |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| count | raw | rescale | +157.876 [+129.722, +186.030] | +142.796 [+118.026, +167.565] | +15.080 [+11.076, +19.085] | 1.2508 | **remains** | 0.096 |
-| TopK error, k = 16 | standardize | rescale | +108.959 [+73.646, +144.272] | +92.514 [+56.444, +128.585] | +16.444 [+11.360, +21.528] | 1.2508 | **not reproduced** | |
+| count | raw | rescale | +157.876 [+129.722, +186.030] | +142.796 [+118.026, +167.565] | +15.080 [+11.076, +19.085] | 1.2508 (1.2291) | **remains** | 0.096 |
+| TopK error, k = 16 | standardize | rescale | +108.959 [+73.646, +144.272] | +92.514 [+56.444, +128.585] | +16.444 [+11.360, +21.528] | 1.2508 | **not reproduced** (pending: B2's convergence check) | |
 
 - **count:** R_P lies above zero (the published sign, +1, is reproduced) and R_G lies above zero too, so the rise
   remains under the global rescale. The share Δ / R_P = 0.096.
 - **TopK error:** the published sign is −1 (the error falls with ε); R_P lies above zero, so the published sign is not
-  reproduced.
+  reproduced. **Pending** until B2's convergence check is posted (week 4 B2): every fit ran 50 epochs, and the late
+  decline of the per-epoch loss looks different at ε = 0 and ε > 0, which is the case B2 checks first. Rerun with
+  `--topk-convergence-posted` to drop the mark once it is posted.
+- **Norm ratios** (section 3): the mean activation norm of the ε = 0.03 models over the ε = 0 models, 1.2508 on clean
+  inputs and 1.2291 on adversarial inputs. The adversarial ratio applies to the count, which reads both input types;
+  TopK reads clean inputs only.
 
 `c4_slopes_t4_ref.png` plots both measures' normalized values against ε, with both fitted slopes.
 
 ## Rechecking it (B2)
 
 Every input is committed in `c4_values_t4_ref.csv`: per measure and model, ε, the P and G values (raw and
-normalized) and the clean mean activation norm. From a clean checkout:
+normalized), the clean mean activation norm and, for the count, the adversarial mean activation norm. From a clean checkout:
 
 ```python
 import csv
@@ -62,8 +67,8 @@ Compare with `c4_primary_t4_ref.json` (`measures.count`, `measures.topk`). The p
 | File | What it is |
 | --- | --- |
 | `c4_primary.py` | reads C1's values from Hugging Face, applies decision.py, writes the files below; `--reference ncsa` for A7, `--stage` for C5 |
-| `c4_values_t4_ref.csv` | every model's P and G values per measure (raw and normalized) and clean mean norm: decision.py's inputs |
-| `c4_primary_t4_ref.json` | R_P, R_G, Δ (estimate, interval, df), norm ratio, outcome and share per measure |
+| `c4_values_t4_ref.csv` | every model's P and G values per measure (raw and normalized), clean mean norm, and the count's adversarial mean norm: decision.py's inputs |
+| `c4_primary_t4_ref.json` | R_P, R_G, Δ (estimate, interval, df), norm ratios (clean; the count's adversarial), outcome, share, and TopK's pending mark |
 | `c4_primary_t4_ref.md` | the same, as a table |
 | `c4_slopes_t4_ref.png` | normalized P and G against ε, with both slopes, per measure |
 
