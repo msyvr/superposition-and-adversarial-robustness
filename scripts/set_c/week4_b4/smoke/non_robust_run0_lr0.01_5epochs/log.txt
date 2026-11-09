@@ -1,0 +1,10 @@
+run: {"set": "non_robust_CIFAR", "run": 0, "training_seed": 42, "epsilon": 0.0, "smoke": true, "classes": 10, "n_epochs": 5, "checkpoint_every": 10, "batch_size": 128, "learning_rate": 0.01, "device": "mps", "gpu": null, "torch": "2.14.1", "allow_tf32": null, "authors_commit": "acd8e776a7a484488726378724f4b1b047837947", "ckpt_train": "2026-11-02 v4 (optional per-epoch attacked evaluation)", "repo_commit": "320ce66acf87fd11fe23a7fd74bde719ea16f66d", "training_files_sha256": {"CIFAR_ims": "746f7c4b18d3567d40e6b2005a8d04724bce4e583239e926937a41fc2be67b20", "CIFAR_lab": "96c42989e52b533dc49ebaadfeb02f9e5df30e8582f355f4488ead59de7232e5"}, "validation": "the real CIFAR-10 test set (10,000 images)"}
+training on non_robust_CIFAR (50000 images); validating on the real CIFAR-10 test set (10000 images)
+Training eps=0.0, run 0 (seed 42), batch 128, epochs 1-5, device mps
+Epoch 001/5 | train loss 2.2948 | val loss 2.5460 | val acc  12.35% | lr 1e-02 | 75 s
+Epoch 002/5 | train loss 2.0685 | val loss 2.9335 | val acc  11.05% | lr 1e-02 | 74 s
+Epoch 003/5 | train loss 1.7819 | val loss 3.5581 | val acc  14.81% | lr 1e-02 | 146 s
+Epoch 004/5 | train loss 1.4344 | val loss 2.7614 | val acc  24.06% | lr 1e-02 | 80 s
+Epoch 005/5 | train loss 1.0487 | val loss 3.0372 | val acc  25.65% | lr 1e-02 | 73 s
+Robustness: {'0.0': 25.65, '0.01': 0.0, '0.02': 0.0, '0.03': 0.0}
+Finished. Final epoch 5: val acc 25.65%. Best epoch 5: 25.65%.

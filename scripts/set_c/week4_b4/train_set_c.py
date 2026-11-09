@@ -76,7 +76,8 @@ def run_info(a, cfg, ckpt_train, device) -> dict:
     gpu = torch.cuda.get_device_name(torch.cuda.current_device()) if device.type == "cuda" else None
     return {"set": a.set, "run": a.run, "training_seed": 42 + a.run, "epsilon": 0.0, "smoke": a.smoke,
             "classes": 10, "n_epochs": cfg["training"]["n_epochs"], "checkpoint_every": EVERY,
-            "batch_size": cfg["training"]["batch_size"], "device": device.type, "gpu": gpu, "torch": torch.__version__,
+            "batch_size": cfg["training"]["batch_size"], "learning_rate": cfg["training"]["learning_rate"],
+            "device": device.type, "gpu": gpu, "torch": torch.__version__,
             "allow_tf32": torch.backends.cuda.matmul.allow_tf32 if device.type == "cuda" else None,
             "authors_commit": AUTHORS_COMMIT, "ckpt_train": ckpt_train.VERSION, "repo_commit": repo_commit(),
             "training_files_sha256": files, "validation": "the real CIFAR-10 test set (10,000 images)"}
@@ -94,6 +95,7 @@ def main() -> None:
     ap.add_argument("--log", type=Path, help="this run's log, copied to Hugging Face with each checkpoint")
     ap.add_argument("--smoke", action="store_true", help="a short test under smoke/")
     ap.add_argument("--smoke-epochs", type=int, default=1, help="epochs for --smoke")
+    ap.add_argument("--smoke-lr", type=float, help="a learning rate for --smoke only (a diagnosis, not set (c)'s)")
     a = ap.parse_args()
     a.work.mkdir(parents=True, exist_ok=True)
 
@@ -108,6 +110,10 @@ def main() -> None:
     cfg = update_config(cfg, {"training": {"batch_size": BATCH}})
     cfg["data_dir"] = str(a.cifar_dir)
     cfg["training"]["n_epochs"] = a.smoke_epochs if a.smoke else EPOCHS
+    if a.smoke_lr is not None:
+        if not a.smoke:
+            sys.exit("--smoke-lr is for --smoke tests only")
+        cfg["training"]["learning_rate"] = a.smoke_lr
     if not a.smoke and cfg["training"]["n_epochs"] != EPOCHS:
         sys.exit(f"the authors' config gives {cfg['training']['n_epochs']} epochs, not {EPOCHS}")
     device = cfg["device"]
