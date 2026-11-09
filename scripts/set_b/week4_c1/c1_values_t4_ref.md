@@ -40,3 +40,12 @@
 | adversarial | 0.03 | 2 | raw | 334.66 | 473.81 |  |
 | adversarial | 0.03 | 2 | rescale | 310.24 | 473.81 | 0.0782 |
 | adversarial | 0.03 | 2 | standardize | 606.41 | 639.93 | 0.0921 |
+| ncsa | 0 | 0 | raw | 55.93 | 199.73 |  |
+| ncsa | 0 | 0 | rescale | 55.83 | 199.73 | 0.0205 |
+| ncsa | 0 | 0 | standardize | 192.43 | 294.75 | 0.0208 |
+| ncsa | 0 | 1 | raw | 51.11 | 188.17 |  |
+| ncsa | 0 | 1 | rescale | 51.46 | 188.17 | 0.0190 |
+| ncsa | 0 | 1 | standardize | 195.01 | 297.14 | 0.0205 |
+| ncsa | 0 | 2 | raw | 50.09 | 182.83 |  |
+| ncsa | 0 | 2 | rescale | 50.73 | 182.83 | 0.0181 |
+| ncsa | 0 | 2 | standardize | 180.42 | 279.17 | 0.0193 |

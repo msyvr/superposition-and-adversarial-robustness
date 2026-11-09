@@ -247,6 +247,42 @@
    "reference_norm_adversarial": 5.006533106020141,
    "mean_norm_adversarial": 6.1790100813230175,
    "scale_adversarial": 0.8102484119831972
+  },
+  {
+   "group": "ncsa",
+   "epsilon": 0.0,
+   "run": 0,
+   "stage": "layer4.1",
+   "reference_norm_clean": 5.006533106020141,
+   "mean_norm_clean": 5.010253249121033,
+   "scale_clean": 0.9992574939996208,
+   "reference_norm_adversarial": 5.006533106020141,
+   "mean_norm_adversarial": 5.010253249121033,
+   "scale_adversarial": 0.9992574939996208
+  },
+  {
+   "group": "ncsa",
+   "epsilon": 0.0,
+   "run": 1,
+   "stage": "layer4.1",
+   "reference_norm_clean": 5.006533106020141,
+   "mean_norm_clean": 4.984523847802466,
+   "scale_clean": 1.004415518691395,
+   "reference_norm_adversarial": 5.006533106020141,
+   "mean_norm_adversarial": 4.984523847802466,
+   "scale_adversarial": 1.004415518691395
+  },
+  {
+   "group": "ncsa",
+   "epsilon": 0.0,
+   "run": 2,
+   "stage": "layer4.1",
+   "reference_norm_clean": 5.006533106020141,
+   "mean_norm_clean": 4.975936452092945,
+   "scale_clean": 1.0061489237697814,
+   "reference_norm_adversarial": 5.006533106020141,
+   "mean_norm_adversarial": 4.975936452092945,
+   "scale_adversarial": 1.0061489237697814
   }
  ],
  "scale_definition": "scale = reference_norm / the model's own mean norm, applied separately to clean and adversarial activations (count.apply_condition, 'rescale')",
