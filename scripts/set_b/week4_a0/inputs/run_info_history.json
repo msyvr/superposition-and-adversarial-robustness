@@ -1,5 +1,55 @@
 [
   {
+    "hf_commit": "b7eaccd93c0acd93396b8e34db9fa29c44475da8",
+    "date": "2026-11-04T08:18:42.000Z",
+    "path": "set_b/cifar10_resnet18/batch128/eps_0.02/run_2/run_info.json",
+    "sha256": "2f14c8cbf77eecea7ba55bbccb2202f473a4fea334843dd12a4792ba2d47dfb1",
+    "run_info": {
+      "epsilon": 0.02,
+      "run": 2,
+      "training_seed": 44,
+      "smoke": false,
+      "classes": 10,
+      "n_epochs": 200,
+      "checkpoint_every": 10,
+      "batch_size": 128,
+      "allow_tf32": false,
+      "per_epoch_adv_eval": false,
+      "monitor_images": 1000,
+      "monitor_image_order_seed": 42,
+      "gpu": "Quadro RTX 6000",
+      "torch": "2.6.0+cu124",
+      "authors_commit": "acd8e776a7a484488726378724f4b1b047837947",
+      "ckpt_train": "2026-11-02 v4 (optional per-epoch attacked evaluation)",
+      "repo_commit": "485a9362e61b3ffc24b9f212a00f44df6d6eee6c"
+    }
+  },
+  {
+    "hf_commit": "0195acb2099d42603cbbfe3e6b139e0ca232e124",
+    "date": "2026-11-04T02:27:39.000Z",
+    "path": "set_b/cifar10_resnet18/batch128/eps_0.02/run_2/run_info.json",
+    "sha256": "11f87ec87cbd5fc1fdfcf6d52603a8e24ae84905ede6c2cd5968272f5180834d",
+    "run_info": {
+      "epsilon": 0.02,
+      "run": 2,
+      "training_seed": 44,
+      "smoke": false,
+      "classes": 10,
+      "n_epochs": 200,
+      "checkpoint_every": 10,
+      "batch_size": 128,
+      "allow_tf32": false,
+      "per_epoch_adv_eval": false,
+      "monitor_images": 1000,
+      "monitor_image_order_seed": 42,
+      "gpu": "NVIDIA L40S",
+      "torch": "2.6.0+cu124",
+      "authors_commit": "acd8e776a7a484488726378724f4b1b047837947",
+      "ckpt_train": "2026-11-02 v4 (optional per-epoch attacked evaluation)",
+      "repo_commit": "485a9362e61b3ffc24b9f212a00f44df6d6eee6c"
+    }
+  },
+  {
     "hf_commit": "bc2f39d25cf6be8b20bbfe9caccb3f2cb92ae049",
     "date": "2026-11-03T14:56:41.000Z",
     "path": "set_b/cifar10_resnet18/batch128/eps_0.01/run_0/run_info.json",
