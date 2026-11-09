@@ -13882,9 +13882,10 @@
     }
   ],
   "source_hashes": {
-    "scripts/exact/week1_a1/compute.py": "0588a30a26cf006eab7d776976697efcc8fb865a43564b0d74f92491ddd59ffa",
+    "config.toml:[track_a.a1]": "062b7b622ff254c034c094c992c95be6e06d675d82a0eff1217d88300a1cbfa0",
+    "scripts/exact/week1_a1/compute.py": "eeaaf8ee09d07bbdca463b8cd08239250986426e1ac528734c920267b41faa6c",
     "scripts/exact/week1_a1/PROTOCOL.md": "d7378bdf98f524ded22268b4133e9ed7bcacd7d0316f3d033f899ff534d6bd4e",
-    "config.toml": "622eb391bceb06fd600438ff32b044c675ba151d38b5c557dfd5ba563d30fc1f"
+    "scripts/exact/week1_a1/provenance.py": "54f4f97ac4423d50198b00714ff2ae6d72025b85b391438d1bfc039545f42d51"
   },
   "status": "pair_checks_passed_pentagon_computed"
 }

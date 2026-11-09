@@ -1,15 +1,15 @@
 """A1: fixed-code radii; run from the team root with uv run python <this file>."""
 
 import csv
-import hashlib
 import itertools
 import json
 import math
 from pathlib import Path
 
 import numpy as np
+from provenance import source_hashes
 
-from iuha.config import ROOT, load
+from iuha.config import load
 
 HERE = Path(__file__).resolve().parent
 
@@ -153,12 +153,7 @@ def main():
                             )
         output["pair" if n == 2 else "pentagon"] = rows
     output["dictionaries"] = saved_codes
-    output["source_hashes"] = {
-        str(p.relative_to(ROOT)).replace("\\", "/"): hashlib.sha256(
-            p.read_bytes()
-        ).hexdigest()
-        for p in (HERE / "compute.py", HERE / "PROTOCOL.md", ROOT / "config.toml")
-    }
+    output["source_hashes"] = source_hashes(cfg)
     output["status"] = "pair_checks_passed_pentagon_computed"
     (HERE / "radii.json").write_text(
         json.dumps(output, indent=2, allow_nan=False) + "\n",

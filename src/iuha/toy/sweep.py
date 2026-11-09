@@ -46,6 +46,9 @@ NON_TRAINING_FIELDS = frozenset({
 })
 
 
+PENALTY_ARM = "penalty"  # week 3's control arm (iuha.toy.penalty); its jobs come from penalty.penalty_jobs
+
+
 @dataclass(frozen=True)
 class Job:
     arm: str
@@ -66,39 +69,65 @@ def weights_path(out_dir, job):
     return Path(out_dir) / job.arm / f"s{job.sparsity_index:02d}_r{job.restart:02d}.npz"
 
 
-def training_settings(settings):
-    return json.dumps({name: getattr(settings, name) for name in TRAINING_FIELDS}, sort_keys=True)
+def training_settings(settings, coefficient=None):
+    """The settings that made a model. A penalty-arm model's include its coefficient (week 3, B6); the other arms'
+    are as week 2 wrote them, so their files still read."""
+    fields = {name: getattr(settings, name) for name in TRAINING_FIELDS}
+    if coefficient is not None:
+        fields["penalty_coefficient"] = coefficient
+    return json.dumps(fields, sort_keys=True)
 
 
-def read_saved(path, settings, job):
+def check_coefficient(job, coefficient):
+    """A penalty-arm job needs its coefficient, and no other arm takes one."""
+    if job.arm == PENALTY_ARM and coefficient is None:
+        raise ValueError(f"a penalty-arm job needs its coefficient: {job}")
+    if job.arm != PENALTY_ARM and coefficient is not None:
+        raise ValueError(f"only the penalty arm takes a coefficient, not {job.arm}")
+
+
+def job_coefficient(job, coefficients):
+    """The coefficient of a job's sparsity from coefficients (sparsity index to coefficient), for a penalty job."""
+    return coefficients[job.sparsity_index] if job.arm == PENALTY_ARM else None
+
+
+def read_saved(path, settings, job, coefficient=None):
     """The saved file's arrays, after checking that it holds this job, trained with these training settings."""
+    check_coefficient(job, coefficient)
     with np.load(path) as saved:
         arrays = {name: saved[name] for name in saved.files}
     if json.loads(str(arrays["job"])) != dataclasses.asdict(job):
         raise ValueError(f"{path} holds another job: {arrays['job']}, not {dataclasses.asdict(job)}")
-    if str(arrays["training_settings"]) != training_settings(settings):
+    if str(arrays["training_settings"]) != training_settings(settings, coefficient):
         raise ValueError(f"{path} was trained with other settings: {arrays['training_settings']}")
     return arrays
 
 
-def missing_jobs(jobs, settings, out_dir):
+def missing_jobs(jobs, settings, out_dir, coefficients=None):
     """The jobs without a saved file. Every saved file is checked first, so a bad one stops the grid before any
-    model trains, not after."""
+    model trains, not after. coefficients maps a penalty job's sparsity index to its coefficient."""
     saved = [job for job in jobs if weights_path(out_dir, job).exists()]
     for job in saved:
-        read_saved(weights_path(out_dir, job), settings, job)
+        read_saved(weights_path(out_dir, job), settings, job, job_coefficient(job, coefficients))
     return [job for job in jobs if job not in saved]
 
 
-def train_and_save(job, settings, out_dir, device):
+def train_and_save(job, settings, out_dir, device, coefficient=None):
     """Trains the job's model unless its file exists, and saves W, b, and how it was trained. The file is written
     under a temporary name that does not end in .npz, synced to disk, and renamed when complete, so a file that
     exists is whole."""
+    check_coefficient(job, coefficient)
     path = weights_path(out_dir, job)
     if path.exists():
-        read_saved(path, settings, job)
+        read_saved(path, settings, job, coefficient)
         return path
-    model, seconds = train_model(job.arm, job.sparsity, job.restart, settings, device)
+    if job.arm == PENALTY_ARM:
+        # Imported here: penalty.py builds its jobs from Job, so it imports this module.
+        from .penalty import train_penalty_model
+
+        model, seconds = train_penalty_model(job.sparsity, job.restart, coefficient, settings, device)
+    else:
+        model, seconds = train_model(job.arm, job.sparsity, job.restart, settings, device)
     path.parent.mkdir(parents=True, exist_ok=True)
     partial = path.with_name(f"{path.name}.tmp{os.getpid()}")
     with open(partial, "wb") as f:
@@ -107,7 +136,7 @@ def train_and_save(job, settings, out_dir, device):
             w=model.w.detach().cpu().numpy(),
             b=model.b.detach().cpu().numpy(),
             job=json.dumps(dataclasses.asdict(job)),
-            training_settings=training_settings(settings),
+            training_settings=training_settings(settings, coefficient),
             train_seconds=seconds,
             device=device.type,
             torch_version=torch.__version__,
@@ -118,9 +147,9 @@ def train_and_save(job, settings, out_dir, device):
     return path
 
 
-def load_model(path, settings, job):
+def load_model(path, settings, job, coefficient=None):
     """The saved model of this job, and a record of its training time, device, and torch version."""
-    saved = read_saved(path, settings, job)
+    saved = read_saved(path, settings, job, coefficient)
     model = Model(settings.n_features, settings.n_hidden, settings.init_std)
     with torch.no_grad():
         model.w.copy_(torch.from_numpy(saved["w"]))

@@ -1,0 +1,208 @@
+{
+ "stage": "layer1.1",
+ "task": "C5 (secondary)",
+ "reference": "t4",
+ "role": "C5: secondary result",
+ "models": [
+  {
+   "group": "t4",
+   "epsilon": 0.0,
+   "run": 0,
+   "dir": "week4_c1/t4_ref/t4/eps_0.0/run_0/layer1.1"
+  },
+  {
+   "group": "t4",
+   "epsilon": 0.0,
+   "run": 1,
+   "dir": "week4_c1/t4_ref/t4/eps_0.0/run_1/layer1.1"
+  },
+  {
+   "group": "t4",
+   "epsilon": 0.0,
+   "run": 2,
+   "dir": "week4_c1/t4_ref/t4/eps_0.0/run_2/layer1.1"
+  },
+  {
+   "group": "adversarial",
+   "epsilon": 0.01,
+   "run": 0,
+   "dir": "week4_c1/t4_ref/adversarial/eps_0.01/run_0/layer1.1"
+  },
+  {
+   "group": "adversarial",
+   "epsilon": 0.01,
+   "run": 1,
+   "dir": "week4_c1/t4_ref/adversarial/eps_0.01/run_1/layer1.1"
+  },
+  {
+   "group": "adversarial",
+   "epsilon": 0.01,
+   "run": 2,
+   "dir": "week4_c1/t4_ref/adversarial/eps_0.01/run_2/layer1.1"
+  },
+  {
+   "group": "adversarial",
+   "epsilon": 0.02,
+   "run": 0,
+   "dir": "week4_c1/t4_ref/adversarial/eps_0.02/run_0/layer1.1"
+  },
+  {
+   "group": "adversarial",
+   "epsilon": 0.02,
+   "run": 1,
+   "dir": "week4_c1/t4_ref/adversarial/eps_0.02/run_1/layer1.1"
+  },
+  {
+   "group": "adversarial",
+   "epsilon": 0.02,
+   "run": 2,
+   "dir": "week4_c1/t4_ref/adversarial/eps_0.02/run_2/layer1.1"
+  },
+  {
+   "group": "adversarial",
+   "epsilon": 0.03,
+   "run": 0,
+   "dir": "week4_c1/t4_ref/adversarial/eps_0.03/run_0/layer1.1"
+  },
+  {
+   "group": "adversarial",
+   "epsilon": 0.03,
+   "run": 1,
+   "dir": "week4_c1/t4_ref/adversarial/eps_0.03/run_1/layer1.1"
+  },
+  {
+   "group": "adversarial",
+   "epsilon": 0.03,
+   "run": 2,
+   "dir": "week4_c1/t4_ref/adversarial/eps_0.03/run_2/layer1.1"
+  }
+ ],
+ "clean_mean_norms": [
+  0.9553213696459072,
+  1.0364329007470747,
+  0.9537454832571449,
+  1.656268719401741,
+  1.698984270876057,
+  1.5305776504848623,
+  1.7831192687190653,
+  1.737029448327094,
+  1.7155897001386624,
+  1.7453626313633526,
+  1.7197173899655034,
+  1.7246049661554712
+ ],
+ "gpus": [
+  "NVIDIA A100-SXM4-40GB",
+  "NVIDIA A100-SXM4-80GB"
+ ],
+ "level": 0.95,
+ "status": "secondary (B2 rechecks the primary only)",
+ "measures": {
+  "count": {
+   "measure": "count",
+   "status": "computed",
+   "published_sign": 1,
+   "p_condition": "raw",
+   "g_condition": "rescale",
+   "epsilons": [
+    0.0,
+    0.0,
+    0.0,
+    0.01,
+    0.01,
+    0.01,
+    0.02,
+    0.02,
+    0.02,
+    0.03,
+    0.03,
+    0.03
+   ],
+   "p_values": [
+    48.458605735466705,
+    46.13935869595633,
+    56.59131202689488,
+    45.2486982353299,
+    43.0047661278315,
+    50.82075239694706,
+    49.2852229590344,
+    48.06718699801567,
+    45.672839723508545,
+    46.28413573209546,
+    46.72032597270645,
+    49.70948268464442
+   ],
+   "g_values": [
+    48.74342357611952,
+    45.71203693955455,
+    57.04874950666978,
+    40.76378863964981,
+    36.927370766801936,
+    45.938233060167924,
+    44.088437071290244,
+    43.53272757923459,
+    39.91280850573511,
+    42.49801164747655,
+    42.70335962086641,
+    45.63386741900605
+   ],
+   "p_normalized": [
+    0.9615484683298914,
+    0.9155283981138048,
+    1.1229231335563037,
+    0.8978553101510091,
+    0.8533296898147604,
+    1.0084197818942153,
+    0.9779507670166423,
+    0.9537816726955672,
+    0.9062714127631989,
+    0.9184011620993981,
+    0.9270563442160593,
+    0.9863692157760089
+   ],
+   "g_normalized": [
+    0.9651894868584346,
+    0.9051636967608941,
+    1.1296468163806714,
+    0.807181304736772,
+    0.7312147450164431,
+    0.9096427033953635,
+    0.873014097722857,
+    0.8620102551502902,
+    0.7903306812368204,
+    0.8415214001223256,
+    0.8455875836302209,
+    0.9036158284765018
+   ],
+   "r_p": {
+    "estimate": -1.42040254370059,
+    "low": -5.454010545029943,
+    "high": 2.6132054576287627,
+    "df": 10
+   },
+   "r_g": {
+    "estimate": -3.8350309411715577,
+    "low": -9.235077196853997,
+    "high": 1.5650153145108816,
+    "df": 10
+   },
+   "delta": {
+    "estimate": 2.4146283974709664,
+    "low": 0.24786858768268027,
+    "high": 4.581388207259252,
+    "df": 10
+   },
+   "norm_ratio": 1.7619030458424436,
+   "outcome": "not reproduced",
+   "share": null,
+   "models": 12
+  },
+  "topk": {
+   "measure": "TopK error, k = 16",
+   "status": "not yet measured",
+   "missing_files": 24,
+   "p_condition": "standardize",
+   "g_condition": "rescale"
+  }
+ }
+}

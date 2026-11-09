@@ -1,0 +1,28 @@
+# Week 4 A7 NCSA controls; all settings match the pinned production config except epsilon and prefix.
+
+[authors]
+repo = "https://github.com/leonardbereska/superposition-measurement"
+commit = "acd8e776a7a484488726378724f4b1b047837947"   # the version every set (b) model uses
+
+[runs]
+epsilons = [0.0]   # A7 NCSA epsilon=0 control; preserves the original T4 baseline
+run_indices = [0, 1, 2]         # training seed = 42 + run index; runs 3 and 4 (seeds 45, 46) are X2
+concurrent = 3                  # runs trained at the same time on the one GPU
+
+[training]
+batch_size = 128                # the paper's
+n_epochs = 200
+checkpoint_every = 10
+allow_tf32 = false              # false keeps full FP32, as on the T4 that trained the epsilon = 0 models
+per_epoch_adv_eval = false      # skip the authors' attacked accuracy on all 10,000 test images after each epoch:
+                                # it feeds only the log and best_model.pt; model.pt is measured (week 4 C0)
+
+[monitor]
+images = 1000                   # clean and PGD accuracy logged every epoch on these test images
+image_order_seed = 42           # the first 1,000 of the C2/C3 image order
+
+[storage]
+hf_repo = "algoverse-iua/week2-c1-checkpoints"
+prefix = "set_b_ncsa_controls/cifar10_resnet18/batch128"            # + /eps_<epsilon>/run_<index>/
+cifar10_hf_path = "data/cifar-10-batches-py"          # CIFAR-10 in the repo, so the A100 never waits on a download
+work_dir = "~/a100_work"                              # authors' code, data, checkpoints and logs; outside the git repo

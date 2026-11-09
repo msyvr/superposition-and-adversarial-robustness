@@ -1,15 +1,15 @@
 """Independent A1 replay, including minimum-norm constrained boundary solves."""
 
-import hashlib
 import json
 import math
 from decimal import Decimal, localcontext
 from pathlib import Path
 
 import numpy as np
+from provenance import source_hashes
 from scipy.optimize import minimize
 
-from iuha.config import ROOT
+from iuha.config import load
 
 HERE = Path(__file__).resolve().parent
 
@@ -17,8 +17,9 @@ HERE = Path(__file__).resolve().parent
 def main():
     data = json.loads((HERE / "radii.json").read_text(encoding="utf-8"))
     tolerance = data["settings"]["numerical_tolerance"]
-    for path, digest in data["source_hashes"].items():
-        assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == digest
+    settings = load()["track_a"]["a1"]
+    assert data["settings"] == settings, "A1 settings differ from the saved result"
+    assert data["source_hashes"] == source_hashes(settings), "A1 source fingerprint mismatch"
     lookup = {
         (d["n"], d["convention"], d["model"]): np.array(d["W"])
         for d in data["dictionaries"]

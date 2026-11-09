@@ -49,6 +49,7 @@ Settings are read from `[track_a.a1]` in root config.toml through iuha.config.lo
 - `pentagon_radii.csv`: 40 rows for the assigned five-concept comparison.
 - `pentagon_all_states.csv`: all 640 concept/state/model/budget combinations, a finite audit of state dependence.
 - `radii.json`: identical results, dictionaries, settings and source hashes. Infinity is stored as the string `inf`, not invalid JSON; undefined quantities are null.
+  Source fingerprints normalize CRLF to LF. The config fingerprint hashes only the parsed, key-sorted A1 settings.
 - `verification.json`: independent tied-score replay, 60-digit algebraic sign checks, and 80 SLSQP minimum-norm boundary solves on the main tables. The exact inequality and attaining perturbation provide the proof; solver agreement alone would not.
 
 ## Limits and stopping decision
