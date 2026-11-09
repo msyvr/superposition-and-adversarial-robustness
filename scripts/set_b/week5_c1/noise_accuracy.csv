@@ -1,0 +1,13 @@
+group,epsilon,run,training_seed,model,clean,sigma_0.05,sigma_0.1,sigma_0.2,sigma_0.4,pgd20_week4_c2
+t4,0.0,0,42,week2_c1/cifar10_resnet18/batch128/eps_0.0/run_0/model.pt,88.57,82.6,63.17,26.53,14.41,0.0
+t4,0.0,1,43,week2_c1/cifar10_resnet18/batch128/eps_0.0/run_1/model.pt,88.93,83.17,62.69,24.27,12.87,0.0
+t4,0.0,2,44,week2_c1/cifar10_resnet18/batch128/eps_0.0/run_2/model.pt,89.36,82.92,62.99,26.37,13.9,0.0
+adversarial,0.01,0,42,set_b/cifar10_resnet18/batch128/eps_0.01/run_0/model.pt,84.36,84.13,83.69,77.29,46.95,25.06
+adversarial,0.01,1,43,set_b/cifar10_resnet18/batch128/eps_0.01/run_1/model.pt,84.26,84.08,83.24,74.8,45.33,23.95
+adversarial,0.01,2,44,set_b/cifar10_resnet18/batch128/eps_0.01/run_2/model.pt,84.9,84.64,83.25,74.2,41.73,24.7
+adversarial,0.02,0,42,set_b/cifar10_resnet18/batch128/eps_0.02/run_0/model.pt,80.8,80.8,80.47,75.49,54.34,34.18
+adversarial,0.02,1,43,set_b/cifar10_resnet18/batch128/eps_0.02/run_1/model.pt,81.22,81.06,80.08,73.28,49.27,34.56
+adversarial,0.02,2,44,set_b/cifar10_resnet18/batch128/eps_0.02/run_2/model.pt,80.71,80.55,79.57,73.2,47.04,34.43
+adversarial,0.03,0,42,set_b/cifar10_resnet18/batch128/eps_0.03/run_0/model.pt,77.9,77.85,77.39,73.66,55.27,37.45
+adversarial,0.03,1,43,set_b/cifar10_resnet18/batch128/eps_0.03/run_1/model.pt,78.4,78.4,77.53,72.27,52.4,37.26
+adversarial,0.03,2,44,set_b/cifar10_resnet18/batch128/eps_0.03/run_2/model.pt,78.16,78.16,77.07,71.21,47.52,37.16
