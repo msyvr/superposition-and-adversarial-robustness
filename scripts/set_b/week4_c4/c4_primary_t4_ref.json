@@ -95,7 +95,7 @@
   "NVIDIA A100-SXM4-80GB"
  ],
  "level": 0.95,
- "status": "to be posted once B2 confirms",
+ "status": "B2 confirmed (week 4 B2, against ee29c7a)",
  "measures": {
   "count": {
    "measure": "count",
@@ -308,8 +308,7 @@
    "norm_ratio": 1.2507626095795072,
    "outcome": "not reproduced",
    "share": null,
-   "models": 12,
-   "pending": "B2's convergence check (week 4 B2) not yet posted"
+   "models": 12
   }
  }
 }

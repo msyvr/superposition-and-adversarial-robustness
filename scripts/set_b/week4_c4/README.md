@@ -5,9 +5,11 @@ decision.py on set (b) at the deepest stage (layer4.1), per the preregistration 
 with no correction across the two. The ε = 0 baseline is the three T4 models (the registered outcome). The same
 computation with A7's three NCSA ε = 0 models as the baseline is reported beside it once those models are measured.
 
-**Status: to be posted once B2 confirms.** B2 reruns decision.py from the committed per-model values below and
-confirms every number in `c4_primary_t4_ref.json`; the primary enters the paper only once the two agree. The
-registered result is the five-run one (week 9, X2) if X2 completes; this is the three-run computation.
+**Status: B2 confirmed** (week 4 B2, against `ee29c7a`): `b2_recheck.py` reruns decision.py from the committed
+per-model values below and all 21 checks pass ([#60](https://github.com/msyvr/iuha/pull/60)), including the
+adversarial norm ratio and the twelve adversarial norms.
+TopK's convergence check is posted too (#52; see below). The registered result is the five-run one (X2) if X2
+completes; this is the three-run computation.
 
 ## Result (T4 baseline)
 
@@ -17,14 +19,20 @@ Slopes on ε of each condition's values, normalized by its own ε = 0 mean; 95% 
 | Measure | P | G | R_P | R_G | Δ | Norm ratio, clean (adversarial) | Outcome | Share Δ/R_P |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | count | raw | rescale | +157.876 [+129.722, +186.030] | +142.796 [+118.026, +167.565] | +15.080 [+11.076, +19.085] | 1.2508 (1.2291) | **remains** | 0.096 |
-| TopK error, k = 16 | standardize | rescale | +108.959 [+73.646, +144.272] | +92.514 [+56.444, +128.585] | +16.444 [+11.360, +21.528] | 1.2508 | **not reproduced** (pending: B2's convergence check) | |
+| TopK error, k = 16 | standardize | rescale | +108.959 [+73.646, +144.272] | +92.514 [+56.444, +128.585] | +16.444 [+11.360, +21.528] | 1.2508 | **not reproduced** | |
 
 - **count:** R_P lies above zero (the published sign, +1, is reproduced) and R_G lies above zero too, so the rise
   remains under the global rescale. The share Δ / R_P = 0.096.
 - **TopK error:** the published sign is −1 (the error falls with ε); R_P lies above zero, so the published sign is not
-  reproduced. **Pending** until B2's convergence check is posted (week 4 B2): every fit ran 50 epochs, and the late
-  decline of the per-epoch loss looks different at ε = 0 and ε > 0, which is the case B2 checks first. Rerun with
-  `--topk-convergence-posted` to drop the mark once it is posted.
+  reproduced.
+- **TopK convergence** (week 4 B2, #52, `scripts/set_b/week4_b2/README.md`): the 50-epoch fits are not fully
+  converged, and how far they are from it depends on ε (the decline over epochs 41–50 differs by ε 17 times the mean
+  seed spread standardized, 6 times rescaled; ε = 0 is the furthest). In a 150-epoch refit of run 0's ε = 0 and
+  ε = 0.03 models the error still rises with ε, so R_P's sign, and the outcome, do not depend on the 50-epoch cap.
+  The 50-epoch values understate the normalized rise: from epoch 50 to 150 the normalized ratio grows 19.3 percent
+  standardized and 16.5 percent rescaled, while in absolute error the gap narrows by about 9 percent and stays
+  large. The ε = 0 fits' single loss spikes all come after epoch 115, so they do not affect these fits. Under B2's
+  rule the refit makes the outcome final, so it carries no stronger label (the mentor, November 10).
 - **Norm ratios** (section 3): the mean activation norm of the ε = 0.03 models over the ε = 0 models, 1.2508 on clean
   inputs and 1.2291 on adversarial inputs. The adversarial ratio applies to the count, which reads both input types;
   TopK reads clean inputs only.
@@ -68,7 +76,7 @@ Compare with `c4_primary_t4_ref.json` (`measures.count`, `measures.topk`). The p
 | --- | --- |
 | `c4_primary.py` | reads C1's values from Hugging Face, applies decision.py, writes the files below; `--reference ncsa` for A7, `--stage` for C5 |
 | `c4_values_t4_ref.csv` | every model's P and G values per measure (raw and normalized), clean mean norm, and the count's adversarial mean norm: decision.py's inputs |
-| `c4_primary_t4_ref.json` | R_P, R_G, Δ (estimate, interval, df), norm ratios (clean; the count's adversarial), outcome, share, and TopK's pending mark |
+| `c4_primary_t4_ref.json` | R_P, R_G, Δ (estimate, interval, df), norm ratios (clean; the count's adversarial), outcome, share, and whether TopK's convergence check is posted |
 | `c4_primary_t4_ref.md` | the same, as a table |
 | `c4_slopes_t4_ref.png` | normalized P and G against ε, with both slopes, per measure |
 
@@ -80,5 +88,6 @@ No GPU. From the repository root, with `HF_TOKEN` set:
 uv run --with huggingface_hub --with matplotlib --with scipy python scripts/set_b/week4_c4/c4_primary.py
 ```
 
-A7's baseline, once the NCSA controls are measured in C1: add `--reference ncsa` (writes `*_ncsa_ref.*`). On Windows,
+The committed files were written with `--topk-convergence-posted --b2-confirmed ee29c7a` (drop TopK's pending mark;
+record B2's confirmation in the status line). A7's baseline: add `--reference ncsa` (writes `*_ncsa_ref.*`). On Windows,
 prefix `PYTHONUTF8=1` when redirecting the output to a file.

@@ -141,6 +141,8 @@ def main() -> None:
                     help="layer4.1 is C4's primary; the other stages are C5's secondary results")
     ap.add_argument("--topk-convergence-posted", action="store_true",
                     help="B2's TopK convergence check has been posted: drop the pending mark on TopK's outcome")
+    ap.add_argument("--b2-confirmed", metavar="COMMIT", default=None,
+                    help="B2 has rechecked these numbers against COMMIT: the status line says so")
     ap.add_argument("--out", type=Path, default=None,
                     help="default: next to this script for layer4.1, scripts/set_b/week4_c5 for the other stages")
     a = ap.parse_args()
@@ -219,8 +221,9 @@ def main() -> None:
                "models": [{"group": g, "epsilon": e, "run": r, "dir": d} for (g, e, r), d in zip(group, dirs,
                                                                                                   strict=True)],
                "clean_mean_norms": clean_norms, "gpus": gpus, "level": decision.LEVEL,
-               "status": ("to be posted once B2 confirms" if a.stage == STAGES[0]
-                          else "secondary (B2 rechecks the primary only)"),
+               "status": ("secondary (B2 rechecks the primary only)" if a.stage != STAGES[0]
+                          else f"B2 confirmed (week 4 B2, against {a.b2_confirmed})" if a.b2_confirmed
+                          else "to be posted once B2 confirms"),
                "measures": results}
     (a.out / f"{prefix}_primary_{tag}.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
     if rows:
