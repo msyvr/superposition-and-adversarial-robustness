@@ -6,13 +6,13 @@
  "inputs": [
   {
    "path": "scripts/set_b/week4_c4/c4_values_t4_ref.csv",
-   "commit": "2f4ef4f6648beca4b19a25eb974336f08f278452",
-   "sha256": "c6d3169491fb161d644ea787cb9b7013eaf7913b74b58a79cd97b5fce2e288ec"
+   "commit": "ee29c7af1aadc9feff04ee9123407fb720372238",
+   "sha256": "34d99ad189f928f450fdedb94fb9af02429db1efa1c06c797642f00b810b1e59"
   },
   {
    "path": "scripts/set_b/week4_c4/c4_primary_t4_ref.json",
-   "commit": "2f4ef4f6648beca4b19a25eb974336f08f278452",
-   "sha256": "0f61791b6c93fa6650f185a6cf3340895a410529654be2e5873336b584da008c"
+   "commit": "ee29c7af1aadc9feff04ee9123407fb720372238",
+   "sha256": "3341446f9b630ed9bbe257e7c23ea199c65c628be518f0117bb51a76587b39b5"
   },
   {
    "path": "scripts/set_b/week4_c1/c1_values_t4_ref.csv",
@@ -22,7 +22,7 @@
  ],
  "decision_py": {
   "path": "src/iuha/decision.py",
-  "head_commit": "f2f02ff34dbabdc99e9296b11c50249b46129a0c",
+  "head_commit": "fcee4be585d0cdf2ab8f20ad4ad08d6ca297a61b",
   "blob": "9e5bd0380baf00d0dc54fbd6e0d261aacb9c3252",
   "same_as_merge": true,
   "merge_commit": "8187f7e",
@@ -60,7 +60,9 @@
      "norm_ratio": 0.0,
      "outcome": 0.0,
      "share": 0.0,
-     "models": 0.0
+     "models": 0.0,
+     "norm_ratio_adversarial": 0.0,
+     "adversarial_mean_norms": 0.0
     },
     "B": {
      "published_sign": 0.0,
@@ -86,7 +88,9 @@
      "norm_ratio": 1.7752737667756177e-16,
      "outcome": 0.0,
      "share": 0.0,
-     "models": 0.0
+     "models": 0.0,
+     "norm_ratio_adversarial": 0.0,
+     "adversarial_mean_norms": 0.0
     },
     "C": {
      "published_sign": 0.0,
@@ -112,9 +116,12 @@
      "norm_ratio": 1.7752737667756177e-16,
      "outcome": 0.0,
      "share": 0.0,
-     "models": 0.0
+     "models": 0.0,
+     "norm_ratio_adversarial": 0.0,
+     "adversarial_mean_norms": 0.0
     }
    },
+   "unreached": [],
    "models_match": true,
    "clean_norms": {
     "A": 0.0,
@@ -203,6 +210,7 @@
      "models": 0.0
     }
    },
+   "unreached": [],
    "models_match": true,
    "clean_norms": {
     "A": 0.0,
@@ -879,6 +887,8 @@
    "topk.clean_norms.B": true,
    "count.csv_normalized_vs_file": true,
    "topk.csv_normalized_vs_file": true,
+   "count.every_number_reached": true,
+   "topk.every_number_reached": true,
    "c1_consistency": true,
    "decision_py_is_merged_version": true,
    "level": true

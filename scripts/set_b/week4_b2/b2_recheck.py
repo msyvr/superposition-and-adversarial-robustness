@@ -4,7 +4,7 @@ Written by team iuha (Track B). Reruns decision.py on C's committed per-model va
 C4's primary file, scripts/set_b/week4_c4/c4_primary_t4_ref.json. C's files are read through git at pinned commits,
 so the output names exactly what was checked, and the check runs from any clean checkout that has the commits:
 
-  --c4-ref  C4's commit (default: #43's head): c4_values_t4_ref.csv and c4_primary_t4_ref.json
+  --c4-ref  C4's commit (default: #43's final head, as merged): c4_values_t4_ref.csv and c4_primary_t4_ref.json
   --c1-ref  C1's commit (default: #42's head): c1_values_t4_ref.csv, the copy that carries the TopK columns
 
 Each number in C4's file is reached three ways:
@@ -14,6 +14,10 @@ Each number in C4's file is reached three ways:
      files), then decision.activation_outcome;
   C  route B's inputs, normalized here, with each slope and interval from scipy.stats.linregress rather than
      decision.slope_interval, and the outcome from decision.classify_activation.
+
+The count's adversarial-input norm ratio, which C4 reports beside the clean-input one, and its per-model adversarial
+norms go through the same three routes. A number in C4's file that no route reaches fails the recheck, so a field
+C4 adds later cannot pass unchecked.
 
 Route A must match C4's per-model numbers exactly (same floats, same code). Its slopes and interval ends may differ in
 the last place or two (MAX_REL below): numpy's dot products go through the machine's BLAS, whose summation order is
@@ -47,7 +51,7 @@ from scipy import stats
 from iuha import decision
 
 HERE = Path(__file__).resolve().parent
-C4_REF = "2f4ef4f6648beca4b19a25eb974336f08f278452"  # PR #43's head, approved by Monica
+C4_REF = "ee29c7af1aadc9feff04ee9123407fb720372238"  # PR #43's final head, merged as 90ed4ef on November 8
 C1_REF = "2281ce8a6bb44a6bfbe1070c283e8e7c087f8ce1"  # PR #42's head, approved by Monica
 DECISION_MERGE = "8187f7e"  # decision.py's merge (#20), recorded in docs/prereg.md
 C4_VALUES = "scripts/set_b/week4_c4/c4_values_t4_ref.csv"
@@ -60,6 +64,7 @@ REFERENCE = "t4"
 MEASURES = {"count": ("raw", "rescale", "count"), "topk": ("standardize", "rescale", "topk_k16")}
 MAX_REL = {"A": 1e-15, "B": 1e-12, "C": 1e-9}
 PER_MODEL = ("epsilons", "p_values", "g_values", "p_normalized", "g_normalized")  # exact on route A
+ADVERSARIAL_RATIO = ("count",)  # measures whose adversarial-input norm ratio C4 reports (week 4, B5)
 FIT_PLACES = 5e-5  # C1's fit_counts column prints each fit to four places
 CONSISTENCY_REL = 1e-12
 
@@ -90,11 +95,13 @@ def rows_of(text: str) -> list[dict]:
 def inputs_from_c4(rows: list[dict], measure: str) -> dict:
     """Route A: decision.py's inputs as C4 committed them."""
     mine = [r for r in rows if r["measure"] == measure]
+    adversarial = ({"adversarial_norms": [float(r["adversarial_mean_norm"]) for r in mine]}
+                   if measure in ADVERSARIAL_RATIO else {})  # C4 fills the column for these measures only
     return {"models": [(r["group"], float(r["epsilon"]), int(r["run"])) for r in mine],
             "epsilons": [float(r["epsilon"]) for r in mine],
             "p_values": [float(r["p_value"]) for r in mine],
             "g_values": [float(r["g_value"]) for r in mine],
-            "clean_norms": [float(r["clean_mean_norm"]) for r in mine]}
+            "clean_norms": [float(r["clean_mean_norm"]) for r in mine], **adversarial}
 
 
 def inputs_from_c1(rows: list[dict], measure: str) -> dict:
@@ -107,7 +114,8 @@ def inputs_from_c1(rows: list[dict], measure: str) -> dict:
             "epsilons": [m[1] for m in models],
             "p_values": [float(cell[(*m, p_cond)][column]) for m in models],
             "g_values": [float(cell[(*m, g_cond)][column]) for m in models],
-            "clean_norms": [float(cell[(*m, p_cond)]["mean_norm_clean"]) for m in models]}
+            "clean_norms": [float(cell[(*m, p_cond)]["mean_norm_clean"]) for m in models],
+            "adversarial_norms": [float(cell[(*m, p_cond)]["mean_norm_adversarial"]) for m in models]}
 
 
 def interval_dict(interval: decision.Interval) -> dict:
@@ -119,12 +127,16 @@ def through_decision(inputs: dict, measure: str) -> dict:
     sign = decision.PUBLISHED_SIGN[measure]
     eps = inputs["epsilons"]
     res = decision.activation_outcome(inputs["p_values"], inputs["g_values"], eps, sign, inputs["clean_norms"])
-    return {"published_sign": sign, "p_condition": MEASURES[measure][0], "g_condition": MEASURES[measure][1],
+    out = {"published_sign": sign, "p_condition": MEASURES[measure][0], "g_condition": MEASURES[measure][1],
             "epsilons": eps, "p_values": inputs["p_values"], "g_values": inputs["g_values"],
             "p_normalized": list(decision.normalize(inputs["p_values"], eps)),
             "g_normalized": list(decision.normalize(inputs["g_values"], eps)),
             "r_p": interval_dict(res.r_p), "r_g": interval_dict(res.r_g), "delta": interval_dict(res.delta),
             "norm_ratio": res.norm_ratio, "outcome": res.outcome, "share": res.share, "models": res.models}
+    if measure in ADVERSARIAL_RATIO:
+        out |= {"norm_ratio_adversarial": decision.norm_ratio(inputs["adversarial_norms"], eps),
+                "adversarial_mean_norms": list(inputs["adversarial_norms"])}
+    return out
 
 
 def linregress_interval(x: np.ndarray, y: np.ndarray) -> decision.Interval:
@@ -142,12 +154,17 @@ def independent(inputs: dict, measure: str) -> dict:
     pn, gn = p / p[eps == 0].mean(), g / g[eps == 0].mean()
     r_p, r_g, delta = linregress_interval(eps, pn), linregress_interval(eps, gn), linregress_interval(eps, pn - gn)
     outcome = decision.classify_activation(r_p, r_g, delta, sign)
-    return {"published_sign": sign, "p_condition": MEASURES[measure][0], "g_condition": MEASURES[measure][1],
+    out = {"published_sign": sign, "p_condition": MEASURES[measure][0], "g_condition": MEASURES[measure][1],
             "epsilons": inputs["epsilons"], "p_values": inputs["p_values"],
             "g_values": inputs["g_values"], "p_normalized": pn.tolist(), "g_normalized": gn.tolist(),
             "r_p": interval_dict(r_p), "r_g": interval_dict(r_g), "delta": interval_dict(delta),
             "norm_ratio": float(norms[eps == eps.max()].mean() / norms[eps == 0].mean()), "outcome": outcome,
             "share": delta.estimate / r_p.estimate if outcome == decision.REMAINS else None, "models": int(eps.size)}
+    if measure in ADVERSARIAL_RATIO:
+        adv = np.array(inputs["adversarial_norms"])
+        out |= {"norm_ratio_adversarial": float(adv[eps == eps.max()].mean() / adv[eps == 0].mean()),
+                "adversarial_mean_norms": adv.tolist()}
+    return out
 
 
 def leaves(tree: dict, prefix: str = ""):
@@ -166,6 +183,19 @@ def field_difference(want, got) -> float:
     if a.shape != b.shape:
         return float("inf")
     return float(np.max(np.abs(a - b) / np.maximum(np.abs(a), np.finfo(float).tiny)))
+
+
+def is_number(value) -> bool:
+    """A number, or a non-empty list of numbers; not text, None, or a flag."""
+    if isinstance(value, list):
+        return bool(value) and all(is_number(v) for v in value)
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+
+def unreached(expected: dict, got: dict) -> list[str]:
+    """The numbers in C4's file that a route's output does not hold, so nothing compares them."""
+    reached = dict(leaves(got))
+    return sorted(field for field, value in leaves(expected) if is_number(value) and field not in reached)
 
 
 def compare(expected: dict, got: dict) -> dict:
@@ -207,11 +237,12 @@ def recheck(c4_rows: list[dict], c4_primary: dict, c1_rows: list[dict]) -> dict:
         expected = c4_primary["measures"][measure]
         a_in, b_in = inputs_from_c4(c4_rows, measure), inputs_from_c1(c1_rows, measure)
         file_models = [(m["group"], m["epsilon"], m["run"]) for m in c4_primary["models"]]
-        routes = {"A": compare(expected, through_decision(a_in, measure)),
-                  "B": compare(expected, through_decision(b_in, measure)),
-                  "C": compare(expected, independent(b_in, measure))}
+        outputs = {"A": through_decision(a_in, measure), "B": through_decision(b_in, measure),
+                   "C": independent(b_in, measure)}
+        routes = {route: compare(expected, out) for route, out in outputs.items()}
         measures[measure] = {
             "routes": routes,
+            "unreached": sorted(set().union(*(unreached(expected, out) for out in outputs.values()))),
             "models_match": a_in["models"] == file_models and b_in["models"] == file_models,
             "clean_norms": {"A": field_difference(c4_primary["clean_mean_norms"], a_in["clean_norms"]),
                             "B": field_difference(c4_primary["clean_mean_norms"], b_in["clean_norms"])},
@@ -232,6 +263,7 @@ def verdicts(measures: dict, consistency: list[dict], provenance: dict, level: f
     other |= {f"{m}.clean_norms.{route}": diff <= MAX_REL[route]
               for m, body in measures.items() for route, diff in body["clean_norms"].items()}
     other |= {f"{m}.csv_normalized_vs_file": body["csv_normalized_vs_file"] == 0.0 for m, body in measures.items()}
+    other |= {f"{m}.every_number_reached": not body["unreached"] for m, body in measures.items()}
     other |= {"c1_consistency": all(c["difference"] <= c["limit"] for c in consistency),
               "decision_py_is_merged_version": provenance["same_as_merge"] and provenance["working_tree_clean"],
               "level": level == decision.LEVEL}
@@ -268,7 +300,11 @@ def markdown(result: dict, c4_primary: dict) -> str:
                + (f"; failed: {', '.join(failed)}." if failed else "."))
     c1_line = (f"C1's file is consistent with itself ({len(result['c1_consistency'])} checks; the largest difference "
                f"is {worst_c1:.2f} of its limit).")
-    lines += ["", allowed, c1_line, "", "**Read:**", ""]
+    adversarial = [f"The {c4_primary['measures'][m]['measure']}'s adversarial-input norm ratio: "
+                   f"{c4_primary['measures'][m]['norm_ratio_adversarial']:.4f}, reached by routes A, B and C "
+                   f"with its {len(c4_primary['measures'][m]['adversarial_mean_norms'])} per-model norms."
+                   for m in ADVERSARIAL_RATIO if "norm_ratio_adversarial" in c4_primary["measures"][m]]
+    lines += ["", *adversarial, *([""] if adversarial else []), allowed, c1_line, "", "**Read:**", ""]
     for item in result["inputs"]:
         lines.append(f"- `{item['path']}` at `{item['commit'][:7]}`, SHA-256 `{item['sha256'][:16]}…`")
     prov = result["decision_py"]
