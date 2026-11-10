@@ -6,7 +6,8 @@ deepest stage (layer4.1): the count (`src/iuha/measures/count.py`) and the compa
 (`src/iuha/measures/topk.py`, standardize and global rescale), and the activation statistics. These are the values the
 primary (C4) reads. `c1_measure.py` also measures C5's four earlier stages; their table is C5's.
 
-**Still to come in C1:** A7's three NCSA ε = 0 controls, measured in this same setup (waiting for their final paths).
+A7's three NCSA ε = 0 controls are measured in the same setup, both as models alongside the twelve (rescaled to the T4
+trio) and as the reference of a second rescale (to the NCSA trio, for C4's second baseline): see "NCSA controls" below.
 
 ## Values (layer4.1, global rescale to the T4 models)
 
@@ -45,6 +46,46 @@ epoch at which the 1 percent rule would have stopped). Clean inputs only, every 
 on the same Colab A100-SXM4-80GB and torch (2.11.0+cu130) as the count, TF32 off; about 5 minutes per model. The
 outcome is C4's.
 
+## NCSA controls (A7)
+
+A7's three ε = 0 models (`set_b_ncsa_controls/…`, training seeds 42–44), measured as the twelve.
+
+**As models, rescaled to the T4 trio** (`c1_values_t4_ref.*`, group `ncsa`), side by side with the T4 ε = 0 models,
+run i beside run i (the same training seed, 42 + i), as A7's dated section asks:
+
+| Measure | T4 run 0 | NCSA run 0 | T4 run 1 | NCSA run 1 | T4 run 2 | NCSA run 2 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Count, raw | 53.98 | 55.93 | 54.89 | 51.11 | 53.70 | 50.09 |
+| Count, rescale | 54.35 | 55.83 | 55.24 | 51.46 | 53.45 | 50.73 |
+| Count, standardize | 200.76 | 192.43 | 195.41 | 195.01 | 192.77 | 180.42 |
+| Comparison, raw = rescale | 194.86 | 199.73 | 195.69 | 188.17 | 195.63 | 182.83 |
+| Comparison, standardize | 296.54 | 294.75 | 302.31 | 297.14 | 294.36 | 279.17 |
+| TopK k = 16, standardize | 0.0206 | 0.0208 | 0.0211 | 0.0205 | 0.0202 | 0.0193 |
+| TopK k = 16, rescale | 0.0192 | 0.0205 | 0.0196 | 0.0190 | 0.0192 | 0.0181 |
+
+The NCSA raw counts (50.09–55.93, mean about 52.4) bracket the T4 trio's (53.70–54.89); their TopK errors match
+T4's (standardize 0.0207).
+
+**As the reference, rescale to the NCSA trio** (`c1_values_ncsa_ref.*`, `c1_rescale_ncsa_ref.json`; Hugging Face
+`week4_c1/ncsa_ref/`): the nine adversarial models and the three NCSA models, the rescale now bringing each model to
+the NCSA trio's mean norm (4.9902, against the T4 trio's 5.0065, 0.33 percent lower). T4 is not part of this set: the
+NCSA trio replaces it as the ε = 0 baseline. Standardize does not depend on the reference, so only the count's raw and
+rescale and TopK's standardize and rescale were measured.
+
+**Refit noise.** The `ncsa_ref` run refit every adversarial model's count and TopK, so the nine models' raw count and
+TopK standardize values, which do not depend on the reference, were measured twice:
+- the comparison statistic and the mean norms agree to 0.00 percent (the adversarial inputs, remade in each run,
+  differ only at float precision);
+- the raw count differs by 0.45 percent on average (absolute), at most 1.18 percent, with no direction (mean +0.12
+  percent): the count's fits are seeded but not bit-reproducible on the GPU. The spread across the three runs at one
+  ε is far larger: range over mean 10.2, 17.5 and 13.0 percent at ε = 0.01, 0.02 and 0.03 (standard deviation over
+  mean 5.4, 8.8 and 6.7 percent);
+- the TopK error at k = 16 (standardize) differs by 0.13 percent on average, at most 0.36 percent;
+- the NCSA models' values are identical in the two files.
+
+Each baseline's values come from its own run (`t4_ref` or `ncsa_ref`), so C4's two computations each use one
+consistent set of P and G values.
+
 ## What is measured
 
 **Models** (`algoverse-iua/week2-c1-checkpoints`, `model.pt`, the final epoch; training seed 42 + run):
@@ -53,7 +94,7 @@ outcome is C4's.
 | --- | --- | --- |
 | `t4` (registered ε = 0, week 2 C1) | 0 | `week2_c1/cifar10_resnet18/batch128/eps_0.0/run_<r>/model.pt` |
 | `adversarial` (week 3 C2) | 0.01, 0.02, 0.03 | `set_b/cifar10_resnet18/batch128/eps_<ε>/run_<r>/model.pt` |
-| `ncsa` (A7's controls, to come) | 0 | `set_b_ncsa_controls/cifar10_resnet18/batch128/eps_0.0/run_<r>/model.pt` |
+| `ncsa` (A7's controls) | 0 | `set_b_ncsa_controls/cifar10_resnet18/batch128/eps_0.0/run_<r>/model.pt` |
 
 **Inputs.** 10,000 CIFAR-10 test images in a fixed order (seed 42, as C2 and C3), loaded with Bereska et al.'s code at
 `acd8e77`. Adversarial inputs for an ε > 0 model come from its own training attack (their PGD: 10 steps, step 2/255,
@@ -74,8 +115,9 @@ the model's value is the mean of the two.
 
 **Conditions.**
 - raw: the activations as they are.
-- rescale: each model's activations scaled to the mean norm of the three T4 ε = 0 models, separately for clean and
-  adversarial inputs. The reference norms are in `week4_c1/t4_ref/reference.json` on Hugging Face.
+- rescale: each model's activations scaled to the mean norm of the three T4 ε = 0 models (or, with `--reference ncsa`,
+  the three NCSA models), separately for clean and adversarial inputs. The reference norms are in
+  `week4_c1/<reference>_ref/reference.json` on Hugging Face.
 - standardize: each channel to zero mean and unit variance.
 
 **Platform.** Every model was measured on a Colab A100 (NVIDIA A100-SXM4-80GB) with TF32 off
@@ -84,7 +126,8 @@ the GPU and the torch version.
 
 ## Results on Hugging Face
 
-`algoverse-iua/week2-c1-checkpoints`, under `week4_c1/t4_ref/<group>/eps_<ε>/run_<r>/<stage>/`:
+`algoverse-iua/week2-c1-checkpoints`, under `week4_c1/<reference>_ref/<group>/eps_<ε>/run_<r>/<stage>/` (reference
+`t4` or `ncsa`):
 
 | File | What it holds |
 | --- | --- |
@@ -93,8 +136,7 @@ the GPU and the torch version.
 | `comparison_<condition>.json` | the comparison statistic, clean and adversarial |
 | `topk_<condition>.json` | the TopK error at k = 8, 16, 32 (standardize, rescale), every fit's record with its per-epoch losses and rule epoch, the reference norm |
 
-Also `week4_c1/norms/` (each reference model's mean norms) and `week4_c1/t4_ref/reference.json`. A7's second primary
-(rescale to the NCSA trio) will go under `week4_c1/ncsa_ref/`.
+Also `week4_c1/norms/` (each reference model's mean norms) and `week4_c1/<reference>_ref/reference.json`.
 
 ## Files here
 
@@ -104,6 +146,7 @@ Also `week4_c1/norms/` (each reference model's mean norms) and `week4_c1/t4_ref/
 | `c1_values_t4_ref.csv` | every model and condition at layer4.1: count (and its clean and adversarial means, each fit), comparison (clean and adversarial), TopK error at k = 8, 16, 32, and the rescale's inputs (reference norm, the model's own norm and scale factor, clean and adversarial) |
 | `c1_values_t4_ref.md` | count, comparison and TopK error at k = 16, as a table |
 | `c1_rescale_t4_ref.json` | the global rescale's inputs: the reference norms per stage, the three T4 models' norms they average, every model's norms and scale factors (reference / own) |
+| `c1_values_ncsa_ref.csv`, `.md`, `c1_rescale_ncsa_ref.json` | the same with the rescale to the NCSA trio (the nine adversarial and the three NCSA models) |
 
 ## Running it
 
@@ -121,7 +164,7 @@ The TopK error, on the same GPU (finished count and comparison files are skipped
 python scripts/set_b/week4_c1/c1_measure.py --groups t4 adversarial --stages layer4.1 --topk
 ```
 
-A7's controls, when available, in the same setup:
+A7's controls, in the same setup:
 
 ```bash
 python scripts/set_b/week4_c1/c1_measure.py --groups ncsa --stages layer4.1 --topk
@@ -132,6 +175,7 @@ The table (no GPU):
 
 ```bash
 uv run --with huggingface_hub python scripts/set_b/week4_c1/c1_measure.py --report --stages layer4.1
+uv run --with huggingface_hub python scripts/set_b/week4_c1/c1_measure.py --report --stages layer4.1 --reference ncsa
 ```
 
 Options: `--groups` (t4, adversarial, ncsa), `--stages`, `--conditions`, `--epsilons`, `--reference` (t4 or ncsa), `--topk`,
