@@ -1,0 +1,42 @@
+2026-11-09T05:48:22Z
+JOBID NAME STATE TIME NODELIST(REASON)
+JobID|JobName|State|ExitCode|Elapsed
+12193456|iuha-x2-e01-s45|PREEMPTED|0:0|01:15:46
+12193458|iuha-x2-e01-s46|PREEMPTED|0:0|01:10:33
+12193461|iuha-x2-e02-s45|PREEMPTED|0:0|01:49:03
+12193463|iuha-x2-e02-s46|PREEMPTED|0:0|01:49:03
+12193464|iuha-x2-e03-s45|PREEMPTED|0:0|00:08:51
+12193465|iuha-x2-e03-s46|PREEMPTED|0:0|00:02:27
+12193456|iuha-x2-e01-s45|PREEMPTED|0:0|00:04:53
+12193458|iuha-x2-e01-s46|PREEMPTED|0:0|00:03:16
+12193464|iuha-x2-e03-s45|COMPLETED|0:0|09:50:43
+12193465|iuha-x2-e03-s46|COMPLETED|0:0|09:57:48
+12193456|iuha-x2-e01-s45|PREEMPTED|0:0|00:28:52
+12193458|iuha-x2-e01-s46|PREEMPTED|0:0|00:04:16
+12193461|iuha-x2-e02-s45|COMPLETED|0:0|05:41:10
+12193463|iuha-x2-e02-s46|PREEMPTED|0:0|00:07:12
+12193456|iuha-x2-e01-s45|PREEMPTED|0:0|00:27:03
+12193458|iuha-x2-e01-s46|PREEMPTED|0:0|01:44:44
+12193463|iuha-x2-e02-s46|PREEMPTED|0:0|00:55:06
+12193456|iuha-x2-e01-s45|PREEMPTED|0:0|00:48:11
+12193458|iuha-x2-e01-s46|COMPLETED|0:0|05:30:05
+12193456|iuha-x2-e01-s45|COMPLETED|0:0|07:24:05
+12193463|iuha-x2-e02-s46|COMPLETED|0:0|08:00:17
+0.01 run 3
+Epoch 199/200 | train loss 0.0010 | val loss 0.5404 | val acc  84.46% | lr 1e-03 | clean acc (1000)  84.30% | PGD acc (1000)  65.70% | 177 s
+Epoch 200/200 | train loss 0.0010 | val loss 0.5443 | val acc  84.39% | lr 1e-03 | clean acc (1000)  84.80% | PGD acc (1000)  66.20% | 177 s
+0.01 run 4
+Epoch 199/200 | train loss 0.0009 | val loss 0.5782 | val acc  84.22% | lr 1e-03 | clean acc (1000)  83.90% | PGD acc (1000)  65.80% | 179 s
+Epoch 200/200 | train loss 0.0009 | val loss 0.5756 | val acc  84.04% | lr 1e-03 | clean acc (1000)  84.40% | PGD acc (1000)  64.90% | 179 s
+0.02 run 3
+Epoch 199/200 | train loss 0.0013 | val loss 0.6651 | val acc  80.93% | lr 1e-03 | clean acc (1000)  82.00% | PGD acc (1000)  50.70% | 119 s
+Epoch 200/200 | train loss 0.0013 | val loss 0.6628 | val acc  80.92% | lr 1e-03 | clean acc (1000)  83.00% | PGD acc (1000)  51.40% | 119 s
+0.02 run 4
+Epoch 199/200 | train loss 0.0012 | val loss 0.6586 | val acc  81.24% | lr 1e-03 | clean acc (1000)  82.30% | PGD acc (1000)  50.30% | 179 s
+Epoch 200/200 | train loss 0.0012 | val loss 0.6695 | val acc  80.87% | lr 1e-03 | clean acc (1000)  81.70% | PGD acc (1000)  50.20% | 178 s
+0.03 run 3
+Epoch 199/200 | train loss 0.0019 | val loss 0.7532 | val acc  77.84% | lr 1e-03 | clean acc (1000)  78.00% | PGD acc (1000)  40.50% | 175 s
+Epoch 200/200 | train loss 0.0019 | val loss 0.7358 | val acc  78.15% | lr 1e-03 | clean acc (1000)  79.00% | PGD acc (1000)  40.30% | 177 s
+0.03 run 4
+Epoch 199/200 | train loss 0.0019 | val loss 0.7327 | val acc  78.79% | lr 1e-03 | clean acc (1000)  80.50% | PGD acc (1000)  39.70% | 178 s
+Epoch 200/200 | train loss 0.0020 | val loss 0.7469 | val acc  78.33% | lr 1e-03 | clean acc (1000)  78.90% | PGD acc (1000)  38.90% | 179 s

@@ -1,0 +1,114 @@
+{
+  "checked_utc": "2026-11-07T17:02:05.091235+00:00",
+  "hf_repo": "algoverse-iua/week2-c1-checkpoints",
+  "hf_revision": "d8c85538e51feed397902cc34e46deb93b72858d",
+  "kit_commit": "485a9362e61b3ffc24b9f212a00f44df6d6eee6c",
+  "verified_count": 3,
+  "runs": [
+    {
+      "epsilon": 0.02,
+      "seed": 45,
+      "run_index": 3,
+      "job_id": "12193461",
+      "epoch": 200,
+      "model_equals_epoch200": true,
+      "history_lengths": {
+        "train_loss": 200,
+        "val_loss": 200,
+        "val_acc": 200,
+        "val_adv_acc": 0,
+        "epoch_seconds": 200,
+        "clean acc (1000)": 200,
+        "PGD acc (1000)": 200
+      },
+      "hf_final_model_path": "set_b/cifar10_resnet18/batch128/eps_0.02/run_3/model.pt",
+      "sha256": {
+        "ckpt_epoch200.pt": "2e752efe1ac625021f047778a2caf436d63a2d7d9f47bbb00fd0e6d08bbae9f2",
+        "model.pt": "3d09af78cafbe8fe65a92b35c33c33b8db9150c91c9283a2c5916157af6b770b",
+        "history.json": "74aef88f8635329277f567087e07c1c52896a9afb1a0ebefb5a577ae9c923b31",
+        "run_info.json": "d891cc2a01626c28128a43a53545c6bea783f02e1b3acccee47434d3dc193ee3"
+      },
+      "all_hf_hashes_match": true,
+      "complete_local_and_uploaded_logs": true,
+      "process_starts": 2,
+      "segment_gpus": [
+        "Quadro RTX 6000",
+        "NVIDIA H100 NVL"
+      ],
+      "accounting": "JobID|State|ExitCode|Elapsed|NodeList\n12193461|PREEMPTED|0:0|01:49:03|ccc0236\n12193461|COMPLETED|0:0|05:41:10|ccc0453\n",
+      "local_log_sha256": "22dcf991826fe1b7ab9c2a8fc76994169828a37bfc1d4fff2307cb253b0498e8",
+      "uploaded_log_sha256": "e9811152eee4469c80158342a19484fef2cefa3a8f870c4b1636716d53d2dfbd",
+      "log_suffix_limit": "Local/uploaded log tails may differ as upload messages append; both include all200epochs"
+    },
+    {
+      "epsilon": 0.03,
+      "seed": 45,
+      "run_index": 3,
+      "job_id": "12193464",
+      "epoch": 200,
+      "model_equals_epoch200": true,
+      "history_lengths": {
+        "train_loss": 200,
+        "val_loss": 200,
+        "val_acc": 200,
+        "val_adv_acc": 0,
+        "epoch_seconds": 200,
+        "clean acc (1000)": 200,
+        "PGD acc (1000)": 200
+      },
+      "hf_final_model_path": "set_b/cifar10_resnet18/batch128/eps_0.03/run_3/model.pt",
+      "sha256": {
+        "ckpt_epoch200.pt": "5ec34c701775ffa80b6b0a9d679d2875fb1260383a1f2d6e2b13af3aa047ef5d",
+        "model.pt": "c6bf0572a8244c4b313d738ee93aa0cd943f62e0b2c2fdca08ba04966919f41e",
+        "history.json": "ae63992fdcc203331903f84c423cb59d17a7325dc462e9e915812635076860d9",
+        "run_info.json": "03395d2b89b01fe6fcdd3c27aeb1c41d977bf3e1e631bc76a82d58a4378c9bc0"
+      },
+      "all_hf_hashes_match": true,
+      "complete_local_and_uploaded_logs": true,
+      "process_starts": 2,
+      "segment_gpus": [
+        "NVIDIA H100 NVL",
+        "Quadro RTX 6000"
+      ],
+      "accounting": "JobID|State|ExitCode|Elapsed|NodeList\n12193464|PREEMPTED|0:0|00:08:51|ccc0453\n12193464|COMPLETED|0:0|09:50:43|ccc0236\n",
+      "local_log_sha256": "402dff1927d0f44cc89aeee585c64825a315babdd0e1e0141f8965a2cdab1613",
+      "uploaded_log_sha256": "fc8b2ba299e3a09191e837705ecd85cd866f8baabe3e237ab20b7fc6bb9554c0",
+      "log_suffix_limit": "Local/uploaded log tails may differ as upload messages append; both include all200epochs"
+    },
+    {
+      "epsilon": 0.03,
+      "seed": 46,
+      "run_index": 4,
+      "job_id": "12193465",
+      "epoch": 200,
+      "model_equals_epoch200": true,
+      "history_lengths": {
+        "train_loss": 200,
+        "val_loss": 200,
+        "val_acc": 200,
+        "val_adv_acc": 0,
+        "epoch_seconds": 200,
+        "clean acc (1000)": 200,
+        "PGD acc (1000)": 200
+      },
+      "hf_final_model_path": "set_b/cifar10_resnet18/batch128/eps_0.03/run_4/model.pt",
+      "sha256": {
+        "ckpt_epoch200.pt": "c8f50d33a92b610781dc8cc9562ceeda4b830032812fcbeefd0fccf03f9c3151",
+        "model.pt": "e6f55db53f2ab4f4ef8591a7d57e0f2a371d1dffa0d6fd8c3846c082937d63ba",
+        "history.json": "1facce47af5b27dadd0bb6efcdb433cfdc36d2c921cb1a8fdcd600f7ff256497",
+        "run_info.json": "b95b071f5641fe552ad75c60fa1eb850bb9a25453431084782026c1dc9824028"
+      },
+      "all_hf_hashes_match": true,
+      "complete_local_and_uploaded_logs": true,
+      "process_starts": 2,
+      "segment_gpus": [
+        "NVIDIA H100 NVL",
+        "Quadro RTX 6000"
+      ],
+      "accounting": "JobID|State|ExitCode|Elapsed|NodeList\n12193465|PREEMPTED|0:0|00:02:27|ccc0453\n12193465|COMPLETED|0:0|09:57:48|ccc0236\n",
+      "local_log_sha256": "4f378e0c13311a52db199684cdcdd1b6eb7b26488bc811aa40bd2cd4e7dc1232",
+      "uploaded_log_sha256": "c53492f265c7503b9b0ebbca2b3b18bbbf126e6e8c28694538f44d22cc336fda",
+      "log_suffix_limit": "Local/uploaded log tails may differ as upload messages append; both include all200epochs"
+    }
+  ]
+}
