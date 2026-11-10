@@ -3,7 +3,7 @@
 decision.py on set (b) at the deepest stage (layer4.1), per the preregistration (section 5, "Primary"): the count
 (raw against global rescale) and the TopK error at k = 16 (standardized against global rescale), one test per measure,
 with no correction across the two. The ε = 0 baseline is the three T4 models (the registered outcome). The same
-computation with A7's three NCSA ε = 0 models as the baseline is reported beside it once those models are measured.
+computation with A7's three NCSA ε = 0 models as the baseline is reported beside it (see “A7: the NCSA baseline” below).
 
 **Status: B2 confirmed** (week 4 B2, against `ee29c7a`): `b2_recheck.py` reruns decision.py from the committed
 per-model values below and all 21 checks pass ([#60](https://github.com/msyvr/iuha/pull/60)), including the
@@ -38,6 +38,37 @@ Slopes on ε of each condition's values, normalized by its own ε = 0 mean; 95% 
   TopK reads clean inputs only.
 
 `c4_slopes_t4_ref.png` plots both measures' normalized values against ε, with both fitted slopes.
+
+## A7: the NCSA baseline
+
+The same computation with A7's three NCSA ε = 0 models as the ε = 0 baseline (normalization and global rescale to
+their mean norm), reported beside the registered outcome, not instead of it. Following the mentor's decision of
+November 10, P for the nine ε > 0 models is C1's registered value (`t4_ref`: A7's dated section keeps the nonzero-ε
+models fixed, and their P conditions do not depend on the baseline), P for the NCSA models their own fits, and G for
+every model comes from the NCSA-reference run (`ncsa_ref`). The same-run version (P and G both from `ncsa_ref`) is
+reported beside it.
+
+| Baseline | Measure | R_P | R_G | Δ | Norm ratio, clean (adversarial) | Outcome | Share Δ/R_P |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| T4 (registered) | count | +157.876 [+129.722, +186.030] | +142.796 [+118.026, +167.565] | +15.080 [+11.076, +19.085] | 1.2508 (1.2291) | **remains** | 0.096 |
+| NCSA | count | +164.384 [+134.754, +194.015] | +149.347 [+123.661, +175.034] | +15.037 [+10.472, +19.602] | 1.2548 (1.2331) | **remains** | 0.091 |
+| NCSA, same run | count | +165.482 [+136.277, +194.686] | +149.347 [+123.661, +175.034] | +16.134 [+11.857, +20.412] | 1.2548 (1.2331) | **remains** | 0.097 |
+| T4 (registered) | TopK error, k = 16 | +108.959 [+73.646, +144.272] | +92.514 [+56.444, +128.585] | +16.444 [+11.360, +21.528] | 1.2508 | **not reproduced** | |
+| NCSA | TopK error, k = 16 | +111.979 [+75.537, +148.421] | +92.703 [+56.680, +128.726] | +19.276 [+14.162, +24.391] | 1.2548 | **not reproduced** | |
+| NCSA, same run | TopK error, k = 16 | +111.728 [+75.274, +148.182] | +92.703 [+56.680, +128.726] | +19.026 [+13.844, +24.207] | 1.2548 | **not reproduced** | |
+
+- **The outcomes do not depend on the baseline:** the count's rise remains under the global rescale and TopK's
+  published sign is not reproduced, with T4 or NCSA as the ε = 0 models. With the NCSA baseline, the slopes are a
+  little steeper (count R_P +4.1 percent, R_G +4.6 percent; TopK R_P +2.8 percent, R_G +0.2 percent), since the NCSA
+  trio's values sit slightly below T4's (C1's README, "NCSA controls"); Δ is nearly unchanged for the count (15.04
+  against 15.08).
+- **Same run against registered P:** the two NCSA versions share G and differ only in the nine ε > 0 models' P
+  values, refit in the NCSA-reference run. The count's R_P moves by 0.67 percent (Δ by 1.10) and TopK's by 0.22
+  percent, the size of difference refitting alone produces (C1's refit repeatability: raw count 0.45 percent on
+  average, 1.18 percent at most; TopK 0.13 percent on average).
+
+Files: `c4_values_ncsa_ref.csv`, `c4_primary_ncsa_ref.json/.md`, `c4_slopes_ncsa_ref.png` (the mentor's version), and
+the same with `_same_run`. Written with `--reference ncsa --topk-convergence-posted` (and `--p-source same-run`).
 
 ## Rechecking it (B2)
 
