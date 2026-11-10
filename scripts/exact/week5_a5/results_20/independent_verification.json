@@ -1,0 +1,48 @@
+{
+  "models": 20,
+  "fits": 80,
+  "execution": {
+    "initial": {
+      "commit": "7dcbfcc392d3575f7840a20ec39468351f402995",
+      "hf_revision": "14837c5fc33644724a9408695747ed7760d11340",
+      "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "torch": "2.11.0+cu130",
+      "allow_tf32_matmul": false,
+      "allow_tf32_cudnn": false
+    },
+    "X2": {
+      "commit": "6bf8b61cddbd404735cb00108b3d52f63b229bf6",
+      "hf_revision": "e8b7fc61336baee2c881379dec6160b6feea40bb",
+      "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "torch": "2.11.0+cu130",
+      "allow_tf32_matmul": false,
+      "allow_tf32_cudnn": false
+    }
+  },
+  "independent_slope_replay": {
+    "raw_normalized": {
+      "estimate": 163.2697671801421,
+      "low": 143.68960496181543,
+      "high": 182.8499293984688,
+      "df": 18
+    },
+    "centered_normalized": {
+      "estimate": 121.90473604415381,
+      "low": 101.9248470770554,
+      "high": 141.8846250112522,
+      "df": 18
+    },
+    "paired_centered_minus_raw": {
+      "estimate": -41.3650311359883,
+      "low": -47.85352786118134,
+      "high": -34.876534410795266,
+      "df": 18
+    },
+    "mean_energy_share": {
+      "estimate": 2.6354315369294996,
+      "low": -0.03927108145938485,
+      "high": 5.310134155318384,
+      "df": 18
+    }
+  }
+}
