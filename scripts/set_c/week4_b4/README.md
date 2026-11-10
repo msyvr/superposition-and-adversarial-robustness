@@ -103,12 +103,37 @@ the learning rate into the comparison. This was written after seeds 0 and 1 had 
 The repository is private, so `build_kernel.py` writes a self-contained kernel to `kernel/`. It embeds `ckpt_train.py`,
 `constructed.py` and `train_set_c.py` byte for byte, with their SHA-256 and the commit they came from.
 
-On GPU T4 x2, each set's three seeds run in turn on their own GPU, about 2.4 hours each, as set (b)'s ε = 0 models
-took. Running the kernel again resumes unfinished runs and skips finished ones. It needs the `HF_TOKEN` secret
-attached (Add-ons > Secrets):
+On GPU T4 x2, each set's three seeds run in turn on their own GPU. A run took 3.1 hours on robust_CIFAR and 3.55 on
+non_robust_CIFAR, so the six took about 11 of Kaggle's 12 hours. Running the kernel again resumes unfinished runs and
+skips finished ones. It needs the `HF_TOKEN` secret attached (Add-ons > Secrets). That token must be able to write to
+the repository, which needs the "write" role in `algoverse-iua`: a contributor can write only to repositories they
+created. The CLI pushes the code; a run started from the CLI could not read the secret, so start it from the Kaggle
+editor (Save Version > Save & Run All):
 
 ```bash
 uv run python scripts/set_c/week4_b4/build_kernel.py
 uvx --with six kaggle kernels push -p scripts/set_c/week4_b4/kernel --no-run
-uvx --with six kaggle kernels push -p scripts/set_c/week4_b4/kernel --accelerator NvidiaTeslaT4
+```
+
+## Results
+
+The six models trained in kernel version 7, from November 9 at 16:07 EST to November 10 at 03:12. `collect_runs.py`
+reads each run's `run_info.json`, `history.json` and `robustness.json` from the repository at a pinned revision
+(`e8b7fc6`), copies them to `runs/`, and writes `runs_summary.md` and `runs_summary.json`. Every run matches the
+registered settings, commit `29dfad6` and the training files' SHA-256.
+
+Clean accuracy on the real CIFAR-10 test set, for the model after epoch 200 (`model.pt`, the one set (c) is measured
+on):
+
+| Set | Seed 42 | Seed 43 | Seed 44 | Mean ± SD |
+| --- | --- | --- | --- | --- |
+| robust_CIFAR | 79.21% | 79.60% | 79.69% | 79.50% ± 0.26 |
+| non_robust_CIFAR | 82.70% | 83.19% | 82.74% | 82.88% ± 0.27 |
+
+Every non_robust_CIFAR seed had left chance by epoch 30 (70.1%, 48.3% and 60.5%), so the fallback above did not apply.
+Under the authors' attack at ε = 0.01, the robust_CIFAR models keep 19 to 21% and the non_robust_CIFAR models 0%, the
+direction Ilyas et al. report. Each `model.pt`'s SHA-256 is in `runs_summary.md`.
+
+```bash
+HF_TOKEN=... uv run --with huggingface_hub python scripts/set_c/week4_b4/collect_runs.py
 ```

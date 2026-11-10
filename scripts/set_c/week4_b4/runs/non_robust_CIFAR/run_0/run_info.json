@@ -1,0 +1,24 @@
+{
+ "set": "non_robust_CIFAR",
+ "run": 0,
+ "training_seed": 42,
+ "epsilon": 0.0,
+ "smoke": false,
+ "classes": 10,
+ "n_epochs": 200,
+ "checkpoint_every": 10,
+ "batch_size": 128,
+ "learning_rate": 0.1,
+ "device": "cuda",
+ "gpu": "Tesla T4",
+ "torch": "2.11.0+cu130",
+ "allow_tf32": false,
+ "authors_commit": "acd8e776a7a484488726378724f4b1b047837947",
+ "ckpt_train": "2026-11-02 v4 (optional per-epoch attacked evaluation)",
+ "repo_commit": "29dfad60efd179db116ee524ce2faf9fef4cca90",
+ "training_files_sha256": {
+  "CIFAR_ims": "746f7c4b18d3567d40e6b2005a8d04724bce4e583239e926937a41fc2be67b20",
+  "CIFAR_lab": "96c42989e52b533dc49ebaadfeb02f9e5df30e8582f355f4488ead59de7232e5"
+ },
+ "validation": "the real CIFAR-10 test set (10,000 images)"
+}
