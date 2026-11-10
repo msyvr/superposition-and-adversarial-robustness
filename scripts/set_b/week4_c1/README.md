@@ -50,13 +50,18 @@ outcome is C4's.
 
 A7's three ε = 0 models (`set_b_ncsa_controls/…`, training seeds 42–44), measured as the twelve.
 
-**As models, rescaled to the T4 trio** (`c1_values_t4_ref.*`, group `ncsa`), beside the T4 ε = 0 means above:
+**As models, rescaled to the T4 trio** (`c1_values_t4_ref.*`, group `ncsa`), side by side with the T4 ε = 0 models,
+run i beside run i (the same training seed, 42 + i), as A7's dated section asks:
 
-| Run | Count, raw | Count, rescale | Count, standardize | Comparison, raw = rescale | TopK k = 16, standardize | TopK k = 16, rescale |
+| Measure | T4 run 0 | NCSA run 0 | T4 run 1 | NCSA run 1 | T4 run 2 | NCSA run 2 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 55.93 | 55.83 | 192.43 | 199.73 | 0.0208 | 0.0205 |
-| 1 | 51.11 | 51.46 | 195.01 | 188.17 | 0.0205 | 0.0190 |
-| 2 | 50.09 | 50.73 | 180.42 | 182.83 | 0.0193 | 0.0181 |
+| Count, raw | 53.98 | 55.93 | 54.89 | 51.11 | 53.70 | 50.09 |
+| Count, rescale | 54.35 | 55.83 | 55.24 | 51.46 | 53.45 | 50.73 |
+| Count, standardize | 200.76 | 192.43 | 195.41 | 195.01 | 192.77 | 180.42 |
+| Comparison, raw = rescale | 194.86 | 199.73 | 195.69 | 188.17 | 195.63 | 182.83 |
+| Comparison, standardize | 296.54 | 294.75 | 302.31 | 297.14 | 294.36 | 279.17 |
+| TopK k = 16, standardize | 0.0206 | 0.0208 | 0.0211 | 0.0205 | 0.0202 | 0.0193 |
+| TopK k = 16, rescale | 0.0192 | 0.0205 | 0.0196 | 0.0190 | 0.0192 | 0.0181 |
 
 The NCSA raw counts (50.09–55.93, mean about 52.4) bracket the T4 trio's (53.70–54.89); their TopK errors match
 T4's (standardize 0.0207).
@@ -73,7 +78,8 @@ TopK standardize values, which do not depend on the reference, were measured twi
   differ only at float precision);
 - the raw count differs by 0.45 percent on average (absolute), at most 1.18 percent, with no direction (mean +0.12
   percent): the count's fits are seeded but not bit-reproducible on the GPU. The spread across the three runs at one
-  ε is about 10 percent;
+  ε is far larger: range over mean 10.2, 17.5 and 13.0 percent at ε = 0.01, 0.02 and 0.03 (standard deviation over
+  mean 5.4, 8.8 and 6.7 percent);
 - the TopK error at k = 16 (standardize) differs by 0.13 percent on average, at most 0.36 percent;
 - the NCSA models' values are identical in the two files.
 
