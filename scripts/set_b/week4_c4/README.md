@@ -6,7 +6,8 @@ with no correction across the two. The ε = 0 baseline is the three T4 models (t
 computation with A7's three NCSA ε = 0 models as the baseline is reported beside it once those models are measured.
 
 **Status: B2 confirmed** (week 4 B2, against `ee29c7a`): `b2_recheck.py` reruns decision.py from the committed
-per-model values below and all 19 checks pass, including the adversarial norm ratio and the twelve adversarial norms.
+per-model values below and all 21 checks pass ([#60](https://github.com/msyvr/iuha/pull/60)), including the
+adversarial norm ratio and the twelve adversarial norms.
 TopK's convergence check is posted too (#52; see below). The registered result is the five-run one (X2) if X2
 completes; this is the three-run computation.
 
@@ -28,9 +29,10 @@ Slopes on ε of each condition's values, normalized by its own ε = 0 mean; 95% 
   converged, and how far they are from it depends on ε (the decline over epochs 41–50 differs by ε 17 times the mean
   seed spread standardized, 6 times rescaled; ε = 0 is the furthest). In a 150-epoch refit of run 0's ε = 0 and
   ε = 0.03 models the error still rises with ε, so R_P's sign, and the outcome, do not depend on the 50-epoch cap.
-  The 50-epoch values understate the normalized rise: from epoch 50 to 150 it grows 19.3 percent standardized and
-  16.5 percent rescaled. The ε = 0 fits' single loss spikes all come after epoch 115, so they do not affect these
-  fits.
+  The 50-epoch values understate the normalized rise: from epoch 50 to 150 the normalized ratio grows 19.3 percent
+  standardized and 16.5 percent rescaled, while in absolute error the gap narrows by about 9 percent and stays
+  large. The ε = 0 fits' single loss spikes all come after epoch 115, so they do not affect these fits. Under B2's
+  rule the refit makes the outcome final, so it carries no stronger label (the mentor, November 10).
 - **Norm ratios** (section 3): the mean activation norm of the ε = 0.03 models over the ε = 0 models, 1.2508 on clean
   inputs and 1.2291 on adversarial inputs. The adversarial ratio applies to the count, which reads both input types;
   TopK reads clean inputs only.
