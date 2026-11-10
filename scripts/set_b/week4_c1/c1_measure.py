@@ -23,8 +23,9 @@ c5_values_<reference>_ref.csv/.md (C5); with every stage (the default), c1_c5_va
 
 Runs (--runs, week 5 C4): the default is runs 0-2, week 4's three. The T4 and adversarial groups also have runs 3
 and 4 (training seeds 45, 46; week 5 C0 and X2): --runs 3 4 measures them, --runs 0 1 2 3 4 --report collects all
-five (with --out, so week 4's files are not overwritten). The global rescale's reference stays the reference group's
-runs 0-2 whatever --runs is, so runs 3-4 are rescaled to the same reference norms as runs 0-2.
+five (with --out, so week 4's files are not overwritten). --reference t4 and ncsa average runs 0-2, so the
+three-run result stays as computed; --reference t4x5 (ncsax5) averages runs 0-4, the five-run reference. Only the
+rescaled values depend on it, so the five-run pass measures only those: --conditions rescale --topk-conditions rescale.
 
 From the repository root, on a machine with a GPU, HF_TOKEN set:
   uv run --with torchvision --with nnsight --with huggingface_hub \
@@ -32,8 +33,10 @@ From the repository root, on a machine with a GPU, HF_TOKEN set:
   (C6 and C3 first: --groups t4 adversarial --epsilons 0 0.03 --stages layer4.1 --conditions raw)
   TopK, once topk.py v2 (#37) is on main: add --topk; finished count and comparison files are skipped.
   uv run --with huggingface_hub python scripts/set_b/week4_c1/c1_measure.py --report --stages layer4.1
-  Week 5 C4: --groups t4 adversarial --runs 3 4 --stages layer4.1 --topk, then
-  --report --stages layer4.1 --runs 0 1 2 3 4 --out scripts/set_b/week5_c4
+  Week 5 C4: --groups t4 adversarial --runs 3 4 --stages layer4.1 --topk (raw, standardize, comparison: they do not
+  depend on the reference), then the five-run rescale: --groups t4 adversarial --runs 0 1 2 3 4 --stages layer4.1
+  --reference t4x5 --conditions rescale --topk --topk-conditions rescale; reports with --runs 0 1 2 3 4 --out
+  scripts/set_b/week5_c4, once with --reference t4 and once with --reference t4x5
 """
 
 import argparse
@@ -59,7 +62,11 @@ TOPK_CONDITIONS = ("standardize", "rescale")      # the TopK error's registered 
 TOPK_MIN_VERSION = 2                              # topk.py 2026-11-03 v2 (PR #37): AuxK and the unit-norm decoder
 RUNS = (0, 1, 2)                 # week 4's three runs: the default of --runs
 ALL_RUNS = (0, 1, 2, 3, 4)       # T4 and adversarial: runs 3-4 added in week 5 (C0, X2)
-REFERENCE_RUNS = (0, 1, 2)       # the global rescale's reference models, whatever --runs is
+# --reference: the global rescale's reference, (model group, its runs averaged). t4 and ncsa are week 4's three-run
+# references; t4x5 (and ncsax5) are the five-run ones (the mentor, November 10: at five runs the reference is the
+# mean over the set's five epsilon = 0 models). Only the rescaled values depend on the reference.
+REFERENCES = {"t4": ("t4", (0, 1, 2)), "ncsa": ("ncsa", (0, 1, 2)),
+              "t4x5": ("t4", (0, 1, 2, 3, 4)), "ncsax5": ("ncsa", (0, 1, 2, 3, 4))}
 IMAGE_SEED = 42                # the C2/C3 order of the 10,000 test images
 ATTACK_SEED = 0                # the adversarial inputs' random start, the same for every model
 TRAIN_BATCH = 128
@@ -77,9 +84,13 @@ def selected(group: str, epsilons, runs=RUNS) -> list:
     return [m for m in GROUPS[group] if m[1] in runs and (epsilons is None or m[0] in epsilons)]
 
 
-def reference_models(group: str) -> list:
-    """The reference group's epsilon = 0 models whose mean norms the global rescale averages: runs 0-2."""
-    return [m for m in GROUPS[group] if m[1] in REFERENCE_RUNS]
+def reference_models(reference: str) -> list:
+    """The epsilon = 0 models whose mean norms the global rescale averages for this reference."""
+    group, runs = REFERENCES[reference]
+    models = [m for m in GROUPS[group] if m[1] in runs]
+    if len(models) != len(runs):
+        sys.exit(f"reference {reference}: {group} has no paths for runs {sorted(set(runs) - {m[1] for m in models})}")
+    return models
 
 
 def result_dir(reference: str, group: str, eps: float, run: int, stage: str) -> str:
@@ -246,10 +257,11 @@ def platform() -> dict:
             "allow_tf32_cudnn": torch.backends.cudnn.allow_tf32}
 
 
-def norms_pass(a, hub: Hub, setb: SetB, group: str) -> list[dict]:
-    """Per-model mean activation norms at every stage (clean and adversarial) for a reference group."""
+def norms_pass(a, hub: Hub, setb: SetB, reference: str) -> list[dict]:
+    """Per-model mean activation norms at every stage (clean and adversarial) for a reference's models."""
+    group = REFERENCES[reference][0]
     records = []
-    for eps, run, path in reference_models(group):
+    for eps, run, path in reference_models(reference):
         p = f"week4_c1/norms/{group}/eps_{eps}/run_{run}.json"
         if p in hub.files:
             records.append(hub.read_json(p)["norms"])
@@ -279,7 +291,7 @@ def measure(a, hub: Hub, setb: SetB, refs: dict, seeds) -> None:
     t0 = time.perf_counter()
     kinds = [("stats", ("all",)), ("count", a.conditions), ("comparison", a.conditions)]
     if a.topk:
-        kinds.append(("topk", TOPK_CONDITIONS))
+        kinds.append(("topk", a.topk_conditions))
     for group in a.groups:
         for eps, run, path in selected(group, a.epsilons, a.runs):
             todo = [(st, what, cond) for st in a.stages for what, conds in kinds for cond in conds
@@ -423,14 +435,15 @@ def report(a, hub: Hub) -> None:
     # the rescale's inputs, committed beside the values so B2 and the calibration can be checked without Hugging Face
     ref_path = f"week4_c1/{a.reference}_ref/reference.json"
     reference = hub.read_json(ref_path) if ref_path in hub.files else None
-    ref_norm_files = [f"week4_c1/norms/{g}/eps_{e}/run_{r}.json" for g, (e, r, _) in
-                      ((a.reference, m) for m in reference_models(a.reference))]
+    ref_group = REFERENCES[a.reference][0]
+    ref_norm_files = [f"week4_c1/norms/{ref_group}/eps_{e}/run_{r}.json" for e, r, _ in reference_models(a.reference)]
     ref_models = [hub.read_json(p) for p in ref_norm_files if p in hub.files]
     (a.out / f"{prefix}_rescale_{a.reference}_ref.json").write_text(json.dumps({
         "reference_group": a.reference,
         "reference_norms": (reference or {}).get("reference_norms"),
-        "reference_definition": "per stage and input, the mean over the reference group's three epsilon = 0 models "
-                                "of their mean activation norm (count.mean_activation_norm)",
+        "reference_definition": (f"per stage and input, the mean over {ref_group} runs "
+                                 f"{list(REFERENCES[a.reference][1])} (epsilon = 0) of their mean activation norm "
+                                 "(count.mean_activation_norm)"),
         "reference_models": [{"model": m.get("model"), "run": m.get("run"), "norms": m.get("norms")}
                              for m in ref_models],
         "models": rescale,
@@ -471,13 +484,16 @@ def main() -> None:
                     help="which conditions to measure now (a later run fills in the rest)")
     ap.add_argument("--epsilons", nargs="+", type=float, default=None,
                     help="only the models at these epsilons, e.g. 0 0.03 (default: every model in the groups)")
-    ap.add_argument("--reference", choices=("t4", "ncsa"), default="t4",
-                    help="whose epsilon = 0 mean norms the global rescale uses: t4 (registered) or ncsa (A7)")
+    ap.add_argument("--reference", choices=list(REFERENCES), default="t4",
+                    help="whose epsilon = 0 mean norms the global rescale uses: t4 (registered) or ncsa (A7), "
+                         "runs 0-2; t4x5 or ncsax5, runs 0-4 (the five-run result)")
     ap.add_argument("--topk", action="store_true",
                     help="also fit the TopK error (k = 8, 16, 32; standardize and rescale; clean inputs); "
                          "needs topk.py v2 (PR #37)")
     ap.add_argument("--report", action="store_true",
                     help="collect the finished results at --stages into a table (no GPU)")
+    ap.add_argument("--topk-conditions", nargs="+", choices=TOPK_CONDITIONS, default=list(TOPK_CONDITIONS),
+                    help="with --topk: the TopK conditions to fit (the five-run reference needs rescale only)")
     ap.add_argument("--runs", nargs="+", type=int, choices=ALL_RUNS, default=list(RUNS),
                     help="which runs to measure or report (default 0 1 2; runs 3 and 4 exist for t4 and adversarial)")
     ap.add_argument("--work", type=Path, default=Path.home() / "c1_work")
@@ -501,7 +517,7 @@ def main() -> None:
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = False
     needed = {path for g in a.groups for _, _, path in selected(g, a.epsilons, a.runs)}
-    needed |= {path for _, _, path in reference_models(a.reference)}   # the reference norms need all three
+    needed |= {path for _, _, path in reference_models(a.reference)}   # the reference norms need all of them
     missing = sorted(p for p in needed if p not in hub.files)
     if missing:
         sys.exit("missing models: " + ", ".join(missing))
