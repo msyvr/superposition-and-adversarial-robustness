@@ -91,6 +91,11 @@ other seeds may start later. Each non_robust_CIFAR run's log is checked once it 
 chance then is posted before anything else is done. Ilyas et al. trained this set at 0.1 with data augmentation, on a
 ResNet-50 (their Table 3); Bereska et al.'s pipeline has no augmentation.
 
+**Fallback (fixed November 9, 2026, at Monica's request):** if any non_robust_CIFAR seed is still at chance at epoch 30,
+both sets retrain at learning rate 0.01, under a dated section of docs/prereg.md, since changing one set alone would mix
+the learning rate into the comparison. This was written after seeds 0 and 1 had passed epoch 30 above chance (70.1% and
+48.3% real-test accuracy) and before seed 2 started.
+
 `--smoke-lr` exists only for this diagnosis and is refused without `--smoke`.
 
 ## On Kaggle
