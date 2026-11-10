@@ -27,3 +27,9 @@ and scheduler records provide independent evidence of final completion.
 
 This handoff covers training. C1 measurement and the registered five-run
 primary analysis are separate.
+
+To regenerate the audit from the repository root, run:
+
+```sh
+python scripts/set_b/week4_a0/audit.py --logs scripts/set_b/week4_x2/x2_training_logs.json --metadata-history scripts/set_b/week4_x2/x2_metadata_history.json --jobs scripts/set_b/week4_x2/x2_jobs.json --out <output-directory>
+```
