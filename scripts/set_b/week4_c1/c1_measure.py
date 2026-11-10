@@ -21,12 +21,19 @@ run_<i>/<stage>/ as they finish; a rerun skips finished files. --report collects
 --stages layer4.1, c1_values_<reference>_ref.csv/.md (C1); with --stages layer3.1 layer2.1 layer1.1 relu,
 c5_values_<reference>_ref.csv/.md (C5); with every stage (the default), c1_c5_values_<reference>_ref.csv/.md.
 
+Runs (--runs, week 5 C4): the default is runs 0-2, week 4's three. The T4 and adversarial groups also have runs 3
+and 4 (training seeds 45, 46; week 5 C0 and X2): --runs 3 4 measures them, --runs 0 1 2 3 4 --report collects all
+five (with --out, so week 4's files are not overwritten). The global rescale's reference stays the reference group's
+runs 0-2 whatever --runs is, so runs 3-4 are rescaled to the same reference norms as runs 0-2.
+
 From the repository root, on a machine with a GPU, HF_TOKEN set:
   uv run --with torchvision --with nnsight --with huggingface_hub \
       python scripts/set_b/week4_c1/c1_measure.py --groups t4 adversarial --stages layer4.1
   (C6 and C3 first: --groups t4 adversarial --epsilons 0 0.03 --stages layer4.1 --conditions raw)
   TopK, once topk.py v2 (#37) is on main: add --topk; finished count and comparison files are skipped.
   uv run --with huggingface_hub python scripts/set_b/week4_c1/c1_measure.py --report --stages layer4.1
+  Week 5 C4: --groups t4 adversarial --runs 3 4 --stages layer4.1 --topk, then
+  --report --stages layer4.1 --runs 0 1 2 3 4 --out scripts/set_b/week5_c4
 """
 
 import argparse
@@ -50,22 +57,29 @@ STAGES = ("layer4.1", "layer3.1", "layer2.1", "layer1.1", "relu")   # C1's stage
 CONDITIONS = ("raw", "rescale", "standardize")
 TOPK_CONDITIONS = ("standardize", "rescale")      # the TopK error's registered conditions (P and G)
 TOPK_MIN_VERSION = 2                              # topk.py 2026-11-03 v2 (PR #37): AuxK and the unit-norm decoder
-RUNS = (0, 1, 2)
+RUNS = (0, 1, 2)                 # week 4's three runs: the default of --runs
+ALL_RUNS = (0, 1, 2, 3, 4)       # T4 and adversarial: runs 3-4 added in week 5 (C0, X2)
+REFERENCE_RUNS = (0, 1, 2)       # the global rescale's reference models, whatever --runs is
 IMAGE_SEED = 42                # the C2/C3 order of the 10,000 test images
 ATTACK_SEED = 0                # the adversarial inputs' random start, the same for every model
 TRAIN_BATCH = 128
 GROUPS = {
-    "t4": [(0.0, r, f"week2_c1/cifar10_resnet18/batch{TRAIN_BATCH}/eps_0.0/run_{r}/model.pt") for r in RUNS],
+    "t4": [(0.0, r, f"week2_c1/cifar10_resnet18/batch{TRAIN_BATCH}/eps_0.0/run_{r}/model.pt") for r in ALL_RUNS],
     "adversarial": [(e, r, f"set_b/cifar10_resnet18/batch{TRAIN_BATCH}/eps_{e}/run_{r}/model.pt")
-                    for e in (0.01, 0.02, 0.03) for r in RUNS],
+                    for e in (0.01, 0.02, 0.03) for r in ALL_RUNS],
     "ncsa": [(0.0, r, f"set_b_ncsa_controls/cifar10_resnet18/batch{TRAIN_BATCH}/eps_0.0/run_{r}/model.pt")
              for r in RUNS],
 }
 
 
-def selected(group: str, epsilons) -> list:
-    """The group's (epsilon, run, path) entries, limited to `epsilons` if given."""
-    return [m for m in GROUPS[group] if epsilons is None or m[0] in epsilons]
+def selected(group: str, epsilons, runs=RUNS) -> list:
+    """The group's (epsilon, run, path) entries at `runs`, limited to `epsilons` if given."""
+    return [m for m in GROUPS[group] if m[1] in runs and (epsilons is None or m[0] in epsilons)]
+
+
+def reference_models(group: str) -> list:
+    """The reference group's epsilon = 0 models whose mean norms the global rescale averages: runs 0-2."""
+    return [m for m in GROUPS[group] if m[1] in REFERENCE_RUNS]
 
 
 def result_dir(reference: str, group: str, eps: float, run: int, stage: str) -> str:
@@ -235,7 +249,7 @@ def platform() -> dict:
 def norms_pass(a, hub: Hub, setb: SetB, group: str) -> list[dict]:
     """Per-model mean activation norms at every stage (clean and adversarial) for a reference group."""
     records = []
-    for eps, run, path in GROUPS[group]:
+    for eps, run, path in reference_models(group):
         p = f"week4_c1/norms/{group}/eps_{eps}/run_{run}.json"
         if p in hub.files:
             records.append(hub.read_json(p)["norms"])
@@ -267,7 +281,7 @@ def measure(a, hub: Hub, setb: SetB, refs: dict, seeds) -> None:
     if a.topk:
         kinds.append(("topk", TOPK_CONDITIONS))
     for group in a.groups:
-        for eps, run, path in selected(group, a.epsilons):
+        for eps, run, path in selected(group, a.epsilons, a.runs):
             todo = [(st, what, cond) for st in a.stages for what, conds in kinds for cond in conds
                     if f"{result_dir(a.reference, group, eps, run, st)}/{what}_{cond}.json" not in hub.files]
             if not todo:
@@ -369,6 +383,8 @@ def report(a, hub: Hub) -> None:
     rows, rescale = [], []
     for group, models in GROUPS.items():
         for eps, run, _ in models:
+            if run not in a.runs:
+                continue
             for stage in (s for s in STAGES if s in a.stages):
                 d = result_dir(a.reference, group, eps, run, stage)
                 rp = f"{d}/count_rescale.json"
@@ -408,7 +424,7 @@ def report(a, hub: Hub) -> None:
     ref_path = f"week4_c1/{a.reference}_ref/reference.json"
     reference = hub.read_json(ref_path) if ref_path in hub.files else None
     ref_norm_files = [f"week4_c1/norms/{g}/eps_{e}/run_{r}.json" for g, (e, r, _) in
-                      ((a.reference, m) for m in GROUPS[a.reference])]
+                      ((a.reference, m) for m in reference_models(a.reference))]
     ref_models = [hub.read_json(p) for p in ref_norm_files if p in hub.files]
     (a.out / f"{prefix}_rescale_{a.reference}_ref.json").write_text(json.dumps({
         "reference_group": a.reference,
@@ -462,6 +478,8 @@ def main() -> None:
                          "needs topk.py v2 (PR #37)")
     ap.add_argument("--report", action="store_true",
                     help="collect the finished results at --stages into a table (no GPU)")
+    ap.add_argument("--runs", nargs="+", type=int, choices=ALL_RUNS, default=list(RUNS),
+                    help="which runs to measure or report (default 0 1 2; runs 3 and 4 exist for t4 and adversarial)")
     ap.add_argument("--work", type=Path, default=Path.home() / "c1_work")
     ap.add_argument("--out", type=Path, default=HERE)
     a = ap.parse_args()
@@ -482,19 +500,21 @@ def main() -> None:
         sys.exit("no GPU: the fits need one (on Kaggle: Accelerator GPU T4)")
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = False
-    needed = {path for g in a.groups for _, _, path in selected(g, a.epsilons)}
-    needed |= {path for _, _, path in GROUPS[a.reference]}         # the reference norms need all three
+    needed = {path for g in a.groups for _, _, path in selected(g, a.epsilons, a.runs)}
+    needed |= {path for _, _, path in reference_models(a.reference)}   # the reference norms need all three
     missing = sorted(p for p in needed if p not in hub.files)
     if missing:
         sys.exit("missing models: " + ", ".join(missing))
     print(f"GPU: {torch.cuda.get_device_name(0)}; torch {torch.__version__}; TF32 matmul "
           f"{torch.backends.cuda.matmul.allow_tf32}, cudnn {torch.backends.cudnn.allow_tf32}", flush=True)
     print(f"seeds (config.toml [seeds] autoencoder): {seeds}; groups {a.groups}; epsilons "
-          f"{a.epsilons or 'all'}; conditions {a.conditions}; reference {a.reference}; stages {a.stages}", flush=True)
+          f"{a.epsilons or 'all'}; runs {a.runs}; conditions {a.conditions}; reference {a.reference}; "
+          f"stages {a.stages}", flush=True)
     setb = SetB(hub, a.work)
     refs = reference_norms(norms_pass(a, hub, setb, a.reference))
     hub.write_json({"reference_group": a.reference, "reference_norms": refs, **platform(),
-                    "models": [p for _, _, p in GROUPS[a.reference]]}, f"week4_c1/{a.reference}_ref/reference.json")
+                    "models": [p for _, _, p in reference_models(a.reference)]},
+                   f"week4_c1/{a.reference}_ref/reference.json")
     print("reference norms:", json.dumps(refs), flush=True)
     measure(a, hub, setb, refs, seeds)
     print("\ndone; run with --report to collect the values", flush=True)
