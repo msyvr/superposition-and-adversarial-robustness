@@ -1,0 +1,40 @@
+{
+ "outcome": {
+  "criterion": "equivalence",
+  "welch_c4_minus_c05": {
+   "difference": -0.0006079321905678864,
+   "low": -0.0010053254900077673,
+   "high": -0.00021053889112800545,
+   "df": 6.98550741914844,
+   "excludes_zero": true
+  },
+  "relative_to_c1": {
+   "0.5": 0.008105256465917643,
+   "1.0": 0.0,
+   "2.0": -0.017573857890867295,
+   "4.0": -0.022994085779593276
+  },
+  "relative_tolerance": 0.05,
+  "within_tolerance": {
+   "0.5": true,
+   "2.0": true,
+   "4.0": true
+  },
+  "unchanged_by_welch": false,
+  "unchanged_by_equivalence": true,
+  "prediction_3_holds": true
+ },
+ "layer": "layer4.1",
+ "k": 16,
+ "condition": "raw (scaled by c)",
+ "run": 0,
+ "seeds": [
+  1001,
+  1002,
+  1003,
+  1004,
+  1005
+ ],
+ "config_sha256": "634488cd0d23c8d4e8989f6c35c68a57fcd0ca5d3a59d2ae66bcadae70267a06",
+ "config_sha256_at_report": "90a5046395e93ecc2ab4ed96b780b86f16033b040dceaedbd6a38428385062ff"
+}
