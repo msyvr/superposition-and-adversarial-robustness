@@ -4,14 +4,16 @@ Written by team iuha. Turns every number the paper reports into an outcome by th
 proposal, so it is written and tested before any outcome exists. One function per kind of measure:
 
 - activation_outcome: the count and the TopK error on a model set, from per-model values in the authors' condition (P)
-  and under the global rescale (G);
+  and under the global rescale (G), with the clean-input norm ratio and, for the count, the adversarial-input one;
+- set_c_outcome: the same two measures on set (c), which has no ε: robust-data against non-robust-data models
+  (week 4, task B5);
 - weight_measure_outcome: FPD or squared-dot interference in the toy, against the weight-penalty arm;
 - toy_count_differences: the count in the toy, which has no published sign there, so no outcome.
 
 Intervals are 95 percent t intervals: from the least-squares slope on ε for activation measures (degrees of freedom:
-models minus two), and Welch's across restarts for differences between the toy's arms. The classifications are
-separate functions of the intervals alone (classify_activation, classify_weight), so each outcome can be checked
-without data.
+models minus two), and Welch's across seeds for set (c)'s groups and across restarts for the toy's arms. The
+classifications are separate functions of the intervals alone (classify_activation, classify_weight), so each outcome
+can be checked without data.
 """
 
 import math
@@ -33,6 +35,11 @@ SCALE_ARTIFACT = "scale artifact"
 # adversarial arm's value is lower than the standard arm's, so classify_weight takes no sign.
 PUBLISHED_SIGN = {"count": 1, "topk": -1}
 
+# Set (c) (docs/prereg.md, the decision rule): the TopK error's published sign maps to lower for the robust-data
+# models; the count has no published sign on set (c), so its differences are reported without an outcome.
+SET_C_PUBLISHED_SIGN = {"count": None, "topk": -1}
+SET_C_GROUPS = ("robust", "non_robust")
+
 TOY_ARMS = ("standard", "adversarial", "penalty")
 TOY_COUNT_ARMS = ("standard", "adversarial")
 TOY_CONDITIONS = ("raw", "rescale", "standardize")
@@ -40,8 +47,9 @@ TOY_CONDITIONS = ("raw", "rescale", "standardize")
 
 class UncoveredOutcome(ValueError):
     """R_P reproduced, R_G's interval on the side opposite the published sign, and Δ's interval including zero: the one
-    combination the four outcomes do not cover. With Δ the paired slope it cannot arise from data, since Δ's
-    half-width is at most the sum of R_P's and R_G's; it is raised, not assumed away."""
+    combination the four outcomes do not cover. With Δ the paired slope (sets (a) and (b)) it cannot arise from data,
+    since Δ's half-width is at most the sum of R_P's and R_G's. On set (c) it can: each of the three Welch intervals
+    has its own degrees of freedom, so Δ's can be the widest. It is raised, not assumed away."""
 
 
 @dataclass(frozen=True)
@@ -72,6 +80,19 @@ class ActivationResult:
     outcome: str
     share: float | None  # Δ / R_P, reported beside "remains"; None for the other outcomes
     models: int
+    norm_ratio_adversarial: float | None = None  # the count's, from adversarial-input norms; None if none were given
+
+
+@dataclass(frozen=True)
+class SetCResult:
+    r_p: Interval  # robust minus non-robust, each model's P value normalized by the non-robust group's mean
+    r_g: Interval  # the same under the global rescale
+    delta: Interval  # the per-model P - G, robust minus non-robust
+    norm_ratio: float  # the robust group's mean clean-input activation norm over the non-robust group's
+    norm_ratio_adversarial: float | None  # the same from adversarial-input norms; None if none were given
+    outcome: str | None  # None for the count, which has no published sign on set (c)
+    share: float | None  # Δ / R_P, reported beside "remains"; None otherwise
+    models: dict  # group -> number of models
 
 
 @dataclass(frozen=True)
@@ -203,19 +224,80 @@ def classify_activation(r_p: Interval, r_g: Interval, delta: Interval, published
     )
 
 
-def activation_outcome(p_values, g_values, epsilons, published_sign, clean_norms) -> ActivationResult:
+def activation_outcome(p_values, g_values, epsilons, published_sign, clean_norms,
+                       adversarial_norms=None) -> ActivationResult:
     """An activation measure on one model set at one stage. p_values and g_values are each model's value in the
     authors' condition and under the global rescale; each is normalized by its own epsilon = 0 mean. R_P and R_G are
     their slopes on epsilon, Δ the slope of the per-model difference (so the comparison is paired by model), and
-    norm_ratio the clean-input mean activation norm of the largest-epsilon models over the epsilon = 0 models'."""
+    norm_ratio the clean-input mean activation norm of the largest-epsilon models over the epsilon = 0 models'. For the
+    count, adversarial_norms gives the same ratio on adversarial inputs, reported beside it."""
     _check_sign(published_sign)
     eps = _finite(epsilons, "epsilons")
     p, g = np.array(normalize(p_values, eps)), np.array(normalize(g_values, eps))
     ratio = norm_ratio(clean_norms, eps)
+    ratio_adversarial = None if adversarial_norms is None else norm_ratio(adversarial_norms, eps)
     r_p, r_g, delta = slope_interval(eps, p), slope_interval(eps, g), slope_interval(eps, p - g)
     outcome = classify_activation(r_p, r_g, delta, published_sign)
     share = delta.estimate / r_p.estimate if outcome == REMAINS else None
-    return ActivationResult(r_p, r_g, delta, ratio, outcome, share, int(eps.size))
+    return ActivationResult(r_p, r_g, delta, ratio, outcome, share, int(eps.size), ratio_adversarial)
+
+
+# --- set (c): robust against non-robust training data ---------------------------------------------------------------
+
+
+def _set_c_groups(values, name) -> dict[str, np.ndarray]:
+    _check_keys(values, SET_C_GROUPS, "groups", name)
+    return {group: _finite(values[group], f"{name}[{group!r}]") for group in SET_C_GROUPS}
+
+
+def _over_non_robust_mean(values: dict, name) -> dict[str, np.ndarray]:
+    """Every model's value divided by the non-robust group's mean: set (c)'s normalization, in place of ε = 0's."""
+    mean = values["non_robust"].mean()
+    if not mean > 0:
+        raise ValueError(f"the non-robust group's mean {name} must be positive, got {mean}")
+    return {group: v / mean for group, v in values.items()}
+
+
+def _group_norm_ratio(norms, name, sizes) -> float:
+    """The robust group's mean activation norm over the non-robust group's."""
+    norms = _set_c_groups(norms, name)
+    if {group: v.size for group, v in norms.items()} != sizes:
+        raise ValueError(f"{name} must have one norm per model in each group, {sizes}")
+    return float(_over_non_robust_mean(norms, name)["robust"].mean())
+
+
+def set_c_outcome(measure, p_values, g_values, clean_norms, adversarial_norms=None) -> SetCResult:
+    """The count or the TopK error on set (c), which has no ε (docs/prereg.md, the decision rule). Each argument maps
+    each group ("robust", "non_robust") to its per-model values, in the same model order. P and G are each normalized
+    by the non-robust group's mean; R_P and R_G are the robust-minus-non-robust differences of the normalized values,
+    and Δ that of the per-model P - G, each with Welch's interval across the seeds. The TopK error is classified with
+    its published sign mapped to lower for the robust-data models, and can raise UncoveredOutcome (post the values,
+    as the rule says); the count is reported without an outcome. adversarial_norms is the count's alone: the TopK
+    error is measured on clean inputs, so it has no adversarial-input ratio."""
+    if measure not in SET_C_PUBLISHED_SIGN:
+        raise ValueError(f"measure must be one of {sorted(SET_C_PUBLISHED_SIGN)}, got {measure!r}")
+    if measure == "topk" and adversarial_norms is not None:
+        raise ValueError("the TopK error has no adversarial-input norm ratio; adversarial_norms is the count's")
+    p, g = _set_c_groups(p_values, "p_values"), _set_c_groups(g_values, "g_values")
+    sizes = {group: int(p[group].size) for group in SET_C_GROUPS}
+    g_sizes = {group: int(g[group].size) for group in SET_C_GROUPS}
+    if g_sizes != sizes:
+        raise ValueError(f"the P and G values are not paired by model: {sizes} P values against {g_sizes} G values")
+    p, g = _over_non_robust_mean(p, "P value"), _over_non_robust_mean(g, "G value")
+    r_p = welch_interval(p["robust"], p["non_robust"])
+    r_g = welch_interval(g["robust"], g["non_robust"])
+    delta = welch_interval(p["robust"] - g["robust"], p["non_robust"] - g["non_robust"])
+    sign = SET_C_PUBLISHED_SIGN[measure]
+    outcome = None if sign is None else classify_activation(r_p, r_g, delta, sign)
+    return SetCResult(
+        r_p=r_p, r_g=r_g, delta=delta,
+        norm_ratio=_group_norm_ratio(clean_norms, "clean_norms", sizes),
+        norm_ratio_adversarial=(None if adversarial_norms is None
+                                else _group_norm_ratio(adversarial_norms, "adversarial_norms", sizes)),
+        outcome=outcome,
+        share=delta.estimate / r_p.estimate if outcome == REMAINS else None,
+        models=sizes,
+    )
 
 
 # --- the toy's weight measures --------------------------------------------------------------------------------------

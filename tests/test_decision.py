@@ -1,4 +1,5 @@
-"""The decision rule (week 2, task B5): every outcome, the intervals against scipy, and the uncovered combination."""
+"""The decision rule (week 2, task B5; set (c) and the adversarial-input norm ratio, week 4, task B5): every outcome,
+the intervals against scipy, and the uncovered combination."""
 
 import numpy as np
 import pytest
@@ -10,11 +11,13 @@ from iuha.decision import (
     NOT_REPRODUCED,
     REMAINS,
     SCALE_ARTIFACT,
+    SET_C_PUBLISHED_SIGN,
     Interval,
     UncoveredOutcome,
     activation_outcome,
     classify_activation,
     normalize,
+    set_c_outcome,
     slope_interval,
     toy_count_differences,
     weight_measure_outcome,
@@ -207,10 +210,30 @@ def test_the_uncovered_combination_raises_with_its_values():
         classify_activation(r_p, r_g, delta, published_sign=1)
 
 
+ADVERSARIAL_NORMS = [8.0] * 3 + [8.5] * 3 + [9.0] * 3 + [10.0] * 3
+
+
+def test_the_adversarial_input_norm_ratio_is_reported_beside_the_clean_one():
+    """The count's adversarial-input ratio (the proposal's decision rule): the largest-ε models over the ε = 0
+    models, from the adversarial-input norms, and it changes neither the clean ratio nor the outcome."""
+    without = activation_outcome(line(100), line(80, B), EPS, 1, NORMS)
+    result = activation_outcome(line(100), line(80, B), EPS, 1, NORMS, adversarial_norms=ADVERSARIAL_NORMS)
+    assert result.norm_ratio_adversarial == pytest.approx(10.0 / 8.0)
+    assert result.norm_ratio == pytest.approx(7.0 / 5.0)
+    assert (result.outcome, result.r_p, result.r_g, result.delta) == (
+        without.outcome, without.r_p, without.r_g, without.delta)
+
+
+def test_the_adversarial_input_norm_ratio_is_absent_when_no_adversarial_norms_are_given():
+    """The TopK error is measured on clean inputs only, so it has no adversarial-input ratio."""
+    assert activation_outcome(line(100), line(80, B), EPS, 1, NORMS).norm_ratio_adversarial is None
+
+
 @pytest.mark.parametrize(
     "change",
     [{"published_sign": 0}, {"epsilons": EPS[:-1]}, {"clean_norms": NORMS[:-1]}, {"g_values": line(80)[:-1]},
-     {"p_values": [float("nan")] + line(100)[1:]}],
+     {"p_values": [float("nan")] + line(100)[1:]}, {"adversarial_norms": ADVERSARIAL_NORMS[:-1]},
+     {"adversarial_norms": [0.0] * 3 + ADVERSARIAL_NORMS[3:]}],
 )
 def test_activation_outcome_refuses_malformed_input(change):
     arguments = {"p_values": line(100), "g_values": line(80, B), "epsilons": EPS, "published_sign": 1,
@@ -323,3 +346,169 @@ def test_toy_count_refuses_a_missing_condition():
     with pytest.raises(ValueError, match="conditions"):
         toy_count_differences({"standard": {"raw": NOISE}, "adversarial": {"raw": NOISE}},
                               {"standard": NOISE, "adversarial": NOISE}, {"standard": NOISE, "adversarial": NOISE})
+
+
+# --- set (c): robust against non-robust training data ---------------------------------------------------------------
+
+# Three seeds per group. SEED and SEED_G each sum to zero, so a group's mean is exactly its center, and scale sets only
+# the Welch interval's width: a half-width of about 2.27 × scale / (the non-robust center) after normalization, at
+# df 4. G's pattern differs from P's, so each model's P - G varies and Δ's interval has a real width.
+SEED = [1.0, -1.0, 0.0]
+SEED_G = [0.0, 1.0, -1.0]
+C_NORMS = {"robust": [6.1, 5.9, 6.0], "non_robust": [5.1, 4.9, 5.0]}
+C_ADVERSARIAL_NORMS = {"robust": [9.1, 8.9, 9.0], "non_robust": [6.1, 5.9, 6.0]}
+
+
+def group(center, scale=0.01, pattern=SEED):
+    return [center + scale * s for s in pattern]
+
+
+def g_group(center, scale=0.01):
+    return group(center, scale, pattern=SEED_G)
+
+
+def groups(robust, non_robust):
+    return {"robust": robust, "non_robust": non_robust}
+
+
+def topk(p, g, **kwargs):
+    return set_c_outcome("topk", p, g, clean_norms=C_NORMS, **kwargs)
+
+
+# P at the non-robust group's center 2.0 and the robust group's 1.6: normalized, 1.0 and 0.8, so R_P = -0.2. G at 2.0
+# and 1.7: R_G = -0.15.
+P_LOWER = groups(group(1.6), group(2.0))
+G_LOWER = groups(g_group(1.7), g_group(2.0))
+
+
+def test_set_c_published_signs_are_the_frozen_rules():
+    """The TopK error's published sign maps to lower for the robust-data models; the count has none on set (c)."""
+    assert SET_C_PUBLISHED_SIGN == {"count": None, "topk": -1}
+
+
+def test_set_c_normalizes_by_the_non_robust_groups_mean():
+    """R_P is the difference of the normalized means, robust minus non-robust: 1.6 / 2.0 - 1 = -0.2. Normalizing by
+    all six models' mean (1.8) would give -0.222."""
+    result = topk(P_LOWER, G_LOWER)
+    assert result.r_p.estimate == pytest.approx(-0.2)
+    assert result.r_g.estimate == pytest.approx(-0.15)
+
+
+def test_set_c_intervals_are_welch_on_the_normalized_values():
+    rng = np.random.default_rng(3)
+    p = groups(list(1.6 + rng.normal(0, 0.05, 3)), list(2.0 + rng.normal(0, 0.05, 3)))
+    g = groups(list(3.4 + rng.normal(0, 0.1, 3)), list(4.0 + rng.normal(0, 0.1, 3)))
+    result = topk(p, g)
+    p_ref, g_ref = np.mean(p["non_robust"]), np.mean(g["non_robust"])
+    p_n = {k: np.array(v) / p_ref for k, v in p.items()}
+    g_n = {k: np.array(v) / g_ref for k, v in g.items()}
+    assert result.r_p == welch_interval(p_n["robust"], p_n["non_robust"])
+    assert result.r_g == welch_interval(g_n["robust"], g_n["non_robust"])
+    assert result.delta == welch_interval(p_n["robust"] - g_n["robust"], p_n["non_robust"] - g_n["non_robust"])
+    assert result.delta.estimate == pytest.approx(result.r_p.estimate - result.r_g.estimate)
+
+
+def test_set_c_each_condition_is_normalized_by_its_own_non_robust_mean():
+    """Multiplying every G value by a constant changes nothing: the non-robust group's G mean absorbs it."""
+    once = topk(P_LOWER, G_LOWER)
+    scaled = topk(P_LOWER, groups([7 * v for v in g_group(1.7)], [7 * v for v in g_group(2.0)]))
+    assert scaled.r_g.estimate == pytest.approx(once.r_g.estimate)
+    assert scaled.outcome == once.outcome
+
+
+def test_set_c_topk_remains():
+    result = topk(P_LOWER, G_LOWER)
+    assert result.r_g.side() == -1
+    assert result.delta.side() == -1 and result.delta.high - result.delta.low > 0.01  # a real width, not a point
+    assert result.outcome == REMAINS
+    assert result.share == pytest.approx(0.25)  # Δ / R_P = (-0.2 + 0.15) / -0.2
+
+
+def test_set_c_topk_changes_under_the_control_when_r_g_is_zero():
+    result = topk(P_LOWER, groups(g_group(2.0), g_group(2.0)))
+    assert result.r_g.side() == 0
+    assert result.delta.side() == -1 and result.delta.high - result.delta.low > 0.01
+    assert result.outcome == CHANGES
+    assert result.share is None
+
+
+def test_set_c_topk_changes_under_the_control_when_r_g_lies_on_the_opposite_side():
+    result = topk(P_LOWER, groups(g_group(2.2), g_group(2.0)))
+    assert result.r_g.side() == 1 and result.delta.side() == -1
+    assert result.outcome == CHANGES
+
+
+@pytest.mark.parametrize("robust_p", [2.0, 2.4])
+def test_set_c_topk_not_reproduced_when_robust_is_not_lower(robust_p):
+    assert topk(groups(group(robust_p), group(2.0)), G_LOWER).outcome == NOT_REPRODUCED
+
+
+def test_set_c_topk_inconclusive():
+    """G's difference equals P's but its interval is wide; P - G then has a wide interval about zero."""
+    result = topk(P_LOWER, groups(group(1.6, scale=0.6), group(2.0, scale=0.6)))
+    assert result.r_p.side() == -1 and result.r_g.side() == 0 and result.delta.side() == 0
+    assert result.outcome == INCONCLUSIVE
+
+
+def count(p, g, **kwargs):
+    return set_c_outcome("count", p, g, clean_norms=C_NORMS, **kwargs)
+
+
+def test_set_c_count_reports_its_differences_without_an_outcome():
+    result = count(groups(group(2.4), group(2.0)), groups(g_group(2.1), g_group(2.0)),
+                   adversarial_norms=C_ADVERSARIAL_NORMS)
+    assert result.outcome is None and result.share is None
+    assert result.r_p.estimate == pytest.approx(0.2)
+    assert result.r_g.estimate == pytest.approx(0.05)
+    assert result.delta.estimate == pytest.approx(0.15)
+
+
+def test_set_c_norm_ratios_are_the_robust_group_over_the_non_robust_group():
+    """The clean-input ratio for both measures; the adversarial-input ratio for the count, beside it."""
+    result = count(P_LOWER, G_LOWER, adversarial_norms=C_ADVERSARIAL_NORMS)
+    assert result.norm_ratio == pytest.approx(6.0 / 5.0)
+    assert result.norm_ratio_adversarial == pytest.approx(9.0 / 6.0)
+    assert topk(P_LOWER, G_LOWER).norm_ratio == pytest.approx(6.0 / 5.0)
+    assert topk(P_LOWER, G_LOWER).norm_ratio_adversarial is None
+
+
+def test_set_c_refuses_an_adversarial_input_ratio_for_the_topk_error():
+    """The rule gives the adversarial-input ratio for the count only; the TopK error is measured on clean inputs."""
+    with pytest.raises(ValueError, match="TopK error has no adversarial-input"):
+        topk(P_LOWER, G_LOWER, adversarial_norms=C_ADVERSARIAL_NORMS)
+
+
+def test_set_c_can_reach_the_uncovered_combination_and_raises_on_it():
+    """Unlike the paired slope, set (c)'s three Welch intervals have their own degrees of freedom: here R_P (df 4) is
+    below zero, R_G (df 4) above it, and Δ (df 2) includes zero, so the rule gives no outcome and says so."""
+    non_robust = group(1.0)
+    p = groups([0.976 + 0.01 * s for s in SEED], non_robust)
+    g = groups([1.024 - 0.01 * s for s in SEED], non_robust)
+    with pytest.raises(UncoveredOutcome, match="does not cover"):
+        topk(p, g)
+
+
+def test_set_c_reports_the_models_per_group():
+    assert topk(P_LOWER, G_LOWER).models == {"robust": 3, "non_robust": 3}
+
+
+@pytest.mark.parametrize(
+    ("change", "reason"),
+    [
+        ({"measure": "fpd"}, "measure must be one of"),
+        ({"p_values": {"robust": group(1.6)}}, "groups"),
+        ({"g_values": groups(group(1.7)[:2], group(2.0))}, "not paired by model"),
+        ({"clean_norms": groups(C_NORMS["robust"][:2], C_NORMS["non_robust"])}, "one norm per model"),
+        ({"measure": "count",
+          "adversarial_norms": groups(C_ADVERSARIAL_NORMS["robust"], C_ADVERSARIAL_NORMS["non_robust"][:2])},
+         "one norm per model"),
+        ({"p_values": groups([1.6], [2.0]), "g_values": groups([1.7], [2.0]), "clean_norms": groups([6.0], [5.0])},
+         "at least two values"),
+        ({"p_values": groups(group(1.6), [0.0, 0.0, 0.0])}, "must be positive"),
+        ({"g_values": groups([float("nan")] + group(1.7)[1:], group(2.0))}, "not finite"),
+    ],
+)
+def test_set_c_refuses_malformed_input(change, reason):
+    arguments = {"measure": "topk", "p_values": P_LOWER, "g_values": G_LOWER, "clean_norms": C_NORMS, **change}
+    with pytest.raises(ValueError, match=reason):
+        set_c_outcome(**arguments)
