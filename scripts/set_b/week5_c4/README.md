@@ -5,6 +5,9 @@ error at layer4.1, with the activation statistics) on set (b)'s runs 3 and 4: th
 six adversarially trained models (ε = 0.01, 0.02, 0.03; X2), training seeds 45 and 46. With week 4's runs 0–2 these
 are the twenty models of the registered five-run result (week 5 C5).
 
+Checkpoint hashes (sha256 of `model.pt`) for the two T4 models trained on Kaggle, which week 5 C0 did not record:
+run 3 `1991d75acfc4825952dde76f5790e8ae6c0d87c6e8a70eac5957f024e62742cb`, run 4 `28659702b49ee7deaedc930b1499528711c4efb0758a5c62d9adfbb9d8956be3`. The six adversarial checkpoints' hashes are in #56.
+
 ## The five-run reference
 
 At five runs the global rescale's reference is the mean norm of the set's five ε = 0 models (runs 0–4), and the
@@ -32,8 +35,9 @@ The three-run result stays as computed with the trio's reference (`t4_ref`); wee
 
 ## Checks
 
-- The comparison statistic is identical in raw and rescale by construction: its `t4x5` values equal the raw values,
-  and runs 0–2's equal week 4's (for example T4 run 0, 194.86).
+- The comparison statistic does not depend on the rescale by construction: its `t4x5` values equal the raw values to
+  within 1e-5 relative (the adversarial inputs are remade in each run; for example 448.4287 against 448.4244 at
+  ε = 0.03, run 0), and runs 0–2's equal week 4's (for example T4 run 0, 194.86).
 - Runs 3 and 4 of the T4 models sit a little below runs 0–2 in the rescaled count (51.37 and 51.27, against 53.25–54.64)
   and the comparison statistic (186.60 and 188.79, against 194.86–195.69).
 
