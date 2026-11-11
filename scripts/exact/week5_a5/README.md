@@ -32,3 +32,38 @@ Each point is one model, with training epsilon on both horizontal axes. The left
 The verifier replays the model averages, all four slopes and their intervals from the saved results using SciPy's regression implementation:
 
     python scripts/exact/week5_a5/verify_results.py scripts/exact/week5_a5/results_12 PATH_TO_OUTPUT
+
+## Twenty-model X2 extension
+
+The eight X2 models add 32 exploratory fits. The registered C1 inputs are
+pinned at Hub revision e8b7fc6. The original twelve records retain their own
+revision and execution commit. Both batches used the same RTX 3050, Torch
+2.11.0+cu130 and TF32 settings. Centered fits regenerate activations locally.
+Against C1, the largest absolute per-channel mean discrepancy was 6.85e-8
+on clean inputs and 4.56e-4 on adversarial inputs.
+
+| Slope across training epsilon | Estimate | 95% t interval |
+| --- | ---: | ---: |
+| C1 raw count, normalized | 163.27 | [143.69, 182.85] |
+| Mean-removed count, normalized | 121.90 | [101.92, 141.88] |
+| Paired centered minus raw | -41.37 | [-47.85, -34.88] |
+| Mean-energy share | 2.635 | [-0.039, 5.310] |
+
+Centering lowers the normalized slope by 25.3%. The centered slope stays
+positive. In count units, the endpoint rise is 311.93 centered and 265.18
+raw. Centering raises the baseline from 53.06 to 81.21, which matters for
+the relative slope comparison. Mean-energy shares are 0.288, 0.465, 0.425 and
+0.389 at training epsilon 0, 0.01, 0.02 and 0.03. The share peaks at 0.01,
+and its slope's 95% interval includes zero.
+
+The plot shows training epsilon on both horizontal axes. The left compares
+normalized counts, and the right shows the mean-energy share. Each point is
+a model. This is an exploratory comparison of fitted counts.
+
+![Twenty-model normalized count and mean-energy share](results_20/mean_removed_slopes.png)
+
+On the original CUDA platform, the runner reproduces the extension from the
+pinned inputs. The verifier replays its aggregation from the saved records.
+
+    python scripts/exact/week5_a5/run_x2.py --work PATH_TO_C1_WORK --out PATH_TO_OUTPUT
+    python scripts/exact/week5_a5/verify_results.py scripts/exact/week5_a5/results_20 PATH_TO_OUTPUT --runs-per-epsilon 5
