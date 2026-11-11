@@ -9,6 +9,6 @@ Slopes on ε of each condition's values normalized by its own ε = 0 mean; 95% t
 | measure | P | G | R_P | R_G | Δ | norm ratio, clean (adversarial) | outcome | share Δ/R_P |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | count | raw | rescale | +163.270 [+143.690, +182.850] | +147.834 [+130.489, +165.178] | +15.436 [+12.572, +18.300] | 1.2656 (1.2434) | **remains** | 0.095 |
-| TopK error, k = 16 | standardize | rescale | +114.311 [+89.790, +138.832] | +97.074 [+72.027, +122.121] | +17.237 [+13.846, +20.629] | 1.2656 | **not reproduced** |  |
+| TopK error, k = 16 | standardize | rescale | +114.311 [+89.790, +138.832] | +97.074 [+72.027, +122.121] | +17.237 [+13.846, +20.629] | 1.2656 | **not reproduced** (pending: B2's convergence check) |  |
 
 GPU: NVIDIA A100-SXM4-80GB. Figure: c4_slopes_t4x5_ref.png. Per-model values: c4_values_t4x5_ref.csv.
