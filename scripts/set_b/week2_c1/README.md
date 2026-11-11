@@ -58,7 +58,7 @@ with the best validation accuracy, with its epoch and score), `history.json`, `r
 
 Two more ε = 0 models for the registered five-run result: runs 3 and 4, training seeds 45 and 46 (42 + run), trained
 with the same notebook and settings as runs 0–2 (`RUN_IDX = 3`, then 4), on a Kaggle T4 (42.9 and 45.2 seconds per
-epoch, as runs 0–2's 43–47). Their checkpoints are on Hugging Face beside runs 0–2
+epoch, close to runs 0–2's 43.3–46.6). Their checkpoints are on Hugging Face beside runs 0–2
 (`week2_c1/cifar10_resnet18/batch128/eps_0.0/run_3/`, `run_4/`); their `history.json` and `robustness.json` are in
 `run_3/` and `run_4/`.
 
@@ -70,5 +70,8 @@ epoch, as runs 0–2's 43–47). Their checkpoints are on Hugging Face beside ru
 | 3 | 45 | 88.96% | 89.04% (epoch 193) | 1.65% / 0.09% / 0.01% | 42.9 |
 | 4 | 46 | 89.00% | 89.00% (epoch 200) | 1.82% / 0.16% / 0.07% | 45.2 |
 
-Runs 3 and 4 fall inside runs 0–2's range on every column. `results_table.py` rebuilds this table (and
+Runs 3 and 4's final and best validation accuracies, and their accuracy under attack at ε = 0.01, fall inside runs
+0–2's range. Three cells fall just outside it: run 4's accuracy under attack at ε = 0.02 (0.16% against 0.03–0.13%)
+and at ε = 0.03 (0.07% against 0.00–0.02%), and run 3's 42.9 s per epoch (against 43.3–46.6). 
+`results_table.py` rebuilds this table (and
 `week2_c1_results.csv` / `.md`) from Hugging Face without a notebook; the notebook's cell 3 now loops over runs 0–4.
