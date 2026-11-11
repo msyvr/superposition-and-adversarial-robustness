@@ -40,7 +40,8 @@ Slopes on ε of each condition's values, normalized by its own ε = 0 mean; 95% 
 `c4_slopes_t4_ref.png` plots both measures' normalized values against ε, with both fitted slopes.
 
 ## A7: the NCSA baseline
-
+**Status: B2 confirmed** (week 4 B2, against `57a25be`): both versions pass all 21 checks, P and G traced to their
+C1 files.
 The same computation with A7's three NCSA ε = 0 models as the ε = 0 baseline (normalization and global rescale to
 their mean norm), reported beside the registered outcome, not instead of it. Following the mentor's decision of
 November 10, P for the nine ε > 0 models is C1's registered value (`t4_ref`: A7's dated section keeps the nonzero-ε
@@ -61,7 +62,7 @@ reported beside it.
   published sign is not reproduced, with T4 or NCSA as the ε = 0 models. With the NCSA baseline, the slopes are a
   little steeper (count R_P +4.1 percent, R_G +4.6 percent; TopK R_P +2.8 percent, R_G +0.2 percent), since the NCSA
   trio's values sit slightly below T4's (C1's README, "NCSA controls"); Δ is nearly unchanged for the count (15.04
-  against 15.08).
+  against 15.08), while TopK's Δ rises from 16.44 to 19.28 (17 percent).
 - **Same run against registered P:** the two NCSA versions share G and differ only in the nine ε > 0 models' P
   values, refit in the NCSA-reference run. The count's R_P moves by 0.67 percent (Δ by 1.10) and TopK's by 0.22
   percent, the size of difference refitting alone produces (C1's refit repeatability: raw count 0.45 percent on

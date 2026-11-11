@@ -110,7 +110,7 @@
   "week4_c1/t4_ref/adversarial/eps_0.03/run_1/layer4.1",
   "week4_c1/t4_ref/adversarial/eps_0.03/run_2/layer4.1"
  ],
- "status": "to be posted once B2 confirms",
+ "status": "B2 confirmed (week 4 B2, against 57a25be)",
  "measures": {
   "count": {
    "measure": "count",

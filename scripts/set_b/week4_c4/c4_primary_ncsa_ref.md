@@ -1,6 +1,6 @@
 # Week 4 C4: decision.py on set (b), layer4.1 (ε = 0 baseline: ncsa models)
 
-Role: A7: reported beside the registered outcome. Status: to be posted once B2 confirms.
+Role: A7: reported beside the registered outcome. Status: B2 confirmed (week 4 B2, against 57a25be).
 
 Values: P for the epsilon > 0 models from C1's registered values (t4_ref), P for the NCSA models from their own fits, G from the NCSA-reference run.
 
