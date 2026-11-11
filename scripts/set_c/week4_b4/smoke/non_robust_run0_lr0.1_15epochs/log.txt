@@ -1,0 +1,20 @@
+run: {"set": "non_robust_CIFAR", "run": 0, "training_seed": 42, "epsilon": 0.0, "smoke": true, "classes": 10, "n_epochs": 15, "checkpoint_every": 10, "batch_size": 128, "learning_rate": 0.1, "device": "mps", "gpu": null, "torch": "2.14.1", "allow_tf32": null, "authors_commit": "acd8e776a7a484488726378724f4b1b047837947", "ckpt_train": "2026-11-02 v4 (optional per-epoch attacked evaluation)", "repo_commit": "320ce66acf87fd11fe23a7fd74bde719ea16f66d", "training_files_sha256": {"CIFAR_ims": "746f7c4b18d3567d40e6b2005a8d04724bce4e583239e926937a41fc2be67b20", "CIFAR_lab": "96c42989e52b533dc49ebaadfeb02f9e5df30e8582f355f4488ead59de7232e5"}, "validation": "the real CIFAR-10 test set (10,000 images)"}
+training on non_robust_CIFAR (50000 images); validating on the real CIFAR-10 test set (10000 images)
+Training eps=0.0, run 0 (seed 42), batch 128, epochs 1-15, device mps
+Epoch 001/15 | train loss 2.4166 | val loss 2.3033 | val acc   9.70% | lr 1e-01 | 74 s
+Epoch 002/15 | train loss 2.3046 | val loss 2.3036 | val acc  10.23% | lr 1e-01 | 73 s
+Epoch 003/15 | train loss 2.3044 | val loss 2.3064 | val acc   8.42% | lr 1e-01 | 72 s
+Epoch 004/15 | train loss 2.3048 | val loss 2.3042 | val acc  10.08% | lr 1e-01 | 73 s
+Epoch 005/15 | train loss 2.3042 | val loss 2.3040 | val acc  10.09% | lr 1e-01 | 73 s
+Epoch 006/15 | train loss 2.3040 | val loss 2.3038 | val acc   9.47% | lr 1e-01 | 73 s
+Epoch 007/15 | train loss 2.3042 | val loss 2.3032 | val acc   9.35% | lr 1e-01 | 73 s
+Epoch 008/15 | train loss 2.3039 | val loss 2.2997 | val acc  11.97% | lr 1e-01 | 74 s
+Epoch 009/15 | train loss 2.1370 | val loss 2.3054 | val acc  16.18% | lr 1e-01 | 73 s
+Epoch 010/15 | train loss 1.9702 | val loss 3.0588 | val acc  10.66% | lr 1e-01 | 72 s
+Epoch 011/15 | train loss 1.8049 | val loss 2.0283 | val acc  23.97% | lr 1e-01 | 73 s
+Epoch 012/15 | train loss 1.5999 | val loss 2.3346 | val acc  21.77% | lr 1e-01 | 72 s
+Epoch 013/15 | train loss 1.3694 | val loss 2.3031 | val acc  26.90% | lr 1e-01 | 73 s
+Epoch 014/15 | train loss 1.1080 | val loss 1.5385 | val acc  46.33% | lr 1e-01 | 73 s
+Epoch 015/15 | train loss 0.7011 | val loss 1.9954 | val acc  46.25% | lr 1e-01 | 74 s
+Robustness: {'0.0': 46.25, '0.01': 0.0, '0.02': 0.0, '0.03': 0.0}
+Finished. Final epoch 15: val acc 46.25%. Best epoch 14: 46.33%.

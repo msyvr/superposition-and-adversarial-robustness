@@ -1,0 +1,114 @@
+{
+  "revision": "e8b7fc61336baee2c881379dec6160b6feea40bb",
+  "runs": [
+    {
+      "set": "robust_CIFAR",
+      "run": 0,
+      "seed": 42,
+      "epoch30_acc": 70.0,
+      "final_acc": 79.21,
+      "best_epoch": 160,
+      "best_acc": 79.67,
+      "attacked_acc": {
+        "0.01": 19.33,
+        "0.02": 1.87,
+        "0.03": 0.44
+      },
+      "train_hours": 3.13,
+      "model_sha256": "0409da6b2b69e734c3ca7518acb53193bc5d4bbda447d95dcd33934b3539cc58"
+    },
+    {
+      "set": "robust_CIFAR",
+      "run": 1,
+      "seed": 43,
+      "epoch30_acc": 62.3,
+      "final_acc": 79.6,
+      "best_epoch": 154,
+      "best_acc": 80.01,
+      "attacked_acc": {
+        "0.01": 19.69,
+        "0.02": 2.03,
+        "0.03": 0.47
+      },
+      "train_hours": 3.13,
+      "model_sha256": "47bd1543621991c11cf40d8740f0a79fea7ff6788a0aa12a358f227bb3680505"
+    },
+    {
+      "set": "robust_CIFAR",
+      "run": 2,
+      "seed": 44,
+      "epoch30_acc": 56.15,
+      "final_acc": 79.69,
+      "best_epoch": 161,
+      "best_acc": 80.0,
+      "attacked_acc": {
+        "0.01": 20.69,
+        "0.02": 2.32,
+        "0.03": 0.44
+      },
+      "train_hours": 3.15,
+      "model_sha256": "f1e570e06c8a34af15ccc1b5d1e2e1fe98b78fdb75c83e6aea5ad25e4c540440"
+    },
+    {
+      "set": "non_robust_CIFAR",
+      "run": 0,
+      "seed": 42,
+      "epoch30_acc": 70.06,
+      "final_acc": 82.7,
+      "best_epoch": 151,
+      "best_acc": 83.17,
+      "attacked_acc": {
+        "0.01": 0.0,
+        "0.02": 0.0,
+        "0.03": 0.0
+      },
+      "train_hours": 3.54,
+      "model_sha256": "2e80126ad2224f94f1fbfa4235264f5fe2f17eaed6a1190969d7445c9d28ebad"
+    },
+    {
+      "set": "non_robust_CIFAR",
+      "run": 1,
+      "seed": 43,
+      "epoch30_acc": 48.32,
+      "final_acc": 83.19,
+      "best_epoch": 126,
+      "best_acc": 83.56,
+      "attacked_acc": {
+        "0.01": 0.0,
+        "0.02": 0.0,
+        "0.03": 0.0
+      },
+      "train_hours": 3.57,
+      "model_sha256": "bb25f8ad7c832be64f8738244cc41353aceac4b7fe0f861d45a2ae737a586b17"
+    },
+    {
+      "set": "non_robust_CIFAR",
+      "run": 2,
+      "seed": 44,
+      "epoch30_acc": 60.54,
+      "final_acc": 82.74,
+      "best_epoch": 145,
+      "best_acc": 83.24,
+      "attacked_acc": {
+        "0.01": 0.0,
+        "0.02": 0.0,
+        "0.03": 0.0
+      },
+      "train_hours": 3.55,
+      "model_sha256": "42fd5c8cb0fc76004be2ca7ecb705f06edd9926712ad16b58d0bb9fb7ecb7c30"
+    }
+  ],
+  "by_set": {
+    "robust_CIFAR": {
+      "final_acc_mean": 79.5,
+      "final_acc_sd": 0.255,
+      "n": 3
+    },
+    "non_robust_CIFAR": {
+      "final_acc_mean": 82.877,
+      "final_acc_sd": 0.272,
+      "n": 3
+    }
+  },
+  "problems": []
+}
