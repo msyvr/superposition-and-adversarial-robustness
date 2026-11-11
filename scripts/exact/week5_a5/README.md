@@ -52,7 +52,9 @@ on clean inputs and 4.56e-4 on adversarial inputs.
 Centering lowers the normalized slope by 25.3%. The centered slope stays
 positive. In count units, the endpoint rise is 311.93 centered and 265.18
 raw. Centering raises the baseline from 53.06 to 81.21, which matters for
-the relative slope comparison. The mean-energy-share interval includes zero.
+the relative slope comparison. Mean-energy shares are 0.288, 0.465, 0.425 and
+0.389 at training epsilon 0, 0.01, 0.02 and 0.03. The share peaks at 0.01,
+and its slope's 95% interval includes zero.
 
 The plot shows training epsilon on both horizontal axes. The left compares
 normalized counts, and the right shows the mean-energy share. Each point is
