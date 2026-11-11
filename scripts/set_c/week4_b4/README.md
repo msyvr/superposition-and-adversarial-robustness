@@ -82,14 +82,19 @@ newest one there. `run_info.json` records:
 The one-epoch tests are the dataset class's test: both sets pass through the authors' training loop, and the log
 names the training set (50,000 images) and the real test set (10,000).
 
-**non_robust_CIFAR starts late at the registered learning rate.** At 0.1, the training loss sits at ln 10 (2.304, the
-uniform prediction) for epochs 2 to 8, falls from epoch 9, and reaches 0.70 at epoch 15, with real-test accuracy at
-46%. At 0.01 it learns from the first epoch. robust_CIFAR learns from the first epoch at 0.1.
+**In the smoke test, non_robust_CIFAR started late at the registered learning rate.** At 0.1 on MPS, the training loss
+sat at ln 10 (2.304, the uniform prediction) for epochs 2 to 8, fell from epoch 9, and reached 0.70 at epoch 15, with
+real-test accuracy at 46%. At 0.01 it learned from the first epoch. robust_CIFAR learned from the first epoch at 0.1.
 
-A delay of about eight epochs in 200 leaves the registered settings usable, so set (c) trains at them unchanged. The
-other seeds may start later. Each non_robust_CIFAR run's log is checked once it passes epoch 30, and a run still at
-chance then is posted before anything else is done. Ilyas et al. trained this set at 0.1 with data augmentation, on a
-ResNet-50 (their Table 3); Bereska et al.'s pipeline has no augmentation.
+A delay of about eight epochs in 200 left the registered settings usable, so set (c) trained at them unchanged. Each
+non_robust_CIFAR run's log was checked once it passed epoch 30, and a run still at chance then would have been posted
+before anything else was done. Ilyas et al. trained this set at 0.1 with data augmentation, on a ResNet-50 (their
+Table 3); Bereska et al.'s pipeline has no augmentation.
+
+**The full runs did not start late.** On the Kaggle T4s, non_robust_CIFAR's training loss left ln 10 at epoch 3 for
+seed 42 (2.305 at epoch 2, 2.238 at epoch 3) and at epoch 2 for seeds 43 and 44 (2.230 and 2.192), in
+`runs/non_robust_CIFAR/run_*/history.json`. The late start was in the MPS smoke test only, so the methods need no
+sentence about it.
 
 **Fallback (fixed November 9, 2026, at Monica's request):** if any non_robust_CIFAR seed is still at chance at epoch 30,
 both sets retrain at learning rate 0.01, under a dated section of docs/prereg.md, since changing one set alone would mix
