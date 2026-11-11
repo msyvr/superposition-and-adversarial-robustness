@@ -13,9 +13,16 @@ checkpoint's module.model. weights, resize 256, center crop 224, ImageNet's mean
 Then --report applies decision.py: the count (raw against global rescale) and the TopK error at k = 16
 (standardized against global rescale). Four models and no seeds, so the outcome is read as a trend.
 
-Results go to Hugging Face (algoverse-iua/week2-c1-checkpoints) under set_a_c6/<arch>/eps_<e>/ as they finish; a
-rerun skips finished files. --report writes set_a_c6_<arch>.json, .md and .csv next to this script. --arch resnet18
-is C7's repeat on the released ResNet-18s.
+Results go to Hugging Face (algoverse-iua/week2-c1-checkpoints) under set_a_c6/<arch>/eps_<e>/<stage>/ as they
+finish; a rerun skips finished files. --report writes set_a_c6_<arch>.json, .md and .csv next to this script. --arch
+resnet18 is C7's repeat on the released ResNet-18s.
+
+--stage (week 5 C3) measures an earlier stage the same way: layer3, layer2 or layer1 (each stage's output, after its
+last block's ReLU; ResNet-50: [images, 1024, 14 x 14], [images, 512, 28 x 28], [images, 256, 56 x 56]). The global
+rescale's reference is the epsilon = 0 model's mean norm at that stage. Its --report writes
+set_a_<arch>_<stage>.json, .md and .csv to scripts/set_a/week5_c3/ (or --out). The default, layer4, is C6 unchanged.
+Memory: the activations are held in CPU memory as float32, about 4 GB at layer4, 8 GB at layer3, 16 GB at layer2 and
+32 GB at layer1, before the fits' own copies.
 
 From the repository root, on a GPU with plenty of CPU memory (Colab A100, High-RAM), HF_TOKEN set (a token that can
 write to algoverse-iua/week2-c1-checkpoints) and, if that token's account has not accepted the ImageNet terms,
@@ -23,6 +30,7 @@ HF_TOKEN_IMAGENET (a read token that has; used only to read ImageNet and MadryLa
   uv run --with torchvision --with huggingface_hub --with pyarrow --with pillow --with scipy \\
       python scripts/set_a/week3_c6/set_a_measure.py
   uv run --with huggingface_hub --with scipy python scripts/set_a/week3_c6/set_a_measure.py --report
+Week 5 C3, an earlier stage: add --stage layer3 (or layer2, layer1) to both commands.
 """
 
 import argparse
@@ -42,20 +50,35 @@ import set_a_stats as base
 
 RESULTS_REPO = "algoverse-iua/week2-c1-checkpoints"
 EPSILONS = (0, 1, 3, 5)
-STAGE = "layer4"
+STAGES = ("layer4", "layer3", "layer2", "layer1")   # layer4 is C6's deepest stage; the others are week 5 C3's
+WEEK5_C3 = ROOT / "scripts" / "set_a" / "week5_c3"
 COUNT_CONDITIONS = ("raw", "rescale", "standardize")
 TOPK_CONDITIONS = ("standardize", "rescale")
 TOPK_MIN_VERSION = 2
+TOPK_ROW_SEED = 0          # --topk-rows: the sampled image x position rows, the same for every model at a stage
 
 
-def result_dir(arch: str, eps: int) -> str:
-    return f"set_a_c6/{arch}/eps_{eps}/{STAGE}"
+def result_dir(arch: str, eps: int, stage: str) -> str:
+    return f"set_a_c6/{arch}/eps_{eps}/{stage}"
 
 
-def files_for(arch: str, eps: int) -> list[str]:
-    d = result_dir(arch, eps)
+def files_for(arch: str, eps: int, stage: str) -> list[str]:
+    d = result_dir(arch, eps, stage)
     return ([f"{d}/stats.json"] + [f"{d}/count_{c}.json" for c in COUNT_CONDITIONS]
             + [f"{d}/topk_{c}.json" for c in TOPK_CONDITIONS])
+
+
+def sample_rows(acts, n):
+    """[images, channels, positions] -> n image x position rows drawn uniformly without replacement (fixed seed,
+    the same rows for every model with this shape), as [n, channels, 1]; all rows if n is None or not smaller."""
+    import torch
+    total = acts.shape[0] * acts.shape[2]
+    if n is None or n >= total:
+        return acts, None
+    idx = torch.randperm(total, generator=torch.Generator().manual_seed(TOPK_ROW_SEED))[:n].sort().values
+    rows = acts.permute(0, 2, 1).reshape(total, acts.shape[1])[idx]
+    return rows.unsqueeze(-1).contiguous(), {"rows_total": total, "rows_sampled": n, "row_seed": TOPK_ROW_SEED,
+                                             "rule": "uniform without replacement over image x position rows"}
 
 
 def load_topk():
@@ -91,7 +114,7 @@ class Hub:
 
 
 def normalized(model):
-    """The classifier with ImageNet's normalization in front, taking uint8 images; layer4 is net.layer4."""
+    """The classifier with ImageNet's normalization in front, taking uint8 images; stage layerN is net.layerN."""
     import torch
     from torch import nn
 
@@ -146,15 +169,16 @@ def measure(a, hub: Hub, token: str, seeds) -> None:
     torch.backends.cudnn.allow_tf32 = False
     device = torch.device("cuda")
     gpu = torch.cuda.get_device_name(0)
+    stage = a.stage
     print(f"GPU: {gpu}; torch {torch.__version__}; TF32 off; count {count.VERSION}; topk {topk.VERSION}; "
-          f"seeds {seeds}", flush=True)
+          f"seeds {seeds}; stage {stage}", flush=True)
     images, labels, ids = base.load_subset_images(token, a.work)
     s1, s2 = seeds
     reference = None
     t0 = time.perf_counter()
     for eps in EPSILONS:                         # epsilon = 0 first: its mean norm is the rescale's reference
-        d = result_dir(a.arch, eps)
-        todo = [p for p in files_for(a.arch, eps) if p not in hub.files]
+        d = result_dir(a.arch, eps, stage)
+        todo = [p for p in files_for(a.arch, eps, stage) if p not in hub.files]
         if not todo and eps != 0:
             print(f"{a.arch} eps {eps}: all done", flush=True)
             continue
@@ -162,11 +186,11 @@ def measure(a, hub: Hub, token: str, seeds) -> None:
             reference = hub.read_json(f"{d}/stats.json")["clean"]["mean_norm"]
             print(f"{a.arch} eps 0: all done; reference mean norm {reference:.4f}", flush=True)
             continue
-        print(f"\n=== {a.arch} l2 eps {eps} ===", flush=True)
+        print(f"\n=== {a.arch} l2 eps {eps}, {stage} ===", flush=True)
         model, info = base.load_model(token, a.arch, eps, a.work)
         wrapped = count.load_for_measurement(normalized(model).to(device))
-        acts = count.extract_activations(wrapped, images, f"net.{STAGE}", batch_size=100)
-        record = {"arch": a.arch, "l2_epsilon": eps, "stage": STAGE, "checkpoint": info,
+        acts = count.extract_activations(wrapped, images, f"net.{stage}", batch_size=100)
+        record = {"arch": a.arch, "l2_epsilon": eps, "stage": stage, "checkpoint": info,
                   "models_repo": base.MODELS_REPO, "models_revision": base.MODELS_REVISION, "images": len(ids),
                   "gpu": gpu, "torch": torch.__version__, "allow_tf32": False, "count_version": count.VERSION,
                   "topk_version": topk.VERSION}
@@ -203,9 +227,12 @@ def measure(a, hub: Hub, token: str, seeds) -> None:
             if path not in todo:
                 continue
             ref = reference if cond == "rescale" else None
-            r = topk.model_topk(acts, (s1, s2), topk.K_VALUES, cond, ref, device=device)
-            hub.write_json({**record, "condition": cond, "error": {str(k): v for k, v in r["error"].items()},
-                            "seeds": [s1, s2], "reference_norm": ref, "rows": r["rows"], "transform": r["transform"],
+            x, sampled = sample_rows(acts, a.topk_rows)
+            r = topk.model_topk(x, (s1, s2), topk.K_VALUES, cond, ref, device=device)
+            del x
+            hub.write_json({**record, "condition": cond, "row_sample": sampled,
+                            "error": {str(k): v for k, v in r["error"].items()}, "seeds": [s1, s2],
+                            "reference_norm": ref, "rows": r["rows"], "transform": r["transform"],
                             "topk_config": r["config"], "fits": r["fits"]}, path)
             print(f"  topk {cond}: k=16 {r['error'][16]:.5f} | {(time.perf_counter() - t0) / 60:.0f} min",
                   flush=True)
@@ -215,10 +242,11 @@ def measure(a, hub: Hub, token: str, seeds) -> None:
 
 def report(a, hub: Hub) -> None:
     from iuha import decision
-    missing = [p for eps in EPSILONS for p in files_for(a.arch, eps) if p not in hub.files]
+    stage = a.stage
+    missing = [p for eps in EPSILONS for p in files_for(a.arch, eps, stage) if p not in hub.files]
     if missing:
         sys.exit("results missing:\n  " + "\n  ".join(missing))
-    rec = {eps: {Path(p).stem: hub.read_json(p) for p in files_for(a.arch, eps)} for eps in EPSILONS}
+    rec = {eps: {Path(p).stem: hub.read_json(p) for p in files_for(a.arch, eps, stage)} for eps in EPSILONS}
     eps = list(EPSILONS)
     norms = [rec[e]["stats"]["clean"]["mean_norm"] for e in eps]
     values = {f"count_{c}": [rec[e][f"count_{c}"]["count"] for e in eps] for c in COUNT_CONDITIONS}
@@ -238,11 +266,16 @@ def report(a, hub: Hub) -> None:
         except decision.UncoveredOutcome as err:
             outcomes[name] = {"p": p_key, "g": g_key, "outcome": "uncovered", "reason": str(err)}
 
-    summary = {"arch": a.arch, "stage": STAGE, "epsilons": eps, "reading": "a trend: four models, one per epsilon",
+    summary = {"arch": a.arch, "stage": stage, "epsilons": eps, "reading": "a trend: four models, one per epsilon",
                "clean_mean_norms": norms, "top1_accuracy": [rec[e]["stats"]["top1_accuracy"] for e in eps],
                "values": values, "outcomes": outcomes, "gpus": sorted({rec[e]["stats"]["gpu"] for e in eps})}
-    (HERE / f"set_a_c6_{a.arch}.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
-    with (HERE / f"set_a_c6_{a.arch}.csv").open("w", newline="", encoding="utf-8") as f:
+    if stage == "layer4":                     # C6's files, unchanged
+        out, name, title = a.out or HERE, f"set_a_c6_{a.arch}", "week 3 C6"
+    else:
+        out, name, title = a.out or WEEK5_C3, f"set_a_{a.arch}_{stage}", "week 5 C3"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / f"{name}.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
+    with (out / f"{name}.csv").open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["l2_epsilon", "top1_accuracy", "clean_mean_norm", *values])
         for i, e in enumerate(eps):
@@ -250,7 +283,8 @@ def report(a, hub: Hub) -> None:
 
     def iv(d):
         return f"{d['estimate']:+.4f} [{d['low']:+.4f}, {d['high']:+.4f}]"
-    lines = [f"# Set (a), {a.arch}, deepest stage ({STAGE}): week 3 C6", "",
+    where = f"deepest stage ({stage})" if stage == "layer4" else f"stage {stage}"
+    lines = [f"# Set (a), {a.arch}, {where}: {title}", "",
              ("| l2 ε | top-1 % | mean norm | count raw | count rescale | count standardize | "
               "TopK std k=8 / 16 / 32 | TopK rescale k=8 / 16 / 32 |"),
              "| --- | --- | --- | --- | --- | --- | --- | --- |"]
@@ -269,7 +303,7 @@ def report(a, hub: Hub) -> None:
             lines.append(f"| {name} | {o['p']} | {o['g']} | {iv(o['r_p'])} | {iv(o['r_g'])} | {iv(o['delta'])} | "
                          f"{o['norm_ratio']:.4f} | {o['outcome']} (trend) |")
     lines += ["", f"GPU: {', '.join(summary['gpus'])}. Two seeds per value (config.toml [seeds] autoencoder s1, s2)."]
-    (HERE / f"set_a_c6_{a.arch}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (out / f"{name}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
 
 
@@ -278,6 +312,13 @@ def main() -> None:
     ap.add_argument("--arch", choices=("resnet50", "resnet18"), default="resnet50",
                     help="resnet50 (week 1's architecture); resnet18 is C7's repeat")
     ap.add_argument("--report", action="store_true", help="collect the results and apply decision.py (no GPU)")
+    ap.add_argument("--stage", choices=STAGES, default="layer4",
+                    help="layer4 (C6's deepest stage, the default) or an earlier stage (week 5 C3)")
+    ap.add_argument("--out", type=Path, default=None,
+                    help="where --report writes (default: this folder for layer4, scripts/set_a/week5_c3 otherwise)")
+    ap.add_argument("--topk-rows", type=int, default=None,
+                    help="TopK on this many image x position rows, sampled with a fixed seed (the same rows for every "
+                         "model at a stage); default every row. Week 5 C3's earlier stages: 490000 (docs/prereg.md)")
     ap.add_argument("--work", type=Path, default=Path.home() / "set_a_work")
     a = ap.parse_args()
     token = base.hf_token()                                   # writes the results (algoverse-iua)
