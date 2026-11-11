@@ -19,7 +19,11 @@ drops the mark once it is.
 --reference t4 (default) is the registered outcome: the T4 models are the epsilon = 0 baseline, the reference for the
 normalization and the global rescale. --reference ncsa is A7's computation (added November 3): the three NCSA epsilon
 = 0 models as the baseline, with the global rescale to their mean norm (C1's ncsa_ref results); it is reported beside
-the registered outcome, not instead of it.
+the registered outcome, not instead of it. Its P values (--p-source, the mentor's decision of November 10): by default
+("registered") the nine epsilon > 0 models' P values are C1's registered ones (t4_ref; A7's dated section keeps the
+nonzero-epsilon models fixed, and their P conditions do not depend on the baseline), the NCSA models' P values their
+own fits, and every model's G value from the NCSA-reference run. "same-run" takes P and G both from the
+NCSA-reference run (files *_ncsa_ref_same_run.*), reported beside it.
 
 The endpoints rule: nothing is computed unless all three epsilon = 0 and all three epsilon = 0.03 models have values;
 every one of the twelve is required here. The outcomes are posted only once B2 confirms them.
@@ -141,6 +145,9 @@ def main() -> None:
                     help="layer4.1 is C4's primary; the other stages are C5's secondary results")
     ap.add_argument("--topk-convergence-posted", action="store_true",
                     help="B2's TopK convergence check has been posted: drop the pending mark on TopK's outcome")
+    ap.add_argument("--p-source", choices=("registered", "same-run"), default="registered",
+                    help="with --reference ncsa: P for the epsilon > 0 models from C1's registered (t4_ref) values "
+                         "(default) or from the NCSA-reference run, with G")
     ap.add_argument("--b2-confirmed", metavar="COMMIT", default=None,
                     help="B2 has rechecked these numbers against COMMIT: the status line says so")
     ap.add_argument("--out", type=Path, default=None,
@@ -161,6 +168,9 @@ def main() -> None:
 
     group = models(a.reference)
     dirs = [model_dir(a.reference, g, e, r, a.stage) for g, e, r in group]
+    mixed = a.reference == "ncsa" and a.p_source == "registered"
+    # P's folders: for the NCSA baseline by default, the epsilon > 0 models' registered (t4_ref) values
+    p_dirs = [model_dir("t4" if mixed and g == "adversarial" else a.reference, g, e, r, a.stage) for g, e, r in group]
     epsilons = [e for _, e, _ in group]
 
     # the endpoints rule, and the clean-input norms every measure's norm ratio uses
@@ -175,13 +185,13 @@ def main() -> None:
 
     results, rows = {}, []
     for m, (pc, gc, sign_key, label) in MEASURES.items():
-        need = [f"{d}/{value_file(m, c)}" for d in dirs for c in (pc, gc)]
+        need = [f"{d}/{value_file(m, pc)}" for d in p_dirs] + [f"{d}/{value_file(m, gc)}" for d in dirs]
         absent = [p for p in need if p not in files]
         if absent:
             results[m] = {"measure": label, "status": "not yet measured", "missing_files": len(absent),
                           "p_condition": pc, "g_condition": gc}
             continue
-        p = [value_of(m, read(f"{d}/{value_file(m, pc)}")) for d in dirs]
+        p = [value_of(m, read(f"{d}/{value_file(m, pc)}")) for d in p_dirs]
         g = [value_of(m, read(f"{d}/{value_file(m, gc)}")) for d in dirs]
         sign = decision.PUBLISHED_SIGN[sign_key]
         pn, gn = decision.normalize(p, epsilons), decision.normalize(g, epsilons)
@@ -214,6 +224,11 @@ def main() -> None:
 
     prefix = "c4" if a.stage == STAGES[0] else "c5"
     tag = f"{a.reference}_ref" if a.stage == STAGES[0] else f"{a.stage}_{a.reference}_ref"
+    if a.reference == "ncsa" and a.p_source == "same-run":
+        tag += "_same_run"
+    p_source = ("P for the epsilon > 0 models from C1's registered values (t4_ref), P for the NCSA models from their "
+                "own fits, G from the NCSA-reference run" if mixed
+                else f"P and G from the {a.reference}-reference run")
     a.out.mkdir(parents=True, exist_ok=True)
     summary = {"stage": a.stage, "task": task_name(a.stage), "reference": a.reference,
                "role": (("registered outcome" if a.reference == "t4" else "A7: reported beside the registered outcome")
@@ -221,6 +236,7 @@ def main() -> None:
                "models": [{"group": g, "epsilon": e, "run": r, "dir": d} for (g, e, r), d in zip(group, dirs,
                                                                                                   strict=True)],
                "clean_mean_norms": clean_norms, "gpus": gpus, "level": decision.LEVEL,
+               **({"p_source": p_source, "p_dirs": p_dirs} if a.reference == "ncsa" else {}),
                "status": ("secondary (B2 rechecks the primary only)" if a.stage != STAGES[0]
                           else f"B2 confirmed (week 4 B2, against {a.b2_confirmed})" if a.b2_confirmed
                           else "to be posted once B2 confirms"),
@@ -238,6 +254,7 @@ def main() -> None:
     lines = [(f"# Week 4 {task_name(a.stage)}: decision.py on set (b), {a.stage} "
               f"(ε = 0 baseline: {a.reference} models)"), "",
              f"Role: {summary['role']}. Status: {summary['status']}.", "",
+             *([f"Values: {p_source}.", ""] if a.reference == "ncsa" else []),
              ("Slopes on ε of each condition's values normalized by its own ε = 0 mean; 95% t intervals, "
               f"{len(dirs) - 2} degrees of freedom. Δ is the slope of the per-model difference P - G."), "",
              "| measure | P | G | R_P | R_G | Δ | norm ratio, clean (adversarial) | outcome | share Δ/R_P |",
