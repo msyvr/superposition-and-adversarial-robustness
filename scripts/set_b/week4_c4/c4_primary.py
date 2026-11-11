@@ -34,6 +34,12 @@ Reads C1's results from Hugging Face (no GPU). Writes, next to this script, for 
   c4_primary_<reference>_ref.md     the same, as a table
   c4_slopes_<reference>_ref.png     per measure, the normalized P and G values against epsilon with both fitted slopes
 
+--five-run (week 5 C5) is the registered five-run computation: the twenty models (runs 0-4), P from the
+reference's own files (t4_ref, which hold runs 0-4's raw and standardized values: they do not depend on the
+reference) and G from the five-run reference's (t4x5_ref, the global rescale to the mean of the five epsilon = 0
+models; the mentor, November 10). decision.py normalizes by the five epsilon = 0 models' mean. Files go to
+scripts/set_b/week5_c5/ as c4_*_t4x5_ref.*. With --reference ncsa it needs ncsax5_ref (the NCSA pair added).
+
 --stage repeats the computation at one of C5's stages (relu, layer1.1, layer2.1, layer3.1), as secondary results:
 the files are then c5_*_<stage>_<reference>_ref.* in scripts/set_b/week4_c5/.
 
@@ -54,6 +60,7 @@ ROOT = HERE.parents[2]
 HF_REPO = "algoverse-iua/week2-c1-checkpoints"
 STAGES = ("layer4.1", "layer3.1", "layer2.1", "layer1.1", "relu")   # C4's stage, then C5's
 RUNS = (0, 1, 2)
+FIVE_RUNS = (0, 1, 2, 3, 4)
 ADV_EPSILONS = (0.01, 0.02, 0.03)
 TOPK_K = "16"
 # measure -> (P condition, G condition, published-sign key in decision.PUBLISHED_SIGN, label)
@@ -70,9 +77,9 @@ def hf_token() -> str:
     return token
 
 
-def models(reference: str) -> list[tuple[str, float, int]]:
-    """The twelve (group, epsilon, run): the reference's epsilon = 0 trio, then the nine adversarial models."""
-    return [(reference, 0.0, r) for r in RUNS] + [("adversarial", e, r) for e in ADV_EPSILONS for r in RUNS]
+def models(reference: str, runs=RUNS) -> list[tuple[str, float, int]]:
+    """The (group, epsilon, run): the reference's epsilon = 0 models, then the adversarial models, at `runs`."""
+    return [(reference, 0.0, r) for r in runs] + [("adversarial", e, r) for e in ADV_EPSILONS for r in runs]
 
 
 def model_dir(reference: str, group: str, eps: float, run: int, stage: str) -> str:
@@ -103,7 +110,7 @@ def task_name(stage: str) -> str:
     return "C4" if stage == STAGES[0] else "C5 (secondary)"
 
 
-def plot(path: Path, results: dict, reference: str, stage: str) -> None:
+def plot(path: Path, results: dict, reference: str, stage: str, title: str) -> None:
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -131,7 +138,7 @@ def plot(path: Path, results: dict, reference: str, stage: str) -> None:
     if not measured:
         axes[0][0].text(0.5, 0.5, "no measure computed yet", ha="center", va="center")
         axes[0][0].set_axis_off()
-    fig.suptitle(f"Week 4 {task_name(stage)}: set (b), {stage}, ε = 0 baseline: {reference} models", fontsize=11)
+    fig.suptitle(f"{title}: set (b), {stage}, ε = 0 baseline: {reference} models", fontsize=11)
     fig.tight_layout()
     fig.savefig(path, dpi=150)
     plt.close(fig)
@@ -148,13 +155,19 @@ def main() -> None:
     ap.add_argument("--p-source", choices=("registered", "same-run"), default="registered",
                     help="with --reference ncsa: P for the epsilon > 0 models from C1's registered (t4_ref) values "
                          "(default) or from the NCSA-reference run, with G")
+    ap.add_argument("--five-run", action="store_true",
+                    help="week 5 C5: runs 0-4, P from <reference>_ref and G from the five-run <reference>x5_ref")
     ap.add_argument("--b2-confirmed", metavar="COMMIT", default=None,
                     help="B2 has rechecked these numbers against COMMIT: the status line says so")
     ap.add_argument("--out", type=Path, default=None,
                     help="default: next to this script for layer4.1, scripts/set_b/week4_c5 for the other stages")
     a = ap.parse_args()
+    if a.five_run and (a.stage != STAGES[0] or a.p_source == "same-run"):
+        sys.exit("--five-run is the primary at layer4.1 with registered P values (no --stage, no same-run)")
     if a.out is None:
-        a.out = HERE if a.stage == STAGES[0] else ROOT / "scripts/set_b/week4_c5"
+        a.out = (ROOT / "scripts/set_b/week5_c5" if a.five_run
+                 else HERE if a.stage == STAGES[0] else ROOT / "scripts/set_b/week4_c5")
+    title = "Week 5 C5" if a.five_run else f"Week 4 {task_name(a.stage)}"
 
     sys.path.insert(0, str(ROOT / "src"))
     from huggingface_hub import HfApi, hf_hub_download
@@ -166,8 +179,9 @@ def main() -> None:
     def read(path):
         return json.loads(Path(hf_hub_download(HF_REPO, path, token=token)).read_text(encoding="utf-8"))
 
-    group = models(a.reference)
-    dirs = [model_dir(a.reference, g, e, r, a.stage) for g, e, r in group]
+    group = models(a.reference, FIVE_RUNS if a.five_run else RUNS)
+    g_ref = f"{a.reference}x5" if a.five_run else a.reference          # whose rescale G is
+    dirs = [model_dir(g_ref, g, e, r, a.stage) for g, e, r in group]
     mixed = a.reference == "ncsa" and a.p_source == "registered"
     # P's folders: for the NCSA baseline by default, the epsilon > 0 models' registered (t4_ref) values
     p_dirs = [model_dir("t4" if mixed and g == "adversarial" else a.reference, g, e, r, a.stage) for g, e, r in group]
@@ -175,7 +189,7 @@ def main() -> None:
 
     # the endpoints rule, and the clean-input norms every measure's norm ratio uses
     missing = [f"{d}/stats_all.json" for d in dirs if f"{d}/stats_all.json" not in files]
-    missing += [f"{d}/count_raw.json" for d in dirs if f"{d}/count_raw.json" not in files]
+    missing += [f"{d}/count_raw.json" for d in p_dirs if f"{d}/count_raw.json" not in files]
     if missing:
         sys.exit("C1's results are incomplete for this reference (the endpoints rule needs every epsilon = 0 and "
                  "epsilon = 0.03 run; the slopes use all twelve):\n  " + "\n  ".join(missing))
@@ -223,21 +237,26 @@ def main() -> None:
                                                                              strict=True))]
 
     prefix = "c4" if a.stage == STAGES[0] else "c5"
-    tag = f"{a.reference}_ref" if a.stage == STAGES[0] else f"{a.stage}_{a.reference}_ref"
+    tag = f"{g_ref}_ref" if a.stage == STAGES[0] else f"{a.stage}_{a.reference}_ref"
     if a.reference == "ncsa" and a.p_source == "same-run":
         tag += "_same_run"
     p_source = ("P for the epsilon > 0 models from C1's registered values (t4_ref), P for the NCSA models from their "
-                "own fits, G from the NCSA-reference run" if mixed
-                else f"P and G from the {a.reference}-reference run")
+                f"own fits, G from the {'NCSA' if g_ref == 'ncsa' else g_ref}-reference run" if mixed
+                else f"P from the {a.reference}-reference run, G from the five-run {g_ref}-reference run"
+                if a.five_run else f"P and G from the {a.reference}-reference run")
+    show_source = a.reference == "ncsa" or a.five_run
     a.out.mkdir(parents=True, exist_ok=True)
-    summary = {"stage": a.stage, "task": task_name(a.stage), "reference": a.reference,
-               "role": (("registered outcome" if a.reference == "t4" else "A7: reported beside the registered outcome")
+    summary = {"stage": a.stage, "task": "week 5 C5" if a.five_run else task_name(a.stage), "reference": a.reference,
+               **({"g_reference": g_ref, "runs": list(FIVE_RUNS)} if a.five_run else {}),
+               "role": (("registered outcome" + (" (five runs)" if a.five_run else "") if a.reference == "t4"
+                         else "A7: reported beside the registered outcome")
                         if a.stage == STAGES[0] else "C5: secondary result"),
                "models": [{"group": g, "epsilon": e, "run": r, "dir": d} for (g, e, r), d in zip(group, dirs,
                                                                                                   strict=True)],
                "clean_mean_norms": clean_norms, "gpus": gpus, "level": decision.LEVEL,
-               **({"p_source": p_source, "p_dirs": p_dirs} if a.reference == "ncsa" else {}),
+               **({"p_source": p_source, "p_dirs": p_dirs} if show_source else {}),
                "status": ("secondary (B2 rechecks the primary only)" if a.stage != STAGES[0]
+                          else f"B2 confirmed (against {a.b2_confirmed})" if a.b2_confirmed and a.five_run
                           else f"B2 confirmed (week 4 B2, against {a.b2_confirmed})" if a.b2_confirmed
                           else "to be posted once B2 confirms"),
                "measures": results}
@@ -247,14 +266,14 @@ def main() -> None:
             w = csv.DictWriter(f, fieldnames=list(rows[0]))
             w.writeheader()
             w.writerows(rows)
-    plot(a.out / f"{prefix}_slopes_{tag}.png", results, a.reference, a.stage)
+    plot(a.out / f"{prefix}_slopes_{tag}.png", results, a.reference, a.stage, title)
 
     def iv(d):
         return f"{d['estimate']:+.3f} [{d['low']:+.3f}, {d['high']:+.3f}]"
-    lines = [(f"# Week 4 {task_name(a.stage)}: decision.py on set (b), {a.stage} "
+    lines = [(f"# {title}: decision.py on set (b), {a.stage} "
               f"(ε = 0 baseline: {a.reference} models)"), "",
              f"Role: {summary['role']}. Status: {summary['status']}.", "",
-             *([f"Values: {p_source}.", ""] if a.reference == "ncsa" else []),
+             *([f"Values: {p_source}.", ""] if show_source else []),
              ("Slopes on ε of each condition's values normalized by its own ε = 0 mean; 95% t intervals, "
               f"{len(dirs) - 2} degrees of freedom. Δ is the slope of the per-model difference P - G."), "",
              "| measure | P | G | R_P | R_G | Δ | norm ratio, clean (adversarial) | outcome | share Δ/R_P |",
