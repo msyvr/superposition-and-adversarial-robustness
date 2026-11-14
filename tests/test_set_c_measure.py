@@ -342,3 +342,12 @@ def test_outcomes_from_files(tmp_path):
     text = sco.markdown(result)
     assert "| topk | standardize | rescale |" in text and "remains" in text
     assert "none (no published sign on set (c))" in text
+
+
+def test_the_committed_outcomes_are_what_the_committed_values_give():
+    here = ROOT / "scripts" / "set_c" / "week5_b3"
+    committed = json.loads((here / "set_c_outcomes.json").read_text(encoding="utf-8"))
+    again = json.loads(json.dumps(sco.compute(here / "set_c_values.csv", here / "set_c_rescale.json")))
+    assert again == committed
+    assert committed["rule"]["topk"]["outcome"] == decision.NOT_REPRODUCED
+    assert committed["rule"]["count"]["outcome"] is None
