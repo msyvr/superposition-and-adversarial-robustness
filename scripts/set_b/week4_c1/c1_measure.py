@@ -75,7 +75,7 @@ GROUPS = {
     "adversarial": [(e, r, f"set_b/cifar10_resnet18/batch{TRAIN_BATCH}/eps_{e}/run_{r}/model.pt")
                     for e in (0.01, 0.02, 0.03) for r in ALL_RUNS],
     "ncsa": [(0.0, r, f"set_b_ncsa_controls/cifar10_resnet18/batch{TRAIN_BATCH}/eps_0.0/run_{r}/model.pt")
-             for r in RUNS],
+             for r in ALL_RUNS],
 }
 
 
