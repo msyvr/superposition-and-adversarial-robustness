@@ -1,0 +1,174 @@
+{
+ "task": "B2",
+ "week": 5,
+ "inputs": [
+  {
+   "path": "scripts/set_b/week5_c1/noise_accuracy.json",
+   "commit": "7d20359637862d4e035ee6c6bcd013b3297d8b1e",
+   "sha256": "c29929e3e82fd5cd156f9b0d3c03b21932c2e8d2ad321a7e7b8133cf26c46ad7"
+  },
+  {
+   "path": "scripts/set_b/week5_c1/noise_accuracy.csv",
+   "commit": "7d20359637862d4e035ee6c6bcd013b3297d8b1e",
+   "sha256": "70ef647a1dfa080a6ade53b408724abe08054bc8c4aea4cc2247f912c6f89053"
+  },
+  {
+   "path": "scripts/set_b/week5_c1/noise_accuracy.md",
+   "commit": "7d20359637862d4e035ee6c6bcd013b3297d8b1e",
+   "sha256": "2ffc68d3e87171086c12f0225f1e6b8e9c83368b084e58037bf5fa2427209c31"
+  },
+  {
+   "path": "scripts/set_b/week5_c1/README.md",
+   "commit": "7d20359637862d4e035ee6c6bcd013b3297d8b1e",
+   "sha256": "7474ae0fe270980d1b148de28365809cf2ed8ab464791db35cb216a64d562888"
+  },
+  {
+   "path": "scripts/set_a/week5_c3/set_a_robustness_resnet50.json",
+   "commit": "71d2a62427471ccac86e0458470fdb49bf5f7996",
+   "sha256": "159ef8b2fcd6f9fdfcad025a142c360a5d9ba30893d06ad5f42b6d70ac94cbf6"
+  },
+  {
+   "path": "scripts/set_a/week5_c3/set_a_robustness_resnet50.csv",
+   "commit": "71d2a62427471ccac86e0458470fdb49bf5f7996",
+   "sha256": "07bb8fad1c8efbaf14a062544e502a3327dbca129bd1b07845f42ce589d85be5"
+  },
+  {
+   "path": "scripts/set_a/week5_c3/set_a_robustness_resnet50.md",
+   "commit": "71d2a62427471ccac86e0458470fdb49bf5f7996",
+   "sha256": "fcc4a2066438d8e01d5161d146ad2b87d5103c40182d7b64e1c2733c339b2739"
+  },
+  {
+   "path": "scripts/set_a/week5_c3/README.md",
+   "commit": "71d2a62427471ccac86e0458470fdb49bf5f7996",
+   "sha256": "bab220e040453dcfe1609377525815ec3a7417dfaf591e4efebbcefdb1ae9d08"
+  },
+  {
+   "path": "scripts/set_b/week4_c2/manipulation_check.json",
+   "commit": "920ded2eb77a7aa53ff50d928a5ec0f99ec8f50f",
+   "sha256": "0c7db36adcc13c5a67fd376883a4f9722a9f121df7c6e43a11c1500f32b80bec"
+  },
+  {
+   "path": "scripts/set_a/week3_c6/set_a_c6_resnet50.json",
+   "commit": "920ded2eb77a7aa53ff50d928a5ec0f99ec8f50f",
+   "sha256": "162bc2f93a77dba38cc32027045679463ae02992f31b48f79f7f6ed64a089e8f"
+  }
+ ],
+ "checks": [
+  {
+   "check": "set (b): twelve models, three per \u03b5",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "set (b): the CSV holds the JSON's numbers",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "set (b): every accuracy is a whole number of images",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "set (b): each noise norm is \u03c3 \u00d7 the mean input norm",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "set (b): clean accuracy equals week 4 C2's",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "set (b): the PGD-20 column is week 4 C2's",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "set (b): the .md prints every model's numbers",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "set (b): the .md's mean at \u03b5 = 0 is the three runs' mean",
+   "ok": true,
+   "detail": "recomputed [88.9533, 82.8967, 62.95, 25.7233, 13.7267, 0.0], printed [88.95, 82.9, 62.95, 25.72, 13.73, 0.0]"
+  },
+  {
+   "check": "set (b): the README's mean at \u03b5 = 0 is the three runs' mean",
+   "ok": true,
+   "detail": "recomputed [88.9533, 82.8967, 62.95, 25.7233, 13.7267, 0.0], printed [88.95, 82.9, 62.95, 25.72, 13.73, 0.0]"
+  },
+  {
+   "check": "set (b): the .md's mean at \u03b5 = 0.01 is the three runs' mean",
+   "ok": true,
+   "detail": "recomputed [84.5067, 84.2833, 83.3933, 75.43, 44.67, 24.57], printed [84.51, 84.28, 83.39, 75.43, 44.67, 24.57]"
+  },
+  {
+   "check": "set (b): the README's mean at \u03b5 = 0.01 is the three runs' mean",
+   "ok": true,
+   "detail": "recomputed [84.5067, 84.2833, 83.3933, 75.43, 44.67, 24.57], printed [84.51, 84.28, 83.39, 75.43, 44.67, 24.57]"
+  },
+  {
+   "check": "set (b): the .md's mean at \u03b5 = 0.02 is the three runs' mean",
+   "ok": true,
+   "detail": "recomputed [80.91, 80.8033, 80.04, 73.99, 50.2167, 34.39], printed [80.91, 80.8, 80.04, 73.99, 50.22, 34.39]"
+  },
+  {
+   "check": "set (b): the README's mean at \u03b5 = 0.02 is the three runs' mean",
+   "ok": true,
+   "detail": "recomputed [80.91, 80.8033, 80.04, 73.99, 50.2167, 34.39], printed [80.91, 80.8, 80.04, 73.99, 50.22, 34.39]"
+  },
+  {
+   "check": "set (b): the .md's mean at \u03b5 = 0.03 is the three runs' mean",
+   "ok": true,
+   "detail": "recomputed [78.1533, 78.1367, 77.33, 72.38, 51.73, 37.29], printed [78.15, 78.14, 77.33, 72.38, 51.73, 37.29]"
+  },
+  {
+   "check": "set (b): the README's mean at \u03b5 = 0.03 is the three runs' mean",
+   "ok": true,
+   "detail": "recomputed [78.1533, 78.1367, 77.33, 72.38, 51.73, 37.29], printed [78.15, 78.14, 77.33, 72.38, 51.73, 37.29]"
+  },
+  {
+   "check": "set (a): four models, \u21132 \u03b5 = 0, 1, 3, 5",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "set (a): the CSV holds the JSON's numbers",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "set (a): every accuracy is a whole number of images",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "set (a): each noise norm is \u03c3 \u00d7 the mean input norm",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "set (a): clean accuracy equals week 3 C6's top-1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "set (a): the PGD step is 2.5 \u03b5 / steps",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "set (a): the .md prints every model's numbers",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "set (a): the README prints every model's numbers",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "agree": true
+}
