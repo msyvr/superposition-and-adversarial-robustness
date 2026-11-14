@@ -4,8 +4,6 @@ import copy
 import importlib.util
 import json
 
-import pytest
-
 from iuha.config import ROOT
 
 spec = importlib.util.spec_from_file_location(
