@@ -1,0 +1,1456 @@
+{
+ "task": "B2",
+ "week": 5,
+ "stage": "layer4.1",
+ "version": "t4x5_ref",
+ "inputs": [
+  {
+   "path": "scripts/set_b/week5_c5/c4_values_t4x5_ref.csv",
+   "commit": "f989fe80408741df23117702dbc38e95392d5054",
+   "sha256": "d128bc76b7f49643c4029b08755b7a26da2a09ad560e90765789459436701a1f"
+  },
+  {
+   "path": "scripts/set_b/week5_c5/c4_primary_t4x5_ref.json",
+   "commit": "f989fe80408741df23117702dbc38e95392d5054",
+   "sha256": "95d90715eceab3ca40eb994781491ee0f969411648590e28fc99bf5b44b12257"
+  },
+  {
+   "path": "scripts/set_b/week5_c4/c1_values_t4_ref.csv",
+   "commit": "170db18f6c6e428c4111f38dab41b6b6a959c770",
+   "sha256": "c2acb39a85f6cc0cacfa0a47e1de9c3026635063ebb5837f31a0d94be52a5e0d"
+  },
+  {
+   "path": "scripts/set_b/week5_c4/c1_values_t4x5_ref.csv",
+   "commit": "170db18f6c6e428c4111f38dab41b6b6a959c770",
+   "sha256": "cc4ec88c1e7832ed14095e535f282b36076171f7919f6d2fd16aa53d3593a993"
+  }
+ ],
+ "decision_py": {
+  "path": "src/iuha/decision.py",
+  "head_commit": "920ded2eb77a7aa53ff50d928a5ec0f99ec8f50f",
+  "blob": "18d6a2d5cb36bc94446225e929f9ef76d4d4b621",
+  "same_as_merge": true,
+  "merge_commit": "03b4077",
+  "working_tree_clean": true
+ },
+ "max_relative_difference_allowed": {
+  "A": 1e-15,
+  "B": 1e-12,
+  "C": 1e-09
+ },
+ "measures": {
+  "count": {
+   "routes": {
+    "A": {
+     "published_sign": 0.0,
+     "p_condition": 0.0,
+     "g_condition": 0.0,
+     "epsilons": 0.0,
+     "p_values": 0.0,
+     "g_values": 0.0,
+     "p_normalized": 0.0,
+     "g_normalized": 0.0,
+     "r_p.estimate": 1.7407821375187723e-16,
+     "r_p.low": 1.9779934281228548e-16,
+     "r_p.high": 1.5543735523390372e-16,
+     "r_p.df": 0.0,
+     "r_g.estimate": 0.0,
+     "r_g.low": 0.0,
+     "r_g.high": 0.0,
+     "r_g.df": 0.0,
+     "delta.estimate": 1.1507726762332601e-16,
+     "delta.low": 1.412924995671271e-16,
+     "delta.high": 1.941349768060609e-16,
+     "delta.df": 0.0,
+     "norm_ratio": 0.0,
+     "outcome": 0.0,
+     "share": 0.0,
+     "models": 0.0,
+     "norm_ratio_adversarial": 0.0,
+     "adversarial_mean_norms": 0.0
+    },
+    "B": {
+     "published_sign": 0.0,
+     "p_condition": 0.0,
+     "g_condition": 0.0,
+     "epsilons": 0.0,
+     "p_values": 0.0,
+     "g_values": 0.0,
+     "p_normalized": 0.0,
+     "g_normalized": 0.0,
+     "r_p.estimate": 1.7407821375187723e-16,
+     "r_p.low": 1.9779934281228548e-16,
+     "r_p.high": 1.5543735523390372e-16,
+     "r_p.df": 0.0,
+     "r_g.estimate": 0.0,
+     "r_g.low": 0.0,
+     "r_g.high": 0.0,
+     "r_g.df": 0.0,
+     "delta.estimate": 1.1507726762332601e-16,
+     "delta.low": 1.412924995671271e-16,
+     "delta.high": 1.941349768060609e-16,
+     "delta.df": 0.0,
+     "norm_ratio": 5.263323299655886e-16,
+     "outcome": 0.0,
+     "share": 0.0,
+     "models": 0.0,
+     "norm_ratio_adversarial": 0.0,
+     "adversarial_mean_norms": 0.0
+    },
+    "C": {
+     "published_sign": 0.0,
+     "p_condition": 0.0,
+     "g_condition": 0.0,
+     "epsilons": 0.0,
+     "p_values": 0.0,
+     "g_values": 0.0,
+     "p_normalized": 0.0,
+     "g_normalized": 0.0,
+     "r_p.estimate": 1.7407821375187723e-16,
+     "r_p.low": 7.911973712491419e-16,
+     "r_p.high": 3.1087471046780744e-16,
+     "r_p.df": 0.0,
+     "r_g.estimate": 0.0,
+     "r_g.low": 2.1780958673342871e-16,
+     "r_g.high": 1.7206682206542156e-16,
+     "r_g.df": 0.0,
+     "delta.estimate": 2.3015453524665203e-16,
+     "delta.low": 2.825849991342542e-16,
+     "delta.high": 1.941349768060609e-16,
+     "delta.df": 0.0,
+     "norm_ratio": 5.263323299655886e-16,
+     "outcome": 0.0,
+     "share": 0.0,
+     "models": 0.0,
+     "norm_ratio_adversarial": 0.0,
+     "adversarial_mean_norms": 0.0
+    }
+   },
+   "unreached": [],
+   "models_match": true,
+   "clean_norms": {
+    "A": 0.0,
+    "B": 5.340072193388457e-16
+   },
+   "csv_normalized_vs_file": 0.0
+  },
+  "topk": {
+   "routes": {
+    "A": {
+     "published_sign": 0.0,
+     "p_condition": 0.0,
+     "g_condition": 0.0,
+     "epsilons": 0.0,
+     "p_values": 0.0,
+     "g_values": 0.0,
+     "p_normalized": 0.0,
+     "g_normalized": 0.0,
+     "r_p.estimate": 0.0,
+     "r_p.low": 0.0,
+     "r_p.high": 0.0,
+     "r_p.df": 0.0,
+     "r_g.estimate": 1.4639174373683557e-16,
+     "r_g.low": 1.9729912319403354e-16,
+     "r_g.high": 1.1636666394155006e-16,
+     "r_g.df": 0.0,
+     "delta.estimate": 2.0610823727465509e-16,
+     "delta.low": 1.2829842179976005e-16,
+     "delta.high": 1.7222152054928021e-16,
+     "delta.df": 0.0,
+     "norm_ratio": 0.0,
+     "outcome": 0.0,
+     "share": 0.0,
+     "models": 0.0
+    },
+    "B": {
+     "published_sign": 0.0,
+     "p_condition": 0.0,
+     "g_condition": 0.0,
+     "epsilons": 0.0,
+     "p_values": 0.0,
+     "g_values": 0.0,
+     "p_normalized": 0.0,
+     "g_normalized": 0.0,
+     "r_p.estimate": 0.0,
+     "r_p.low": 0.0,
+     "r_p.high": 0.0,
+     "r_p.df": 0.0,
+     "r_g.estimate": 1.4639174373683557e-16,
+     "r_g.low": 1.9729912319403354e-16,
+     "r_g.high": 1.1636666394155006e-16,
+     "r_g.df": 0.0,
+     "delta.estimate": 2.0610823727465509e-16,
+     "delta.low": 1.2829842179976005e-16,
+     "delta.high": 1.7222152054928021e-16,
+     "delta.df": 0.0,
+     "norm_ratio": 5.263323299655886e-16,
+     "outcome": 0.0,
+     "share": 0.0,
+     "models": 0.0
+    },
+    "C": {
+     "published_sign": 0.0,
+     "p_condition": 0.0,
+     "g_condition": 0.0,
+     "epsilons": 0.0,
+     "p_values": 0.0,
+     "g_values": 0.0,
+     "p_normalized": 0.0,
+     "g_normalized": 0.0,
+     "r_p.estimate": 1.2431716859215126e-16,
+     "r_p.low": 0.0,
+     "r_p.high": 2.0471953201189967e-16,
+     "r_p.df": 0.0,
+     "r_g.estimate": 1.4639174373683557e-16,
+     "r_g.low": 3.945982463880671e-16,
+     "r_g.high": 0.0,
+     "r_g.df": 0.0,
+     "delta.estimate": 4.1221647454931017e-16,
+     "delta.low": 7.697905307985603e-16,
+     "delta.high": 1.7222152054928021e-16,
+     "delta.df": 0.0,
+     "norm_ratio": 5.263323299655886e-16,
+     "outcome": 0.0,
+     "share": 0.0,
+     "models": 0.0
+    }
+   },
+   "unreached": [],
+   "models_match": true,
+   "clean_norms": {
+    "A": 0.0,
+    "B": 5.340072193388457e-16
+   },
+   "csv_normalized_vs_file": 0.0
+  }
+ },
+ "c1_consistency": [
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/t4/0.0/0/raw",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/t4/0.0/0/raw",
+   "difference": 2.7983041370305273e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/t4/0.0/0/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/t4/0.0/0/rescale",
+   "difference": 1.6181786833158185e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/t4/0.0/0/standardize",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/t4/0.0/0/standardize",
+   "difference": 2.5943864784494508e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/t4/0.0/1/raw",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/t4/0.0/1/raw",
+   "difference": 2.1834239319673543e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/t4/0.0/1/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/t4/0.0/1/rescale",
+   "difference": 2.0674176376189735e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/t4/0.0/1/standardize",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/t4/0.0/1/standardize",
+   "difference": 4.393253766465932e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/t4/0.0/2/raw",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/t4/0.0/2/raw",
+   "difference": 2.654075940711209e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/t4/0.0/2/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/t4/0.0/2/rescale",
+   "difference": 1.3356618737248027e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/t4/0.0/2/standardize",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/t4/0.0/2/standardize",
+   "difference": 1.3261340740200467e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/t4/0.0/3/raw",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/t4/0.0/3/raw",
+   "difference": 9.868984548688786e-06,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/t4/0.0/3/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/t4/0.0/3/rescale",
+   "difference": 2.5881918610082266e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/t4/0.0/3/standardize",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/t4/0.0/3/standardize",
+   "difference": 3.1534330815929934e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/t4/0.0/4/raw",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/t4/0.0/4/raw",
+   "difference": 1.7377857261635654e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/t4/0.0/4/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/t4/0.0/4/rescale",
+   "difference": 3.320441079779357e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/t4/0.0/4/standardize",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/t4/0.0/4/standardize",
+   "difference": 3.347934031694422e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/adversarial/0.01/0/raw",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/adversarial/0.01/0/raw",
+   "difference": 2.214545665424339e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/adversarial/0.01/0/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/adversarial/0.01/0/rescale",
+   "difference": 4.908788639568229e-06,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/adversarial/0.01/0/standardize",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/adversarial/0.01/0/standardize",
+   "difference": 1.8188523426942993e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/adversarial/0.01/1/raw",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/adversarial/0.01/1/raw",
+   "difference": 3.711659115879229e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/adversarial/0.01/1/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/adversarial/0.01/1/rescale",
+   "difference": 1.326087306097179e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/adversarial/0.01/1/standardize",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/adversarial/0.01/1/standardize",
+   "difference": 1.4992690580584167e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/adversarial/0.01/2/raw",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/adversarial/0.01/2/raw",
+   "difference": 1.2681434157002514e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/adversarial/0.01/2/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/adversarial/0.01/2/rescale",
+   "difference": 4.3193495031346174e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/adversarial/0.01/2/standardize",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/adversarial/0.01/2/standardize",
+   "difference": 3.625608201218711e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/adversarial/0.01/3/raw",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/adversarial/0.01/3/raw",
+   "difference": 4.68006796836562e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/adversarial/0.01/3/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/adversarial/0.01/3/rescale",
+   "difference": 3.5131780038000215e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/adversarial/0.01/3/standardize",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/adversarial/0.01/3/standardize",
+   "difference": 2.8652199375756027e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/adversarial/0.01/4/raw",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/adversarial/0.01/4/raw",
+   "difference": 2.9416012353067345e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/adversarial/0.01/4/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/adversarial/0.01/4/rescale",
+   "difference": 4.1946555086269655e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/adversarial/0.01/4/standardize",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/adversarial/0.01/4/standardize",
+   "difference": 3.383168757409294e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/adversarial/0.02/0/raw",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/adversarial/0.02/0/raw",
+   "difference": 2.8916194281691787e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/adversarial/0.02/0/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/adversarial/0.02/0/rescale",
+   "difference": 7.777233093975155e-06,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/adversarial/0.02/0/standardize",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/adversarial/0.02/0/standardize",
+   "difference": 2.273533095831226e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/adversarial/0.02/1/raw",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/adversarial/0.02/1/raw",
+   "difference": 3.887515993028501e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/adversarial/0.02/1/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/adversarial/0.02/1/rescale",
+   "difference": 4.3831423681695014e-06,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/adversarial/0.02/1/standardize",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/adversarial/0.02/1/standardize",
+   "difference": 1.7783104908630776e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/adversarial/0.02/2/raw",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/adversarial/0.02/2/raw",
+   "difference": 6.680382227841619e-06,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/adversarial/0.02/2/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/adversarial/0.02/2/rescale",
+   "difference": 2.0954100364178885e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/adversarial/0.02/2/standardize",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/adversarial/0.02/2/standardize",
+   "difference": 2.7237059157414478e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/adversarial/0.02/3/raw",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/adversarial/0.02/3/raw",
+   "difference": 2.3607588332197338e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/adversarial/0.02/3/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/adversarial/0.02/3/rescale",
+   "difference": 2.489785566694991e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/adversarial/0.02/3/standardize",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/adversarial/0.02/3/standardize",
+   "difference": 1.6274575727948104e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/adversarial/0.02/4/raw",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/adversarial/0.02/4/raw",
+   "difference": 2.4547132056795817e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/adversarial/0.02/4/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/adversarial/0.02/4/rescale",
+   "difference": 4.424841105787891e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/adversarial/0.02/4/standardize",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/adversarial/0.02/4/standardize",
+   "difference": 2.098625441249169e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/adversarial/0.03/0/raw",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/adversarial/0.03/0/raw",
+   "difference": 1.0158711290841893e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/adversarial/0.03/0/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/adversarial/0.03/0/rescale",
+   "difference": 3.0953902523833676e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/adversarial/0.03/0/standardize",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/adversarial/0.03/0/standardize",
+   "difference": 1.8489336866878148e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/adversarial/0.03/1/raw",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/adversarial/0.03/1/raw",
+   "difference": 3.4656419188650034e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/adversarial/0.03/1/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/adversarial/0.03/1/rescale",
+   "difference": 1.8300452495623176e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/adversarial/0.03/1/standardize",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/adversarial/0.03/1/standardize",
+   "difference": 2.072611459880136e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/adversarial/0.03/2/raw",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/adversarial/0.03/2/raw",
+   "difference": 4.2884962056177756e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/adversarial/0.03/2/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/adversarial/0.03/2/rescale",
+   "difference": 1.9710007165940624e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/adversarial/0.03/2/standardize",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/adversarial/0.03/2/standardize",
+   "difference": 3.063040708184417e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/adversarial/0.03/3/raw",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/adversarial/0.03/3/raw",
+   "difference": 4.6171206463441195e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/adversarial/0.03/3/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/adversarial/0.03/3/rescale",
+   "difference": 2.6638007170731726e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/adversarial/0.03/3/standardize",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/adversarial/0.03/3/standardize",
+   "difference": 2.4522922785763512e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/adversarial/0.03/4/raw",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/adversarial/0.03/4/raw",
+   "difference": 3.0082961188782065e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/adversarial/0.03/4/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/adversarial/0.03/4/rescale",
+   "difference": 1.990766384096787e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4/adversarial/0.03/4/standardize",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4/adversarial/0.03/4/standardize",
+   "difference": 3.734396932486561e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4x5/t4/0.0/0/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4x5/t4/0.0/0/rescale",
+   "difference": 2.712725240172631e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4x5/t4/0.0/1/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4x5/t4/0.0/1/rescale",
+   "difference": 1.9554584270053965e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4x5/t4/0.0/2/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4x5/t4/0.0/2/rescale",
+   "difference": 3.8699156895916076e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4x5/t4/0.0/3/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4x5/t4/0.0/3/rescale",
+   "difference": 2.903956843169908e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4x5/t4/0.0/4/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4x5/t4/0.0/4/rescale",
+   "difference": 2.1085104933149523e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4x5/adversarial/0.01/0/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4x5/adversarial/0.01/0/rescale",
+   "difference": 3.0509923021782015e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4x5/adversarial/0.01/1/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4x5/adversarial/0.01/1/rescale",
+   "difference": 2.260621994309986e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4x5/adversarial/0.01/2/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4x5/adversarial/0.01/2/rescale",
+   "difference": 1.9798618154709402e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4x5/adversarial/0.01/3/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4x5/adversarial/0.01/3/rescale",
+   "difference": 2.3620472177299234e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4x5/adversarial/0.01/4/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4x5/adversarial/0.01/4/rescale",
+   "difference": 2.8519933266579756e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4x5/adversarial/0.02/0/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4x5/adversarial/0.02/0/rescale",
+   "difference": 3.497802254059934e-06,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4x5/adversarial/0.02/1/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4x5/adversarial/0.02/1/rescale",
+   "difference": 1.4369961149895971e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4x5/adversarial/0.02/2/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4x5/adversarial/0.02/2/rescale",
+   "difference": 3.26807009400909e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4x5/adversarial/0.02/3/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4x5/adversarial/0.02/3/rescale",
+   "difference": 4.414277191244764e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4x5/adversarial/0.02/4/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4x5/adversarial/0.02/4/rescale",
+   "difference": 9.755140553124875e-06,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4x5/adversarial/0.03/0/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4x5/adversarial/0.03/0/rescale",
+   "difference": 1.6893539964257798e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4x5/adversarial/0.03/1/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4x5/adversarial/0.03/1/rescale",
+   "difference": 1.2035047063818638e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4x5/adversarial/0.03/2/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4x5/adversarial/0.03/2/rescale",
+   "difference": 1.3860811918675608e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4x5/adversarial/0.03/3/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4x5/adversarial/0.03/3/rescale",
+   "difference": 9.915739269672486e-06,
+   "limit": 5e-05
+  },
+  {
+   "check": "count = mean(clean, adversarial)",
+   "row": "t4x5/adversarial/0.03/4/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "clean and adversarial = mean of their two fits",
+   "row": "t4x5/adversarial/0.03/4/rescale",
+   "difference": 1.562767556606559e-05,
+   "limit": 5e-05
+  },
+  {
+   "check": "reference norm = mean of the \u03b5 = 0 clean norms; scale = reference / norm",
+   "row": "t4x5/t4/0.0/0/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "reference norm = mean of the \u03b5 = 0 clean norms; scale = reference / norm",
+   "row": "t4x5/t4/0.0/1/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "reference norm = mean of the \u03b5 = 0 clean norms; scale = reference / norm",
+   "row": "t4x5/t4/0.0/2/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "reference norm = mean of the \u03b5 = 0 clean norms; scale = reference / norm",
+   "row": "t4x5/t4/0.0/3/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "reference norm = mean of the \u03b5 = 0 clean norms; scale = reference / norm",
+   "row": "t4x5/t4/0.0/4/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "reference norm = mean of the \u03b5 = 0 clean norms; scale = reference / norm",
+   "row": "t4x5/adversarial/0.01/0/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "reference norm = mean of the \u03b5 = 0 clean norms; scale = reference / norm",
+   "row": "t4x5/adversarial/0.01/1/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "reference norm = mean of the \u03b5 = 0 clean norms; scale = reference / norm",
+   "row": "t4x5/adversarial/0.01/2/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "reference norm = mean of the \u03b5 = 0 clean norms; scale = reference / norm",
+   "row": "t4x5/adversarial/0.01/3/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "reference norm = mean of the \u03b5 = 0 clean norms; scale = reference / norm",
+   "row": "t4x5/adversarial/0.01/4/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "reference norm = mean of the \u03b5 = 0 clean norms; scale = reference / norm",
+   "row": "t4x5/adversarial/0.02/0/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "reference norm = mean of the \u03b5 = 0 clean norms; scale = reference / norm",
+   "row": "t4x5/adversarial/0.02/1/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "reference norm = mean of the \u03b5 = 0 clean norms; scale = reference / norm",
+   "row": "t4x5/adversarial/0.02/2/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "reference norm = mean of the \u03b5 = 0 clean norms; scale = reference / norm",
+   "row": "t4x5/adversarial/0.02/3/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "reference norm = mean of the \u03b5 = 0 clean norms; scale = reference / norm",
+   "row": "t4x5/adversarial/0.02/4/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "reference norm = mean of the \u03b5 = 0 clean norms; scale = reference / norm",
+   "row": "t4x5/adversarial/0.03/0/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "reference norm = mean of the \u03b5 = 0 clean norms; scale = reference / norm",
+   "row": "t4x5/adversarial/0.03/1/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "reference norm = mean of the \u03b5 = 0 clean norms; scale = reference / norm",
+   "row": "t4x5/adversarial/0.03/2/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "reference norm = mean of the \u03b5 = 0 clean norms; scale = reference / norm",
+   "row": "t4x5/adversarial/0.03/3/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "reference norm = mean of the \u03b5 = 0 clean norms; scale = reference / norm",
+   "row": "t4x5/adversarial/0.03/4/rescale",
+   "difference": 0.0,
+   "limit": 1e-12
+  },
+  {
+   "check": "the P run's and the G run's clean norms agree",
+   "row": "t4/0.0/0/rescale",
+   "difference": 2.728401680001304e-08,
+   "limit": 1e-06
+  },
+  {
+   "check": "the P run's and the G run's clean norms agree",
+   "row": "t4/0.0/1/rescale",
+   "difference": 2.6110945722751532e-08,
+   "limit": 1e-06
+  },
+  {
+   "check": "the P run's and the G run's clean norms agree",
+   "row": "t4/0.0/2/rescale",
+   "difference": 2.859459151982869e-08,
+   "limit": 1e-06
+  },
+  {
+   "check": "the P run's and the G run's clean norms agree",
+   "row": "t4/0.0/3/rescale",
+   "difference": 0.0,
+   "limit": 1e-06
+  },
+  {
+   "check": "the P run's and the G run's clean norms agree",
+   "row": "t4/0.0/4/rescale",
+   "difference": 0.0,
+   "limit": 1e-06
+  },
+  {
+   "check": "the P run's and the G run's clean norms agree",
+   "row": "adversarial/0.01/0/rescale",
+   "difference": 2.693107871023824e-09,
+   "limit": 1e-06
+  },
+  {
+   "check": "the P run's and the G run's clean norms agree",
+   "row": "adversarial/0.01/1/rescale",
+   "difference": 1.1901125672541514e-09,
+   "limit": 1e-06
+  },
+  {
+   "check": "the P run's and the G run's clean norms agree",
+   "row": "adversarial/0.01/2/rescale",
+   "difference": 1.0133238616550419e-08,
+   "limit": 1e-06
+  },
+  {
+   "check": "the P run's and the G run's clean norms agree",
+   "row": "adversarial/0.01/3/rescale",
+   "difference": 0.0,
+   "limit": 1e-06
+  },
+  {
+   "check": "the P run's and the G run's clean norms agree",
+   "row": "adversarial/0.01/4/rescale",
+   "difference": 0.0,
+   "limit": 1e-06
+  },
+  {
+   "check": "the P run's and the G run's clean norms agree",
+   "row": "adversarial/0.02/0/rescale",
+   "difference": 1.0558235402234762e-08,
+   "limit": 1e-06
+  },
+  {
+   "check": "the P run's and the G run's clean norms agree",
+   "row": "adversarial/0.02/1/rescale",
+   "difference": 7.278925490654233e-09,
+   "limit": 1e-06
+  },
+  {
+   "check": "the P run's and the G run's clean norms agree",
+   "row": "adversarial/0.02/2/rescale",
+   "difference": 7.469019018776355e-09,
+   "limit": 1e-06
+  },
+  {
+   "check": "the P run's and the G run's clean norms agree",
+   "row": "adversarial/0.02/3/rescale",
+   "difference": 0.0,
+   "limit": 1e-06
+  },
+  {
+   "check": "the P run's and the G run's clean norms agree",
+   "row": "adversarial/0.02/4/rescale",
+   "difference": 0.0,
+   "limit": 1e-06
+  },
+  {
+   "check": "the P run's and the G run's clean norms agree",
+   "row": "adversarial/0.03/0/rescale",
+   "difference": 9.205026382194415e-09,
+   "limit": 1e-06
+  },
+  {
+   "check": "the P run's and the G run's clean norms agree",
+   "row": "adversarial/0.03/1/rescale",
+   "difference": 8.190205613309488e-09,
+   "limit": 1e-06
+  },
+  {
+   "check": "the P run's and the G run's clean norms agree",
+   "row": "adversarial/0.03/2/rescale",
+   "difference": 5.9060005013564515e-09,
+   "limit": 1e-06
+  },
+  {
+   "check": "the P run's and the G run's clean norms agree",
+   "row": "adversarial/0.03/3/rescale",
+   "difference": 0.0,
+   "limit": 1e-06
+  },
+  {
+   "check": "the P run's and the G run's clean norms agree",
+   "row": "adversarial/0.03/4/rescale",
+   "difference": 0.0,
+   "limit": 1e-06
+  }
+ ],
+ "verdicts": {
+  "checks": {
+   "count.A": true,
+   "count.B": true,
+   "count.C": true,
+   "topk.A": true,
+   "topk.B": true,
+   "topk.C": true,
+   "count.models_match": true,
+   "topk.models_match": true,
+   "count.A.per_model_exact": true,
+   "topk.A.per_model_exact": true,
+   "count.clean_norms.A": true,
+   "count.clean_norms.B": true,
+   "topk.clean_norms.A": true,
+   "topk.clean_norms.B": true,
+   "count.csv_normalized_vs_file": true,
+   "topk.csv_normalized_vs_file": true,
+   "count.every_number_reached": true,
+   "topk.every_number_reached": true,
+   "c1_consistency": true,
+   "decision_py_is_merged_version": true,
+   "level": true
+  },
+  "agree": true
+ },
+ "agree": true
+}
