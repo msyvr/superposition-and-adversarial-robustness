@@ -238,3 +238,107 @@ def test_kernel_runs_norms_then_readouts_then_each_set_on_its_own_gpu():
     script = kernel.render("0" * 40).split("\ndef main")[1]
     assert script.index('"--norms"') < script.index("set_c_readouts.py") < script.index("run_chain")
     assert kernel.CHAINS == {0: ["robust"], 1: ["non_robust"]}
+
+
+# --- the outcomes -----------------------------------------------------------------------------------------------
+
+sco = load("set_c_outcomes", "set_c", "week5_b3", "set_c_outcomes.py")
+decision = sco.decision
+NOISE = (-0.01, 0.0, 0.01)
+
+
+def value_rows(robust: dict, non_robust: dict) -> list[dict]:
+    """CSV rows (strings, as csv.DictReader gives them): {column: {condition: level}} per group, plus seed noise."""
+    rows = []
+    for group, levels in (("robust", robust), ("non_robust", non_robust)):
+        for run in range(3):
+            for cond in ("raw", "rescale", "standardize"):
+                row = {"group": group, "run": str(run), "condition": cond}
+                for column, by_condition in levels.items():
+                    level = by_condition.get(cond)
+                    row[column] = "" if level is None else repr(level * (1 + NOISE[run]))
+                rows.append(row)
+    return rows
+
+
+def levels(count, topk16) -> dict:
+    """Column levels: `count` is (raw, rescale), `topk16` (standardize, rescale)."""
+    topk = {"standardize": topk16[0], "rescale": topk16[1]}
+    return {"count": {"raw": count[0], "rescale": count[1], "standardize": 3 * count[0]},
+            "comparison": {"raw": 200.0, "rescale": 200.0, "standardize": 300.0},
+            "topk_k8": {c: 2 * v for c, v in topk.items()}, "topk_k16": topk,
+            "topk_k32": {c: v / 2 for c, v in topk.items()}}
+
+
+NORMS = {"robust": [6.0, 6.1, 5.9], "non_robust": [5.0, 5.1, 4.9]}
+
+
+def test_by_group_orders_by_run_and_needs_all_three():
+    rows = value_rows(levels((60, 55), (0.02, 0.02)), levels((50, 50), (0.03, 0.03)))
+    v = sco.by_group(list(reversed(rows)), "count", "raw")
+    assert v["robust"] == pytest.approx([60 * 0.99, 60.0, 60 * 1.01])
+    with pytest.raises(ValueError, match="topk_k16 in raw"):
+        sco.by_group(rows, "topk_k16", "raw")
+    with pytest.raises(ValueError, match="robust group needs runs"):
+        sco.by_group([r for r in rows if not (r["group"] == "robust" and r["run"] == "1")], "count", "raw")
+
+
+def test_rule_is_decision_pys_set_c_outcome():
+    rows = value_rows(levels((60, 55), (0.02, 0.02)), levels((50, 50), (0.03, 0.03)))
+    result = sco.rule(rows, NORMS)
+    count = decision.set_c_outcome("count", sco.by_group(rows, "count", "raw"),
+                                   sco.by_group(rows, "count", "rescale"), NORMS, NORMS)
+    assert result["count"]["r_p"] == pytest.approx(sco.asdict(count.r_p))
+    assert result["count"]["outcome"] is None
+    assert result["count"]["norm_ratio"] == result["count"]["norm_ratio_adversarial"] == pytest.approx(1.2)
+    topk = decision.set_c_outcome("topk", sco.by_group(rows, "topk_k16", "standardize"),
+                                  sco.by_group(rows, "topk_k16", "rescale"), NORMS)
+    assert result["topk"]["outcome"] == topk.outcome == decision.REMAINS
+    assert result["topk"]["norm_ratio_adversarial"] is None
+    assert (result["topk"]["p_condition"], result["topk"]["g_condition"]) == ("standardize", "rescale")
+
+
+def test_rule_reports_the_uncovered_combination_with_its_values(monkeypatch):
+    rows = value_rows(levels((60, 55), (0.02, 0.02)), levels((50, 50), (0.03, 0.03)))
+    real = decision.set_c_outcome
+
+    def raising(measure, *args):
+        if measure == "topk":
+            raise decision.UncoveredOutcome("uncovered")
+        return real(measure, *args)
+
+    monkeypatch.setattr(decision, "set_c_outcome", raising)
+    result = sco.rule(rows, NORMS)["topk"]
+    covered = real("topk", sco.by_group(rows, "topk_k16", "standardize"), sco.by_group(rows, "topk_k16", "rescale"),
+                   NORMS)
+    assert result["outcome"] == sco.UNCOVERED
+    for name in ("r_p", "r_g", "delta"):
+        assert result[name] == pytest.approx(sco.asdict(getattr(covered, name)), nan_ok=True)
+    assert result["norm_ratio"] == pytest.approx(1.2)
+
+
+def test_table_has_every_measure_and_condition_as_measured():
+    rows = value_rows(levels((60, 55), (0.02, 0.025)), levels((50, 50), (0.03, 0.03)))
+    table = sco.table(rows)
+    assert [(t["measure"], t["condition"]) for t in table] == [
+        (m, c) for m, conditions in sco.TABLE for c in conditions]
+    raw = table[0]
+    assert raw["robust_mean"] == pytest.approx(60.0) and raw["non_robust_mean"] == pytest.approx(50.0)
+    assert raw["robust_minus_non_robust"]["estimate"] == pytest.approx(10.0)
+    assert raw["robust_minus_non_robust"]["low"] < 10.0 < raw["robust_minus_non_robust"]["high"]
+
+
+def test_outcomes_from_files(tmp_path):
+    rows = value_rows(levels((60, 55), (0.02, 0.02)), levels((50, 50), (0.03, 0.03)))
+    with (tmp_path / "set_c_values.csv").open("w", newline="", encoding="utf-8") as f:
+        w = scm.csv.DictWriter(f, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+    models = [{"group": g, "run": r, "mean_norm_clean": NORMS[g][r]} for g in NORMS for r in (2, 0, 1)]
+    (tmp_path / "set_c_rescale.json").write_text(json.dumps({"models": models}), encoding="utf-8")
+    result = sco.compute(tmp_path / "set_c_values.csv", tmp_path / "set_c_rescale.json")
+    assert result["clean_norms"] == NORMS
+    assert result["decision_py"]["same_as_merge"] is True
+    text = sco.markdown(result)
+    assert "| topk | standardize | rescale |" in text and "remains" in text
+    assert "none (no published sign on set (c))" in text

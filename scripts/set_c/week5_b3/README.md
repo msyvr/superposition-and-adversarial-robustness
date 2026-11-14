@@ -31,6 +31,7 @@ anything is measured on it.
 | --- | --- |
 | `set_c_measure.py` | B3: the norms and reference (`--norms`), the measures (`--groups`), the report (`--report`) |
 | `set_c_readouts.py` | B4: PGD-20 and noise accuracy, and their report (`--report`) |
+| `set_c_outcomes.py` | B3's comparison: `decision.set_c_outcome` and the per-measure, per-condition Welch intervals, from the committed values |
 | `build_kernel.py` | builds the Kaggle kernel that runs both, carrying the repository's files byte for byte |
 | `kernel/` | the built kernel and its metadata (`edaraumamaheswar/iuha-set-c-measures`) |
 
@@ -50,4 +51,4 @@ Then, in the Kaggle editor: attach the `HF_TOKEN` secret, choose GPU T4 x2, and 
 norms pass, the readouts, then one set per GPU, and writes both reports to `/kaggle/working/out`. Results are uploaded
 as they finish, so a second run continues where the first stopped.
 
-Tests: `tests/test_set_c_measure.py` (18).
+Tests: `tests/test_set_c_measure.py` (23).
