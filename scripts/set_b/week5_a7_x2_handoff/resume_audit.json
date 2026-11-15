@@ -1,0 +1,82 @@
+{
+  "source_verification_utc": "2026-11-15T21:23:03.011407+00:00",
+  "hf_revision": "d8bc0e094de58f028841deff999762e364502ea2",
+  "segments": {
+    "3": [
+      {
+        "first_epoch": 1,
+        "last_epoch": 200,
+        "gpu": "NVIDIA H100 80GB HBM3",
+        "torch": "2.6.0+cu124",
+        "commit": "485a9362e61b3ffc24b9f212a00f44df6d6eee6c",
+        "tf32": false
+      }
+    ],
+    "4": [
+      {
+        "first_epoch": 1,
+        "last_epoch": 199,
+        "gpu": "NVIDIA H200",
+        "torch": "2.6.0+cu124",
+        "commit": "485a9362e61b3ffc24b9f212a00f44df6d6eee6c",
+        "tf32": false
+      },
+      {
+        "first_epoch": 191,
+        "last_epoch": 200,
+        "gpu": "Quadro RTX 6000",
+        "torch": "2.6.0+cu124",
+        "commit": "485a9362e61b3ffc24b9f212a00f44df6d6eee6c",
+        "tf32": false
+      }
+    ]
+  },
+  "first_repeated_epoch_checks": [
+    {
+      "run": 4,
+      "segment": 2,
+      "first_repeated_epoch": 191,
+      "before_gpu": "NVIDIA H200",
+      "after_gpu": "Quadro RTX 6000",
+      "fields": {
+        "train loss": {
+          "before": 0.0019,
+          "after": 0.0019,
+          "difference": 0.0,
+          "descriptive_other_seed_range": 0.0
+        },
+        "val loss": {
+          "before": 0.3657,
+          "after": 0.3657,
+          "difference": 0.0,
+          "descriptive_other_seed_range": 0.015000000000000013
+        },
+        "val acc": {
+          "before": 88.72,
+          "after": 88.72,
+          "difference": 0.0,
+          "descriptive_other_seed_range": 0.6899999999999977
+        },
+        "lr": {
+          "before": 0.001,
+          "after": 0.001,
+          "difference": 0.0,
+          "descriptive_other_seed_range": 0.0
+        },
+        "clean acc (1000)": {
+          "before": 90.2,
+          "after": 90.2,
+          "difference": 0.0,
+          "descriptive_other_seed_range": 1.5999999999999943
+        },
+        "PGD acc (1000)": {
+          "before": 90.2,
+          "after": 90.2,
+          "difference": 0.0,
+          "descriptive_other_seed_range": 1.5999999999999943
+        }
+      }
+    }
+  ],
+  "limitations": "Rounded logged metrics; peer ranges are descriptive and are not an equivalence threshold."
+}
