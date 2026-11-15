@@ -1,0 +1,216 @@
+{
+  "revision": "72c569ae18bb9bb76e172fdc581b28543672c4fe",
+  "records": [
+    {
+      "kind": "set_c",
+      "path": "set_c/week5_b3/measures/robust/run_0/layer4.1/count_raw.json",
+      "revision": "72c569ae18bb9bb76e172fdc581b28543672c4fe",
+      "sha256": "eec48988ebc23acdbf33dbb11e8ec8dbd2ed7e27fea8e17309122f04d6859cc3",
+      "matches_remote_local_file": false
+    },
+    {
+      "kind": "set_c",
+      "path": "set_c/week5_b3/measures/robust/run_0/layer4.1/count_rescale.json",
+      "revision": "72c569ae18bb9bb76e172fdc581b28543672c4fe",
+      "sha256": "3965fb58d0e02e27fcf3931d4c78ca4eb3ffe5d4487db2603d5e4025667d79f6",
+      "matches_remote_local_file": false
+    },
+    {
+      "kind": "set_c",
+      "path": "set_c/week5_b3/measures/robust/run_0/layer4.1/count_standardize.json",
+      "revision": "72c569ae18bb9bb76e172fdc581b28543672c4fe",
+      "sha256": "7f82292e7dfc832e327e00f753bd79adf1e23ec7d926808c38431de47e717589",
+      "matches_remote_local_file": false
+    },
+    {
+      "kind": "set_c",
+      "path": "set_c/week5_b3/measures/robust/run_0/layer4.1/topk_standardize.json",
+      "revision": "72c569ae18bb9bb76e172fdc581b28543672c4fe",
+      "sha256": "cbcd6a8209276860135f6f9f241bab12ff2ab6a768e8f22a37d769668fd87a9a",
+      "matches_remote_local_file": false
+    },
+    {
+      "kind": "set_c",
+      "path": "set_c/week5_b3/measures/robust/run_0/layer4.1/topk_rescale.json",
+      "revision": "72c569ae18bb9bb76e172fdc581b28543672c4fe",
+      "sha256": "e5defe8ab4ca21367375c537c89c617b42620ab89e6e251f7665715fa8296c73",
+      "matches_remote_local_file": false
+    },
+    {
+      "kind": "set_c",
+      "path": "set_c/week5_b3/measures/robust/run_1/layer4.1/count_raw.json",
+      "revision": "72c569ae18bb9bb76e172fdc581b28543672c4fe",
+      "sha256": "8dd385c5c5a499b2d68f5d380071fbef3cd4bad7a6a2a4d516d391823b542fd5",
+      "matches_remote_local_file": false
+    },
+    {
+      "kind": "set_c",
+      "path": "set_c/week5_b3/measures/robust/run_1/layer4.1/count_rescale.json",
+      "revision": "72c569ae18bb9bb76e172fdc581b28543672c4fe",
+      "sha256": "341fabaff03b6c0082956f37cd923bcc7e1e244fa9d55944c9c04788a76e55e0",
+      "matches_remote_local_file": false
+    },
+    {
+      "kind": "set_c",
+      "path": "set_c/week5_b3/measures/robust/run_1/layer4.1/count_standardize.json",
+      "revision": "72c569ae18bb9bb76e172fdc581b28543672c4fe",
+      "sha256": "f4a4148df6e10308d6b97aceaa2fb43a426a3e9bd725b41c16b59dc7174a8da8",
+      "matches_remote_local_file": false
+    },
+    {
+      "kind": "set_c",
+      "path": "set_c/week5_b3/measures/robust/run_1/layer4.1/topk_standardize.json",
+      "revision": "72c569ae18bb9bb76e172fdc581b28543672c4fe",
+      "sha256": "17f578a037b83af89a5dc8aed522c67bac3b6265144c51745d71f6ffa175d6f7",
+      "matches_remote_local_file": false
+    },
+    {
+      "kind": "set_c",
+      "path": "set_c/week5_b3/measures/robust/run_1/layer4.1/topk_rescale.json",
+      "revision": "72c569ae18bb9bb76e172fdc581b28543672c4fe",
+      "sha256": "f2142706b953772ea7c6dcaa5cab120655826378c8c26f33d2059b71fd0d4854",
+      "matches_remote_local_file": false
+    },
+    {
+      "kind": "set_c",
+      "path": "set_c/week5_b3/measures/robust/run_2/layer4.1/count_raw.json",
+      "revision": "72c569ae18bb9bb76e172fdc581b28543672c4fe",
+      "sha256": "294d2659f00b31117e4402ca3103b4a08f7091c3fd737bb8dd98633bc32f1fb9",
+      "matches_remote_local_file": false
+    },
+    {
+      "kind": "set_c",
+      "path": "set_c/week5_b3/measures/robust/run_2/layer4.1/count_rescale.json",
+      "revision": "72c569ae18bb9bb76e172fdc581b28543672c4fe",
+      "sha256": "fc2c7cf9355df656a0570d11cec633b2048baf08978b13ce9dc27b5c0157c980",
+      "matches_remote_local_file": false
+    },
+    {
+      "kind": "set_c",
+      "path": "set_c/week5_b3/measures/robust/run_2/layer4.1/count_standardize.json",
+      "revision": "72c569ae18bb9bb76e172fdc581b28543672c4fe",
+      "sha256": "8b2376c78f7f1973fc86bb5cd779d6f3f39c46374badce337f13fa45be1473ae",
+      "matches_remote_local_file": false
+    },
+    {
+      "kind": "set_c",
+      "path": "set_c/week5_b3/measures/robust/run_2/layer4.1/topk_standardize.json",
+      "revision": "72c569ae18bb9bb76e172fdc581b28543672c4fe",
+      "sha256": "fb172ae471999a5ee0ce8dcd9e9511a16ce185b2c46db88ebf79f74549b39537",
+      "matches_remote_local_file": false
+    },
+    {
+      "kind": "set_c",
+      "path": "set_c/week5_b3/measures/robust/run_2/layer4.1/topk_rescale.json",
+      "revision": "72c569ae18bb9bb76e172fdc581b28543672c4fe",
+      "sha256": "89f12954220c2a3ed1e626851b949dcf7c4ecc1b753a46214398f76763ebff19",
+      "matches_remote_local_file": false
+    },
+    {
+      "kind": "set_c",
+      "path": "set_c/week5_b3/measures/non_robust/run_0/layer4.1/count_raw.json",
+      "revision": "72c569ae18bb9bb76e172fdc581b28543672c4fe",
+      "sha256": "db7d8426a05df3815b80fcb1a2dd629d693bb8c94cd9634fd43c31823aa6a643",
+      "matches_remote_local_file": false
+    },
+    {
+      "kind": "set_c",
+      "path": "set_c/week5_b3/measures/non_robust/run_0/layer4.1/count_rescale.json",
+      "revision": "72c569ae18bb9bb76e172fdc581b28543672c4fe",
+      "sha256": "f8b22ace9c18e38e8aaa00029ba2506d4d6a22b0d966794c3681b63fdbdbaeac",
+      "matches_remote_local_file": false
+    },
+    {
+      "kind": "set_c",
+      "path": "set_c/week5_b3/measures/non_robust/run_0/layer4.1/count_standardize.json",
+      "revision": "72c569ae18bb9bb76e172fdc581b28543672c4fe",
+      "sha256": "78324c57402f1bb81d823550d75c9a63ef08e880893c05c61cc96c3b630adbe2",
+      "matches_remote_local_file": false
+    },
+    {
+      "kind": "set_c",
+      "path": "set_c/week5_b3/measures/non_robust/run_0/layer4.1/topk_standardize.json",
+      "revision": "72c569ae18bb9bb76e172fdc581b28543672c4fe",
+      "sha256": "52ec3628892377bf3b13d31926e9fdcd63ce329f17fa2ee4a41b7ac404afd03b",
+      "matches_remote_local_file": false
+    },
+    {
+      "kind": "set_c",
+      "path": "set_c/week5_b3/measures/non_robust/run_0/layer4.1/topk_rescale.json",
+      "revision": "72c569ae18bb9bb76e172fdc581b28543672c4fe",
+      "sha256": "e44217ff153d7e46ade761318b6d1627e42c6fe0c713fa10327af115df1ba1af",
+      "matches_remote_local_file": false
+    },
+    {
+      "kind": "set_c",
+      "path": "set_c/week5_b3/measures/non_robust/run_1/layer4.1/count_raw.json",
+      "revision": "72c569ae18bb9bb76e172fdc581b28543672c4fe",
+      "sha256": "f6c51e3c3ef38e7f6416c50158bfa2de397a9aa0f6a9a812d0921bae79d9b624",
+      "matches_remote_local_file": false
+    },
+    {
+      "kind": "set_c",
+      "path": "set_c/week5_b3/measures/non_robust/run_1/layer4.1/count_rescale.json",
+      "revision": "72c569ae18bb9bb76e172fdc581b28543672c4fe",
+      "sha256": "dfdf361c4e6f62e5ead5a9a7a31aa675828bfe9753b552594a96f8cd66f79726",
+      "matches_remote_local_file": false
+    },
+    {
+      "kind": "set_c",
+      "path": "set_c/week5_b3/measures/non_robust/run_1/layer4.1/count_standardize.json",
+      "revision": "72c569ae18bb9bb76e172fdc581b28543672c4fe",
+      "sha256": "dfabf0395d7e15174145445e8ae1dfbfcef1fb23cd4db1dc24c01fbca78b438b",
+      "matches_remote_local_file": false
+    },
+    {
+      "kind": "set_c",
+      "path": "set_c/week5_b3/measures/non_robust/run_1/layer4.1/topk_standardize.json",
+      "revision": "72c569ae18bb9bb76e172fdc581b28543672c4fe",
+      "sha256": "4dbd4f9d5dbb0cbfe414937c7ff65b0cee16c4d0a8c568f248c53b076e00c53d",
+      "matches_remote_local_file": false
+    },
+    {
+      "kind": "set_c",
+      "path": "set_c/week5_b3/measures/non_robust/run_1/layer4.1/topk_rescale.json",
+      "revision": "72c569ae18bb9bb76e172fdc581b28543672c4fe",
+      "sha256": "4eed7db41867e25ae65e870de391ff04189372d2e5a6d98cadc6f873bfdc0f9b",
+      "matches_remote_local_file": false
+    },
+    {
+      "kind": "set_c",
+      "path": "set_c/week5_b3/measures/non_robust/run_2/layer4.1/count_raw.json",
+      "revision": "72c569ae18bb9bb76e172fdc581b28543672c4fe",
+      "sha256": "bd8badb33536b16b8eb0b2334bedbec7c15e2da32c80c39c196db768475e15e5",
+      "matches_remote_local_file": false
+    },
+    {
+      "kind": "set_c",
+      "path": "set_c/week5_b3/measures/non_robust/run_2/layer4.1/count_rescale.json",
+      "revision": "72c569ae18bb9bb76e172fdc581b28543672c4fe",
+      "sha256": "1eb2a3a96efa8c26eb296542530dbad39b020064d63e14beb00f45adb200cf73",
+      "matches_remote_local_file": false
+    },
+    {
+      "kind": "set_c",
+      "path": "set_c/week5_b3/measures/non_robust/run_2/layer4.1/count_standardize.json",
+      "revision": "72c569ae18bb9bb76e172fdc581b28543672c4fe",
+      "sha256": "d4fdd34f5ccbf408957c1e6b9ea847c4bbc715ed9311fc56dae44c0a8c67f62c",
+      "matches_remote_local_file": false
+    },
+    {
+      "kind": "set_c",
+      "path": "set_c/week5_b3/measures/non_robust/run_2/layer4.1/topk_standardize.json",
+      "revision": "72c569ae18bb9bb76e172fdc581b28543672c4fe",
+      "sha256": "38532539c6ac0495d714b1a5906245f69247307579709867c0672ea697215433",
+      "matches_remote_local_file": false
+    },
+    {
+      "kind": "set_c",
+      "path": "set_c/week5_b3/measures/non_robust/run_2/layer4.1/topk_rescale.json",
+      "revision": "72c569ae18bb9bb76e172fdc581b28543672c4fe",
+      "sha256": "db11e2c64bbab77eb4aa76d382db8214ccfce2a9ff50b7d22b42217ae76da879",
+      "matches_remote_local_file": false
+    }
+  ],
+  "hash_convention": "SHA256 of original Hub bytes; normalize CRLF to LF when checking Git text checkouts."
+}

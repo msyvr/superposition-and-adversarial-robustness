@@ -1,0 +1,53 @@
+{
+  "differences": [
+    {
+      "field": "/table/0/robust_minus_non_robust/low",
+      "recomputed": 28.75524645627584,
+      "saved": 28.755246456275845,
+      "abs_difference": 3.552713678800501e-15
+    },
+    {
+      "field": "/table/5/robust_minus_non_robust/high",
+      "recomputed": 264.2970076832823,
+      "saved": 264.29700768328235,
+      "abs_difference": 5.684341886080802e-14
+    },
+    {
+      "field": "/table/7/robust_minus_non_robust/low",
+      "recomputed": 0.016625700417002846,
+      "saved": 0.01662570041700285,
+      "abs_difference": 3.469446951953614e-18
+    },
+    {
+      "field": "/table/7/robust_minus_non_robust/high",
+      "recomputed": 0.023208432123549203,
+      "saved": 0.0232084321235492,
+      "abs_difference": 3.469446951953614e-18
+    },
+    {
+      "field": "/table/10/robust_minus_non_robust/low",
+      "recomputed": 0.006205412551120683,
+      "saved": 0.0062054125511206825,
+      "abs_difference": 8.673617379884035e-19
+    },
+    {
+      "field": "/table/10/robust_minus_non_robust/high",
+      "recomputed": 0.01060155945790344,
+      "saved": 0.010601559457903443,
+      "abs_difference": 1.734723475976807e-18
+    },
+    {
+      "field": "/decision_py/sha256",
+      "recomputed": "2f2292a7ef2a1e45279554e0f237fce0caf15a562f35eddeecface880df768bb",
+      "saved": "fdc20e233a51c310fd7e04d42ccbe36574f6cd0ae79d464be10ce57951d4c6a3",
+      "abs_difference": null
+    },
+    {
+      "field": "/decision_py/same_as_merge",
+      "recomputed": false,
+      "saved": true,
+      "abs_difference": 1
+    }
+  ],
+  "normalized_source_matches_git": true
+}

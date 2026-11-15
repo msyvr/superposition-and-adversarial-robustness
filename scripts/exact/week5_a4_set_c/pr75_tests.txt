@@ -1,0 +1,41 @@
+......................FF..                                               [100%]
+================================== FAILURES ===================================
+__________________________ test_outcomes_from_files ___________________________
+
+tmp_path = WindowsPath('D:/Study/PHD UIUC/LLM project/algoverse/tmp/pytest-of-indra/pytest-36/test_outcomes_from_files0')
+
+    def test_outcomes_from_files(tmp_path):
+        rows = value_rows(levels((60, 55), (0.02, 0.02)), levels((50, 50), (0.03, 0.03)))
+        with (tmp_path / "set_c_values.csv").open("w", newline="", encoding="utf-8") as f:
+            w = scm.csv.DictWriter(f, fieldnames=list(rows[0]))
+            w.writeheader()
+            w.writerows(rows)
+        models = [{"group": g, "run": r, "mean_norm_clean": NORMS[g][r]} for g in NORMS for r in (2, 0, 1)]
+        (tmp_path / "set_c_rescale.json").write_text(json.dumps({"models": models}), encoding="utf-8")
+        result = sco.compute(tmp_path / "set_c_values.csv", tmp_path / "set_c_rescale.json")
+        assert result["clean_norms"] == NORMS
+>       assert result["decision_py"]["same_as_merge"] is True
+E       assert False is True
+
+tests\test_set_c_measure.py:341: AssertionError
+_______ test_the_committed_outcomes_are_what_the_committed_values_give ________
+
+    def test_the_committed_outcomes_are_what_the_committed_values_give():
+        here = ROOT / "scripts" / "set_c" / "week5_b3"
+        committed = json.loads((here / "set_c_outcomes.json").read_text(encoding="utf-8"))
+        again = json.loads(json.dumps(sco.compute(here / "set_c_values.csv", here / "set_c_rescale.json")))
+>       assert again == committed
+E       AssertionError: assert {'rule': {'co...: False}, ...} == {'rule': {'co...': True}, ...}
+E         
+E         Omitting 3 identical items, use -vv to show
+E         Differing items:
+E         {'table': [{'measure': 'count', 'condition': 'raw', 'robust_mean': 63.13261742216889, 'non_robust_mean': 25.0952698648...son', 'condition': 'standardize', 'robust_mean': 328.38291554149964, 'non_robust_mean': 106.78655014149054, ...}, ...]} != {'table': [{'measure': 'count', 'condition': 'raw', 'robust_mean': 63.13261742216889, 'non_robust_mean': 25.0952698648...son', 'condition': 'standardize', 'robust_mean': 328.38291554149964, 'non_robust_mean': 106.78655014149054, ...}, ...]}
+E         {'decision_py': {'path': 'src/iuh...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests\test_set_c_measure.py:351: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_set_c_measure.py::test_outcomes_from_files - assert False i...
+FAILED tests/test_set_c_measure.py::test_the_committed_outcomes_are_what_the_committed_values_give
+2 failed, 24 passed in 13.42s

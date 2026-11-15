@@ -1,0 +1,61 @@
+{
+  "pr75_head": "d4d7bbe948d57116b545f0fb3517c1c02c441d0a",
+  "independent_formula": "Welch-Satterthwaite intervals from scipy.stats.t, without calling decision.py",
+  "interval_fields_checked": 72,
+  "maximum_absolute_difference": 5.684341886080802e-14,
+  "rule_recalculation": {
+    "count": {
+      "r_p": {
+        "estimate": 1.515717813045402,
+        "low": 1.1458432848558204,
+        "high": 1.8855923412349838,
+        "df": 2.03326342870689
+      },
+      "r_g": {
+        "estimate": 1.733790464956215,
+        "low": 1.3418107788146125,
+        "high": 2.1257701510978175,
+        "df": 2.0234275519286467
+      },
+      "delta": {
+        "estimate": -0.21807265191081338,
+        "low": -0.2739487266109386,
+        "high": -0.16219657721068814,
+        "df": 2.030369833737368
+      }
+    },
+    "topk": {
+      "r_p": {
+        "estimate": 2.1692469851107283,
+        "low": 1.5447595659853581,
+        "high": 2.7937344042360985,
+        "df": 2.1025718860968485
+      },
+      "r_g": {
+        "estimate": 1.7931819741197796,
+        "low": 1.5548208045221392,
+        "high": 2.03154314371742,
+        "df": 3.9987890690859027
+      },
+      "delta": {
+        "estimate": 0.3760650109909488,
+        "low": -0.014088563352509076,
+        "high": 0.7662185853344067,
+        "df": 2.8510077569943206
+      }
+    }
+  },
+  "norm_ratio": 0.8218646512429759,
+  "readout_means_and_sd_match": true,
+  "raw_rescaled_comparison_invariant": true,
+  "limitations": [
+    "Checks saved values and arithmetic, not an independent activation extraction or SAE fit.",
+    "Non-robust k16 fits have recorded late instability; mentor review is needed before treating the TopK result as settled."
+  ],
+  "source_sha256": {
+    "set_c_values.csv": "a6a17c30222bf0ad42cc07c295e0a4de867dcebd2b9da223bb1a2389526eeffa",
+    "set_c_outcomes.json": "43ab0daf07597e225a6423ead9bc72b029e576e4f2126df9f114b29474992f89",
+    "set_c_readouts.json": "b2142fd835f6e25363c408006d932e29847b2002ec7512c0ac11fec656f2bb67",
+    "set_c_rescale.json": "68153fc1d03f46b2a3f459414722018b273bdb0225ad3f266b3f741e911e0b09"
+  }
+}
