@@ -1,0 +1,21 @@
+{
+  "commit": "b8ad1a8ad036ce31269def6b1fce6e4cffe3b87f",
+  "outcome_max_abs_differences": {
+    "outcome_fpd.json": 3.469446951953614e-18,
+    "outcome_interference.json": 3.469446951953614e-18,
+    "outcome_count.json": 2.220446049250313e-16
+  },
+  "figure_pixels_match": {
+    "attacked_over_clean.png": true,
+    "code_mean_norm.png": true,
+    "count_raw.png": true,
+    "count_rescale.png": true,
+    "count_standardize.png": true,
+    "fixed_energy_interference.png": true,
+    "fpd.png": true,
+    "interference.png": true,
+    "stored_count.png": true,
+    "vulnerability.png": true,
+    "worst_case_cosine_stored_mean.png": true
+  }
+}
