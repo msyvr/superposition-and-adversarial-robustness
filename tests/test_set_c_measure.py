@@ -351,3 +351,28 @@ def test_the_committed_outcomes_are_what_the_committed_values_give():
     assert again == committed
     assert committed["rule"]["topk"]["outcome"] == decision.NOT_REPRODUCED
     assert committed["rule"]["count"]["outcome"] is None
+
+
+# --- the TopK fits' late decline ----------------------------------------------------------------------------------
+
+scl = load("set_c_late_decline", "set_c", "week5_b3", "set_c_late_decline.py")
+
+
+def test_rises_are_epochs_in_the_window_more_than_five_percent_above_the_one_before():
+    losses = [1.0] * 40 + [1.0, 1.04, 1.0, 1.06, 1.0, 1.0, 1.0, 1.0, 1.0, 1.2]
+    assert scl.rises(losses) == [44, 50]
+    assert scl.rises([1.0] * 39 + [0.5] + [0.51] * 10) == []        # epoch 40's fall is outside the window
+
+
+def test_late_decline_summary_by_group():
+    fits = [{"group": g, "run": r, "condition": "standardize", "k": 16, "seed": s,
+             "late_decline": base + 0.01 * i, "dead_at_last": dead, "rises": rise, "error": base}
+            for g, base, dead, rise in (("robust", 0.08, 4, []), ("non_robust", 0.04, 1500, [50]))
+            for r in scl.RUNS for i, s in enumerate((1001, 1002))]
+    s = scl.summarize(fits, "standardize", 16)
+    assert s["by_group"]["robust"]["mean"] == pytest.approx(0.085) and s["by_group"]["robust"]["fits"] == 6
+    assert s["seed_spread"] == pytest.approx(0.01)
+    assert s["robust_minus_non_robust"] == pytest.approx(0.04)
+    assert s["difference_over_seed_spread"] == pytest.approx(4.0)
+    assert s["by_group"]["non_robust"]["fits_with_a_rise"] == 6 and s["by_group"]["robust"]["fits_with_a_rise"] == 0
+    assert s["by_group"]["non_robust"]["dead_at_last_mean"] == 1500

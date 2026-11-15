@@ -46,8 +46,22 @@ Welch 95 percent intervals across the three seeds per group):
 
 `set_c_comparison.png` (B5's figure) draws every model's value over the non-robust mean, per measure and condition.
 
-**Not checked:** whether the TopK fits' late decline differs between the two groups, as week 4 B2 found by ε on set
-(b). The per-epoch losses are in the result files on Hugging Face. Indranil's A4 is the second check of these numbers.
+**The TopK fits' convergence** (`set_c_late_decline.md`, week 4 B2's comparison between the two groups):
+
+- **At k = 16 the non-robust models' fits are unstable, not merely unconverged.** After epoch 50 they hold about
+  1,550 (standardize) and 1,140 (rescale) dead latents of 4,096, against 9 and 4 for the robust-data models. In 5 of
+  the 6 standardized fits the loss rose by more than 5 percent between two epochs in epochs 41 to 50. So the late
+  decline's seed spread is large (0.118 and 0.085), and the groups' difference over it (0.3 and 0.0) says little.
+- **This does not put the outcome in doubt.** The non-robust fits' errors range from 0.0074 to 0.0100 across seeds
+  and models, the robust-data fits' from 0.0214 to 0.0276: the smallest gap between the groups (0.0114) is over four times the
+  non-robust fits' whole range (0.0026). A fit caught
+  in a loss rise at epoch 50 reads high, which makes the non-robust error larger and the gap smaller.
+- **At k = 32 both groups' fits are stable** (at most 47 dead latents, no loss rise), and the robust-data models'
+  error is still about 2.8 times higher (0.0131 against 0.0047 standardized).
+- Δ's interval at k = 16 ([−0.014, +0.766]) is wide for the same reason. The outcome does not depend on it, since
+  R_P is on the side opposite the published sign.
+
+Indranil's A4 is the second check of these numbers.
 
 ## What set (c) changes
 
@@ -75,6 +89,7 @@ anything is measured on it.
 | `set_c_values.csv`, `.md`, `set_c_rescale.json` | B3: every model's values, norms, hash and platform |
 | `set_c_outcomes.json`, `.md` | B3: the decision rule's result and the per-condition table |
 | `set_c_readouts.json`, `.csv`, `.md` | B4: the six models' readouts |
+| `set_c_late_decline.py`, `.json`, `.md` | the TopK fits' late decline and stability by group (needs `HF_TOKEN`) |
 | `logs/` | the Kaggle run's logs |
 | `build_kernel.py` | builds the Kaggle kernel that runs both, carrying the repository's files byte for byte |
 | `kernel/` | the built kernel and its metadata (`edaraumamaheswar/iuha-set-c-measures`) |
@@ -93,4 +108,4 @@ Then, in the Kaggle editor: attach the `HF_TOKEN` secret, choose GPU T4 x2, and 
 norms pass, the readouts, then one set per GPU, and writes both reports to `/kaggle/working/out`. Results are uploaded
 as they finish, so a second run continues where the first stopped.
 
-Tests: `tests/test_set_c_measure.py` (24).
+Tests: `tests/test_set_c_measure.py` (26).
