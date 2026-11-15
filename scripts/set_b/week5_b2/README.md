@@ -44,10 +44,27 @@ above zero, away from the published sign, not toward it. Week 4's 150-epoch refi
 standardized ε = 0.03 over ε = 0 ratio grew from 4.31 to 5.14, and the sign held. So the outcome does not depend on the
 50-epoch cap.
 
-By the plan's rule, a 150-epoch refit of X2's lowest and highest ε (run 3's ε = 0 and ε = 0.03, both conditions, both
-seeds, k = 16, as week 4's refit did for run 0) follows. Week 4's script `b2_topk_refit.py` takes about 13 minutes per
-fit on Apple MPS, so about 2 hours for the eight fits.
+## The 150-epoch refit (November 14)
+
+By the plan's rule, run 3's ε = 0 and ε = 0.03 models were refit for 150 epochs (both conditions, both seeds, k = 16)
+with `b2_x2_topk_refit.py`: week 4's refit, imported, with the five-run rescale reference. The script was committed
+(`f48fd7e`) before any fit ran. Full tables are in `b2_x2_topk_refit.md`.
+
+| Condition | ε = 0.03 over ε = 0, epoch 50 | Epoch 150 | Change | Run 0 (week 4) |
+| --- | --- | --- | --- | --- |
+| standardize | 5.27 | 6.43 | +22% | 4.31 → 5.14 |
+| rescale | 4.71 | 5.98 | +27% | 3.84 → 4.47 |
+
+- **The rise grows with longer training, and the sign holds.** From epoch 50 to 150 the ε = 0 error falls by 29
+  (standardize) and 32 percent (rescale), the ε = 0.03 error by 13 percent in both. So the 50-epoch cap understates
+  the rise, as on run 0, and the five-run outcome, "not reproduced", stands.
+- **Three of the four ε = 0 fits have one dead-latent spike late in training** (epochs 135 to 149), each recovered
+  before epoch 150, as on run 0. No ε = 0.03 fit has one.
+- **Platform check:** each fit's epoch-50 error on this Mac (Apple MPS, torch 2.14.1) is within 2.4 percent of C4's
+  A100 value; the ε = 0.03 fits are within 0.11 percent.
 
 ```bash
 HF_TOKEN=... uv run --with huggingface_hub --with matplotlib python scripts/set_b/week5_b2/b2_x2_late_decline.py
+HF_TOKEN=... uv run --with torchvision --with nnsight --with huggingface_hub \
+    python scripts/set_b/week5_b2/b2_x2_topk_refit.py --work <a folder outside the repository>
 ```
