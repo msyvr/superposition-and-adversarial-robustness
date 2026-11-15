@@ -1,0 +1,193 @@
+{
+  "files": [
+    {
+      "path": "eps_0/layer4/count_raw.json",
+      "sha256": "f78660759ca5db8ed273df028b61bd38cd7ea5fba025ab00c0337b13100ab435",
+      "gpu": "NVIDIA H100 80GB HBM3"
+    },
+    {
+      "path": "eps_0/layer4/count_rescale.json",
+      "sha256": "d458e7dd16c9d0b1c8fa0fa093d3867b83addf70ca9f63542e6b1beb667bd3a9",
+      "gpu": "NVIDIA H100 80GB HBM3"
+    },
+    {
+      "path": "eps_0/layer4/count_standardize.json",
+      "sha256": "7d18dabc4bbf909264b445753a2980bfff8fcd18ae1b8f5b74729ffbd39c80c9",
+      "gpu": "NVIDIA H100 80GB HBM3"
+    },
+    {
+      "path": "eps_0/layer4/stats.json",
+      "sha256": "1b5fd8b085f13029efb8264d092c4f0f3a603dfa74b12c539ef59bf172a319f2",
+      "gpu": "NVIDIA H100 80GB HBM3"
+    },
+    {
+      "path": "eps_0/layer4/topk_rescale.json",
+      "sha256": "1dc108e66bb757a5803bd06176cc409c0a28a0f09ae33819d9f9f86e9c5898f4",
+      "gpu": "NVIDIA H100 80GB HBM3"
+    },
+    {
+      "path": "eps_0/layer4/topk_standardize.json",
+      "sha256": "a9025af8834b3787570ee27dcccb059de9cd0ce77d488f3ed920fe8bcdc15950",
+      "gpu": "NVIDIA H100 80GB HBM3"
+    },
+    {
+      "path": "eps_1/layer4/count_raw.json",
+      "sha256": "ea32b1f7f887fa02abd311ddb18bf8b2087615e373c75ce17140ff8440af32ab",
+      "gpu": "NVIDIA H100 80GB HBM3"
+    },
+    {
+      "path": "eps_1/layer4/count_rescale.json",
+      "sha256": "697409eab89e18bad00cd0672f3ae14e1cdaead45203e4726f0e4725d682951e",
+      "gpu": "NVIDIA H100 80GB HBM3"
+    },
+    {
+      "path": "eps_1/layer4/count_standardize.json",
+      "sha256": "764b7cb783e3bd636f30720be52d8a40e198acfe48e12000024beb27e8a0244a",
+      "gpu": "NVIDIA H100 80GB HBM3"
+    },
+    {
+      "path": "eps_1/layer4/stats.json",
+      "sha256": "24ab75fcc6395d28d6592d199afc1e7118194fbc8acf6c5538dd50c0c938845b",
+      "gpu": "NVIDIA H100 80GB HBM3"
+    },
+    {
+      "path": "eps_1/layer4/topk_rescale.json",
+      "sha256": "cbacf72d9e10ee505890b76dae54700f765e5cdf238bde7d3728240bbea50206",
+      "gpu": "NVIDIA H100 80GB HBM3"
+    },
+    {
+      "path": "eps_1/layer4/topk_standardize.json",
+      "sha256": "10c95ab7520098aa630c6712c5dc5bbe4fcc2e750ac19ce749f3b9c64335a86e",
+      "gpu": "NVIDIA H100 80GB HBM3"
+    },
+    {
+      "path": "eps_3/layer4/count_raw.json",
+      "sha256": "bed592afcd0e1afe104a49b341ffdf483cbfb7bf4dc162aceac8ef063ec96c7e",
+      "gpu": "NVIDIA H100 80GB HBM3"
+    },
+    {
+      "path": "eps_3/layer4/count_rescale.json",
+      "sha256": "3a751850e52875af0d692ef5e87d68c80b77ad4f1377b87ffe8b3282b85271b2",
+      "gpu": "NVIDIA H100 80GB HBM3"
+    },
+    {
+      "path": "eps_3/layer4/count_standardize.json",
+      "sha256": "039c133c8bfa8838c94c5e58f9d625db0bbda2a0438c96eefba029cd3a5c9d28",
+      "gpu": "NVIDIA H100 80GB HBM3"
+    },
+    {
+      "path": "eps_3/layer4/stats.json",
+      "sha256": "e9d6fe6aacdac14e02ef5720200bf56d9c9e42054bf592cfbf80e6f3b90c262b",
+      "gpu": "NVIDIA H100 80GB HBM3"
+    },
+    {
+      "path": "eps_3/layer4/topk_rescale.json",
+      "sha256": "ac538913debc9a8dbfe0afa4234e5e0abb8cdb6d56a9c176dd6bcd6f695f734c",
+      "gpu": "NVIDIA H100 80GB HBM3"
+    },
+    {
+      "path": "eps_3/layer4/topk_standardize.json",
+      "sha256": "7c484c4dd565d11937f180b13dc0809052ac3e50c0e1e69aec080d44ff522f6b",
+      "gpu": "NVIDIA H100 80GB HBM3"
+    },
+    {
+      "path": "eps_5/layer4/count_raw.json",
+      "sha256": "7a906b8b2a76413646e5f271b836baa161b8f270c0df19b3aeb5395cdd652c77",
+      "gpu": "NVIDIA H100 80GB HBM3"
+    },
+    {
+      "path": "eps_5/layer4/count_rescale.json",
+      "sha256": "eb10f977082f9348e56780bf31131d8cf5f1150fe70643d8803554ef0badd7ee",
+      "gpu": "NVIDIA H100 80GB HBM3"
+    },
+    {
+      "path": "eps_5/layer4/count_standardize.json",
+      "sha256": "142950409358f726af4b0d723dc84cc608cd9f699acb4e8fb855a6b8f6440485",
+      "gpu": "NVIDIA H100 80GB HBM3"
+    },
+    {
+      "path": "eps_5/layer4/stats.json",
+      "sha256": "47ff1e90994c709dfd66550ec3baad660506fdba57145f96f8c86959cb056e9e",
+      "gpu": "NVIDIA H100 80GB HBM3"
+    },
+    {
+      "path": "eps_5/layer4/topk_rescale.json",
+      "sha256": "ea7556cad32426659c490f87ccca8a5d951b2c95f8b75f9dc2179150a30f6a9b",
+      "gpu": "NVIDIA L40S"
+    },
+    {
+      "path": "eps_5/layer4/topk_standardize.json",
+      "sha256": "e5f7443626214683e82fc6fffd38bd6b5e1d33ce3643f6277076b6a235d00494",
+      "gpu": "NVIDIA H100 80GB HBM3"
+    }
+  ],
+  "validated_files": 24,
+  "hf_revision": "d8bc0e094de58f028841deff999762e364502ea2",
+  "all_hub_hashes_match": true,
+  "source_matches_pinned_git_up_to_line_endings": true,
+  "recorded_source_line_endings": {
+    "config.toml": "CRLF",
+    "src/iuha/measures/count.py": "CRLF",
+    "src/iuha/measures/topk.py": "CRLF",
+    "scripts/set_a/week3_c6/set_a_measure.py": "CRLF",
+    "scripts/set_a/week3_c6/set_a_stats.py": "CRLF"
+  },
+  "late_decline": {
+    "standardize": {
+      "decline_by_epsilon": {
+        "0": [
+          0.008669910703107747,
+          0.008515557340062872
+        ],
+        "1": [
+          0.007661237295861044,
+          0.007443826616516509
+        ],
+        "3": [
+          0.00790369603575611,
+          0.008004785258280207
+        ],
+        "5": [
+          0.008330169812952605,
+          0.008340896799272395
+        ]
+      },
+      "mean_seed_spread": 0.0001208950628083245,
+      "epsilon_range_over_seed_spread": 8.604173249371991,
+      "set_b_trigger_reference": 17.0,
+      "reaches_refit_reference": false,
+      "epsilon0_minus_epsilon5": 0.0002572007154728103
+    },
+    "rescale": {
+      "decline_by_epsilon": {
+        "0": [
+          0.00867924078262563,
+          0.008759968613090186
+        ],
+        "1": [
+          0.0077738451337522625,
+          0.007632310766078667
+        ],
+        "3": [
+          0.008208776730856366,
+          0.008295301850195969
+        ],
+        "5": [
+          0.008622360149335387,
+          0.00872237792415636
+        ]
+      },
+      "mean_seed_spread": 0.0001022012730746819,
+      "epsilon_range_over_seed_spread": 9.946321776242788,
+      "set_b_trigger_reference": 5.9,
+      "reaches_refit_reference": true,
+      "epsilon0_minus_epsilon5": 4.723566111203628e-05
+    }
+  },
+  "hold_outcome_for_review": true,
+  "limitations": [
+    "One pretrained model per epsilon; SAE seeds are not independent network training runs.",
+    "Files may record different compatible GPU types after job preemption; TF32 is off in every record.",
+    "This validates saved records, not a fresh re-extraction or refit."
+  ]
+}

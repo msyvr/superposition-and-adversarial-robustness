@@ -1,0 +1,22 @@
+{
+  "started_utc": "2026-11-15T00:20:21.735937+00:00",
+  "source_commit": "c71cbcdd58f1a4e691f7e01c635303a0f76ab7f6",
+  "job_id": "12338763",
+  "gpu": "NVIDIA L40S",
+  "tf32_matmul": false,
+  "tf32_cudnn": false,
+  "versions": {
+    "torch": "2.6.0+cu124",
+    "torchvision": "0.21.0+cu124",
+    "numpy": "2.1.3",
+    "nnsight": "0.3.7",
+    "pyarrow": "19.0.1"
+  },
+  "source_sha256": {
+    "config.toml": "d9bc1043c0776352aa7856e74145060cd2211bea924385a6d34f094fe267f41f",
+    "src/iuha/measures/count.py": "bbc8f353c7a91cbd51b5fbb5e38b58ca33394b1ee087066d500be8e3980de707",
+    "src/iuha/measures/topk.py": "15bbaa2e99102c1d523617cd78349540656658209e5103e8a0aeda02b4dcae14",
+    "scripts/set_a/week3_c6/set_a_measure.py": "8a924944068bcd98e2c35a6e15eb0f17fae7977c24f49523ac5d501b66c96b43",
+    "scripts/set_a/week3_c6/set_a_stats.py": "0880e2b5be33a7b18c331551fa83120b2c5fe2a7dfe18cef3c0911000313540c"
+  }
+}
