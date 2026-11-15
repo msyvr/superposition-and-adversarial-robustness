@@ -78,5 +78,3 @@ for key,job in jobs.items():
 print(json.dumps({'checked_utc':dt.datetime.now(dt.timezone.utc).isoformat(),'hf_repo':repo,
     'hf_revision':info.sha,'kit_commit':pin,'verified_count':len(records),'runs':records},indent=2))
 PY
-
-
