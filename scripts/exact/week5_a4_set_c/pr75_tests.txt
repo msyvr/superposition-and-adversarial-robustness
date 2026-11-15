@@ -26,12 +26,12 @@ _______ test_the_committed_outcomes_are_what_the_committed_values_give ________
         again = json.loads(json.dumps(sco.compute(here / "set_c_values.csv", here / "set_c_rescale.json")))
 >       assert again == committed
 E       AssertionError: assert {'rule': {'co...: False}, ...} == {'rule': {'co...': True}, ...}
-E         
+E
 E         Omitting 3 identical items, use -vv to show
 E         Differing items:
 E         {'table': [{'measure': 'count', 'condition': 'raw', 'robust_mean': 63.13261742216889, 'non_robust_mean': 25.0952698648...son', 'condition': 'standardize', 'robust_mean': 328.38291554149964, 'non_robust_mean': 106.78655014149054, ...}, ...]} != {'table': [{'measure': 'count', 'condition': 'raw', 'robust_mean': 63.13261742216889, 'non_robust_mean': 25.0952698648...son', 'condition': 'standardize', 'robust_mean': 328.38291554149964, 'non_robust_mean': 106.78655014149054, ...}, ...]}
 E         {'decision_py': {'path': 'src/iuh...
-E         
+E
 E         ...Full output truncated (2 lines hidden), use '-vv' to show
 
 tests\test_set_c_measure.py:351: AssertionError
