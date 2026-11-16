@@ -48,14 +48,17 @@ Welch 95 percent intervals across the three seeds per group):
 
 **The TopK fits' convergence** (`set_c_late_decline.md`, week 4 B2's comparison between the two groups):
 
-- **At k = 16 the non-robust models' fits are unstable, not merely unconverged.** After epoch 50 they hold about
-  1,550 (standardize) and 1,140 (rescale) dead latents of 4,096, against 9 and 4 for the robust-data models. In 5 of
-  the 6 standardized fits the loss rose by more than 5 percent between two epochs in epochs 41 to 50. So the late
-  decline's seed spread is large (0.118 and 0.085), and the groups' difference over it (0.3 and 0.0) says little.
-- **This does not put the outcome in doubt.** The non-robust fits' errors range from 0.0074 to 0.0100 across seeds
-  and models, the robust-data fits' from 0.0214 to 0.0276: the smallest gap between the groups (0.0114) is over four times the
-  non-robust fits' whole range (0.0026). A fit caught
-  in a loss rise at epoch 50 reads high, which makes the non-robust error larger and the gap smaller.
+- **Limitation: at k = 16 the non-robust models' fits are unstable, not merely unconverged.** At epoch 50, 1,299 to
+  1,919 of 4,096 latents are dead in their six standardized fits and 114 to 2,303 in their six rescaled fits. The
+  robust-data models' fits have 4 to 12 and 3 to 7. Five of the six standardized non-robust fits have a loss rise of
+  more than 5 percent between two epochs in epochs 41 to 50, and three of the twelve non-robust fits end above their
+  epoch-41 loss. So the late decline's seed spread is large (0.118 and 0.085), and the groups' difference over it
+  (0.3 and 0.0) says little.
+- **The outcome does not depend on it, and no refit is needed** (Monica's review of #75, November 16). The outcome
+  reads the registered epoch-50 error. The instability can only make the non-robust error too high, so a converged
+  fit would lower it and move R_P further from the published sign. For the sign to flip, the non-robust error would
+  have to rise about 3.2 times. The two groups' errors do not overlap: 0.0074 to 0.0100 for the non-robust fits,
+  0.0214 to 0.0276 for the robust-data fits. This is an inference, not a measurement: no longer fit was run.
 - **At k = 32 both groups' fits are stable** (at most 47 dead latents, no loss rise), and the robust-data models'
   error is still about 2.8 times higher (0.0131 against 0.0047 standardized).
 - Δ's interval at k = 16 ([−0.014, +0.766]) is wide for the same reason. The outcome does not depend on it, since
@@ -108,4 +111,4 @@ Then, in the Kaggle editor: attach the `HF_TOKEN` secret, choose GPU T4 x2, and 
 norms pass, the readouts, then one set per GPU, and writes both reports to `/kaggle/working/out`. Results are uploaded
 as they finish, so a second run continues where the first stopped.
 
-Tests: `tests/test_set_c_measure.py` (26).
+Tests: `tests/test_set_c_measure.py` (28).

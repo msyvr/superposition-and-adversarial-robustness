@@ -114,13 +114,20 @@ def table(rows: list[dict]) -> list[dict]:
     return out
 
 
+def source_sha256(data: bytes) -> str:
+    """SHA-256 of a source file with its line endings normalized to LF, so a checkout that converts them to CRLF
+    (Git on Windows) hashes as the committed blob does."""
+    return hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest()
+
+
 def decision_provenance() -> dict:
-    """decision.py's hash, and whether it is the version merged in #63."""
-    sha = hashlib.sha256((ROOT / DECISION_PY).read_bytes()).hexdigest()
+    """decision.py's hash (line endings normalized), and whether it is the version merged in #63."""
+    sha = source_sha256((ROOT / DECISION_PY).read_bytes())
     merged = subprocess.run(["git", "-C", str(ROOT), "show", f"{DECISION_MERGE}:{DECISION_PY}"],
                             capture_output=True, check=False)
-    same = merged.returncode == 0 and hashlib.sha256(merged.stdout).hexdigest() == sha
-    return {"path": DECISION_PY, "sha256": sha, "merge_commit": DECISION_MERGE, "same_as_merge": same}
+    same = merged.returncode == 0 and source_sha256(merged.stdout) == sha
+    return {"path": DECISION_PY, "sha256": sha, "sha256_of": "the source with line endings normalized to LF",
+            "merge_commit": DECISION_MERGE, "same_as_merge": same}
 
 
 def interval(i: dict, digits: int = 4) -> str:

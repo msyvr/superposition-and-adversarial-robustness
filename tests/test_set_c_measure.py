@@ -344,13 +344,51 @@ def test_outcomes_from_files(tmp_path):
     assert "none (no published sign on set (c))" in text
 
 
+# Interval ends go through the machine's floating-point sums and its t quantile, so two platforms can differ in the
+# last bits (at most 5.7e-14 between macOS and Windows on November 15). The file prints four places; 1e-9 relative
+# is far below anything reported and far above rounding.
+RERUN_REL = 1e-9
+
+
+def assert_same(mine, theirs, where: str = "") -> None:
+    """Equal structure, keys, text, flags and whole numbers exactly; floating-point numbers within RERUN_REL."""
+    assert type(mine) is type(theirs), where
+    if isinstance(mine, dict):
+        assert list(mine) == list(theirs), where
+        for key in mine:
+            assert_same(mine[key], theirs[key], f"{where}.{key}")
+    elif isinstance(mine, list):
+        assert len(mine) == len(theirs), where
+        for i, (a, b) in enumerate(zip(mine, theirs, strict=True)):
+            assert_same(a, b, f"{where}[{i}]")
+    elif isinstance(mine, float):
+        assert mine == pytest.approx(theirs, rel=RERUN_REL, abs=0.0, nan_ok=True), where
+    else:
+        assert mine == theirs, where
+
+
+def test_assert_same_is_exact_except_for_floating_point_rounding():
+    assert_same({"a": [1.0, "x", None, 3]}, {"a": [1.0 + 1e-13, "x", None, 3]})
+    for other in ({"a": [1.0 + 1e-6, "x", None, 3]}, {"a": [1.0, "y", None, 3]}, {"a": [1.0, "x", None, 4]},
+                  {"b": [1.0, "x", None, 3]}, {"a": [1.0, "x", None]}):
+        with pytest.raises(AssertionError):
+            assert_same({"a": [1.0, "x", None, 3]}, other)
+
+
 def test_the_committed_outcomes_are_what_the_committed_values_give():
     here = ROOT / "scripts" / "set_c" / "week5_b3"
     committed = json.loads((here / "set_c_outcomes.json").read_text(encoding="utf-8"))
     again = json.loads(json.dumps(sco.compute(here / "set_c_values.csv", here / "set_c_rescale.json")))
-    assert again == committed
+    assert_same(again, committed)
     assert committed["rule"]["topk"]["outcome"] == decision.NOT_REPRODUCED
     assert committed["rule"]["count"]["outcome"] is None
+
+
+def test_the_source_hash_ignores_crlf_line_endings():
+    lf = b"import math\n\nX = 1\n"
+    assert sco.source_sha256(lf.replace(b"\n", b"\r\n")) == sco.source_sha256(lf)
+    assert sco.source_sha256(lf) != sco.source_sha256(lf + b"Y = 2\n")
+    assert sco.decision_provenance()["same_as_merge"] is True
 
 
 # --- the TopK fits' late decline ----------------------------------------------------------------------------------

@@ -394,6 +394,7 @@
  "decision_py": {
   "path": "src/iuha/decision.py",
   "sha256": "fdc20e233a51c310fd7e04d42ccbe36574f6cd0ae79d464be10ce57951d4c6a3",
+  "sha256_of": "the source with line endings normalized to LF",
   "merge_commit": "03b4077",
   "same_as_merge": true
  },
