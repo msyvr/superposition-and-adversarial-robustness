@@ -63,3 +63,22 @@ uv run --with huggingface_hub python scripts/set_b/week4_c1/c1_measure.py --repo
 `c1_measure.py` gains `--runs` (default 0 1 2, so week 4's commands and reports are unchanged), the `t4x5` and `ncsax5`
 references, and `--topk-conditions`. The five-run NCSA baseline (A7's three plus Indranil's NCSA pair, reference
 `ncsax5`) follows once the pair's paths are added.
+
+## The NCSA baseline at five runs
+
+The five NCSA ε = 0 models (A7's three and Indranil's pair, runs 3–4, `set_b_ncsa_controls/…/run_<r>/model.pt`),
+measured in the same two passes as the T4 models:
+
+- **Pass A** (`--groups ncsa --runs 3 4 --reference ncsa --topk`): every condition for NCSA runs 3–4, under
+  `week4_c1/ncsa_ref/`; their raw count and standardized TopK error are the NCSA models' P values.
+- **Pass B** (`--groups ncsa adversarial --runs 0 1 2 3 4 --reference ncsax5 --conditions rescale --topk
+  --topk-conditions rescale`): the rescale for the five NCSA and fifteen adversarial models, to the five NCSA models'
+  mean norm, under `week4_c1/ncsax5_ref/`; these are every model's G values.
+
+| File | What it is |
+| --- | --- |
+| `c1_values_ncsa_ref.csv` / `.md`, `c1_rescale_ncsa_ref.json` | the NCSA models' runs 0–4 (and week 4's adversarial runs 0–2) under the three-run NCSA reference: use the NCSA models' raw and standardized values; the rescale rows use the trio's reference and are not the five-run values |
+| `c1_values_ncsax5_ref.csv` / `.md`, `c1_rescale_ncsax5_ref.json` | the five-run NCSA rescale: every model's G values, the five NCSA models' norms and the reference |
+
+Same platform as the rest of C1 (Colab A100-SXM4-80GB, torch 2.11.0+cu130, TF32 off). `c1_measure.py`'s NCSA group
+now covers runs 0–4. The decision.py result is in week 5 C5's README ("A7: the NCSA baseline at five runs").
