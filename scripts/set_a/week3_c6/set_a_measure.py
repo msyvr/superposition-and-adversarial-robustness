@@ -62,10 +62,16 @@ def result_dir(arch: str, eps: int, stage: str) -> str:
     return f"set_a_c6/{arch}/eps_{eps}/{stage}"
 
 
-def files_for(arch: str, eps: int, stage: str) -> list[str]:
+def topk_file(cond: str, rows) -> str:
+    """TopK's result file: topk_<cond>.json on every row; topk_<cond>_rows<n>.json on a row sample, so a sampled fit
+    never takes the place of (or is skipped because of) an every-row fit at the same stage."""
+    return f"topk_{cond}.json" if rows is None else f"topk_{cond}_rows{rows}.json"
+
+
+def files_for(arch: str, eps: int, stage: str, rows=None) -> list[str]:
     d = result_dir(arch, eps, stage)
     return ([f"{d}/stats.json"] + [f"{d}/count_{c}.json" for c in COUNT_CONDITIONS]
-            + [f"{d}/topk_{c}.json" for c in TOPK_CONDITIONS])
+            + [f"{d}/{topk_file(c, rows)}" for c in TOPK_CONDITIONS])
 
 
 def sample_rows(acts, n):
@@ -178,7 +184,7 @@ def measure(a, hub: Hub, token: str, seeds) -> None:
     t0 = time.perf_counter()
     for eps in EPSILONS:                         # epsilon = 0 first: its mean norm is the rescale's reference
         d = result_dir(a.arch, eps, stage)
-        todo = [p for p in files_for(a.arch, eps, stage) if p not in hub.files]
+        todo = [p for p in files_for(a.arch, eps, stage, a.topk_rows) if p not in hub.files]
         if not todo and eps != 0:
             print(f"{a.arch} eps {eps}: all done", flush=True)
             continue
@@ -223,7 +229,7 @@ def measure(a, hub: Hub, token: str, seeds) -> None:
                             "seeds": [s1, s2], "reference_norm": ref, "fits": fits}, path)
             print(f"  count {cond}: {value:.3f} | {(time.perf_counter() - t0) / 60:.0f} min", flush=True)
         for cond in TOPK_CONDITIONS:
-            path = f"{d}/topk_{cond}.json"
+            path = f"{d}/{topk_file(cond, a.topk_rows)}"
             if path not in todo:
                 continue
             ref = reference if cond == "rescale" else None
@@ -243,10 +249,11 @@ def measure(a, hub: Hub, token: str, seeds) -> None:
 def report(a, hub: Hub) -> None:
     from iuha import decision
     stage = a.stage
-    missing = [p for eps in EPSILONS for p in files_for(a.arch, eps, stage) if p not in hub.files]
+    missing = [p for eps in EPSILONS for p in files_for(a.arch, eps, stage, a.topk_rows) if p not in hub.files]
     if missing:
         sys.exit("results missing:\n  " + "\n  ".join(missing))
-    rec = {eps: {Path(p).stem: hub.read_json(p) for p in files_for(a.arch, eps, stage)} for eps in EPSILONS}
+    rec = {eps: {Path(p).stem.split("_rows")[0]: hub.read_json(p) for p in files_for(a.arch, eps, stage, a.topk_rows)}
+           for eps in EPSILONS}
     eps = list(EPSILONS)
     norms = [rec[e]["stats"]["clean"]["mean_norm"] for e in eps]
     values = {f"count_{c}": [rec[e][f"count_{c}"]["count"] for e in eps] for c in COUNT_CONDITIONS}
@@ -267,12 +274,15 @@ def report(a, hub: Hub) -> None:
             outcomes[name] = {"p": p_key, "g": g_key, "outcome": "uncovered", "reason": str(err)}
 
     summary = {"arch": a.arch, "stage": stage, "epsilons": eps, "reading": "a trend: four models, one per epsilon",
+               **({"topk_rows": a.topk_rows} if a.topk_rows else {}),
                "clean_mean_norms": norms, "top1_accuracy": [rec[e]["stats"]["top1_accuracy"] for e in eps],
                "values": values, "outcomes": outcomes, "gpus": sorted({rec[e]["stats"]["gpu"] for e in eps})}
     if stage == "layer4":                     # C6's files, unchanged
         out, name, title = a.out or HERE, f"set_a_c6_{a.arch}", "week 3 C6"
     else:
         out, name, title = a.out or WEEK5_C3, f"set_a_{a.arch}_{stage}", "week 5 C3"
+    if a.topk_rows is not None:              # a sampled TopK report never overwrites an every-row one
+        name += f"_rows{a.topk_rows}"
     out.mkdir(parents=True, exist_ok=True)
     (out / f"{name}.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
     with (out / f"{name}.csv").open("w", newline="", encoding="utf-8") as f:
@@ -318,7 +328,8 @@ def main() -> None:
                     help="where --report writes (default: this folder for layer4, scripts/set_a/week5_c3 otherwise)")
     ap.add_argument("--topk-rows", type=int, default=None,
                     help="TopK on this many image x position rows, sampled with a fixed seed (the same rows for every "
-                         "model at a stage); default every row. Week 5 C3's earlier stages: 490000 (docs/prereg.md)")
+                         "model at a stage); default every row. Week 5 C3's earlier stages: 490000 (docs/prereg.md). "
+                         "Results go to topk_<cond>_rows<n>.json; give the same value with --report")
     ap.add_argument("--work", type=Path, default=Path.home() / "set_a_work")
     a = ap.parse_args()
     token = base.hf_token()                                   # writes the results (algoverse-iua)

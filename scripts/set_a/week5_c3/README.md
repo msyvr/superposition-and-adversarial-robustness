@@ -10,23 +10,27 @@ subset (week 3 C5), loaded and preprocessed as week 3 C6:
 
 ## Robustness readouts
 
-Top-1 accuracy (%):
+Top-1 accuracy (%), and under noise the share of clean accuracy kept (%, in brackets); one model per ε, no intervals:
 
 | Training ℓ2 ε | Clean | σ 0.05 | σ 0.1 | σ 0.2 | σ 0.4 | PGD-20, ℓ2 ε = 5 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 76.22 | 73.76 | 68.96 | 57.48 | 30.51 | 0.03 |
-| 1 | 70.75 | 70.37 | 66.82 | 51.23 | 21.21 | 9.36 |
-| 3 | 62.95 | 62.71 | 60.65 | 49.52 | 19.24 | 24.52 |
-| 5 | 56.67 | 56.49 | 55.14 | 46.27 | 19.46 | 29.36 |
+| 0 | 76.22 | 73.76 (96.8) | 68.96 (90.5) | 57.48 (75.4) | 30.51 (40.0) | 0.03 |
+| 1 | 70.75 | 70.37 (99.5) | 66.82 (94.4) | 51.23 (72.4) | 21.21 (30.0) | 9.36 |
+| 3 | 62.95 | 62.71 (99.6) | 60.65 (96.3) | 49.52 (78.7) | 19.24 (30.6) | 24.52 |
+| 5 | 56.67 | 56.49 (99.7) | 55.14 (97.3) | 46.27 (81.6) | 19.46 (34.3) | 29.36 |
 
 - **Check:** every clean accuracy equals week 3 C6's top-1 for the same model (76.22, 70.75, 62.95, 56.67).
 - **PGD-20** separates the models as expected: accuracy rises with training ε, from 0.03 percent (standard model) to
   29.36 percent (ε = 5).
-- **Gaussian noise does not** order the models the same way. Up to σ 0.1 the robust models lose less of their
-  clean accuracy; at σ 0.2 and 0.4 the standard model is the most accurate in absolute terms (57.48 and 30.51
-  percent), and as a share of clean accuracy the models are mixed (at σ 0.4: 40.0, 30.0, 30.6 and 34.3 percent).
-  This differs from set (b), where every adversarially trained model was far more noise-robust than the standard
-  ones (week 5 C1).
+- **Gaussian noise, absolute accuracy:** the standard model is the most accurate at every σ, but it also starts 5 to
+  20 points higher clean.
+- **Gaussian noise, share of clean accuracy kept:** every robust model keeps more than the standard model through
+  σ 0.1; ε = 3 and 5 still keep more at σ 0.2, while ε = 1 keeps less; all three keep less at σ 0.4 (30.0–34.3
+  against 40.0 percent).
+- **Against set (b)** (week 5 C1, `scripts/set_b/week5_c1/noise_accuracy.md`): there the robust models kept a larger
+  share at every σ and were more accurate in absolute terms from σ 0.1 on. Set (a) differs in absolute accuracy from
+  σ 0.1 on, and in the share at σ 0.4 (and for ε = 1 at σ 0.2); through σ 0.1 the shares order the models as set
+  (b)'s do.
 - **Scale of the noise:** the subset's mean ℓ2 norm in [0, 1] pixel space is 195.82, so σ 0.05 is noise of norm
   9.79, about twice the PGD radius (5), yet it costs at most 2.5 points: random noise is a much weaker
   perturbation than an attack of the same size.
@@ -40,8 +44,8 @@ Top-1 accuracy (%):
 - Platform: Colab A100-SXM4-80GB, torch 2.11.0+cu130, TF32 off. About 6 minutes for the standard model and up to
   22 minutes per robust model (the attack dominates).
 
-**Choices for the reviewer:** ε = 5 (the largest training ε; ε = 3 is the more common evaluation radius for these
-models, a rerun with `--eps 3`); the final iterate rather than the worst iterate; the noise not clipped.
+**Reviewed choices:** the attack radius stays ℓ2 ε = 5, as week 5 C3 specifies. The final iterate is scored, while
+the robustness library's default scores the best iterate; week 5 C2's methods state this.
 
 ## Files
 
@@ -52,7 +56,9 @@ models, a rerun with `--eps 3`); the final iterate rather than the worst iterate
 | `set_a_robustness_resnet50.csv` / `.md` | the table above |
 
 `scripts/set_a/week3_c6/set_a_measure.py` gains `--stage` (layer1–3; layer4, the default, is week 3 C6 unchanged)
-and `--topk-rows` (TopK on a fixed row sample).
+and `--topk-rows` (TopK on a fixed row sample). A sampled fit goes to `topk_<cond>_rows<n>.json` and its report to
+`set_a_<arch>_<stage>_rows<n>.*`, so it never replaces, or is skipped because of, an every-row fit at the same stage;
+`--report` takes the same `--topk-rows` value.
 
 ## Running it
 
