@@ -20,7 +20,7 @@ copy that carries the TopK columns. It reaches every number in C4's file three w
 The count's adversarial-input norm ratio, which C4 reports beside the clean-input one, and its 12 per-model
 adversarial norms go through the same three routes. A number in C4's file that no route reaches fails the recheck.
 
-decision.py is byte-identical to its merge (`8187f7e`). All 21 checks pass (`b2_recheck_t4_ref.md`):
+decision.py was byte-identical to its merge (`8187f7e`) when this ran; since November 13 the script pins its second merge (`03b4077`, #63), which changed no set (b) number. All 21 checks pass (`b2_recheck_t4_ref.md`):
 
 | Measure | R_P | R_G | Δ | Norm ratio | Outcome |
 | --- | --- | --- | --- | --- | --- |
@@ -42,6 +42,25 @@ then added the count's adversarial-input norm ratio (1.2291), its per-model adve
 TopK's outcome waits on this task's convergence check (`ee29c7a`). No number already in the file changed. The
 first version compared only the numbers it computed, so it would have passed without reaching the new ones. It
 now reaches both by every route, exactly, and checks that every number in C4's file is reached.
+
+**November 13 (week 5 B2): the NCSA baseline and the primary at five runs.** `b2_recheck.py` now covers four of C's
+primary files, each by the same three routes and the same 21 checks. All four agree.
+
+| Version | C's file | Read at | Count | TopK error, k = 16 | Checks |
+| --- | --- | --- | --- | --- | --- |
+| `t4_ref` | the primary at three runs | #43 `ee29c7a`, C1 #42 `2281ce8` | remains | not reproduced | 21 of 21 |
+| `ncsa_ref` | A7's NCSA baseline, registered P | #64's merge `03b43bc` | remains | not reproduced | 21 of 21 |
+| `ncsa_ref_same_run` | A7's NCSA baseline, same-run P | #64's merge `03b43bc` | remains | not reproduced | 21 of 21 |
+| `t4x5_ref` | the primary at five runs | #69's merge `f989fe8`, C1 #68's merge `170db18` | remains | not reproduced | 21 of 21 |
+
+- **Where each number comes from.** A model's P value comes from the C1 file its version names for its group: the
+  registered run (`t4_ref`) for the nonzero-ε models in `ncsa_ref` and for all twenty in `t4x5_ref`. Its G value and
+  both of its norms come from the version's G file (`ncsa_ref`, or `t4x5_ref`'s five-run rescale).
+- **The five-run reference.** `t4x5_ref`'s reference norm (4.995920298) is the mean of the five T4 models' clean
+  norms as pass A recorded them (`week5_c4/c1_values_t4_ref.csv`). Pass B extracted the activations again, and its
+  own norms for the same models are up to 2.9e-8 lower, so the reference is 1.6e-8 from the mean of pass B's norms.
+  The check reads pass A's file and passes; the two passes' norms are compared at a limit of 1e-6.
+- **The five-run TopK outcome** also waits on the late-decline check on runs 3 and 4 (`../week5_b2/`, #72).
 
 ## 2. The TopK fits' late decline by ε
 
@@ -138,7 +157,7 @@ after every fit and skips finished fits on a rerun.
 | File | What it is |
 | --- | --- |
 | `b2_recheck.py` | the recheck, routes A to C, and C1's consistency checks |
-| `b2_recheck_t4_ref.json`, `.md` | every check, with the files read and their SHA-256 |
+| `b2_recheck_<version>.json`, `.md` | every check, with the files read and their SHA-256, for `t4_ref`, `ncsa_ref`, `ncsa_ref_same_run` and `t4x5_ref` |
 | `b2_topk_late_decline.py` | the late decline from C1's TopK files |
 | `b2_topk_late_decline.json`, `.md`, `.png` | per fit and by ε, with the files read |
 | `b2_topk_refit.py` | the 150-epoch refit |
