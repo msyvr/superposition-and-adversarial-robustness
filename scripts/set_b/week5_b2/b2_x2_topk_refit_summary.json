@@ -1,0 +1,230 @@
+{
+ "by_condition": {
+  "standardize": {
+   "at": {
+    "50": {
+     "epoch": 50,
+     "eps0": 0.019317057677896078,
+     "eps003": 0.101774320675533,
+     "eps0_seeds": [
+      0.01941068611354211,
+      0.019223429242250047
+     ],
+     "eps003_seeds": [
+      0.10170866857719842,
+      0.1018399727738676
+     ],
+     "ratio": 5.268624361565699,
+     "difference": 0.08245726299763692,
+     "seed_spread": {
+      "eps0": 0.00018725687129206303,
+      "eps003": 0.0001313041966691797
+     }
+    },
+    "150": {
+     "epoch": 150,
+     "eps0": 0.013736745205278362,
+     "eps003": 0.08831442722934707,
+     "eps0_seeds": [
+      0.013553094763510399,
+      0.013920395647046323
+     ],
+     "eps003_seeds": [
+      0.08830273210689721,
+      0.08832612235179695
+     ],
+     "ratio": 6.429064957498967,
+     "difference": 0.07457768202406871,
+     "seed_spread": {
+      "eps0": 0.0003673008835359242,
+      "eps003": 2.339024489973751e-05
+     }
+    }
+   },
+   "ratio_change": 0.22025495011536833,
+   "difference_change": -0.09555957458585573,
+   "eps0_error_change": -0.288880044035024,
+   "eps003_error_change": -0.1322523536079151,
+   "ratio_track": {
+    "50": {
+     "ratio": 5.268624361565699,
+     "in_spike": false
+    },
+    "75": {
+     "ratio": 5.742028804324233,
+     "in_spike": false
+    },
+    "100": {
+     "ratio": 6.09378814709746,
+     "in_spike": false
+    },
+    "140": {
+     "ratio": 6.141407541111808,
+     "in_spike": true
+    },
+    "150": {
+     "ratio": 6.429064957498967,
+     "in_spike": false
+    }
+   }
+  },
+  "rescale": {
+   "at": {
+    "50": {
+     "epoch": 50,
+     "eps0": 0.01835527964909983,
+     "eps003": 0.08652318730298073,
+     "eps0_seeds": [
+      0.018219484223338592,
+      0.01849107507486107
+     ],
+     "eps003_seeds": [
+      0.08633082780442285,
+      0.0867155468015386
+     ],
+     "ratio": 4.713803818686246,
+     "difference": 0.0681679076538809,
+     "seed_spread": {
+      "eps0": 0.00027159085152247964,
+      "eps003": 0.0003847189971157572
+     }
+    },
+    "150": {
+     "epoch": 150,
+     "eps0": 0.012566857855333733,
+     "eps003": 0.07518204445840532,
+     "eps0_seeds": [
+      0.012597984323425467,
+      0.012535731387242
+     ],
+     "eps003_seeds": [
+      0.07500152822358246,
+      0.07536256069322819
+     ],
+     "ratio": 5.982565039238978,
+     "difference": 0.06261518660307158,
+     "seed_spread": {
+      "eps0": 6.22529361834663e-05,
+      "eps003": 0.0003610324696457362
+     }
+    }
+   },
+   "ratio_change": 0.26915868147146194,
+   "difference_change": -0.08145652759364386,
+   "eps0_error_change": -0.3153545957579551,
+   "eps003_error_change": -0.13107634147667035,
+   "ratio_track": {
+    "50": {
+     "ratio": 4.713803818686246,
+     "in_spike": false
+    },
+    "75": {
+     "ratio": 5.11438349834306,
+     "in_spike": false
+    },
+    "100": {
+     "ratio": 5.504403875387065,
+     "in_spike": false
+    },
+    "140": {
+     "ratio": 5.402508689071745,
+     "in_spike": false
+    },
+    "150": {
+     "ratio": 5.982565039238978,
+     "in_spike": false
+    }
+   }
+  }
+ },
+ "spikes": {
+  "t4/eps_0.0/run_3/standardize/seed_1001": [
+   {
+    "start": 136,
+    "peak": 137,
+    "error_before": 0.014036293813732233,
+    "peak_error": 0.031429588705218586,
+    "dead_before": 56,
+    "dead_max": 1844,
+    "recovered_at": 141
+   }
+  ],
+  "t4/eps_0.0/run_3/standardize/seed_1002": [
+   {
+    "start": 144,
+    "peak": 145,
+    "error_before": 0.01369489210093645,
+    "peak_error": 0.03209491793491175,
+    "dead_before": 79,
+    "dead_max": 1758,
+    "recovered_at": 149
+   }
+  ],
+  "t4/eps_0.0/run_3/rescale/seed_1001": [],
+  "t4/eps_0.0/run_3/rescale/seed_1002": [
+   {
+    "start": 135,
+    "peak": 136,
+    "error_before": 0.012997290326485583,
+    "peak_error": 0.01984600108032694,
+    "dead_before": 134,
+    "dead_max": 1980,
+    "recovered_at": 139
+   }
+  ],
+  "adversarial/eps_0.03/run_3/standardize/seed_1001": [],
+  "adversarial/eps_0.03/run_3/standardize/seed_1002": [],
+  "adversarial/eps_0.03/run_3/rescale/seed_1001": [],
+  "adversarial/eps_0.03/run_3/rescale/seed_1002": []
+ },
+ "platform_check": [
+  {
+   "fit": "t4/eps_0.0/standardize/seed_1001",
+   "here_at_50": 0.01941068611354211,
+   "c1_at_50": 0.019368572333243378,
+   "relative_difference": 0.0021743358041134237
+  },
+  {
+   "fit": "t4/eps_0.0/standardize/seed_1002",
+   "here_at_50": 0.019223429242250047,
+   "c1_at_50": 0.019642151236100303,
+   "relative_difference": -0.021317522139870655
+  },
+  {
+   "fit": "t4/eps_0.0/rescale/seed_1001",
+   "here_at_50": 0.018219484223338592,
+   "c1_at_50": 0.018255848461057995,
+   "relative_difference": -0.001991922632189525
+  },
+  {
+   "fit": "t4/eps_0.0/rescale/seed_1002",
+   "here_at_50": 0.01849107507486107,
+   "c1_at_50": 0.018068124319282633,
+   "relative_difference": 0.023408669771386156
+  },
+  {
+   "fit": "adversarial/eps_0.03/standardize/seed_1001",
+   "here_at_50": 0.10170866857719842,
+   "c1_at_50": 0.10179288521065319,
+   "relative_difference": -0.0008273331999627718
+  },
+  {
+   "fit": "adversarial/eps_0.03/standardize/seed_1002",
+   "here_at_50": 0.1018399727738676,
+   "c1_at_50": 0.10192159692687919,
+   "relative_difference": -0.0008008523754798588
+  },
+  {
+   "fit": "adversarial/eps_0.03/rescale/seed_1001",
+   "here_at_50": 0.08633082780442285,
+   "c1_at_50": 0.08623677503911187,
+   "relative_difference": 0.0010906340742487387
+  },
+  {
+   "fit": "adversarial/eps_0.03/rescale/seed_1002",
+   "here_at_50": 0.0867155468015386,
+   "c1_at_50": 0.08668225985657853,
+   "relative_difference": 0.000384011042341897
+  }
+ ]
+}
