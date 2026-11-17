@@ -9,3 +9,9 @@
 These three rows report a replay of B9's code from its committed inputs. They check that the saved outputs follow from that code and those inputs; they do not independently validate the measure definitions or plotting logic.
 
 The saved replay report is `scripts/exact/week5_a4/verification.json`. These checks reuse saved readouts and run no new fits. Set (c)'s measurement-result check follows its owner's committed results.
+
+## Set (c): arithmetic and saved-source check
+
+| Claim | Source | Check | Checker | Scope |
+| --- | --- | --- | --- | --- |
+| PR75's model-level contrasts, Welch intervals, norm ratio and readout summaries recompute from its saved values. | PR75 at d4d7bbe, `scripts/set_c/week5_b3/` | `scripts/exact/week5_a4_set_c/verify.py` and `verification.json` | Indranil, assisted by a coding agent | Independent interval arithmetic; 72 fields agree within 5.684e-14. Thirty pinned Hub count/TopK records match the CSV. This does not establish convergence of the unstable non-robust k=16 fits. |
