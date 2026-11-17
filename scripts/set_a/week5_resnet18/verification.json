@@ -154,7 +154,7 @@
       },
       "mean_seed_spread": 0.0001208950628083245,
       "epsilon_range_over_seed_spread": 8.604173249371991,
-      "set_b_trigger_reference": 17.0,
+      "set_b_trigger_reference": 16.955066168403714,
       "reaches_refit_reference": false,
       "epsilon0_minus_epsilon5": 0.0002572007154728103
     },
@@ -179,12 +179,12 @@
       },
       "mean_seed_spread": 0.0001022012730746819,
       "epsilon_range_over_seed_spread": 9.946321776242788,
-      "set_b_trigger_reference": 5.9,
+      "set_b_trigger_reference": 5.877652261425667,
       "reaches_refit_reference": true,
       "epsilon0_minus_epsilon5": 4.723566111203628e-05
     }
   },
-  "hold_outcome_for_review": true,
+  "diagnostic_reference_reached": true,
   "limitations": [
     "One pretrained model per epsilon; SAE seeds are not independent network training runs.",
     "Files may record different compatible GPU types after job preemption; TF32 is off in every record.",

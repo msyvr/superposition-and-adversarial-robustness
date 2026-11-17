@@ -37,7 +37,9 @@ records = {}
 files = []
 for e in epsilons:
     folder = DATA / f"eps_{e}/layer4"
-    records[e] = {p.stem: json.loads(p.read_text()) for p in folder.glob("*.json")}
+    records[e] = {
+        p.stem: json.loads(p.read_text()) for p in sorted(folder.glob("*.json"))
+    }
     assert len(records[e]) == 6
     stat = records[e]["stats"]
     assert stat["clean"]["channels"] == 512 and stat["clean"]["rows"] == 490000
@@ -91,7 +93,10 @@ for e in epsilons:
             }
         )
 late = {}
-for cond, limit in [("standardize", 17.0), ("rescale", 5.9)]:
+for cond, limit in [
+    ("standardize", 16.955066168403714),
+    ("rescale", 5.877652261425667),
+]:
     declines = {}
     for e in epsilons:
         fits = records[e]["topk_" + cond]["fits"]
@@ -120,7 +125,7 @@ report = {
     "source_matches_pinned_git_up_to_line_endings": True,
     "recorded_source_line_endings": source_endings,
     "late_decline": late,
-    "hold_outcome_for_review": any(v["reaches_refit_reference"] for v in late.values()),
+    "diagnostic_reference_reached": any(v["reaches_refit_reference"] for v in late.values()),
     "limitations": [
         "One pretrained model per epsilon; SAE seeds are not independent network training runs.",
         "Files may record different compatible GPU types after job preemption; TF32 is off in every record.",

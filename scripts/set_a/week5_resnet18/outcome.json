@@ -1,0 +1,199 @@
+{
+  "architecture": "resnet18",
+  "stage": "layer4",
+  "epsilons": [
+    0,
+    1,
+    3,
+    5
+  ],
+  "role": "preliminary within-series trend; one pretrained network per epsilon",
+  "dated_record_commit": "d83419f2438c1c6ad771cb5b7faae49b2e4cb65e",
+  "convergence_decision": {
+    "mentor": "Monica",
+    "date": "November 15, 2026",
+    "refit_required": false,
+    "reason": "Endpoint loss declines are nearly equal; the range/seed-spread flag is driven by epsilon1 and small seed spread.",
+    "values_seen_when_decided": true
+  },
+  "cross_series_sign_difference_rule": "not yet fixed; this report makes no formal cross-series sign-difference call",
+  "top1_accuracy": [
+    70.24,
+    62.68,
+    53.25,
+    45.93
+  ],
+  "mean_norms": [
+    35.365158762226024,
+    33.97670356900126,
+    31.01512149862499,
+    28.890651076432885
+  ],
+  "values": {
+    "count_raw": [
+      698.5572981899154,
+      720.4857442304972,
+      720.089297403275,
+      703.4003249971112
+    ],
+    "count_rescale": [
+      698.5572981899154,
+      721.4341000049767,
+      714.714345035339,
+      709.2761477743184
+    ],
+    "count_standardize": [
+      898.4113340666689,
+      907.9447402290999,
+      905.8597526729706,
+      892.639511058625
+    ],
+    "topk_standardize_k8": [
+      0.3138389530332688,
+      0.3144552519846214,
+      0.2958218808549758,
+      0.2806027500387319
+    ],
+    "topk_standardize_k16": [
+      0.2574123650410105,
+      0.2610802250734849,
+      0.24311275186696615,
+      0.22862338949697275
+    ],
+    "topk_standardize_k32": [
+      0.2007814853594953,
+      0.20853845820399358,
+      0.19352017954456915,
+      0.18151889491861917
+    ],
+    "topk_rescale_k8": [
+      0.3110429061718457,
+      0.31003594194618833,
+      0.2906974501322285,
+      0.2757029194723369
+    ],
+    "topk_rescale_k16": [
+      0.25479739800069656,
+      0.25702678687495717,
+      0.23850560385396002,
+      0.224282599590008
+    ],
+    "topk_rescale_k32": [
+      0.19884462810165265,
+      0.20536275336827092,
+      0.18922146901600867,
+      0.17757704046005235
+    ]
+  },
+  "outcomes": {
+    "count": {
+      "p": "count_raw",
+      "g": "count_rescale",
+      "published_sign": 1,
+      "r_p": {
+        "estimate": 0.00019961388212003388,
+        "low": -0.022032673565461257,
+        "high": 0.022431901329701326,
+        "df": 2
+      },
+      "r_g": {
+        "estimate": 0.0012615462216811419,
+        "low": -0.01733801244078614,
+        "high": 0.019861104884148422,
+        "df": 2
+      },
+      "delta": {
+        "estimate": -0.001061932339561108,
+        "low": -0.009523384363175265,
+        "high": 0.007399519684053049,
+        "df": 2
+      },
+      "norm_ratio": 0.8169241164920588,
+      "outcome": "not reproduced",
+      "share": null,
+      "models": 4,
+      "norm_ratio_adversarial": null
+    },
+    "topk": {
+      "p": "topk_standardize_k16",
+      "g": "topk_rescale_k16",
+      "published_sign": -1,
+      "r_p": {
+        "estimate": -0.02488369464412964,
+        "low": -0.04730172229976301,
+        "high": -0.0024656669884962658,
+        "df": 2
+      },
+      "r_g": {
+        "estimate": -0.02632101948209789,
+        "low": -0.046312508381190554,
+        "high": -0.006329530583005227,
+        "df": 2
+      },
+      "delta": {
+        "estimate": 0.0014373248379682482,
+        "low": -0.0015241941669300295,
+        "high": 0.004398843842866526,
+        "df": 2
+      },
+      "norm_ratio": 0.8169241164920588,
+      "outcome": "remains",
+      "share": -0.05776171338396206,
+      "models": 4,
+      "norm_ratio_adversarial": null
+    }
+  },
+  "late_decline": {
+    "standardize": {
+      "decline_by_epsilon": {
+        "0": [
+          0.008669910703107747,
+          0.008515557340062872
+        ],
+        "1": [
+          0.007661237295861044,
+          0.007443826616516509
+        ],
+        "3": [
+          0.00790369603575611,
+          0.008004785258280207
+        ],
+        "5": [
+          0.008330169812952605,
+          0.008340896799272395
+        ]
+      },
+      "mean_seed_spread": 0.0001208950628083245,
+      "epsilon_range_over_seed_spread": 8.604173249371991,
+      "set_b_trigger_reference": 16.955066168403714,
+      "reaches_refit_reference": false,
+      "epsilon0_minus_epsilon5": 0.0002572007154728103
+    },
+    "rescale": {
+      "decline_by_epsilon": {
+        "0": [
+          0.00867924078262563,
+          0.008759968613090186
+        ],
+        "1": [
+          0.0077738451337522625,
+          0.007632310766078667
+        ],
+        "3": [
+          0.008208776730856366,
+          0.008295301850195969
+        ],
+        "5": [
+          0.008622360149335387,
+          0.00872237792415636
+        ]
+      },
+      "mean_seed_spread": 0.0001022012730746819,
+      "epsilon_range_over_seed_spread": 9.946321776242788,
+      "set_b_trigger_reference": 5.877652261425667,
+      "reaches_refit_reference": true,
+      "epsilon0_minus_epsilon5": 4.723566111203628e-05
+    }
+  },
+  "independent_scipy_regression_check": true
+}
