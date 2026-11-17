@@ -66,8 +66,10 @@ G comes from the five-run NCSA rescale (`ncsax5_ref`, the global rescale to the 
 - **Against the three-run NCSA baseline** (week 4 C4): the estimates move little (count R_P +2.1 percent, TopK R_P
   +5.0 percent, TopK Δ +1.2 percent) and the intervals are about 30 percent narrower (count R_P half-width 20.27
   against 29.63).
-- **TopK pending:** week 5 B2's convergence check (#72) covered the fits the registered primary uses; whether it also
-  covers the NCSA models' own fits and the NCSA-rescaled fits is a question for the reviewer.
+- **TopK pending:** #52 and #72 cover the fifteen ε > 0 standardized fits (the registered ones). The five NCSA models'
+  own standardized fits (`week4_c1/ncsa_ref/`) and all twenty NCSA-rescaled fits (`week4_c1/ncsax5_ref/`) are new,
+  and week 5 B2's late-decline check has not been applied to them yet. The NCSA TopK row stays pending until it is
+  posted; the count row does not depend on it.
 
 Files: `c4_values_ncsax5_ref.csv`, `c4_primary_ncsax5_ref.json/.md`, `c4_slopes_ncsax5_ref.png`. Written with
 `c4_primary.py --reference ncsa --five-run`.
