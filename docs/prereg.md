@@ -353,3 +353,13 @@ Two choices for measuring set (c) were also decided before any set (c) activatio
 
 **Data seen.** Set (c)'s six models had finished training (PR #62, merge commit `17aeec1`), so their training records were known: training losses, and accuracy on the real CIFAR-10 test set, clean and under attack at ε 0.01 to 0.03. No activation had been extracted from a set (c) model, so no activation norm, count or TopK error on set (c) had been computed. Nothing the rule decides on had been seen. Both choices were committed in `bbc90d3` (November 10, 17:28 UTC), and its tests use synthetic values only.
 
+### November 16, 2026: ImageNet ResNet-18 series, timing and convergence decision (A, Indranil; PR #78)
+
+This section records the order of events before classifying the already measured ImageNet ResNet-18 L2 series. It does not register a new prediction after seeing results or change the existing within-series decision rule.
+
+- **Previously stated capacity prediction.** As "Beyond scale: additional factors" stated on November 7, our reading of Bereska et al.'s account predicts for the effective count that "the larger network moves it toward a rise at fixed task." This is the capacity prediction to report beside the ImageNet ResNet-18/ResNet-50 comparison. No directional prediction is added for the TopK error or the perturbation-model comparison.
+- **Timing of the series comparison.** The ResNet-18 series was measured in week 5, before the rule for calling a sign difference between model series is fixed. That rule remains in week 6 A3, to be reviewed from Indranil's input and committed by Mahesh before the remaining series are measured. This section does not retroactively make that rule prospective for these existing ResNet-18 measurements.
+- **Convergence and data already seen.** The epoch-41–50 diagnostic and the count/TopK values in PR #78 had been seen when Monica made the no-refit decision in her November 15 review and Slack reply. No 150-epoch refit is required: the refit compares epsilon=0 and epsilon=5, whose declines are almost equal (approximately 0.0086 versus 0.0083 standardized and 0.0087 versus 0.0087 rescaled). The diagnostic ratio crosses the set-(b) reference because epsilon=1 declines least and the SAE-seed spread is very small. By inference, longer fitting would change the endpoint ratio little; this is a mentor-approved interpretation of the diagnostic, not evidence from a new refit.
+
+After this record is committed, apply the unchanged within-series decision rule and report its classification with the diagnostic and this no-refit reason beside it. There is one pretrained network per epsilon; the reading is preliminary and SAE seeds are not independent network-training replicates.
+
