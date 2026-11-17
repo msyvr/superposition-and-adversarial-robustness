@@ -5,8 +5,9 @@ seeds 42–46): the count (raw against global rescale) and the TopK error at k =
 rescale), as preregistered (section 5, "Primary"). This is the registered result; week 4 C4's three-run computation
 is reported beside it.
 
-**Status: to be posted once B2 confirms.** TopK's outcome is marked pending until week 5 B2's convergence check on
-runs 3–4 is posted; the count's outcome does not depend on it.
+**Status: B2 confirmed** (week 5 B2, #73, against #69's merge `f989fe8`): `b2_recheck.py` passes 21 of 21 checks,
+largest relative difference 7.9e-16. Week 5 B2's convergence check on runs 3–4 is posted too (#72), so TopK's outcome
+no longer carries a pending mark.
 
 ## Result
 
@@ -17,15 +18,22 @@ of freedom (20 models). Δ is the slope of the per-model difference P − G.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | **5 (registered)** | count | +163.270 [+143.690, +182.850] | +147.834 [+130.489, +165.178] | +15.436 [+12.572, +18.300] | 1.2656 (1.2434) | **remains** | 0.095 |
 | 3 (week 4 C4) | count | +157.876 [+129.722, +186.030] | +142.796 [+118.026, +167.565] | +15.080 [+11.076, +19.085] | 1.2508 (1.2291) | remains | 0.096 |
-| **5 (registered)** | TopK error, k = 16 | +114.311 [+89.790, +138.832] | +97.074 [+72.027, +122.121] | +17.237 [+13.846, +20.629] | 1.2656 | **not reproduced** (pending: week 5 B2's convergence check on runs 3–4) | |
+| **5 (registered)** | TopK error, k = 16 | +114.311 [+89.790, +138.832] | +97.074 [+72.027, +122.121] | +17.237 [+13.846, +20.629] | 1.2656 | **not reproduced** | |
 | 3 (week 4 C4) | TopK error, k = 16 | +108.959 [+73.646, +144.272] | +92.514 [+56.444, +128.585] | +16.444 [+11.360, +21.528] | 1.2508 | not reproduced | |
 
 - **count:** R_P and R_G both lie above zero: the published sign (+1) is reproduced and the rise remains under the
   global rescale. The share Δ / R_P = 0.095.
-- **TopK error:** the published sign is −1; R_P lies above zero, so it is not reproduced. **Pending** until week 5 B2's
-  late-decline check on runs 3–4 (X2's fits) is posted: week 4 B2's check (#52) covered runs 0–2 only, where the
-  50-epoch fits understate the normalized rise and the outcome does not depend on the 50-epoch cap. Rerun with
-  `--topk-convergence-posted` once the check is posted.
+- **TopK error:** the published sign is −1; R_P lies above zero, so it is not reproduced. 
+- **TopK convergence** (week 5 B2, #72, `scripts/set_b/week5_b2/README.md`; runs 0–2 in week 4 B2, #52): over all
+  twenty models the decline over epochs 41–50 differs by ε 12.3 times the mean seed spread standardized and 12.1
+  times rescaled (runs 3–4 alone: 8.8 and 10.9), the size that triggered week 4's refit. The direction is week 4's:
+  ε = 0 declines most, so its fits are the furthest from converged and normalizing by their mean understates the
+  rise. A 150-epoch refit of run 3's ε = 0 and ε = 0.03 models keeps the sign and grows the rise (the ε = 0.03 over
+  ε = 0 error ratio goes from 5.27 to 6.43 standardized and from 4.71 to 5.98 rescaled), as week 4's refit of run 0
+  did (4.31 to 5.14, 3.84 to 4.47): the ε = 0 error falls 29 and 32 percent from epoch 50 to 150, the ε = 0.03 error
+  13 percent. Three of the four ε = 0 refits have one dead-latent spike between epochs 135 and 149, each recovered
+  before epoch 150; the refit ran on Apple MPS, with each epoch-50 error within 2.4 percent of the A100 value
+  (`scripts/set_b/week5_b2/b2_x2_topk_refit.md`). The outcome does not depend on the 50-epoch cap.
 - **Against three runs:** the outcomes and shares are unchanged, and the estimates move little (count R_P +3.4
   percent, TopK R_P +4.9 percent). The intervals are about 30 percent narrower (count R_P half-width 19.58 against
   28.15; Δ 2.86 against 4.00).
@@ -79,5 +87,8 @@ No GPU. From the repository root, with `HF_TOKEN` set:
 
 ```bash
 uv run --with huggingface_hub --with matplotlib --with scipy python scripts/set_b/week4_c4/c4_primary.py \
-    --five-run
+    --five-run --topk-convergence-posted --b2-confirmed f989fe8
 ```
+
+The five-run NCSA baseline: add `--reference ncsa` (writes `*_ncsax5_ref.*`). On Windows, prefix `PYTHONUTF8=1` when
+redirecting the output to a file.

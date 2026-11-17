@@ -225,7 +225,7 @@ def main() -> None:
             body["norm_ratio_adversarial"] = decision.norm_ratio(adv_norms, epsilons)
             body["adversarial_mean_norms"] = adv_norms
         if m == "topk" and not a.topk_convergence_posted:
-            body["pending"] = "B2's convergence check (week 4 B2) not yet posted"f"B2's convergence check (week {5 if a.five_run else 4} B2) not yet posted"
+            body["pending"] = f"B2's convergence check (week {5 if a.five_run else 4} B2) not yet posted"
         results[m] = {"measure": label, "status": "computed", "published_sign": sign, "p_condition": pc,
                       "g_condition": gc, "epsilons": epsilons, "p_values": p, "g_values": g,
                       "p_normalized": list(pn), "g_normalized": list(gn), **body}
