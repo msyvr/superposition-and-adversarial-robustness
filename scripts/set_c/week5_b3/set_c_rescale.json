@@ -1,0 +1,95 @@
+{
+ "reference_group": "set_c",
+ "stage": "layer4.1",
+ "reference_norms": {
+  "layer4.1": {
+   "clean": 5.225683127838509,
+   "adversarial": 5.225683127838509
+  }
+ },
+ "reference_definition": "the mean over all six set (c) models of their mean clean activation norm (count.mean_activation_norm); the clean tensor fills the adversarial slot, so the adversarial reference equals the clean one",
+ "platform": {
+  "gpu": "Tesla T4",
+  "torch": "2.11.0+cu130",
+  "allow_tf32": false
+ },
+ "models": [
+  {
+   "group": "robust",
+   "set": "robust_CIFAR",
+   "run": 0,
+   "training_seed": 42,
+   "model": "set_c/cifar10_resnet18/batch128/robust_CIFAR/run_0/model.pt",
+   "model_sha256": "0409da6b2b69e734c3ca7518acb53193bc5d4bbda447d95dcd33934b3539cc58",
+   "mean_norm_clean": 4.711655844351036,
+   "accuracy_clean": 79.21,
+   "gpu": "Tesla T4",
+   "torch": "2.11.0+cu130"
+  },
+  {
+   "group": "robust",
+   "set": "robust_CIFAR",
+   "run": 1,
+   "training_seed": 43,
+   "model": "set_c/cifar10_resnet18/batch128/robust_CIFAR/run_1/model.pt",
+   "model_sha256": "47bd1543621991c11cf40d8740f0a79fea7ff6788a0aa12a358f227bb3680505",
+   "mean_norm_clean": 4.733398590059051,
+   "accuracy_clean": 79.6,
+   "gpu": "Tesla T4",
+   "torch": "2.11.0+cu130"
+  },
+  {
+   "group": "robust",
+   "set": "robust_CIFAR",
+   "run": 2,
+   "training_seed": 44,
+   "model": "set_c/cifar10_resnet18/batch128/robust_CIFAR/run_2/model.pt",
+   "model_sha256": "f1e570e06c8a34af15ccc1b5d1e2e1fe98b78fdb75c83e6aea5ad25e4c540440",
+   "mean_norm_clean": 4.6991496537601805,
+   "accuracy_clean": 79.69,
+   "gpu": "Tesla T4",
+   "torch": "2.11.0+cu130"
+  },
+  {
+   "group": "non_robust",
+   "set": "non_robust_CIFAR",
+   "run": 0,
+   "training_seed": 42,
+   "model": "set_c/cifar10_resnet18/batch128/non_robust_CIFAR/run_0/model.pt",
+   "model_sha256": "2e80126ad2224f94f1fbfa4235264f5fe2f17eaed6a1190969d7445c9d28ebad",
+   "mean_norm_clean": 5.757620537448671,
+   "accuracy_clean": 82.7,
+   "gpu": "Tesla T4",
+   "torch": "2.11.0+cu130"
+  },
+  {
+   "group": "non_robust",
+   "set": "non_robust_CIFAR",
+   "run": 1,
+   "training_seed": 43,
+   "model": "set_c/cifar10_resnet18/batch128/non_robust_CIFAR/run_1/model.pt",
+   "model_sha256": "bb25f8ad7c832be64f8738244cc41353aceac4b7fe0f861d45a2ae737a586b17",
+   "mean_norm_clean": 5.698107134313817,
+   "accuracy_clean": 83.19,
+   "gpu": "Tesla T4",
+   "torch": "2.11.0+cu130"
+  },
+  {
+   "group": "non_robust",
+   "set": "non_robust_CIFAR",
+   "run": 2,
+   "training_seed": 44,
+   "model": "set_c/cifar10_resnet18/batch128/non_robust_CIFAR/run_2/model.pt",
+   "model_sha256": "42fd5c8cb0fc76004be2ca7ecb705f06edd9926712ad16b58d0bb9fb7ecb7c30",
+   "mean_norm_clean": 5.754167007098298,
+   "accuracy_clean": 82.74,
+   "gpu": "Tesla T4",
+   "torch": "2.11.0+cu130"
+  }
+ ],
+ "sources": {
+  "reference": "set_c/week5_b3/reference.json",
+  "norms": "set_c/week5_b3/norms/<group>/run_<r>.json",
+  "per_model": "set_c/week5_b3/measures/<group>/run_<r>/layer4.1/"
+ }
+}
