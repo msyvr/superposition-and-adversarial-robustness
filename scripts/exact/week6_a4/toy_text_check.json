@@ -1,0 +1,62 @@
+{
+  "role": "Second check of the actual aaai/toy.tex snapshot, not new fits or validation of measure definitions",
+  "snapshot": "November 17, 2026, shared Overleaf; wording is transcribed in README.md",
+  "sources_lf_sha256": {
+    "scripts/toy/week3_b9/outcome_fpd.json": "9b09b2221f7a5cb91a6bc3725cac7e7babe6631e0c8f3730563db7076c993300",
+    "scripts/toy/week3_b9/outcome_interference.json": "45894dc687de41b7dbb6cab7907cba74877f8f06bf01df61eb276cca469e6cca"
+  },
+  "independent_welch_fields_checked": 24,
+  "comparisons": {
+    "fpd:reproduction": {
+      "estimate": -0.41545467706827033,
+      "low": -0.421705667317584,
+      "high": -0.40920368681895664,
+      "df": 17.051522804643405
+    },
+    "fpd:vulnerability_adv_minus_pen": {
+      "estimate": 0.01673639656579029,
+      "low": 0.015897810980117225,
+      "high": 0.017574982151463355,
+      "df": 17.98080913447514
+    },
+    "fpd:vulnerability_pen_minus_std": {
+      "estimate": -0.04221986614109641,
+      "low": -0.04301629175339406,
+      "high": -0.041423440528798754,
+      "df": 17.904291197252537
+    },
+    "interference:reproduction": {
+      "estimate": -0.004108447457950276,
+      "low": -0.004185013546305193,
+      "high": -0.004031881369595359,
+      "df": 15.71362376495882
+    },
+    "interference:vulnerability_adv_minus_pen": {
+      "estimate": 0.01673639656579029,
+      "low": 0.015897810980117225,
+      "high": 0.017574982151463355,
+      "df": 17.98080913447514
+    },
+    "interference:vulnerability_pen_minus_std": {
+      "estimate": -0.04221986614109641,
+      "low": -0.04301629175339406,
+      "high": -0.041423440528798754,
+      "df": 17.904291197252537
+    }
+  },
+  "wording_checks": {
+    "100_features_20_hidden_30_sparsities_10_restarts": "matches B8 settings",
+    "26_kept_sparsities": true,
+    "interference_decrease_0.00411_interval_0.00403_0.00419": true,
+    "vulnerability_adv_minus_pen_0.0167_interval_0.0159_0.0176": true,
+    "two_scale_artifact_outcomes": true,
+    "fpd_rounding": "0.415454677 rounds to 0.415 at three decimals, or 0.4155 at four; draft 0.416 double-rounds the README's 0.4155",
+    "caption_each_sparsity": "descriptive comparison of means, not a per-sparsity significance claim",
+    "as_published": "direction reproduced here; displayed estimates belong to this reproduction"
+  },
+  "limitations": [
+    "Uses the saved per-restart summaries; does not independently rerun training or validate metric definitions.",
+    "The whole manuscript still contains other owners' placeholders; this is a pass on the available draft, not final submission clearance.",
+    "No change was made to Mahesh's toy section."
+  ]
+}

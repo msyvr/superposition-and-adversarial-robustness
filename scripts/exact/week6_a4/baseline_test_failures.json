@@ -1,0 +1,900 @@
+{
+  "baseline_commit": "727144b9255bf49fc3029a28e062f5bdee516033",
+  "suite": {
+    "passed": 547,
+    "failed": 4,
+    "skipped": 1,
+    "seconds": 316.16
+  },
+  "cause": "Exact equality of floating-point report residuals; all underlying B2 checks agree. No source/test edits made.",
+  "comparisons": [
+    {
+      "version": "t4_ref",
+      "numerical_checks_agree": true,
+      "differences": [
+        {
+          "field": "/measures/count/routes/A/r_p.estimate",
+          "rerun": 0.0,
+          "committed": 1.80025498550155e-16,
+          "absolute_difference": 1.80025498550155e-16
+        },
+        {
+          "field": "/measures/count/routes/A/r_p.high",
+          "rerun": 0.0,
+          "committed": 3.055603804092643e-16,
+          "absolute_difference": 3.055603804092643e-16
+        },
+        {
+          "field": "/measures/count/routes/A/r_g.estimate",
+          "rerun": 0.0,
+          "committed": 1.9903762509111036e-16,
+          "absolute_difference": 1.9903762509111036e-16
+        },
+        {
+          "field": "/measures/count/routes/A/r_g.low",
+          "rerun": 0.0,
+          "committed": 1.204043114598221e-16,
+          "absolute_difference": 1.204043114598221e-16
+        },
+        {
+          "field": "/measures/count/routes/A/r_g.high",
+          "rerun": 0.0,
+          "committed": 1.696158282061667e-16,
+          "absolute_difference": 1.696158282061667e-16
+        },
+        {
+          "field": "/measures/count/routes/A/delta.estimate",
+          "rerun": 0.0,
+          "committed": 2.3558548020705387e-16,
+          "absolute_difference": 2.3558548020705387e-16
+        },
+        {
+          "field": "/measures/count/routes/A/delta.low",
+          "rerun": 0.0,
+          "committed": 3.207631540291724e-16,
+          "absolute_difference": 3.207631540291724e-16
+        },
+        {
+          "field": "/measures/count/routes/A/delta.high",
+          "rerun": 0.0,
+          "committed": 1.8615309545157264e-16,
+          "absolute_difference": 1.8615309545157264e-16
+        },
+        {
+          "field": "/measures/count/routes/B/r_p.estimate",
+          "rerun": 0.0,
+          "committed": 1.80025498550155e-16,
+          "absolute_difference": 1.80025498550155e-16
+        },
+        {
+          "field": "/measures/count/routes/B/r_p.high",
+          "rerun": 0.0,
+          "committed": 3.055603804092643e-16,
+          "absolute_difference": 3.055603804092643e-16
+        },
+        {
+          "field": "/measures/count/routes/B/r_g.estimate",
+          "rerun": 0.0,
+          "committed": 1.9903762509111036e-16,
+          "absolute_difference": 1.9903762509111036e-16
+        },
+        {
+          "field": "/measures/count/routes/B/r_g.low",
+          "rerun": 0.0,
+          "committed": 1.204043114598221e-16,
+          "absolute_difference": 1.204043114598221e-16
+        },
+        {
+          "field": "/measures/count/routes/B/r_g.high",
+          "rerun": 0.0,
+          "committed": 1.696158282061667e-16,
+          "absolute_difference": 1.696158282061667e-16
+        },
+        {
+          "field": "/measures/count/routes/B/delta.estimate",
+          "rerun": 0.0,
+          "committed": 2.3558548020705387e-16,
+          "absolute_difference": 2.3558548020705387e-16
+        },
+        {
+          "field": "/measures/count/routes/B/delta.low",
+          "rerun": 0.0,
+          "committed": 3.207631540291724e-16,
+          "absolute_difference": 3.207631540291724e-16
+        },
+        {
+          "field": "/measures/count/routes/B/delta.high",
+          "rerun": 0.0,
+          "committed": 1.8615309545157264e-16,
+          "absolute_difference": 1.8615309545157264e-16
+        },
+        {
+          "field": "/measures/count/routes/C/r_p.low",
+          "rerun": 4.38194221444286e-16,
+          "committed": 2.19097110722143e-16,
+          "absolute_difference": 2.19097110722143e-16
+        },
+        {
+          "field": "/measures/count/routes/C/r_p.high",
+          "rerun": 0.0,
+          "committed": 1.5278019020463215e-16,
+          "absolute_difference": 1.5278019020463215e-16
+        },
+        {
+          "field": "/measures/count/routes/C/r_g.estimate",
+          "rerun": 1.9903762509111036e-16,
+          "committed": 0.0,
+          "absolute_difference": 1.9903762509111036e-16
+        },
+        {
+          "field": "/measures/count/routes/C/r_g.low",
+          "rerun": 8.428301802187548e-16,
+          "committed": 7.224258687589326e-16,
+          "absolute_difference": 1.2040431145982217e-16
+        },
+        {
+          "field": "/measures/count/routes/C/r_g.high",
+          "rerun": 3.392316564123334e-16,
+          "committed": 5.088474846185001e-16,
+          "absolute_difference": 1.6961582820616668e-16
+        },
+        {
+          "field": "/measures/count/routes/C/delta.estimate",
+          "rerun": 1.1779274010352694e-16,
+          "committed": 2.3558548020705387e-16,
+          "absolute_difference": 1.1779274010352694e-16
+        },
+        {
+          "field": "/measures/count/routes/C/delta.high",
+          "rerun": 1.8615309545157264e-16,
+          "committed": 0.0,
+          "absolute_difference": 1.8615309545157264e-16
+        },
+        {
+          "field": "/measures/topk/routes/A/r_p.estimate",
+          "rerun": 0.0,
+          "committed": 1.304243564869249e-16,
+          "absolute_difference": 1.304243564869249e-16
+        },
+        {
+          "field": "/measures/topk/routes/A/r_p.high",
+          "rerun": 0.0,
+          "committed": 1.970015436576071e-16,
+          "absolute_difference": 1.970015436576071e-16
+        },
+        {
+          "field": "/measures/topk/routes/A/r_g.estimate",
+          "rerun": 0.0,
+          "committed": 1.5360733682527884e-16,
+          "absolute_difference": 1.5360733682527884e-16
+        },
+        {
+          "field": "/measures/topk/routes/A/r_g.low",
+          "rerun": 0.0,
+          "committed": 1.258852893056192e-16,
+          "absolute_difference": 1.258852893056192e-16
+        },
+        {
+          "field": "/measures/topk/routes/A/r_g.high",
+          "rerun": 0.0,
+          "committed": 2.2103498328646553e-16,
+          "absolute_difference": 2.2103498328646553e-16
+        },
+        {
+          "field": "/measures/topk/routes/B/r_p.estimate",
+          "rerun": 0.0,
+          "committed": 1.304243564869249e-16,
+          "absolute_difference": 1.304243564869249e-16
+        },
+        {
+          "field": "/measures/topk/routes/B/r_p.high",
+          "rerun": 0.0,
+          "committed": 1.970015436576071e-16,
+          "absolute_difference": 1.970015436576071e-16
+        },
+        {
+          "field": "/measures/topk/routes/B/r_g.estimate",
+          "rerun": 0.0,
+          "committed": 1.5360733682527884e-16,
+          "absolute_difference": 1.5360733682527884e-16
+        },
+        {
+          "field": "/measures/topk/routes/B/r_g.low",
+          "rerun": 0.0,
+          "committed": 1.258852893056192e-16,
+          "absolute_difference": 1.258852893056192e-16
+        },
+        {
+          "field": "/measures/topk/routes/B/r_g.high",
+          "rerun": 0.0,
+          "committed": 2.2103498328646553e-16,
+          "absolute_difference": 2.2103498328646553e-16
+        },
+        {
+          "field": "/measures/topk/routes/C/r_p.low",
+          "rerun": 3.859249789661992e-16,
+          "committed": 0.0,
+          "absolute_difference": 3.859249789661992e-16
+        },
+        {
+          "field": "/measures/topk/routes/C/r_p.high",
+          "rerun": 0.0,
+          "committed": 1.970015436576071e-16,
+          "absolute_difference": 1.970015436576071e-16
+        },
+        {
+          "field": "/measures/topk/routes/C/r_g.estimate",
+          "rerun": 1.5360733682527884e-16,
+          "committed": 0.0,
+          "absolute_difference": 1.5360733682527884e-16
+        },
+        {
+          "field": "/measures/topk/routes/C/r_g.low",
+          "rerun": 2.517705786112384e-16,
+          "committed": 1.258852893056192e-16,
+          "absolute_difference": 1.258852893056192e-16
+        },
+        {
+          "field": "/measures/topk/routes/C/delta.estimate",
+          "rerun": 2.1604359927747086e-16,
+          "committed": 0.0,
+          "absolute_difference": 2.1604359927747086e-16
+        }
+      ]
+    },
+    {
+      "version": "ncsa_ref",
+      "numerical_checks_agree": true,
+      "differences": [
+        {
+          "field": "/measures/count/routes/A/r_p.estimate",
+          "rerun": 0.0,
+          "committed": 1.7289785949171084e-16,
+          "absolute_difference": 1.7289785949171084e-16
+        },
+        {
+          "field": "/measures/count/routes/A/r_p.low",
+          "rerun": 0.0,
+          "committed": 2.1091563610233202e-16,
+          "absolute_difference": 2.1091563610233202e-16
+        },
+        {
+          "field": "/measures/count/routes/A/r_p.high",
+          "rerun": 0.0,
+          "committed": 1.4649243594099598e-16,
+          "absolute_difference": 1.4649243594099598e-16
+        },
+        {
+          "field": "/measures/count/routes/A/delta.estimate",
+          "rerun": 0.0,
+          "committed": 1.1813154181358336e-16,
+          "absolute_difference": 1.1813154181358336e-16
+        },
+        {
+          "field": "/measures/count/routes/A/delta.high",
+          "rerun": 0.0,
+          "committed": 1.812433668588371e-16,
+          "absolute_difference": 1.812433668588371e-16
+        },
+        {
+          "field": "/measures/count/routes/B/r_p.estimate",
+          "rerun": 0.0,
+          "committed": 1.7289785949171084e-16,
+          "absolute_difference": 1.7289785949171084e-16
+        },
+        {
+          "field": "/measures/count/routes/B/r_p.low",
+          "rerun": 0.0,
+          "committed": 2.1091563610233202e-16,
+          "absolute_difference": 2.1091563610233202e-16
+        },
+        {
+          "field": "/measures/count/routes/B/r_p.high",
+          "rerun": 0.0,
+          "committed": 1.4649243594099598e-16,
+          "absolute_difference": 1.4649243594099598e-16
+        },
+        {
+          "field": "/measures/count/routes/B/delta.estimate",
+          "rerun": 0.0,
+          "committed": 1.1813154181358336e-16,
+          "absolute_difference": 1.1813154181358336e-16
+        },
+        {
+          "field": "/measures/count/routes/B/delta.high",
+          "rerun": 0.0,
+          "committed": 1.812433668588371e-16,
+          "absolute_difference": 1.812433668588371e-16
+        },
+        {
+          "field": "/measures/count/routes/C/r_p.estimate",
+          "rerun": 1.7289785949171084e-16,
+          "committed": 3.4579571898342167e-16,
+          "absolute_difference": 1.7289785949171084e-16
+        },
+        {
+          "field": "/measures/count/routes/C/r_p.low",
+          "rerun": 1.0545781805116601e-15,
+          "committed": 8.436625444093281e-16,
+          "absolute_difference": 2.1091563610233202e-16
+        },
+        {
+          "field": "/measures/count/routes/C/r_p.high",
+          "rerun": 4.3947730782298794e-16,
+          "committed": 0.0,
+          "absolute_difference": 4.3947730782298794e-16
+        },
+        {
+          "field": "/measures/count/routes/C/share",
+          "rerun": 0.0,
+          "committed": 1.5171079392361994e-16,
+          "absolute_difference": 1.5171079392361994e-16
+        },
+        {
+          "field": "/measures/topk/routes/A/r_p.estimate",
+          "rerun": 0.0,
+          "committed": 1.2690609388955791e-16,
+          "absolute_difference": 1.2690609388955791e-16
+        },
+        {
+          "field": "/measures/topk/routes/A/r_p.high",
+          "rerun": 0.0,
+          "committed": 1.914933605624564e-16,
+          "absolute_difference": 1.914933605624564e-16
+        },
+        {
+          "field": "/measures/topk/routes/A/r_g.estimate",
+          "rerun": 0.0,
+          "committed": 1.532945467725338e-16,
+          "absolute_difference": 1.532945467725338e-16
+        },
+        {
+          "field": "/measures/topk/routes/A/r_g.low",
+          "rerun": 0.0,
+          "committed": 3.7607999071334837e-16,
+          "absolute_difference": 3.7607999071334837e-16
+        },
+        {
+          "field": "/measures/topk/routes/A/delta.estimate",
+          "rerun": 0.0,
+          "committed": 3.6860842565770275e-16,
+          "absolute_difference": 3.6860842565770275e-16
+        },
+        {
+          "field": "/measures/topk/routes/A/delta.low",
+          "rerun": 0.0,
+          "committed": 5.017214655881394e-16,
+          "absolute_difference": 5.017214655881394e-16
+        },
+        {
+          "field": "/measures/topk/routes/A/delta.high",
+          "rerun": 0.0,
+          "committed": 2.9131806469474867e-16,
+          "absolute_difference": 2.9131806469474867e-16
+        },
+        {
+          "field": "/measures/topk/routes/B/r_p.estimate",
+          "rerun": 0.0,
+          "committed": 1.2690609388955791e-16,
+          "absolute_difference": 1.2690609388955791e-16
+        },
+        {
+          "field": "/measures/topk/routes/B/r_p.high",
+          "rerun": 0.0,
+          "committed": 1.914933605624564e-16,
+          "absolute_difference": 1.914933605624564e-16
+        },
+        {
+          "field": "/measures/topk/routes/B/r_g.estimate",
+          "rerun": 0.0,
+          "committed": 1.532945467725338e-16,
+          "absolute_difference": 1.532945467725338e-16
+        },
+        {
+          "field": "/measures/topk/routes/B/r_g.low",
+          "rerun": 0.0,
+          "committed": 3.7607999071334837e-16,
+          "absolute_difference": 3.7607999071334837e-16
+        },
+        {
+          "field": "/measures/topk/routes/B/delta.estimate",
+          "rerun": 0.0,
+          "committed": 3.6860842565770275e-16,
+          "absolute_difference": 3.6860842565770275e-16
+        },
+        {
+          "field": "/measures/topk/routes/B/delta.low",
+          "rerun": 0.0,
+          "committed": 5.017214655881394e-16,
+          "absolute_difference": 5.017214655881394e-16
+        },
+        {
+          "field": "/measures/topk/routes/B/delta.high",
+          "rerun": 0.0,
+          "committed": 2.9131806469474867e-16,
+          "absolute_difference": 2.9131806469474867e-16
+        },
+        {
+          "field": "/measures/topk/routes/C/r_p.estimate",
+          "rerun": 0.0,
+          "committed": 1.2690609388955791e-16,
+          "absolute_difference": 1.2690609388955791e-16
+        },
+        {
+          "field": "/measures/topk/routes/C/r_p.low",
+          "rerun": 0.0,
+          "committed": 3.7626107507911154e-16,
+          "absolute_difference": 3.7626107507911154e-16
+        },
+        {
+          "field": "/measures/topk/routes/C/r_g.estimate",
+          "rerun": 1.532945467725338e-16,
+          "committed": 0.0,
+          "absolute_difference": 1.532945467725338e-16
+        },
+        {
+          "field": "/measures/topk/routes/C/r_g.low",
+          "rerun": 2.5071999380889893e-16,
+          "committed": 0.0,
+          "absolute_difference": 2.5071999380889893e-16
+        },
+        {
+          "field": "/measures/topk/routes/C/r_g.high",
+          "rerun": 4.415856513810265e-16,
+          "committed": 0.0,
+          "absolute_difference": 4.415856513810265e-16
+        },
+        {
+          "field": "/measures/topk/routes/C/delta.estimate",
+          "rerun": 0.0,
+          "committed": 3.6860842565770275e-16,
+          "absolute_difference": 3.6860842565770275e-16
+        },
+        {
+          "field": "/measures/topk/routes/C/delta.low",
+          "rerun": 5.017214655881394e-16,
+          "committed": 8.780125647792441e-16,
+          "absolute_difference": 3.7629109919110464e-16
+        },
+        {
+          "field": "/measures/topk/routes/C/delta.high",
+          "rerun": 2.9131806469474867e-16,
+          "committed": 1.4565903234737433e-16,
+          "absolute_difference": 1.4565903234737433e-16
+        }
+      ]
+    },
+    {
+      "version": "ncsa_ref_same_run",
+      "numerical_checks_agree": true,
+      "differences": [
+        {
+          "field": "/measures/count/routes/A/r_p.estimate",
+          "rerun": 0.0,
+          "committed": 1.717515806766421e-16,
+          "absolute_difference": 1.717515806766421e-16
+        },
+        {
+          "field": "/measures/count/routes/A/r_p.high",
+          "rerun": 0.0,
+          "committed": 2.9197493754151887e-16,
+          "absolute_difference": 2.9197493754151887e-16
+        },
+        {
+          "field": "/measures/count/routes/A/share",
+          "rerun": 0.0,
+          "committed": 1.423382951041681e-16,
+          "absolute_difference": 1.423382951041681e-16
+        },
+        {
+          "field": "/measures/count/routes/B/r_p.estimate",
+          "rerun": 0.0,
+          "committed": 1.717515806766421e-16,
+          "absolute_difference": 1.717515806766421e-16
+        },
+        {
+          "field": "/measures/count/routes/B/r_p.high",
+          "rerun": 0.0,
+          "committed": 2.9197493754151887e-16,
+          "absolute_difference": 2.9197493754151887e-16
+        },
+        {
+          "field": "/measures/count/routes/B/share",
+          "rerun": 0.0,
+          "committed": 1.423382951041681e-16,
+          "absolute_difference": 1.423382951041681e-16
+        },
+        {
+          "field": "/measures/count/routes/C/r_p.low",
+          "rerun": 1.4599080762633048e-15,
+          "committed": 2.0855829660904355e-16,
+          "absolute_difference": 1.2513497796542611e-15
+        },
+        {
+          "field": "/measures/count/routes/C/r_p.high",
+          "rerun": 7.299373438537971e-16,
+          "committed": 4.379624063122783e-16,
+          "absolute_difference": 2.919749375415188e-16
+        },
+        {
+          "field": "/measures/count/routes/C/delta.estimate",
+          "rerun": 0.0,
+          "committed": 2.2019744351107452e-16,
+          "absolute_difference": 2.2019744351107452e-16
+        },
+        {
+          "field": "/measures/count/routes/C/delta.low",
+          "rerun": 2.9964166554342426e-16,
+          "committed": 0.0,
+          "absolute_difference": 2.9964166554342426e-16
+        },
+        {
+          "field": "/measures/count/routes/C/delta.high",
+          "rerun": 1.7405113427989033e-16,
+          "committed": 3.4810226855978065e-16,
+          "absolute_difference": 1.7405113427989033e-16
+        },
+        {
+          "field": "/measures/count/routes/C/share",
+          "rerun": 2.846765902083362e-16,
+          "committed": 1.423382951041681e-16,
+          "absolute_difference": 1.423382951041681e-16
+        },
+        {
+          "field": "/measures/topk/routes/A/r_p.estimate",
+          "rerun": 0.0,
+          "committed": 2.543820035875193e-16,
+          "absolute_difference": 2.543820035875193e-16
+        },
+        {
+          "field": "/measures/topk/routes/A/r_p.low",
+          "rerun": 0.0,
+          "committed": 1.8878719349912729e-16,
+          "absolute_difference": 1.8878719349912729e-16
+        },
+        {
+          "field": "/measures/topk/routes/A/r_p.high",
+          "rerun": 0.0,
+          "committed": 3.8360424350641423e-16,
+          "absolute_difference": 3.8360424350641423e-16
+        },
+        {
+          "field": "/measures/topk/routes/A/r_g.estimate",
+          "rerun": 0.0,
+          "committed": 1.532945467725338e-16,
+          "absolute_difference": 1.532945467725338e-16
+        },
+        {
+          "field": "/measures/topk/routes/A/r_g.low",
+          "rerun": 0.0,
+          "committed": 3.7607999071334837e-16,
+          "absolute_difference": 3.7607999071334837e-16
+        },
+        {
+          "field": "/measures/topk/routes/B/r_p.estimate",
+          "rerun": 0.0,
+          "committed": 2.543820035875193e-16,
+          "absolute_difference": 2.543820035875193e-16
+        },
+        {
+          "field": "/measures/topk/routes/B/r_p.low",
+          "rerun": 0.0,
+          "committed": 1.8878719349912729e-16,
+          "absolute_difference": 1.8878719349912729e-16
+        },
+        {
+          "field": "/measures/topk/routes/B/r_p.high",
+          "rerun": 0.0,
+          "committed": 3.8360424350641423e-16,
+          "absolute_difference": 3.8360424350641423e-16
+        },
+        {
+          "field": "/measures/topk/routes/B/r_g.estimate",
+          "rerun": 0.0,
+          "committed": 1.532945467725338e-16,
+          "absolute_difference": 1.532945467725338e-16
+        },
+        {
+          "field": "/measures/topk/routes/B/r_g.low",
+          "rerun": 0.0,
+          "committed": 3.7607999071334837e-16,
+          "absolute_difference": 3.7607999071334837e-16
+        },
+        {
+          "field": "/measures/topk/routes/C/r_p.estimate",
+          "rerun": 0.0,
+          "committed": 2.543820035875193e-16,
+          "absolute_difference": 2.543820035875193e-16
+        },
+        {
+          "field": "/measures/topk/routes/C/r_p.low",
+          "rerun": 3.7757438699825458e-16,
+          "committed": 1.8878719349912729e-16,
+          "absolute_difference": 1.8878719349912729e-16
+        },
+        {
+          "field": "/measures/topk/routes/C/r_p.high",
+          "rerun": 1.9180212175320712e-16,
+          "committed": 3.8360424350641423e-16,
+          "absolute_difference": 1.9180212175320712e-16
+        },
+        {
+          "field": "/measures/topk/routes/C/r_g.estimate",
+          "rerun": 1.532945467725338e-16,
+          "committed": 0.0,
+          "absolute_difference": 1.532945467725338e-16
+        },
+        {
+          "field": "/measures/topk/routes/C/r_g.low",
+          "rerun": 2.5071999380889893e-16,
+          "committed": 0.0,
+          "absolute_difference": 2.5071999380889893e-16
+        },
+        {
+          "field": "/measures/topk/routes/C/r_g.high",
+          "rerun": 4.415856513810265e-16,
+          "committed": 0.0,
+          "absolute_difference": 4.415856513810265e-16
+        },
+        {
+          "field": "/measures/topk/routes/C/delta.estimate",
+          "rerun": 1.8673409099581403e-16,
+          "committed": 0.0,
+          "absolute_difference": 1.8673409099581403e-16
+        },
+        {
+          "field": "/measures/topk/routes/C/delta.low",
+          "rerun": 2.5662882120408534e-16,
+          "committed": 0.0,
+          "absolute_difference": 2.5662882120408534e-16
+        },
+        {
+          "field": "/measures/topk/routes/C/delta.high",
+          "rerun": 1.4676230686451695e-16,
+          "committed": 0.0,
+          "absolute_difference": 1.4676230686451695e-16
+        }
+      ]
+    },
+    {
+      "version": "t4x5_ref",
+      "numerical_checks_agree": true,
+      "differences": [
+        {
+          "field": "/measures/count/routes/A/r_p.estimate",
+          "rerun": 0.0,
+          "committed": 1.7407821375187723e-16,
+          "absolute_difference": 1.7407821375187723e-16
+        },
+        {
+          "field": "/measures/count/routes/A/r_p.low",
+          "rerun": 0.0,
+          "committed": 1.9779934281228548e-16,
+          "absolute_difference": 1.9779934281228548e-16
+        },
+        {
+          "field": "/measures/count/routes/A/r_p.high",
+          "rerun": 0.0,
+          "committed": 1.5543735523390372e-16,
+          "absolute_difference": 1.5543735523390372e-16
+        },
+        {
+          "field": "/measures/count/routes/A/delta.estimate",
+          "rerun": 0.0,
+          "committed": 1.1507726762332601e-16,
+          "absolute_difference": 1.1507726762332601e-16
+        },
+        {
+          "field": "/measures/count/routes/A/delta.low",
+          "rerun": 0.0,
+          "committed": 1.412924995671271e-16,
+          "absolute_difference": 1.412924995671271e-16
+        },
+        {
+          "field": "/measures/count/routes/A/delta.high",
+          "rerun": 0.0,
+          "committed": 1.941349768060609e-16,
+          "absolute_difference": 1.941349768060609e-16
+        },
+        {
+          "field": "/measures/count/routes/B/r_p.estimate",
+          "rerun": 0.0,
+          "committed": 1.7407821375187723e-16,
+          "absolute_difference": 1.7407821375187723e-16
+        },
+        {
+          "field": "/measures/count/routes/B/r_p.low",
+          "rerun": 0.0,
+          "committed": 1.9779934281228548e-16,
+          "absolute_difference": 1.9779934281228548e-16
+        },
+        {
+          "field": "/measures/count/routes/B/r_p.high",
+          "rerun": 0.0,
+          "committed": 1.5543735523390372e-16,
+          "absolute_difference": 1.5543735523390372e-16
+        },
+        {
+          "field": "/measures/count/routes/B/delta.estimate",
+          "rerun": 0.0,
+          "committed": 1.1507726762332601e-16,
+          "absolute_difference": 1.1507726762332601e-16
+        },
+        {
+          "field": "/measures/count/routes/B/delta.low",
+          "rerun": 0.0,
+          "committed": 1.412924995671271e-16,
+          "absolute_difference": 1.412924995671271e-16
+        },
+        {
+          "field": "/measures/count/routes/B/delta.high",
+          "rerun": 0.0,
+          "committed": 1.941349768060609e-16,
+          "absolute_difference": 1.941349768060609e-16
+        },
+        {
+          "field": "/measures/count/routes/C/r_p.low",
+          "rerun": 1.9779934281228548e-16,
+          "committed": 7.911973712491419e-16,
+          "absolute_difference": 5.933980284368564e-16
+        },
+        {
+          "field": "/measures/count/routes/C/r_p.high",
+          "rerun": 1.5543735523390372e-16,
+          "committed": 3.1087471046780744e-16,
+          "absolute_difference": 1.5543735523390372e-16
+        },
+        {
+          "field": "/measures/count/routes/C/r_g.estimate",
+          "rerun": 1.9225478925522722e-16,
+          "committed": 0.0,
+          "absolute_difference": 1.9225478925522722e-16
+        },
+        {
+          "field": "/measures/count/routes/C/r_g.low",
+          "rerun": 4.3561917346685743e-16,
+          "committed": 2.1780958673342871e-16,
+          "absolute_difference": 2.1780958673342871e-16
+        },
+        {
+          "field": "/measures/count/routes/C/r_g.high",
+          "rerun": 0.0,
+          "committed": 1.7206682206542156e-16,
+          "absolute_difference": 1.7206682206542156e-16
+        },
+        {
+          "field": "/measures/count/routes/C/delta.estimate",
+          "rerun": 0.0,
+          "committed": 2.3015453524665203e-16,
+          "absolute_difference": 2.3015453524665203e-16
+        },
+        {
+          "field": "/measures/count/routes/C/share",
+          "rerun": 1.4678623978583861e-16,
+          "committed": 0.0,
+          "absolute_difference": 1.4678623978583861e-16
+        },
+        {
+          "field": "/measures/topk/routes/A/r_g.estimate",
+          "rerun": 0.0,
+          "committed": 1.4639174373683557e-16,
+          "absolute_difference": 1.4639174373683557e-16
+        },
+        {
+          "field": "/measures/topk/routes/A/r_g.low",
+          "rerun": 0.0,
+          "committed": 1.9729912319403354e-16,
+          "absolute_difference": 1.9729912319403354e-16
+        },
+        {
+          "field": "/measures/topk/routes/A/r_g.high",
+          "rerun": 0.0,
+          "committed": 1.1636666394155006e-16,
+          "absolute_difference": 1.1636666394155006e-16
+        },
+        {
+          "field": "/measures/topk/routes/A/delta.estimate",
+          "rerun": 0.0,
+          "committed": 2.0610823727465509e-16,
+          "absolute_difference": 2.0610823727465509e-16
+        },
+        {
+          "field": "/measures/topk/routes/A/delta.low",
+          "rerun": 0.0,
+          "committed": 1.2829842179976005e-16,
+          "absolute_difference": 1.2829842179976005e-16
+        },
+        {
+          "field": "/measures/topk/routes/A/delta.high",
+          "rerun": 0.0,
+          "committed": 1.7222152054928021e-16,
+          "absolute_difference": 1.7222152054928021e-16
+        },
+        {
+          "field": "/measures/topk/routes/B/r_g.estimate",
+          "rerun": 0.0,
+          "committed": 1.4639174373683557e-16,
+          "absolute_difference": 1.4639174373683557e-16
+        },
+        {
+          "field": "/measures/topk/routes/B/r_g.low",
+          "rerun": 0.0,
+          "committed": 1.9729912319403354e-16,
+          "absolute_difference": 1.9729912319403354e-16
+        },
+        {
+          "field": "/measures/topk/routes/B/r_g.high",
+          "rerun": 0.0,
+          "committed": 1.1636666394155006e-16,
+          "absolute_difference": 1.1636666394155006e-16
+        },
+        {
+          "field": "/measures/topk/routes/B/delta.estimate",
+          "rerun": 0.0,
+          "committed": 2.0610823727465509e-16,
+          "absolute_difference": 2.0610823727465509e-16
+        },
+        {
+          "field": "/measures/topk/routes/B/delta.low",
+          "rerun": 0.0,
+          "committed": 1.2829842179976005e-16,
+          "absolute_difference": 1.2829842179976005e-16
+        },
+        {
+          "field": "/measures/topk/routes/B/delta.high",
+          "rerun": 0.0,
+          "committed": 1.7222152054928021e-16,
+          "absolute_difference": 1.7222152054928021e-16
+        },
+        {
+          "field": "/measures/topk/routes/C/r_p.estimate",
+          "rerun": 0.0,
+          "committed": 1.2431716859215126e-16,
+          "absolute_difference": 1.2431716859215126e-16
+        },
+        {
+          "field": "/measures/topk/routes/C/r_p.high",
+          "rerun": 0.0,
+          "committed": 2.0471953201189967e-16,
+          "absolute_difference": 2.0471953201189967e-16
+        },
+        {
+          "field": "/measures/topk/routes/C/r_g.estimate",
+          "rerun": 0.0,
+          "committed": 1.4639174373683557e-16,
+          "absolute_difference": 1.4639174373683557e-16
+        },
+        {
+          "field": "/measures/topk/routes/C/r_g.low",
+          "rerun": 1.9729912319403354e-16,
+          "committed": 3.945982463880671e-16,
+          "absolute_difference": 1.9729912319403354e-16
+        },
+        {
+          "field": "/measures/topk/routes/C/r_g.high",
+          "rerun": 1.1636666394155006e-16,
+          "committed": 0.0,
+          "absolute_difference": 1.1636666394155006e-16
+        },
+        {
+          "field": "/measures/topk/routes/C/delta.estimate",
+          "rerun": 2.0610823727465509e-16,
+          "committed": 4.1221647454931017e-16,
+          "absolute_difference": 2.0610823727465509e-16
+        },
+        {
+          "field": "/measures/topk/routes/C/delta.low",
+          "rerun": 1.2829842179976005e-16,
+          "committed": 7.697905307985603e-16,
+          "absolute_difference": 6.414921089988002e-16
+        },
+        {
+          "field": "/measures/topk/routes/C/delta.high",
+          "rerun": 3.4444304109856043e-16,
+          "committed": 1.7222152054928021e-16,
+          "absolute_difference": 1.7222152054928021e-16
+        }
+      ]
+    }
+  ]
+}
