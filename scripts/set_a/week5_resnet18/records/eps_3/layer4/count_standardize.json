@@ -1,0 +1,107 @@
+{
+ "arch": "resnet18",
+ "l2_epsilon": 3,
+ "stage": "layer4",
+ "checkpoint": {
+  "file": "resnet18_l2_eps3.ckpt",
+  "sha256": "b4315784a1a10257b05906aee94d6884678f7b77412d10100d7c05daa959eab0",
+  "epoch": 90
+ },
+ "models_repo": "madrylab/robust-imagenet-models",
+ "models_revision": "3f04ac96136001cfe402022100728124cbe3fac5",
+ "images": 10000,
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "torch": "2.6.0+cu124",
+ "allow_tf32": false,
+ "count_version": "count.py 2026-10-28 v2",
+ "topk_version": "topk.py 2026-11-03 v2",
+ "condition": "standardize",
+ "count": 905.8597526729706,
+ "fit_counts": [
+  906.8279360138621,
+  904.891569332079
+ ],
+ "seeds": [
+  1001,
+  1002
+ ],
+ "reference_norm": null,
+ "fits": [
+  {
+   "count": 906.8279360138621,
+   "entropy": 6.809952725408357,
+   "atoms_firing": 2048,
+   "images": 10000,
+   "channels": 512,
+   "positions": 49,
+   "transform": {
+    "condition": "standardize",
+    "mean_activation_norm": 31.015121498624993,
+    "constant_channels": 0
+   },
+   "fit": {
+    "seed": 1001,
+    "dictionary_size": 2048,
+    "fit_rows": 10000,
+    "epochs_run": 280,
+    "best_epoch": 230,
+    "stopped_early": true,
+    "best_epoch_mean_loss": 0.01565999840680934,
+    "fit_reconstruction_loss": 0.001229482819326222,
+    "fit_sparsity_loss": 0.01451494824141264,
+    "best_state_checksum": 24879.555965746476,
+    "final_state_checksum": 24890.49492034145,
+    "loaded_state_checksum": 24879.555965746476,
+    "seconds": 18.28518961102236
+   },
+   "ae_config": {
+    "l1_lambda": 0.1,
+    "expansion": 4.0,
+    "learning_rate": 0.001,
+    "batch_size": 128,
+    "max_epochs": 800,
+    "patience": 50,
+    "n_fit_rows": 10000
+   },
+   "version": "count.py 2026-10-28 v2"
+  },
+  {
+   "count": 904.891569332079,
+   "entropy": 6.807815123629058,
+   "atoms_firing": 2048,
+   "images": 10000,
+   "channels": 512,
+   "positions": 49,
+   "transform": {
+    "condition": "standardize",
+    "mean_activation_norm": 31.015121498624993,
+    "constant_channels": 0
+   },
+   "fit": {
+    "seed": 1002,
+    "dictionary_size": 2048,
+    "fit_rows": 10000,
+    "epochs_run": 326,
+    "best_epoch": 276,
+    "stopped_early": true,
+    "best_epoch_mean_loss": 0.01554844606243357,
+    "fit_reconstruction_loss": 0.0011092547792941332,
+    "fit_sparsity_loss": 0.014512245543301105,
+    "best_state_checksum": 24808.85183221073,
+    "final_state_checksum": 24785.523051367512,
+    "loaded_state_checksum": 24808.85183221073,
+    "seconds": 21.222242046962492
+   },
+   "ae_config": {
+    "l1_lambda": 0.1,
+    "expansion": 4.0,
+    "learning_rate": 0.001,
+    "batch_size": 128,
+    "max_epochs": 800,
+    "patience": 50,
+    "n_fit_rows": 10000
+   },
+   "version": "count.py 2026-10-28 v2"
+  }
+ ]
+}
