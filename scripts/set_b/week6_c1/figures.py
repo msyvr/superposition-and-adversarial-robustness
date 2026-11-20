@@ -55,8 +55,8 @@ def slope_ci(x, y):
 
 
 def r1(x):
-    """One decimal, rounded half up from the three-decimal value the reports print (182.850 -> 182.9)."""
-    return Decimal(f"{x:.3f}").quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)
+    """One decimal, rounded once from full precision (182.8499 -> 182.8), never via the three-decimal report value."""
+    return Decimal(repr(float(x))).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)
 
 
 def read_values():
