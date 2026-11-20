@@ -1,0 +1,68 @@
+"""The short paper's Figure 1: the two paths by which adversarial training can change a superposition measure.
+
+A schematic, with no data: adversarial training changes the size of weights and activations, to which each measure
+responds by construction, and may change the geometry of the features; the scale control fixes size, so a change that
+remains comes through geometry.
+
+Writes paper-figures/scale_paths_diagram.pdf (and a .png beside it).
+
+Run from the repository root:
+    MPLBACKEND=Agg uv run --with matplotlib python scripts/paper/scale_paths_diagram.py
+"""
+
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "paper-figures"
+
+BLUE, ORANGE = "#2a78d6", "#eb6834"  # geometry path, size path (same categorical pair as the other figures)
+INK, MUTED, CONTROL = "#222222", "#666666", "#8a8a8a"
+
+
+def box(ax, x, y, w, h, text, edge):
+    ax.add_patch(FancyBboxPatch((x - w / 2, y - h / 2), w, h, boxstyle="round,pad=0.02,rounding_size=0.04",
+                                linewidth=1.2, edgecolor=edge, facecolor="white", zorder=2))
+    ax.text(x, y, text, ha="center", va="center", fontsize=7, color=INK, zorder=3, linespacing=1.15)
+
+
+def arrow(ax, start, end, color):
+    ax.add_patch(FancyArrowPatch(start, end, arrowstyle="-|>", mutation_scale=9, linewidth=1.4, color=color,
+                                 shrinkA=0, shrinkB=0, zorder=1))
+
+
+def main():
+    fig, ax = plt.subplots(figsize=(3.3, 1.55))
+    ax.set_xlim(0, 3.3)
+    ax.set_ylim(0, 1.55)
+    ax.axis("off")
+
+    box(ax, 0.42, 0.78, 0.8, 0.42, "Adversarial\ntraining", INK)
+    box(ax, 1.62, 1.18, 1.0, 0.42, "Size of weights\nand activations", ORANGE)
+    box(ax, 1.62, 0.36, 1.0, 0.48, "Geometry: how\nfeatures share\ndimensions", BLUE)
+    box(ax, 2.86, 0.78, 0.86, 0.42, "Superposition\nmeasure", INK)
+
+    arrow(ax, (0.83, 0.9), (1.11, 1.12), ORANGE)
+    arrow(ax, (0.83, 0.66), (1.11, 0.44), BLUE)
+    arrow(ax, (2.13, 1.12), (2.42, 0.9), ORANGE)
+    arrow(ax, (2.13, 0.44), (2.42, 0.66), BLUE)
+
+    # the scale control: a bar across the size path, labeled
+    ax.plot([2.22, 2.33], [1.14, 0.9], color=CONTROL, linewidth=3.2, solid_capstyle="butt", zorder=4)
+    ax.text(2.36, 1.3, "scale control\nfixes size", ha="left", va="center", fontsize=6.8, color=MUTED,
+            linespacing=1.1)
+
+    OUT.mkdir(exist_ok=True)
+    fig.savefig(OUT / "scale_paths_diagram.pdf", bbox_inches="tight", pad_inches=0.02)
+    fig.savefig(OUT / "scale_paths_diagram.png", dpi=250, bbox_inches="tight", pad_inches=0.02)
+    plt.close(fig)
+    print(f"wrote {OUT / 'scale_paths_diagram.pdf'} and .png")
+
+
+if __name__ == "__main__":
+    main()
