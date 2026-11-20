@@ -37,9 +37,11 @@ def arrow(ax, start, end, color):
 
 
 def main():
-    fig, ax = plt.subplots(figsize=(3.3, 1.55))
-    ax.set_xlim(-0.04, 3.42)
-    ax.set_ylim(0, 1.55)
+    # The axes fill the figure, with a margin inside the drawing limits, so no box border meets the page edge.
+    fig = plt.figure(figsize=(3.3, 1.6))
+    ax = fig.add_axes((0, 0, 1, 1))
+    ax.set_xlim(-0.12, 3.5)
+    ax.set_ylim(-0.06, 1.56)
     ax.axis("off")
 
     box(ax, 0.42, 0.78, 0.8, 0.42, "Adversarial\ntraining", INK)
@@ -58,8 +60,8 @@ def main():
             linespacing=1.1)
 
     OUT.mkdir(exist_ok=True)
-    fig.savefig(OUT / "scale_paths_diagram.pdf", bbox_inches="tight", pad_inches=0.02)
-    fig.savefig(OUT / "scale_paths_diagram.png", dpi=250, bbox_inches="tight", pad_inches=0.02)
+    fig.savefig(OUT / "scale_paths_diagram.pdf")
+    fig.savefig(OUT / "scale_paths_diagram.png", dpi=250)
     plt.close(fig)
     print(f"wrote {OUT / 'scale_paths_diagram.pdf'} and .png")
 
