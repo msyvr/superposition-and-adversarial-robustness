@@ -41,7 +41,7 @@ def main():
     fig = plt.figure(figsize=(3.3, 1.6))
     ax = fig.add_axes((0, 0, 1, 1))
     ax.set_xlim(-0.12, 3.5)
-    ax.set_ylim(-0.06, 1.56)
+    ax.set_ylim(-0.06, 1.62)
     ax.axis("off")
 
     box(ax, 0.42, 0.78, 0.8, 0.42, "Adversarial\ntraining", INK)
@@ -54,10 +54,12 @@ def main():
     arrow(ax, (2.20, 1.12), (2.45, 0.9), ORANGE)
     arrow(ax, (2.20, 0.44), (2.45, 0.66), BLUE)
 
-    # the scale control: a bar across the size path, labeled
-    ax.plot([2.28, 2.37], [1.12, 0.92], color=CONTROL, linewidth=3.2, solid_capstyle="butt", zorder=4)
-    ax.text(2.42, 1.3, "scale control\nfixes size", ha="left", va="center", fontsize=6.8, color=MUTED,
-            linespacing=1.1)
+    # the scale control: a dashed outline around the size box, labeled above it
+    ax.add_patch(FancyBboxPatch((1.62 - 0.64, 1.18 - 0.26), 1.28, 0.52, boxstyle="round,pad=0.02,rounding_size=0.05",
+                                linewidth=1.0, linestyle=(0, (3, 2)), edgecolor=CONTROL, facecolor="none", zorder=1,
+                                clip_on=False))
+    ax.text(1.62, 1.555, "held fixed by the scale control", ha="center", va="center", fontsize=6.4, color=MUTED,
+            style="italic")
 
     OUT.mkdir(exist_ok=True)
     fig.savefig(OUT / "scale_paths_diagram.pdf")
