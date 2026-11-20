@@ -82,7 +82,7 @@ def main():
             sys.exit(f"missing committed input: {path}")
     eps_b, p_b, g_b = read_set_b()
     panels = [
-        (r"Set (b): CIFAR-10 ResNet-18, $\ell_\infty$", eps_b, [sum(p_b[e]) / len(p_b[e]) for e in eps_b],
+        (r"CIFAR-10 ResNet-18, $\ell_\infty$", eps_b, [sum(p_b[e]) / len(p_b[e]) for e in eps_b],
          [sum(g_b[e]) / len(g_b[e]) for e in eps_b], (p_b, g_b), r"training $\epsilon$ ($\ell_\infty$)"),
         (r"ImageNet ResNet-50, $\ell_2$", *read_resnet50(), None, r"training $\epsilon$ ($\ell_2$)"),
         (r"ImageNet ResNet-18, $\ell_2$", *read_resnet18(), None, r"training $\epsilon$ ($\ell_2$)"),
