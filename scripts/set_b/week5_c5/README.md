@@ -54,6 +54,38 @@ of freedom (20 models). Δ is the slope of the per-model difference P − G.
     ε = 0 models).
 - **Platform:** every value measured on a Colab A100-SXM4-80GB, torch 2.11.0+cu130, TF32 off.
 
+## A7: the NCSA baseline at five runs
+
+The same computation with the five NCSA ε = 0 models (A7's three and Indranil's pair, runs 3–4) as the ε = 0
+baseline, reported beside the registered outcome, not instead of it. As the mentor decided on November 10: P for the
+fifteen ε > 0 models is C1's registered value (`t4_ref`), P for the NCSA models their own fits (`ncsa_ref`), and every
+G comes from the five-run NCSA rescale (`ncsax5_ref`, the global rescale to the five NCSA models' mean norm).
+
+| Baseline | Measure | R_P | R_G | Δ | Norm ratio, clean (adversarial) | Outcome | Share Δ/R_P |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| T4, 5 runs (registered) | count | +163.270 [+143.690, +182.850] | +147.834 [+130.489, +165.178] | +15.436 [+12.572, +18.300] | 1.2656 (1.2434) | **remains** | 0.095 |
+| NCSA, 5 runs | count | +167.830 [+147.560, +188.100] | +151.679 [+133.804, +169.553] | +16.151 [+13.160, +19.143] | 1.2676 (1.2453) | **remains** | 0.096 |
+| T4, 5 runs (registered) | TopK error, k = 16 | +114.311 [+89.790, +138.832] | +97.074 [+72.027, +122.121] | +17.237 [+13.846, +20.629] | 1.2656 | **not reproduced** | |
+| NCSA, 5 runs | TopK error, k = 16 | +117.538 [+92.215, +142.861] | +98.032 [+72.831, +123.234] | +19.506 [+16.083, +22.928] | 1.2676 | **not reproduced** | |
+
+- **The outcomes do not depend on the baseline at five runs either.** With NCSA the slopes are a little steeper
+  (count R_P +2.8 percent, R_G +2.6 percent; TopK R_P +2.8 percent, R_G +1.0 percent). The count's Δ rises 4.6
+  percent and its share is unchanged (0.096 against 0.095); TopK's Δ rises 13.2 percent, as it did at three runs,
+  but Δ's size is not compared between the baselines at 50 epochs (see TopK convergence below).
+- **Against the three-run NCSA baseline** (week 4 C4): the estimates move little (count R_P +2.1 percent, TopK R_P
+  +5.0 percent, TopK Δ +1.2 percent) and the intervals are about 30 percent narrower (count R_P half-width 20.27
+  against 29.63).
+- **TopK convergence (decided November 18, on #82's question):** no NCSA model has had a 150-epoch refit, and none
+  is needed. The row's outcome, not reproduced, rests on R_P alone (+117.538 [+92.215, +142.861]). #82's late-decline
+  check shows that the ε = 0 fits are the furthest from converged (decline 0.0839 against 0.0401 at ε = 0.03
+  standardized, 0.0582 against 0.0335 rescaled), so longer training would lower the ε = 0 error the most and steepen
+  the rise, as both refits did (#52, #72): a refit could only move R_P further from zero. Δ's size is not compared
+  between the T4 and NCSA baselines at 50 epochs: the refits moved the normalized rise by 16 to 27 percent, more
+  than the 13 percent difference between the baselines. B2 confirmed this baseline against `76035a5` (#82).
+
+Files: `c4_values_ncsax5_ref.csv`, `c4_primary_ncsax5_ref.json/.md`, `c4_slopes_ncsax5_ref.png`. Written with
+`c4_primary.py --reference ncsa --five-run --topk-convergence-posted --b2-confirmed 76035a5`.
+
 ## Rechecking it (B2)
 
 All of decision.py's inputs are in `c4_values_t4x5_ref.csv`. From a clean checkout:

@@ -1,0 +1,412 @@
+{
+ "reference_group": "ncsax5",
+ "reference_norms": {
+  "layer4.1": {
+   "clean": 4.9882908407320725,
+   "adversarial": 4.9882908407320725
+  },
+  "layer3.1": {
+   "clean": 0.8162118244621966,
+   "adversarial": 0.8162118244621966
+  },
+  "layer2.1": {
+   "clean": 1.1053433803384516,
+   "adversarial": 1.1053433803384516
+  },
+  "layer1.1": {
+   "clean": 0.9850848212607826,
+   "adversarial": 0.9850848212607826
+  },
+  "relu": {
+   "clean": 0.7851668444739377,
+   "adversarial": 0.7851668444739377
+  }
+ },
+ "reference_definition": "per stage and input, the mean over ncsa runs [0, 1, 2, 3, 4] (epsilon = 0) of their mean activation norm (count.mean_activation_norm)",
+ "reference_models": [
+  {
+   "model": "set_b_ncsa_controls/cifar10_resnet18/batch128/eps_0.0/run_0/model.pt",
+   "run": 0,
+   "norms": {
+    "layer4.1": {
+     "clean": 5.010253249121033,
+     "adversarial": 5.010253249121033
+    },
+    "layer3.1": {
+     "clean": 0.8256147212755018,
+     "adversarial": 0.8256147212755018
+    },
+    "layer2.1": {
+     "clean": 1.1086070782718633,
+     "adversarial": 1.1086070782718633
+    },
+    "layer1.1": {
+     "clean": 0.9683406928853792,
+     "adversarial": 0.9683406928853792
+    },
+    "relu": {
+     "clean": 0.7881135368194192,
+     "adversarial": 0.7881135368194192
+    }
+   }
+  },
+  {
+   "model": "set_b_ncsa_controls/cifar10_resnet18/batch128/eps_0.0/run_1/model.pt",
+   "run": 1,
+   "norms": {
+    "layer4.1": {
+     "clean": 4.984523847802466,
+     "adversarial": 4.984523847802466
+    },
+    "layer3.1": {
+     "clean": 0.8284474252997683,
+     "adversarial": 0.8284474252997683
+    },
+    "layer2.1": {
+     "clean": 1.1220829594095512,
+     "adversarial": 1.1220829594095512
+    },
+    "layer1.1": {
+     "clean": 1.0414024948969534,
+     "adversarial": 1.0414024948969534
+    },
+    "relu": {
+     "clean": 0.7996409176719737,
+     "adversarial": 0.7996409176719737
+    }
+   }
+  },
+  {
+   "model": "set_b_ncsa_controls/cifar10_resnet18/batch128/eps_0.0/run_2/model.pt",
+   "run": 2,
+   "norms": {
+    "layer4.1": {
+     "clean": 4.975936452092945,
+     "adversarial": 4.975936452092945
+    },
+    "layer3.1": {
+     "clean": 0.8315264261230096,
+     "adversarial": 0.8315264261230096
+    },
+    "layer2.1": {
+     "clean": 1.1061562682742494,
+     "adversarial": 1.1061562682742494
+    },
+    "layer1.1": {
+     "clean": 0.9584363148259539,
+     "adversarial": 0.9584363148259539
+    },
+    "relu": {
+     "clean": 0.7751650582916376,
+     "adversarial": 0.7751650582916376
+    }
+   }
+  },
+  {
+   "model": "set_b_ncsa_controls/cifar10_resnet18/batch128/eps_0.0/run_3/model.pt",
+   "run": 3,
+   "norms": {
+    "layer4.1": {
+     "clean": 4.985425574446296,
+     "adversarial": 4.985425574446296
+    },
+    "layer3.1": {
+     "clean": 0.7978505035546999,
+     "adversarial": 0.7978505035546999
+    },
+    "layer2.1": {
+     "clean": 1.1134443828774232,
+     "adversarial": 1.1134443828774232
+    },
+    "layer1.1": {
+     "clean": 0.9770796692929135,
+     "adversarial": 0.9770796692929135
+    },
+    "relu": {
+     "clean": 0.7820383268256955,
+     "adversarial": 0.7820383268256955
+    }
+   }
+  },
+  {
+   "model": "set_b_ncsa_controls/cifar10_resnet18/batch128/eps_0.0/run_4/model.pt",
+   "run": 4,
+   "norms": {
+    "layer4.1": {
+     "clean": 4.9853150801976245,
+     "adversarial": 4.9853150801976245
+    },
+    "layer3.1": {
+     "clean": 0.7976200460580034,
+     "adversarial": 0.7976200460580034
+    },
+    "layer2.1": {
+     "clean": 1.0764262128591704,
+     "adversarial": 1.0764262128591704
+    },
+    "layer1.1": {
+     "clean": 0.9801649344027128,
+     "adversarial": 0.9801649344027128
+    },
+    "relu": {
+     "clean": 0.7808763827609627,
+     "adversarial": 0.7808763827609627
+    }
+   }
+  }
+ ],
+ "models": [
+  {
+   "group": "adversarial",
+   "epsilon": 0.01,
+   "run": 0,
+   "stage": "layer4.1",
+   "reference_norm_clean": 4.9882908407320725,
+   "mean_norm_clean": 6.0042400636514985,
+   "scale_clean": 0.8307947030516343,
+   "reference_norm_adversarial": 4.9882908407320725,
+   "mean_norm_adversarial": 5.853771471660239,
+   "scale_adversarial": 0.8521499113659967
+  },
+  {
+   "group": "adversarial",
+   "epsilon": 0.01,
+   "run": 1,
+   "stage": "layer4.1",
+   "reference_norm_clean": 4.9882908407320725,
+   "mean_norm_clean": 5.928213036413708,
+   "scale_clean": 0.8414493220961835,
+   "reference_norm_adversarial": 4.9882908407320725,
+   "mean_norm_adversarial": 5.764377177858188,
+   "scale_adversarial": 0.8653651013491663
+  },
+  {
+   "group": "adversarial",
+   "epsilon": 0.01,
+   "run": 2,
+   "stage": "layer4.1",
+   "reference_norm_clean": 4.9882908407320725,
+   "mean_norm_clean": 5.809435435131326,
+   "scale_clean": 0.8586532885048422,
+   "reference_norm_adversarial": 4.9882908407320725,
+   "mean_norm_adversarial": 5.657442261772791,
+   "scale_adversarial": 0.8817219177715415
+  },
+  {
+   "group": "adversarial",
+   "epsilon": 0.01,
+   "run": 3,
+   "stage": "layer4.1",
+   "reference_norm_clean": 4.9882908407320725,
+   "mean_norm_clean": 5.967496456246131,
+   "scale_clean": 0.8359101471289301,
+   "reference_norm_adversarial": 4.9882908407320725,
+   "mean_norm_adversarial": 5.797978974653163,
+   "scale_adversarial": 0.8603499361655539
+  },
+  {
+   "group": "adversarial",
+   "epsilon": 0.01,
+   "run": 4,
+   "stage": "layer4.1",
+   "reference_norm_clean": 4.9882908407320725,
+   "mean_norm_clean": 5.9196498089905205,
+   "scale_clean": 0.8426665430708522,
+   "reference_norm_adversarial": 4.9882908407320725,
+   "mean_norm_adversarial": 5.765645711102717,
+   "scale_adversarial": 0.8651747073404601
+  },
+  {
+   "group": "adversarial",
+   "epsilon": 0.02,
+   "run": 0,
+   "stage": "layer4.1",
+   "reference_norm_clean": 4.9882908407320725,
+   "mean_norm_clean": 6.133493189919656,
+   "scale_clean": 0.8132870920816031,
+   "reference_norm_adversarial": 4.9882908407320725,
+   "mean_norm_adversarial": 6.00963712887128,
+   "scale_adversarial": 0.8300485925793267
+  },
+  {
+   "group": "adversarial",
+   "epsilon": 0.02,
+   "run": 1,
+   "stage": "layer4.1",
+   "reference_norm_clean": 4.9882908407320725,
+   "mean_norm_clean": 6.187028179727792,
+   "scale_clean": 0.8062498983076459,
+   "reference_norm_adversarial": 4.9882908407320725,
+   "mean_norm_adversarial": 6.04071007409498,
+   "scale_adversarial": 0.8257788868437654
+  },
+  {
+   "group": "adversarial",
+   "epsilon": 0.02,
+   "run": 2,
+   "stage": "layer4.1",
+   "reference_norm_clean": 4.9882908407320725,
+   "mean_norm_clean": 6.278601096560789,
+   "scale_clean": 0.7944908051993451,
+   "reference_norm_adversarial": 4.9882908407320725,
+   "mean_norm_adversarial": 6.140222311673109,
+   "scale_adversarial": 0.8123958038536956
+  },
+  {
+   "group": "adversarial",
+   "epsilon": 0.02,
+   "run": 3,
+   "stage": "layer4.1",
+   "reference_norm_clean": 4.9882908407320725,
+   "mean_norm_clean": 6.0845013415918325,
+   "scale_clean": 0.8198356053656538,
+   "reference_norm_adversarial": 4.9882908407320725,
+   "mean_norm_adversarial": 5.954573397878139,
+   "scale_adversarial": 0.837724301544357
+  },
+  {
+   "group": "adversarial",
+   "epsilon": 0.02,
+   "run": 4,
+   "stage": "layer4.1",
+   "reference_norm_clean": 4.9882908407320725,
+   "mean_norm_clean": 6.17717713306962,
+   "scale_clean": 0.8075356644748254,
+   "reference_norm_adversarial": 4.9882908407320725,
+   "mean_norm_adversarial": 6.054272352970952,
+   "scale_adversarial": 0.8239290454589838
+  },
+  {
+   "group": "adversarial",
+   "epsilon": 0.03,
+   "run": 0,
+   "stage": "layer4.1",
+   "reference_norm_clean": 4.9882908407320725,
+   "mean_norm_clean": 6.3327972251095295,
+   "scale_clean": 0.787691546628638,
+   "reference_norm_adversarial": 4.9882908407320725,
+   "mean_norm_adversarial": 6.235714227532725,
+   "scale_adversarial": 0.7999550105595172
+  },
+  {
+   "group": "adversarial",
+   "epsilon": 0.03,
+   "run": 1,
+   "stage": "layer4.1",
+   "reference_norm_clean": 4.9882908407320725,
+   "mean_norm_clean": 6.155950192414846,
+   "scale_clean": 0.8103202080612147,
+   "reference_norm_adversarial": 4.9882908407320725,
+   "mean_norm_adversarial": 6.045147960073806,
+   "scale_adversarial": 0.825172663047799
+  },
+  {
+   "group": "adversarial",
+   "epsilon": 0.03,
+   "run": 2,
+   "stage": "layer4.1",
+   "reference_norm_clean": 4.9882908407320725,
+   "mean_norm_clean": 6.2972059662748325,
+   "scale_clean": 0.7921435105421746,
+   "reference_norm_adversarial": 4.9882908407320725,
+   "mean_norm_adversarial": 6.179008525080372,
+   "scale_adversarial": 0.807296319544597
+  },
+  {
+   "group": "adversarial",
+   "epsilon": 0.03,
+   "run": 3,
+   "stage": "layer4.1",
+   "reference_norm_clean": 4.9882908407320725,
+   "mean_norm_clean": 6.478463388585991,
+   "scale_clean": 0.7699805558090578,
+   "reference_norm_adversarial": 4.9882908407320725,
+   "mean_norm_adversarial": 6.356598761725166,
+   "scale_adversarial": 0.7847421282538624
+  },
+  {
+   "group": "adversarial",
+   "epsilon": 0.03,
+   "run": 4,
+   "stage": "layer4.1",
+   "reference_norm_clean": 4.9882908407320725,
+   "mean_norm_clean": 6.350127903063909,
+   "scale_clean": 0.7855417901622492,
+   "reference_norm_adversarial": 4.9882908407320725,
+   "mean_norm_adversarial": 6.244144093383895,
+   "scale_adversarial": 0.7988750365350334
+  },
+  {
+   "group": "ncsa",
+   "epsilon": 0.0,
+   "run": 0,
+   "stage": "layer4.1",
+   "reference_norm_clean": 4.9882908407320725,
+   "mean_norm_clean": 5.010253249121033,
+   "scale_clean": 0.9956165073306797,
+   "reference_norm_adversarial": 4.9882908407320725,
+   "mean_norm_adversarial": 5.010253249121033,
+   "scale_adversarial": 0.9956165073306797
+  },
+  {
+   "group": "ncsa",
+   "epsilon": 0.0,
+   "run": 1,
+   "stage": "layer4.1",
+   "reference_norm_clean": 4.9882908407320725,
+   "mean_norm_clean": 4.984523847802466,
+   "scale_clean": 1.0007557377684666,
+   "reference_norm_adversarial": 4.9882908407320725,
+   "mean_norm_adversarial": 4.984523847802466,
+   "scale_adversarial": 1.0007557377684666
+  },
+  {
+   "group": "ncsa",
+   "epsilon": 0.0,
+   "run": 2,
+   "stage": "layer4.1",
+   "reference_norm_clean": 4.9882908407320725,
+   "mean_norm_clean": 4.975936452092945,
+   "scale_clean": 1.002482826852407,
+   "reference_norm_adversarial": 4.9882908407320725,
+   "mean_norm_adversarial": 4.975936452092945,
+   "scale_adversarial": 1.002482826852407
+  },
+  {
+   "group": "ncsa",
+   "epsilon": 0.0,
+   "run": 3,
+   "stage": "layer4.1",
+   "reference_norm_clean": 4.9882908407320725,
+   "mean_norm_clean": 4.985425574446296,
+   "scale_clean": 1.0005747285247748,
+   "reference_norm_adversarial": 4.9882908407320725,
+   "mean_norm_adversarial": 4.985425574446296,
+   "scale_adversarial": 1.0005747285247748
+  },
+  {
+   "group": "ncsa",
+   "epsilon": 0.0,
+   "run": 4,
+   "stage": "layer4.1",
+   "reference_norm_clean": 4.9882908407320725,
+   "mean_norm_clean": 4.9853150801976245,
+   "scale_clean": 1.0005969052079111,
+   "reference_norm_adversarial": 4.9882908407320725,
+   "mean_norm_adversarial": 4.9853150801976245,
+   "scale_adversarial": 1.0005969052079111
+  }
+ ],
+ "scale_definition": "scale = reference_norm / the model's own mean norm, applied separately to clean and adversarial activations (count.apply_condition, 'rescale')",
+ "sources": {
+  "reference": "week4_c1/ncsax5_ref/reference.json",
+  "reference_model_norms": [
+   "week4_c1/norms/ncsa/eps_0.0/run_0.json",
+   "week4_c1/norms/ncsa/eps_0.0/run_1.json",
+   "week4_c1/norms/ncsa/eps_0.0/run_2.json",
+   "week4_c1/norms/ncsa/eps_0.0/run_3.json",
+   "week4_c1/norms/ncsa/eps_0.0/run_4.json"
+  ],
+  "per_model": "week4_c1/<reference>_ref/<group>/eps_<e>/run_<r>/<stage>/count_rescale.json"
+ }
+}
