@@ -182,7 +182,7 @@
   "week4_c1/t4_ref/adversarial/eps_0.03/run_3/layer4.1",
   "week4_c1/t4_ref/adversarial/eps_0.03/run_4/layer4.1"
  ],
- "status": "to be posted once B2 confirms",
+ "status": "B2 confirmed (against 76035a5)",
  "measures": {
   "count": {
    "measure": "count",
@@ -483,8 +483,7 @@
    "norm_ratio": 1.2675501763970687,
    "outcome": "not reproduced",
    "share": null,
-   "models": 20,
-   "pending": "B2's convergence check (week 5 B2) not yet posted"
+   "models": 20
   }
  }
 }
