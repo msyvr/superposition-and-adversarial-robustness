@@ -68,3 +68,35 @@ HF_TOKEN=... uv run --with huggingface_hub --with matplotlib python scripts/set_
 HF_TOKEN=... uv run --with torchvision --with nnsight --with huggingface_hub \
     python scripts/set_b/week5_b2/b2_x2_topk_refit.py --work <a folder outside the repository>
 ```
+
+## The five-run NCSA baseline's fits (November 17)
+
+The NCSA baseline at five runs (#79), reported beside the registered outcome, reads two groups of TopK fits that the
+check above did not cover: the five NCSA ε = 0 models' own standardized fits (`week4_c1/ncsa_ref/ncsa/`) and all
+twenty models' fits rescaled to the five NCSA models' mean norm (`week4_c1/ncsax5_ref/`). `b2_ncsa_late_decline.py`
+makes the same comparison on the forty fits' files that baseline reads (25 of them new), at Hugging Face revision
+`d8bc0e0`, with the same file checks. Every file checks out, and each k = 16 error equals its committed value (#79's
+head `76035a5` for the new fits, #68's merge for the fifteen registered standardized ones).
+
+At k = 16, over all twenty models (`b2_ncsa_late_decline.md`):
+
+| Condition | ε = 0 | ε = 0.03 | Seed spread | ε range / seed spread | Registered fits (#72) |
+| --- | --- | --- | --- | --- | --- |
+| standardize | 0.0839 | 0.0401 | 0.0043 | 10.2 | 12.3 |
+| rescale | 0.0582 | 0.0335 | 0.0025 | 10.0 | 12.1 |
+
+- **The decline differs by ε at the size the registered fits showed, in the same direction.** The ε = 0 fits are the
+  furthest from converged in both conditions, so the 50-epoch values understate the rise, as for the registered
+  primary.
+- **The NCSA ε = 0 models' fits decline like the T4 ones:** 0.0839 against 0.0804 standardized, 0.0582 against 0.0598
+  rescaled.
+- **No 150-epoch refit was run on an NCSA model.** That the outcome does not depend on the 50-epoch cap is an
+  inference from the two refits of T4 models (run 0 in week 4, run 3 above), not a measurement on these fits. Whether
+  the baseline needs its own refit is the mentor's decision.
+- **At k = 8, standardized, NCSA run 0's two fits end above their epoch-41 loss** (declines of −0.011 and −0.017). No
+  registered fit does. k = 8 is not the k the outcome reads.
+
+```bash
+git fetch origin pull/79/head      # while #79 is open
+HF_TOKEN=... uv run --with huggingface_hub --with matplotlib python scripts/set_b/week5_b2/b2_ncsa_late_decline.py
+```

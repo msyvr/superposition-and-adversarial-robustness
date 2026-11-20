@@ -62,6 +62,26 @@ primary files, each by the same three routes and the same 21 checks. All four ag
   The check reads pass A's file and passes; the two passes' norms are compared at a limit of 1e-6.
 - **The five-run TopK outcome** also waits on the late-decline check on runs 3 and 4 (`../week5_b2/`, #72).
 
+**November 17 (week 5 B2): the NCSA baseline at five runs.** A fifth version, `ncsax5_ref`, rechecks Ashlesha's
+`c4_primary_ncsax5_ref.json` (#79, read at its head `76035a5`; the pull request was open when this ran). The same
+three routes and the same 21 checks; all agree (`b2_recheck_ncsax5_ref.md`).
+
+| Measure | R_P | R_G | Δ | Norm ratio | Outcome |
+| --- | --- | --- | --- | --- | --- |
+| count (raw vs rescale) | +167.830 [+147.560, +188.100] | +151.679 [+133.804, +169.553] | +16.151 [+13.160, +19.143] | 1.2676 | remains (share 0.096) |
+| TopK error, k = 16 (standardize vs rescale) | +117.538 [+92.215, +142.861] | +98.032 [+72.831, +123.234] | +19.506 [+16.083, +22.928] | 1.2676 | not reproduced |
+
+- **Where each number comes from.** P for the fifteen nonzero-ε models is the registered value
+  (`week5_c4/c1_values_t4_ref.csv` at #68's merge `170db18`, the file `t4x5_ref` reads). P for the five NCSA models
+  is from their own fits (`week5_c4/c1_values_ncsa_ref.csv` at `76035a5`). G and both norms for all twenty are from
+  the five-run NCSA rescale (`week5_c4/c1_values_ncsax5_ref.csv` at `76035a5`).
+- **The reference.** The rescale's reference norm is the mean of the five NCSA models' clean norms as
+  `c1_values_ncsa_ref.csv` records them, and it passes at the 1e-12 limit.
+- **Not covered here:** the TopK row's convergence. The NCSA models' own standardized fits and the twenty
+  NCSA-rescaled fits are new fits, and week 5 B2's late-decline check on them is a separate run that reads Hugging
+  Face. Until it is posted, the NCSA TopK row stays pending. The count row does not depend on it.
+- **To rerun before #79 merges:** `git fetch origin pull/79/head`.
+
 ## 2. The TopK fits' late decline by ε
 
 `b2_topk_late_decline.py` reads C1's 24 `topk_<condition>.json` files from Hugging Face at a pinned revision
@@ -157,7 +177,7 @@ after every fit and skips finished fits on a rerun.
 | File | What it is |
 | --- | --- |
 | `b2_recheck.py` | the recheck, routes A to C, and C1's consistency checks |
-| `b2_recheck_<version>.json`, `.md` | every check, with the files read and their SHA-256, for `t4_ref`, `ncsa_ref`, `ncsa_ref_same_run` and `t4x5_ref` |
+| `b2_recheck_<version>.json`, `.md` | every check, with the files read and their SHA-256, for `t4_ref`, `ncsa_ref`, `ncsa_ref_same_run`, `t4x5_ref` and `ncsax5_ref` |
 | `b2_topk_late_decline.py` | the late decline from C1's TopK files |
 | `b2_topk_late_decline.json`, `.md`, `.png` | per fit and by ε, with the files read |
 | `b2_topk_refit.py` | the 150-epoch refit |

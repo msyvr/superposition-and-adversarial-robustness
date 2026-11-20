@@ -86,16 +86,26 @@ def two_files(g_norm_shift: float = 0.0) -> dict:
 
 
 def test_every_version_names_committed_files_and_its_reference_group():
-    assert list(b2.VERSIONS) == ["t4_ref", "ncsa_ref", "ncsa_ref_same_run", "t4x5_ref"]
+    assert list(b2.VERSIONS) == ["t4_ref", "ncsa_ref", "ncsa_ref_same_run", "t4x5_ref", "ncsax5_ref"]
     for version in b2.VERSIONS.values():
         assert version.reference_group in version.groups()
-        assert (ROOT / version.c4_values).exists() and (ROOT / version.c4_primary).exists()
-        assert all((ROOT / source.path).exists() for source in version.sources())
+        named = [(version.c4_ref, version.c4_values), (version.c4_ref, version.c4_primary),
+                 *((source.ref, source.path) for source in version.sources())]
+        for ref, path in named:         # read through git: a version may pin a pull request's head, not yet on main
+            assert b2.git("cat-file", "-t", f"{ref}:{path}").decode().strip() == "blob"
     registered, same_run = b2.VERSIONS["ncsa_ref"], b2.VERSIONS["ncsa_ref_same_run"]
     assert dict(registered.p_sources)["adversarial"].reference == "t4"      # the registered run's P values
     assert dict(same_run.p_sources)["adversarial"].reference == "ncsa"
     five = b2.VERSIONS["t4x5_ref"]
     assert five.g_source.reference == "t4x5" and five.reference_source.reference == "t4"
+
+
+def test_the_five_run_ncsa_baseline_takes_p_from_the_registered_and_own_fits_and_g_from_its_rescale():
+    ncsa5 = b2.VERSIONS["ncsax5_ref"]
+    p = dict(ncsa5.p_sources)
+    assert p["adversarial"] == dict(b2.VERSIONS["t4x5_ref"].p_sources)["adversarial"]   # the registered P values
+    assert p["ncsa"].reference == "ncsa" and ncsa5.g_source.reference == "ncsax5"
+    assert ncsa5.reference_group == "ncsa" and ncsa5.reference_source == p["ncsa"]
 
 
 def test_route_b_takes_p_from_its_groups_file_and_g_and_norms_from_the_g_file():

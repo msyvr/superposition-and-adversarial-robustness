@@ -2,12 +2,13 @@
 
 Written by team iuha (Track B). Confirms every number in each of C's primary files. C's files are read through git at
 pinned commits, so the output names exactly what was checked, and the check runs from any clean checkout that has the
-commits. Four versions (VERSIONS below):
+commits. Five versions (VERSIONS below):
 
   t4_ref             week 4: the primary at three runs, T4 baseline (#43, C1 from #42)
   ncsa_ref           week 4: A7's NCSA baseline, the nonzero-ε models' P values from the registered run (#64)
   ncsa_ref_same_run  week 4: the same, with P and G both from the NCSA-reference run (#64)
   t4x5_ref           week 5: the registered primary at five runs, twenty models (#69, C1 from #68)
+  ncsax5_ref         week 5: the NCSA baseline at five runs, reported beside the registered outcome (#79)
 
 Each number in C's primary file is reached three ways:
 
@@ -34,7 +35,7 @@ the reference group's ε = 0 clean norms, as the file the version names records 
 reference over its own norm. Where P and G come from different runs, the two runs' clean norms are compared too
 (the activations are extracted again in each run, so they agree only to float precision).
 
-  uv run python scripts/set_b/week4_b2/b2_recheck.py                  # all four versions
+  uv run python scripts/set_b/week4_b2/b2_recheck.py                  # all five versions
   uv run python scripts/set_b/week4_b2/b2_recheck.py --versions t4x5_ref
 
 Writes b2_recheck_<version>.json and .md beside this script and exits 1 if any check fails. No GPU, no network.
@@ -64,6 +65,7 @@ C1_WEEK4 = "2281ce8a6bb44a6bfbe1070c283e8e7c087f8ce1"  # PR #42's head, approved
 NCSA = "03b43bc2b41958c9124491a920039ac85c405bf8"      # PR #64's merge: A7's NCSA baseline and C1's NCSA files
 C5 = "f989fe80408741df23117702dbc38e95392d5054"        # PR #69's merge: the primary at five runs
 C4_WEEK5 = "170db18f6c6e428c4111f38dab41b6b6a959c770"  # PR #68's merge: C1 on runs 3 and 4, and the five-run reference
+NCSA_FIVE = "76035a5e6885ba3b809b61b80f8b88b2f4e80220"  # PR #79's head (open on November 17): the NCSA baseline at five runs
 
 
 @dataclass(frozen=True)
@@ -102,6 +104,8 @@ _T4_NCSA = Source(_W4 + "c1_values_t4_ref.csv", NCSA, "t4")
 _NCSA = Source(_W4 + "c1_values_ncsa_ref.csv", NCSA, "ncsa")
 _T4_FIVE = Source(_W5 + "c1_values_t4_ref.csv", C4_WEEK5, "t4")
 _T4X5 = Source(_W5 + "c1_values_t4x5_ref.csv", C4_WEEK5, "t4x5")
+_NCSA_FIVE = Source(_W5 + "c1_values_ncsa_ref.csv", NCSA_FIVE, "ncsa")
+_NCSAX5 = Source(_W5 + "c1_values_ncsax5_ref.csv", NCSA_FIVE, "ncsax5")
 _C4, _C5 = "scripts/set_b/week4_c4/", "scripts/set_b/week5_c5/"
 VERSIONS = {v.name: v for v in (
     Version("t4_ref", "the primary at three runs (T4 baseline)", 4, C4_WEEK4, _C4 + "c4_values_t4_ref.csv",
@@ -115,6 +119,9 @@ VERSIONS = {v.name: v for v in (
     Version("t4x5_ref", "the primary at five runs (T4 baseline, five-run reference)", 5, C5,
             _C5 + "c4_values_t4x5_ref.csv", _C5 + "c4_primary_t4x5_ref.json",
             (("t4", _T4_FIVE), ("adversarial", _T4_FIVE)), _T4X5, "t4", _T4_FIVE),
+    Version("ncsax5_ref", "the NCSA baseline at five runs (five-run NCSA reference)", 5, NCSA_FIVE,
+            _C5 + "c4_values_ncsax5_ref.csv", _C5 + "c4_primary_ncsax5_ref.json",
+            (("ncsa", _NCSA_FIVE), ("adversarial", _T4_FIVE)), _NCSAX5, "ncsa", _NCSA_FIVE),
 )}
 # measure -> (P's condition, G's condition, C1's column)
 MEASURES = {"count": ("raw", "rescale", "count"), "topk": ("standardize", "rescale", "topk_k16")}
@@ -434,7 +441,8 @@ def main() -> int:
     try:
         agreed = [run(VERSIONS[name], args.out_dir) for name in args.versions]
     except subprocess.CalledProcessError as error:
-        sys.exit(f"cannot read C's files ({error}); run: git fetch origin")
+        sys.exit(f"cannot read C's files ({error}); run: git fetch origin, and for ncsax5_ref while #79 is open: "
+                 "git fetch origin pull/79/head")
     return 0 if all(agreed) else 1
 
 
