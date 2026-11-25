@@ -1,42 +1,63 @@
-# Team iuha: Algoverse Fall 2026
+# Superposition and Adversarial Robustness Under Controlled Scale
 
-Project: **Superposition and robustness** (working title; the paper's title is set once the team chooses between the two plans in the research doc).
+Code and result files for the paper of that title by Indranil Das, Ashlesha Chaudhari, Umamaheswar Edara and Monica Spisar (arXiv link to be added).
 
-A layer with fewer dimensions than concepts stores several concepts per direction. Elhage et al. (2022) showed this reduces error when concepts are rarely active; under noise it should cost. Indranil's derivations give the exact boundary at which sharing stops reducing error, for codes chosen in advance, and show that the answer depends on how the two codes being compared are given the same resources. The project maps that boundary in codes that training selects, and tests, on both published groups' own models, why two published measures of superposition disagree about whether adversarial training reduces it.
+Two published measures disagree on how adversarial training affects superposition: one finds that it falls, the other that it rises. Adversarial training changes the size of weights and activations, and each measure responds to size, so the paper tests the role of scale with a global rescale of activations to a common norm and a preregistered decision rule. In Gorton and Lewis's toy model, a weight penalty that shrinks the weights as much as adversarial training does is at least as robust, so the fall of both weight measures is a scale artifact. On twenty CIFAR-10 ResNet-18s, the effective feature count still rises under the rescale, and the normalized TopK error also rises, opposite to its published fall.
 
-## Links
+The preregistration is `docs/prereg.md`, frozen at commit `a0564d7` (October 30, 2026, pull request #13); later changes are dated sections in the same file.
 
-- Research doc: _to add_
-- Overleaf (Indranil's derivations and reading notes): _to add_
-- Slack channel: _to add_
+## Setup
 
-## Team
-
-- Monica (mentor): [@msyvr](https://github.com/msyvr)
-- Indranil: _handle to add_
-- Umamaheswar Edara: _handle to add_
-- Ashlesha Chaudhari: _handle to add_
-
-## Meetings
-
-_To add._
-
-## Setup (once)
-
-New to git and the terminal? Start with `docs/github-from-zero.md`.
-
-Install [uv](https://docs.astral.sh/uv/) if you do not have it, then:
+Install [uv](https://docs.astral.sh/uv/), then:
 
 ```
-gh repo clone msyvr/iuha
+git clone https://github.com/msyvr/iuha.git
 cd iuha
 uv sync
 uv run pytest
 ```
 
-`uv sync` creates `.venv` with the exact locked versions in `uv.lock`, so everyone runs the same thing. Use uv for everything: to add a dependency, `uv add <package>`, and commit `pyproject.toml` and `uv.lock` together. Run anything with `uv run <command>`, for example `uv run python scripts/verify_project1_numbers.py`.
+`uv sync` installs the exact versions locked in `uv.lock`. Run any script with `uv run python <script>`. Model checkpoints are not in the repository; the trained CIFAR-10 checkpoints will be released on Hugging Face, and the released ImageNet models come from Salman et al. (2020).
 
-## Working conventions
+## Results in the paper and their files
+
+Each result's code sits beside its result files; the pull request that added them has the review discussion.
+
+| Result | Pull request | Files |
+|---|---|---|
+| Toy model: the weight-penalty arm matched on FPD is at least as robust as adversarial training (Figure 3) | #26 | `scripts/toy/week3_b9/` (`outcome_fpd.json`, `outcome_interference.json`) |
+| CIFAR-10 ResNet-18s, five runs: the effective count's rise remains under the rescale; the TopK error rises (Figure 4) | #69, rechecked in #73 | `scripts/set_b/week5_c5/c4_primary_t4x5_ref.json`, `c4_values_t4x5_ref.csv`; `scripts/set_b/week4_b2/b2_recheck_ncsa_ref.json` |
+| The count's response to a fixed penalty, and the calibration of scale's share | #33, #36 | `scripts/set_b/week3_c4/p5_counts.md`; `scripts/set_b/week4_c3/c3_calibration.md` |
+| The count's rise as a change in spread (mean removal) | #65 | `scripts/exact/week5_a5/results_20/mean_removed_slopes.json` |
+| The TopK error's convergence | #52, #72 | `scripts/set_b/week4_b2/README.md`; `scripts/set_b/week5_b2/b2_x2_late_decline.md`, `b2_x2_topk_refit.md` |
+| ImageNet ResNet-50s (Figure 5) | #53, #54, #67 | `scripts/set_a/week3_c6/set_a_c6_resnet50.json`; `scripts/set_a/week3_c7/set_a_c7_resnet50.json`; `scripts/set_a/week5_b2/b2_set_a_late_decline.json` |
+| ImageNet ResNet-18s, preliminary (Figure 5) | #78 | `scripts/set_a/week5_resnet18/outcome.json` |
+| Training-platform control | #64 | `scripts/set_b/week4_c4/c4_primary_ncsa_ref.json` |
+| Penalty-form sensitivity | #50 | `scripts/exact/week4_a8_full/results/a8_full_c4.json` |
+| Robustness readouts | #57, #71 | `scripts/set_b/week5_c1/noise_accuracy.json`; `scripts/set_a/week5_c3/set_a_robustness_resnet50.json` |
+| Figures 1, 2 and 5 | #84 | `scripts/paper/` |
+| Figure 4 | #83 | `scripts/set_b/week6_c1/figures.py` |
+
+The measures are in `src/iuha/measures/` and the registered decision rule in `src/iuha/decision.py`.
+
+## Authors
+
+Indranil Das, Ashlesha Chaudhari and Umamaheswar Edara contributed equally; Monica Spisar supervised the project.
+
+## Repository layout
+
+- `src/iuha/`: shared code (risk formulas, measures, config loader)
+- `src/iuha/toy/`: the toy model of Gorton and Lewis (2025), Section 3. Its training and metric code is copied from [Brokttv/Robustness-Superposition-causality](https://github.com/Brokttv/Robustness-Superposition-causality) (MIT license, commit `26fadfa8`), with the license notice kept at the top of each copied file; `src/iuha/toy/__init__.py` lists every change made to it. The [fpernice-google/superposition-adversarial-toy](https://github.com/fpernice-google/superposition-adversarial-toy) reproduction has no license, so its code is read and never copied
+- `scripts/`: runnable entry points, one folder per track or model set: `scripts/exact/` (Track A), `scripts/toy/` (Track B), `scripts/set_b/` and `scripts/set_a/` (Track C), and `scripts/set_c/` (set (c)). Within a folder, one subfolder per task, named by week and task (for example `scripts/set_b/week1_c2/`).
+- `tests/`: `uv run pytest`; `test_reference_boundaries.py` recomputes the two-concept and five-concept crossings in Indranil Das's derivation notes
+- `docs/`: `prereg.md` (the preregistration), `claims.md` (claims mapped to committed results) and `literature-check.md` (the prior-work search)
+- `config.toml`: the one file of values
+
+**Where new work goes, and why.** Each task gets its own folder, named by week and task, inside its track's folder: `scripts/exact/` (Track A), `scripts/toy/` (Track B), `scripts/set_b/` and `scripts/set_a/` (Track C), and `scripts/set_c/` (set (c)); for example `scripts/exact/week1_a1/` and `scripts/set_b/week1_c2/`. By week 10 there would be 60 to 80 task folders in one directory; grouping them by track keeps each part of the project together across all ten weeks, so any number in the paper can be traced to its script.
+
+Indranil Das's earlier code, from which the project started, is in [niluiuc/monosemanticity_experiment](https://github.com/niluiuc/monosemanticity_experiment).
+
+## Development conventions
 
 1. Code is merged by pull request. The mentor reviews every pull request and posts comments. One teammate is also tagged as reviewer (Ashlesha for Indranil's, Mahesh for Ashlesha's, Indranil for Mahesh's) and has one day to look before the author can merge; teammates still read anything they are tagged on after that. The author merges once the mentor's comments are addressed and the teammate has approved or the day has passed. Reviews check the pull request against these conventions and the repo layout below. Before opening a pull request, run `uv run ruff check` and `uv run pytest`. There is no CI; the checks run locally.
 2. Every task ends with its code and its results committed: the script or notebook that ran, and the small files recording what it produced. A result that exists only in Slack, on Kaggle or on a laptop is not done.
@@ -50,17 +71,6 @@ uv run pytest
    - Anything an agent posts in a pull request or in Slack says so at the start (for example, "From my agent: …"), and its owner checks any claim it makes about the repo (that commits are pushed, tests pass, a result exists) before it is posted.
    - A pull request merged without meeting these conditions is reviewed after the fact, any fix comes in a follow-up pull request, and no result computed with its code is used until that review is done.
 
-## Repo layout
-
-- `src/iuha/`: shared code (risk formulas, measures, config loader)
-- `src/iuha/toy/`: the toy model of Gorton and Lewis (2025), Section 3. Its training and metric code is copied from [Brokttv/Robustness-Superposition-causality](https://github.com/Brokttv/Robustness-Superposition-causality) (MIT license, commit `26fadfa8`), with the license notice kept at the top of each copied file; `src/iuha/toy/__init__.py` lists every change made to it. The [fpernice-google/superposition-adversarial-toy](https://github.com/fpernice-google/superposition-adversarial-toy) reproduction has no license, so its code is read and never copied
-- `scripts/`: runnable entry points, one folder per track or model set: `scripts/exact/` (Track A), `scripts/toy/` (Track B), `scripts/set_b/` and `scripts/set_a/` (Track C), and `scripts/set_c/` (set (c)). Within a folder, one subfolder per task, named by week and task (for example `scripts/set_b/week1_c2/`). `scripts/monosemanticity_experiment/` is Indranil's earlier code and small result files, imported from [niluiuc/monosemanticity_experiment](https://github.com/niluiuc/monosemanticity_experiment) (branch `nil-research`, commit `ec7349b1`); arrays, archives, and files over 1 MB stay in that repository and are listed in its `IMPORT_MANIFEST.md`
-- `tests/`: `uv run pytest`; `test_reference_boundaries.py` recomputes the Overleaf's two-concept and five-concept crossings
-- `docs/`: `github-from-zero.md`, `lit-review-how-to.md`, `prereg.md`
-- `config.toml`: the one file of values
-
-**Where new work goes, and why.** Each task gets its own folder, named by week and task, inside its track's folder: `scripts/exact/` (Track A), `scripts/toy/` (Track B), `scripts/set_b/` and `scripts/set_a/` (Track C), and `scripts/set_c/` (set (c)); for example `scripts/exact/week1_a1/` and `scripts/set_b/week1_c2/`. By week 10 there would be 60 to 80 task folders in one directory; grouping them by track keeps each part of the project together across all ten weeks, so any number in the paper can be traced to its script. New work never goes under `scripts/monosemanticity_experiment/`, for two reasons. It is the import of Indranil's earlier repository, and its manifest (`IMPORT_MANIFEST.md`) records exactly what came over, so new work there would blur what is archive and what is this project. And its `project1_toy` folder names Indranil's earlier toy-model project, which would describe this project's real-network work wrongly.
-
 ## Verification scripts
 
-`scripts/verify_toy_derivations.py` recomputes every number in Sections 7 to 10 of the Overleaf (the source paper's two-feature theory), and `scripts/verify_project1_numbers.py` recomputes the pair and pentagon boundaries of Sections 13 to 21. Both were run on October 9, 2026 and every number matched.
+`scripts/verify_toy_derivations.py` recomputes every number in Sections 7 to 10 of Indranil Das's derivation notes (the source paper's two-feature theory), and `scripts/verify_project1_numbers.py` recomputes the pair and pentagon boundaries of Sections 13 to 21. Both were run on October 9, 2026 and every number matched.
