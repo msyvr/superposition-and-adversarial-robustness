@@ -1,0 +1,12 @@
+{
+  "status": "offline_proposal_validation_passed",
+  "prepared_date": "2026-12-03",
+  "checkpoints": 26,
+  "additions": 14,
+  "series": 3,
+  "source_blobs_verified": 9,
+  "checkpoint_contents_verified": false,
+  "weights_or_images_loaded": false,
+  "measurements_run": 0,
+  "registration_or_execution_authorized": false
+}
