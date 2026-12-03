@@ -1,0 +1,258 @@
+{
+  "hf_repo": "algoverse-iua/week2-c1-checkpoints",
+  "hf_revision": "d8bc0e094de58f028841deff999762e364502ea2",
+  "images_fingerprint": "a903dedb0eb5cfd3",
+  "layer": "layer4.1",
+  "implementation_base_commit": "9214f820005753f5d75a84bdee2cb63fcee39c01",
+  "model_hash_source": "LFS metadata from pinned Hub paths-info; weights not rehashed",
+  "text_hash_convention": "UTF-8 decoded, CRLF/CR normalized to LF; terminal newline retained",
+  "records": [
+    {
+      "file": "records/t4/run_0.json",
+      "group": "t4",
+      "run": 0,
+      "hf_path": "week4_c1/t4_ref/t4/eps_0.0/run_0/layer4.1/stats_all.json",
+      "original_hub_bytes_sha256": "70c6c06c6dbdda3892c1ca9d9326cb2f279b71c04866f9750bc2df398c8b4ca6",
+      "normalized_lf_sha256": "70c6c06c6dbdda3892c1ca9d9326cb2f279b71c04866f9750bc2df398c8b4ca6",
+      "model": "week2_c1/cifar10_resnet18/batch128/eps_0.0/run_0/model.pt",
+      "model_sha256": "8e655acbda04341dee2ab221fe498419e47cc2aeebc786d4b1f461bed29c5ec0",
+      "measurement_platform": {
+        "torch": "2.11.0+cu130",
+        "gpu": "NVIDIA A100-SXM4-80GB",
+        "allow_tf32": false
+      }
+    },
+    {
+      "file": "records/t4/run_1.json",
+      "group": "t4",
+      "run": 1,
+      "hf_path": "week4_c1/t4_ref/t4/eps_0.0/run_1/layer4.1/stats_all.json",
+      "original_hub_bytes_sha256": "23d2a4f4b68b1d842d9ccde2819bdac0c10d3895edf335139dfdae97b97b05a7",
+      "normalized_lf_sha256": "23d2a4f4b68b1d842d9ccde2819bdac0c10d3895edf335139dfdae97b97b05a7",
+      "model": "week2_c1/cifar10_resnet18/batch128/eps_0.0/run_1/model.pt",
+      "model_sha256": "1c28eee8fd244786e55f6057872b84dd367764871b397a4fe0d1b691286e8d75",
+      "measurement_platform": {
+        "torch": "2.11.0+cu130",
+        "gpu": "NVIDIA A100-SXM4-80GB",
+        "allow_tf32": false
+      }
+    },
+    {
+      "file": "records/t4/run_2.json",
+      "group": "t4",
+      "run": 2,
+      "hf_path": "week4_c1/t4_ref/t4/eps_0.0/run_2/layer4.1/stats_all.json",
+      "original_hub_bytes_sha256": "b57d45c42caf65781b318d41a31c99a348e44d9b32b8a8dbe749264de27b13fb",
+      "normalized_lf_sha256": "b57d45c42caf65781b318d41a31c99a348e44d9b32b8a8dbe749264de27b13fb",
+      "model": "week2_c1/cifar10_resnet18/batch128/eps_0.0/run_2/model.pt",
+      "model_sha256": "2f7d7dfd74d7c43c5e37df2b7eb2f1b6bb9b87b46b9959ba50777877981b7e3c",
+      "measurement_platform": {
+        "torch": "2.11.0+cu130",
+        "gpu": "NVIDIA A100-SXM4-80GB",
+        "allow_tf32": false
+      }
+    },
+    {
+      "file": "records/t4/run_3.json",
+      "group": "t4",
+      "run": 3,
+      "hf_path": "week4_c1/t4_ref/t4/eps_0.0/run_3/layer4.1/stats_all.json",
+      "original_hub_bytes_sha256": "4d5d94b40f15893f41af7a1f4b17bdff7d41528bbc919e7575da94ac56e01f8d",
+      "normalized_lf_sha256": "4d5d94b40f15893f41af7a1f4b17bdff7d41528bbc919e7575da94ac56e01f8d",
+      "model": "week2_c1/cifar10_resnet18/batch128/eps_0.0/run_3/model.pt",
+      "model_sha256": "1991d75acfc4825952dde76f5790e8ae6c0d87c6e8a70eac5957f024e62742cb",
+      "measurement_platform": {
+        "gpu": "NVIDIA A100-SXM4-80GB",
+        "torch": "2.11.0+cu130",
+        "allow_tf32_matmul": false,
+        "allow_tf32_cudnn": false
+      }
+    },
+    {
+      "file": "records/t4/run_4.json",
+      "group": "t4",
+      "run": 4,
+      "hf_path": "week4_c1/t4_ref/t4/eps_0.0/run_4/layer4.1/stats_all.json",
+      "original_hub_bytes_sha256": "9f27bcb4dc4805decff553a7c35eee12262545783076c99c924e426fb9905b08",
+      "normalized_lf_sha256": "9f27bcb4dc4805decff553a7c35eee12262545783076c99c924e426fb9905b08",
+      "model": "week2_c1/cifar10_resnet18/batch128/eps_0.0/run_4/model.pt",
+      "model_sha256": "28659702b49ee7deaedc930b1499528711c4efb0758a5c62d9adfbb9d8956be3",
+      "measurement_platform": {
+        "gpu": "NVIDIA A100-SXM4-80GB",
+        "torch": "2.11.0+cu130",
+        "allow_tf32_matmul": false,
+        "allow_tf32_cudnn": false
+      }
+    },
+    {
+      "file": "records/ncsa/run_0.json",
+      "group": "ncsa",
+      "run": 0,
+      "hf_path": "week4_c1/ncsa_ref/ncsa/eps_0.0/run_0/layer4.1/stats_all.json",
+      "original_hub_bytes_sha256": "bb24d2c172d30e52e47d7f6e4a3a02f3558c66d6ff8358c2bdeba424611e6569",
+      "normalized_lf_sha256": "bb24d2c172d30e52e47d7f6e4a3a02f3558c66d6ff8358c2bdeba424611e6569",
+      "model": "set_b_ncsa_controls/cifar10_resnet18/batch128/eps_0.0/run_0/model.pt",
+      "model_sha256": "19c5efe1e80e8a8b6053d14004069d3f45c33087506c72746ea713135e8ac085",
+      "measurement_platform": {
+        "gpu": "NVIDIA A100-SXM4-80GB",
+        "torch": "2.11.0+cu130",
+        "allow_tf32_matmul": false,
+        "allow_tf32_cudnn": false
+      }
+    },
+    {
+      "file": "records/ncsa/run_1.json",
+      "group": "ncsa",
+      "run": 1,
+      "hf_path": "week4_c1/ncsa_ref/ncsa/eps_0.0/run_1/layer4.1/stats_all.json",
+      "original_hub_bytes_sha256": "0417883cc453e964a97c45186765fc7407ce82882179b6d0895efed01e9f4c6e",
+      "normalized_lf_sha256": "0417883cc453e964a97c45186765fc7407ce82882179b6d0895efed01e9f4c6e",
+      "model": "set_b_ncsa_controls/cifar10_resnet18/batch128/eps_0.0/run_1/model.pt",
+      "model_sha256": "63bdfb56a07a6b695d8b6c99718d998e29800fa370d98deaa9eb3d0714268653",
+      "measurement_platform": {
+        "gpu": "NVIDIA A100-SXM4-80GB",
+        "torch": "2.11.0+cu130",
+        "allow_tf32_matmul": false,
+        "allow_tf32_cudnn": false
+      }
+    },
+    {
+      "file": "records/ncsa/run_2.json",
+      "group": "ncsa",
+      "run": 2,
+      "hf_path": "week4_c1/ncsa_ref/ncsa/eps_0.0/run_2/layer4.1/stats_all.json",
+      "original_hub_bytes_sha256": "3c13e660f00f0d01bcfccf2545939dc9e0682e2cf1077c5b866380478e1980f4",
+      "normalized_lf_sha256": "3c13e660f00f0d01bcfccf2545939dc9e0682e2cf1077c5b866380478e1980f4",
+      "model": "set_b_ncsa_controls/cifar10_resnet18/batch128/eps_0.0/run_2/model.pt",
+      "model_sha256": "4bbbc036fb82f860f9dfe80ef7db01590c7d6f4847b90203f95ffed0923203d5",
+      "measurement_platform": {
+        "gpu": "NVIDIA A100-SXM4-80GB",
+        "torch": "2.11.0+cu130",
+        "allow_tf32_matmul": false,
+        "allow_tf32_cudnn": false
+      }
+    },
+    {
+      "file": "records/ncsa/run_3.json",
+      "group": "ncsa",
+      "run": 3,
+      "hf_path": "week4_c1/ncsa_ref/ncsa/eps_0.0/run_3/layer4.1/stats_all.json",
+      "original_hub_bytes_sha256": "673bba1cad709ff9e46a55d1be44cecf4453b6c20637fc1094201a5118867e79",
+      "normalized_lf_sha256": "673bba1cad709ff9e46a55d1be44cecf4453b6c20637fc1094201a5118867e79",
+      "model": "set_b_ncsa_controls/cifar10_resnet18/batch128/eps_0.0/run_3/model.pt",
+      "model_sha256": "a6b3c583cced3ffe1ae99040ad117d655d92c8001aa83c6399e631eb5969c189",
+      "measurement_platform": {
+        "gpu": "NVIDIA A100-SXM4-80GB",
+        "torch": "2.11.0+cu130",
+        "allow_tf32_matmul": false,
+        "allow_tf32_cudnn": false
+      }
+    },
+    {
+      "file": "records/ncsa/run_4.json",
+      "group": "ncsa",
+      "run": 4,
+      "hf_path": "week4_c1/ncsa_ref/ncsa/eps_0.0/run_4/layer4.1/stats_all.json",
+      "original_hub_bytes_sha256": "a1d90e0a613e48c35b4f12ea7a4954a2faa4750f844004dd0b3463b32c49f956",
+      "normalized_lf_sha256": "a1d90e0a613e48c35b4f12ea7a4954a2faa4750f844004dd0b3463b32c49f956",
+      "model": "set_b_ncsa_controls/cifar10_resnet18/batch128/eps_0.0/run_4/model.pt",
+      "model_sha256": "35a6e4ce3378e5ec4e43de6206fac13da677e4c2315c53207d2f1b5990a941c9",
+      "measurement_platform": {
+        "gpu": "NVIDIA A100-SXM4-80GB",
+        "torch": "2.11.0+cu130",
+        "allow_tf32_matmul": false,
+        "allow_tf32_cudnn": false
+      }
+    },
+    {
+      "file": "records/adversarial/run_0.json",
+      "group": "adversarial",
+      "run": 0,
+      "hf_path": "week4_c1/t4_ref/adversarial/eps_0.01/run_0/layer4.1/stats_all.json",
+      "original_hub_bytes_sha256": "4dcff80c3de06f72a6f95b5d518cb675be231f144a3cad688ec537fada50f893",
+      "normalized_lf_sha256": "4dcff80c3de06f72a6f95b5d518cb675be231f144a3cad688ec537fada50f893",
+      "model": "set_b/cifar10_resnet18/batch128/eps_0.01/run_0/model.pt",
+      "model_sha256": "d4daaec35d8537f2f72efd29b129eb73c6ccf18d375dbb896a067e3540141940",
+      "measurement_platform": {
+        "gpu": "NVIDIA A100-SXM4-80GB",
+        "torch": "2.11.0+cu130",
+        "allow_tf32_matmul": false,
+        "allow_tf32_cudnn": false
+      }
+    },
+    {
+      "file": "records/adversarial/run_1.json",
+      "group": "adversarial",
+      "run": 1,
+      "hf_path": "week4_c1/t4_ref/adversarial/eps_0.01/run_1/layer4.1/stats_all.json",
+      "original_hub_bytes_sha256": "fb31254b537a2c8508f472c1a0dcfc5c9b5091eb816986c6d16aebc27ff0d13d",
+      "normalized_lf_sha256": "fb31254b537a2c8508f472c1a0dcfc5c9b5091eb816986c6d16aebc27ff0d13d",
+      "model": "set_b/cifar10_resnet18/batch128/eps_0.01/run_1/model.pt",
+      "model_sha256": "0b5df3b03c1dd42e91d11a3873cf20d35a3241a972f7471a4d04528e2de1e64d",
+      "measurement_platform": {
+        "gpu": "NVIDIA A100-SXM4-80GB",
+        "torch": "2.11.0+cu130",
+        "allow_tf32_matmul": false,
+        "allow_tf32_cudnn": false
+      }
+    },
+    {
+      "file": "records/adversarial/run_2.json",
+      "group": "adversarial",
+      "run": 2,
+      "hf_path": "week4_c1/t4_ref/adversarial/eps_0.01/run_2/layer4.1/stats_all.json",
+      "original_hub_bytes_sha256": "4df5ceec801ad00efd1e124e7acb60d41716cf61b362f46c6b1af12955120a4e",
+      "normalized_lf_sha256": "4df5ceec801ad00efd1e124e7acb60d41716cf61b362f46c6b1af12955120a4e",
+      "model": "set_b/cifar10_resnet18/batch128/eps_0.01/run_2/model.pt",
+      "model_sha256": "2e1ec5a0a53af648f22e4f0a427f7de105054a610060f9df7cd907f55a39e1a9",
+      "measurement_platform": {
+        "gpu": "NVIDIA A100-SXM4-80GB",
+        "torch": "2.11.0+cu130",
+        "allow_tf32_matmul": false,
+        "allow_tf32_cudnn": false
+      }
+    },
+    {
+      "file": "records/adversarial/run_3.json",
+      "group": "adversarial",
+      "run": 3,
+      "hf_path": "week4_c1/t4_ref/adversarial/eps_0.01/run_3/layer4.1/stats_all.json",
+      "original_hub_bytes_sha256": "5f94e0d3e857de86bd5d63ac75eb26a87545427326d4b298d2012882af7464bc",
+      "normalized_lf_sha256": "5f94e0d3e857de86bd5d63ac75eb26a87545427326d4b298d2012882af7464bc",
+      "model": "set_b/cifar10_resnet18/batch128/eps_0.01/run_3/model.pt",
+      "model_sha256": "a521b3f8390eca1a387897acc6bf94e3e4467361db41ed34fe50e8608e88765c",
+      "measurement_platform": {
+        "gpu": "NVIDIA A100-SXM4-80GB",
+        "torch": "2.11.0+cu130",
+        "allow_tf32_matmul": false,
+        "allow_tf32_cudnn": false
+      }
+    },
+    {
+      "file": "records/adversarial/run_4.json",
+      "group": "adversarial",
+      "run": 4,
+      "hf_path": "week4_c1/t4_ref/adversarial/eps_0.01/run_4/layer4.1/stats_all.json",
+      "original_hub_bytes_sha256": "de8fc02ffd5e204de76f81ed1f4f8b3f44462c9389af51f0b16bf07794cec613",
+      "normalized_lf_sha256": "de8fc02ffd5e204de76f81ed1f4f8b3f44462c9389af51f0b16bf07794cec613",
+      "model": "set_b/cifar10_resnet18/batch128/eps_0.01/run_4/model.pt",
+      "model_sha256": "69c64a6b95c2ff94515aae63f9aa0f4b934b2974279f32fdf6ea83cc7c10f14b",
+      "measurement_platform": {
+        "gpu": "NVIDIA A100-SXM4-80GB",
+        "torch": "2.11.0+cu130",
+        "allow_tf32_matmul": false,
+        "allow_tf32_cudnn": false
+      }
+    }
+  ],
+  "provenance_inputs": [
+    {
+      "file": "model_metadata.json",
+      "normalized_lf_sha256": "f4fcb91e48e7dc3e5368a2e63279c96fa06244b8757fc2c14cfe2b44035cf2b5"
+    },
+    {
+      "file": "prior_three_controls.json",
+      "normalized_lf_sha256": "ac1a0d451ed8bc881104ca587e02d39b4066e3ad85d9fa75893a44d4dbc27ae7"
+    }
+  ]
+}

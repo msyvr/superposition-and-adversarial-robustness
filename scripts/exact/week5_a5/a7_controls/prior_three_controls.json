@@ -1,0 +1,70 @@
+{
+  "hf_revision": "3871ea6d6dc64f11a7ec93947acbe27fc75ad997",
+  "image_fingerprint": "a903dedb0eb5cfd3",
+  "layer": "layer4.1",
+  "platform": {
+    "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "torch": "2.11.0+cu130",
+    "allow_tf32_matmul": false,
+    "allow_tf32_cudnn": false
+  },
+  "fits": 0,
+  "a7": [
+    {
+      "seed": 42,
+      "model": "set_b_ncsa_controls/cifar10_resnet18/batch128/eps_0.0/run_0/model.pt",
+      "model_sha256": "19c5efe1e80e8a8b6053d14004069d3f45c33087506c72746ea713135e8ac085",
+      "mean_energy_share": 0.2928582241232767,
+      "mean_row_norm": 5.010253496086425
+    },
+    {
+      "seed": 43,
+      "model": "set_b_ncsa_controls/cifar10_resnet18/batch128/eps_0.0/run_1/model.pt",
+      "model_sha256": "63bdfb56a07a6b695d8b6c99718d998e29800fa370d98deaa9eb3d0714268653",
+      "mean_energy_share": 0.2943829623851024,
+      "mean_row_norm": 4.984523986115202
+    },
+    {
+      "seed": 44,
+      "model": "set_b_ncsa_controls/cifar10_resnet18/batch128/eps_0.0/run_2/model.pt",
+      "model_sha256": "4bbbc036fb82f860f9dfe80ef7db01590c7d6f4847b90203f95ffed0923203d5",
+      "mean_energy_share": 0.2885161627078474,
+      "mean_row_norm": 4.975936672188225
+    }
+  ],
+  "comparison": {
+    "0.0": [
+      {
+        "seed": 42,
+        "share": 0.2912333837546428
+      },
+      {
+        "seed": 43,
+        "share": 0.290133544033767
+      },
+      {
+        "seed": 44,
+        "share": 0.28816150386708134
+      }
+    ],
+    "0.01": [
+      {
+        "seed": 42,
+        "share": 0.47976545713567875
+      },
+      {
+        "seed": 43,
+        "share": 0.45510205678629073
+      },
+      {
+        "seed": 44,
+        "share": 0.4569617233030704
+      }
+    ]
+  },
+  "means": {
+    "a7": 0.29191911640540885,
+    "0.0": 0.28984281055183037,
+    "0.01": 0.4639430790750133
+  }
+}
