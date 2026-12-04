@@ -101,7 +101,6 @@
   "count": {
    "measure": "count",
    "status": "computed",
-   "published_sign": 1,
    "p_condition": "raw",
    "g_condition": "rescale",
    "epsilons": [
@@ -193,8 +192,6 @@
     "df": 10
    },
    "norm_ratio": 1.6712935309004584,
-   "outcome": "remains",
-   "share": 0.438442030950094,
    "models": 12
   },
   "topk": {
@@ -204,5 +201,6 @@
    "p_condition": "standardize",
    "g_condition": "rescale"
   }
- }
+ },
+ "count_directional_outcome_registered": false
 }

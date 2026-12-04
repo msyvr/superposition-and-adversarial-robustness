@@ -1,12 +1,15 @@
-# Week 4 C5 (secondary): decision.py on set (b), layer2.1 (ε = 0 baseline: t4 models)
+# Week 4 C5 (secondary): set (b), layer2.1, three T4 baseline models
 
-Role: C5: secondary result. Status: secondary (B2 rechecks the primary only).
+No directional outcome or scale-share classification is registered for the count at these earlier stages.
+Values and intervals are unchanged from the pinned saved computation; only interpretation labels are removed.
 
-Slopes on ε of each condition's values normalized by its own ε = 0 mean; 95% t intervals, 10 degrees of freedom. Δ is the slope of the per-model difference P - G.
+Slopes use each condition's own epsilon-zero normalization, 95% t intervals and 10 degrees of freedom.
+Delta is the paired per-model raw-minus-rescaled slope.
 
-| measure | P | G | R_P | R_G | Δ | norm ratio | outcome | share Δ/R_P |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| count | raw | rescale | +0.217 [-1.062, +1.496] | -0.793 [-2.429, +0.842] | +1.011 [+0.385, +1.636] | 1.5586 | **not reproduced** |  |
-| TopK error, k = 16 | standardize | rescale | | | | | not yet measured | |
+| measure | P | G | R_P | R_G | Δ | norm ratio, clean (adversarial) | availability |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| count | raw | rescale | +0.217 [-1.062, +1.496] | -0.793 [-2.429, +0.842] | +1.011 [+0.385, +1.636] | 1.5586 | computed |
+| TopK error, k = 16 | standardize | rescale | | | | | not yet measured |
 
-GPU: NVIDIA A100-SXM4-40GB, NVIDIA A100-SXM4-80GB. Figure: c5_slopes_layer2.1_t4_ref.png. Per-model values: c5_values_layer2.1_t4_ref.csv.
+GPU metadata retained: NVIDIA A100-SXM4-40GB, NVIDIA A100-SXM4-80GB.
+TopK measurement remains incomplete; no TopK trend is read here.

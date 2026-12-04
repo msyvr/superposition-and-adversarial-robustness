@@ -41,6 +41,7 @@ models; the mentor, November 10). decision.py normalizes by the five epsilon = 0
 scripts/set_b/week5_c5/ as c4_*_t4x5_ref.*. With --reference ncsa it needs ncsax5_ref (the NCSA pair added).
 
 --stage repeats the computation at one of C5's stages (relu, layer1.1, layer2.1, layer3.1), as secondary results:
+the count reports slopes and intervals without registered directional outcome or scale-share labels (PR #41 review).
 the files are then c5_*_<stage>_<reference>_ref.* in scripts/set_b/week4_c5/.
 
 From the repository root, HF_TOKEN set:
@@ -110,6 +111,58 @@ def task_name(stage: str) -> str:
     return "C4" if stage == STAGES[0] else "C5 (secondary)"
 
 
+def effect_summary(p, g, epsilons, sign, clean_norms, stage, measure="count"):
+    """The count has a registered sign only at the deepest stage; keep TopK's contract."""
+    from iuha import decision
+
+    uncovered = None
+    if stage == STAGES[0] or measure == "topk":
+        try:
+            res = decision.activation_outcome(p, g, epsilons, sign, clean_norms)
+            return {"r_p": vars(res.r_p), "r_g": vars(res.r_g), "delta": vars(res.delta),
+                    "norm_ratio": res.norm_ratio, "outcome": res.outcome, "share": res.share, "models": res.models}
+        except decision.UncoveredOutcome as err:
+            uncovered = str(err)
+    pn, gn = decision.normalize(p, epsilons), decision.normalize(g, epsilons)
+    body = {"r_p": vars(decision.slope_interval(epsilons, pn)),
+            "r_g": vars(decision.slope_interval(epsilons, gn)),
+            "delta": vars(decision.slope_interval(epsilons, [x - y for x, y in zip(pn, gn, strict=True)])),
+            "norm_ratio": decision.norm_ratio(clean_norms, epsilons), "models": len(epsilons)}
+    if uncovered is not None:
+        body.update(outcome="uncovered", uncovered_reason=uncovered, share=None)
+    return body
+
+
+def table_lines(results, stage):
+    """Never assign a direction to the earlier count; preserve any TopK outcomes."""
+    classified = stage == STAGES[0] or any("outcome" in r for r in results.values())
+    columns = ("| outcome | share Δ/R_P |", "| --- | --- |") if classified else ("| availability |", "| --- |")
+    lines = ["| measure | P | G | R_P | R_G | Δ | norm ratio, clean (adversarial) " + columns[0],
+             "| --- | --- | --- | --- | --- | --- | --- " + columns[1]]
+
+    def iv(d):
+        return f"{d['estimate']:+.3f} [{d['low']:+.3f}, {d['high']:+.3f}]"
+
+    for r in results.values():
+        if r["status"] != "computed":
+            suffix = f"{r['status']} | |" if classified else f"{r['status']} |"
+            lines.append(f"| {r['measure']} | {r['p_condition']} | {r['g_condition']} | | | | | {suffix}")
+            continue
+        ratio = f"{r['norm_ratio']:.4f}" + (f" ({r['norm_ratio_adversarial']:.4f})"
+                                            if "norm_ratio_adversarial" in r else "")
+        if "outcome" in r:
+            share = "" if r["share"] is None else f"{r['share']:.3f}"
+            outcome = f"**{r['outcome']}**" + (" (pending: B2's convergence check)" if r.get("pending") else "")
+            suffix = f"{outcome} | {share} |"
+        elif classified:
+            suffix = "not registered for this count stage | |"
+        else:
+            suffix = "computed |"
+        lines.append(f"| {r['measure']} | {r['p_condition']} | {r['g_condition']} | {iv(r['r_p'])} | "
+                     f"{iv(r['r_g'])} | {iv(r['delta'])} | {ratio} | {suffix}")
+    return lines
+
+
 def plot(path: Path, results: dict, reference: str, stage: str, title: str) -> None:
     import matplotlib
     matplotlib.use("Agg")
@@ -132,7 +185,7 @@ def plot(path: Path, results: dict, reference: str, stage: str, title: str) -> N
         ax.axhline(1, color="#888", lw=0.8, ls=":")
         ax.set_xlabel("training ε (L-infinity)")
         ax.set_ylabel("value / mean of the ε = 0 models")
-        ax.set_title(f"{MEASURES[m][3]}: {r['outcome']}" + (" (pending B2)" if r.get("pending") else ""),
+        ax.set_title(f"{MEASURES[m][3]}: {r.get('outcome', 'secondary slopes')}" + (" (pending B2)" if r.get("pending") else ""),
                      fontsize=10)
         ax.legend(fontsize=8, frameon=False)
     if not measured:
@@ -209,16 +262,7 @@ def main() -> None:
         g = [value_of(m, read(f"{d}/{value_file(m, gc)}")) for d in dirs]
         sign = decision.PUBLISHED_SIGN[sign_key]
         pn, gn = decision.normalize(p, epsilons), decision.normalize(g, epsilons)
-        try:
-            res = decision.activation_outcome(p, g, epsilons, sign, clean_norms)
-            body = {"r_p": vars(res.r_p), "r_g": vars(res.r_g), "delta": vars(res.delta),
-                    "norm_ratio": res.norm_ratio, "outcome": res.outcome, "share": res.share, "models": res.models}
-        except decision.UncoveredOutcome as err:
-            body = {"r_p": vars(decision.slope_interval(epsilons, pn)),
-                    "r_g": vars(decision.slope_interval(epsilons, gn)),
-                    "delta": vars(decision.slope_interval(epsilons, [x - y for x, y in zip(pn, gn, strict=True)])),
-                    "norm_ratio": decision.norm_ratio(clean_norms, epsilons), "outcome": "uncovered",
-                    "uncovered_reason": str(err), "share": None, "models": len(epsilons)}
+        body = effect_summary(p, g, epsilons, sign, clean_norms, a.stage, m)
         adv_norms = None
         if m == "count":
             adv_norms = [adversarial_norm(read(f"{d}/count_rescale.json")) for d in dirs]
@@ -226,7 +270,8 @@ def main() -> None:
             body["adversarial_mean_norms"] = adv_norms
         if m == "topk" and not a.topk_convergence_posted:
             body["pending"] = f"B2's convergence check (week {5 if a.five_run else 4} B2) not yet posted"
-        results[m] = {"measure": label, "status": "computed", "published_sign": sign, "p_condition": pc,
+        results[m] = {"measure": label, "status": "computed",
+                      **({"published_sign": sign} if a.stage == STAGES[0] or m == "topk" else {}), "p_condition": pc,
                       "g_condition": gc, "epsilons": epsilons, "p_values": p, "g_values": g,
                       "p_normalized": list(pn), "g_normalized": list(gn), **body}
         rows += [{"measure": m, "group": grp, "epsilon": e, "run": r, "training_seed": 42 + r,
@@ -259,7 +304,7 @@ def main() -> None:
                           else f"B2 confirmed (against {a.b2_confirmed})" if a.b2_confirmed and a.five_run
                           else f"B2 confirmed (week 4 B2, against {a.b2_confirmed})" if a.b2_confirmed
                           else "to be posted once B2 confirms"),
-               "measures": results}
+               **({"count_directional_outcome_registered": False} if a.stage != STAGES[0] else {}), "measures": results}
     (a.out / f"{prefix}_primary_{tag}.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
     if rows:
         with (a.out / f"{prefix}_values_{tag}.csv").open("w", newline="", encoding="utf-8") as f:
@@ -268,27 +313,14 @@ def main() -> None:
             w.writerows(rows)
     plot(a.out / f"{prefix}_slopes_{tag}.png", results, a.reference, a.stage, title)
 
-    def iv(d):
-        return f"{d['estimate']:+.3f} [{d['low']:+.3f}, {d['high']:+.3f}]"
     lines = [(f"# {title}: decision.py on set (b), {a.stage} "
               f"(ε = 0 baseline: {a.reference} models)"), "",
              f"Role: {summary['role']}. Status: {summary['status']}.", "",
              *([f"Values: {p_source}.", ""] if show_source else []),
              ("Slopes on ε of each condition's values normalized by its own ε = 0 mean; 95% t intervals, "
               f"{len(dirs) - 2} degrees of freedom. Δ is the slope of the per-model difference P - G."), "",
-             "| measure | P | G | R_P | R_G | Δ | norm ratio, clean (adversarial) | outcome | share Δ/R_P |",
-             "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
-    for r in results.values():
-        if r["status"] != "computed":
-            lines.append(f"| {r['measure']} | {r['p_condition']} | {r['g_condition']} | | | | | "
-                         f"{r['status']} | |")
-            continue
-        share = "" if r["share"] is None else f"{r['share']:.3f}"
-        ratio = f"{r['norm_ratio']:.4f}" + (f" ({r['norm_ratio_adversarial']:.4f})" if "norm_ratio_adversarial" in r
-                                            else "")
-        outcome = f"**{r['outcome']}**" + (" (pending: B2's convergence check)" if r.get("pending") else "")
-        lines.append(f"| {r['measure']} | {r['p_condition']} | {r['g_condition']} | {iv(r['r_p'])} | "
-                     f"{iv(r['r_g'])} | {iv(r['delta'])} | {ratio} | {outcome} | {share} |")
+             *(["No directional outcome or scale-share classification is registered for the count at these earlier stages.", ""]
+               if a.stage != STAGES[0] else []), *table_lines(results, a.stage)]
     for r in results.values():
         if r.get("outcome") == "uncovered":
             lines += ["", f"**{r['measure']}:** {r['uncovered_reason']}"]
