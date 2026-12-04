@@ -1,4 +1,4 @@
-"""The short paper's Figure 1: the two paths by which adversarial training can change a superposition measure.
+"""The short paper's Figure 2: the two paths by which adversarial training can change a superposition measure.
 
 A schematic, with no data: adversarial training changes the size of weights and activations, to which each measure
 responds by construction, and may change the geometry of the features; the scale control fixes size, so a change that
@@ -17,6 +17,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+
+plt.rcParams["pdf.fonttype"] = 42  # TrueType; the AAAI-27 kit rejects Type 3 fonts
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "paper-figures"
@@ -62,7 +64,7 @@ def main():
             style="italic")
 
     OUT.mkdir(exist_ok=True)
-    fig.savefig(OUT / "scale_paths_diagram.pdf")
+    fig.savefig(OUT / "scale_paths_diagram.pdf", metadata={"CreationDate": None})
     fig.savefig(OUT / "scale_paths_diagram.png", dpi=250)
     plt.close(fig)
     print(f"wrote {OUT / 'scale_paths_diagram.pdf'} and .png")

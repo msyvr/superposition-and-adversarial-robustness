@@ -1,4 +1,4 @@
-"""The short paper's opening figure: why superposition is held to make a network vulnerable.
+"""The short paper's Figure 1, its opening figure: why superposition is held to make a network vulnerable.
 
 A schematic, with no data. Left: two features, each with its own dimension; a small perturbation aligned with one
 feature changes only that feature's readout. Right: five features sharing two dimensions (superposition); the same
@@ -18,6 +18,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyArrowPatch
+
+plt.rcParams["pdf.fonttype"] = 42  # TrueType; the AAAI-27 kit rejects Type 3 fonts
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "paper-figures"
@@ -60,7 +62,7 @@ def main():
           "$\\delta$ also changes the four\noverlapping features")
 
     OUT.mkdir(exist_ok=True)
-    fig.savefig(OUT / "superposition_intuition.pdf")
+    fig.savefig(OUT / "superposition_intuition.pdf", metadata={"CreationDate": None})
     fig.savefig(OUT / "superposition_intuition.png", dpi=250)
     plt.close(fig)
     print(f"wrote {OUT / 'superposition_intuition.pdf'} and .png")

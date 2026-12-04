@@ -1,4 +1,4 @@
-"""The short paper's Figure 3: the TopK error against training epsilon in three model sets.
+"""The short paper's Figure 5: the TopK error against training epsilon in three model sets.
 
 Reads committed results only (no GPU, no network), from the repository root:
   - set (b), CIFAR-10 ResNet-18, five runs per epsilon: scripts/set_b/week5_c5/c4_values_t4x5_ref.csv (#69),
@@ -23,6 +23,8 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+
+plt.rcParams["pdf.fonttype"] = 42  # TrueType; the AAAI-27 kit rejects Type 3 fonts
 
 ROOT = Path(__file__).resolve().parents[2]
 SET_B = ROOT / "scripts/set_b/week5_c5/c4_values_t4x5_ref.csv"
@@ -109,7 +111,7 @@ def main():
     fig.legend(handles, labels, loc="outside upper center", ncol=2, frameon=False, fontsize=7.5)
 
     OUT.mkdir(exist_ok=True)
-    fig.savefig(OUT / "topk_model_sets.pdf")
+    fig.savefig(OUT / "topk_model_sets.pdf", metadata={"CreationDate": None})
     fig.savefig(OUT / "topk_model_sets.png", dpi=200)
     plt.close(fig)
     print(f"wrote {OUT / 'topk_model_sets.pdf'} and .png")
