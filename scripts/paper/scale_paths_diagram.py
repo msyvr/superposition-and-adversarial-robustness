@@ -1,8 +1,9 @@
 """The short paper's Figure 2: the two paths by which adversarial training can change a superposition measure.
 
-A schematic, with no data: adversarial training changes the size of weights and activations, to which each measure
-responds by construction, and may change the geometry of the features; the scale control fixes size, so a change that
-remains comes through geometry.
+A schematic, with no data: adversarial training changes overall scale (the weight norm in the toy, the global mean
+activation norm in the ResNets), to which each measure responds by construction, and may change a measure in ways that
+persist under the scale control. The scale control matches overall scale, so a change that persists under it is not
+explained by overall scale; feature-sharing geometry is one possible source, which this control does not test.
 
 Writes paper-figures/scale_paths_diagram.pdf (and a .png beside it).
 
@@ -23,7 +24,7 @@ plt.rcParams["pdf.fonttype"] = 42  # TrueType; the AAAI-27 kit rejects Type 3 fo
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "paper-figures"
 
-BLUE, ORANGE = "#2a78d6", "#eb6834"  # geometry path, size path (same categorical pair as the other figures)
+BLUE, ORANGE = "#2a78d6", "#eb6834"  # path persisting under the control, scale path (same categorical pair as the other figures)
 INK, MUTED, CONTROL = "#222222", "#666666", "#8a8a8a"
 
 
@@ -43,12 +44,12 @@ def main():
     fig = plt.figure(figsize=(3.3, 1.6))
     ax = fig.add_axes((0, 0, 1, 1))
     ax.set_xlim(-0.12, 3.5)
-    ax.set_ylim(-0.06, 1.62)
+    ax.set_ylim(-0.06, 1.68)
     ax.axis("off")
 
     box(ax, 0.42, 0.78, 0.8, 0.42, "Adversarial\ntraining", INK)
-    box(ax, 1.62, 1.18, 1.14, 0.42, "Size of weights\nand activations", ORANGE)
-    box(ax, 1.62, 0.36, 1.14, 0.5, "Geometry: how\nfeatures share\ndimensions", BLUE)
+    box(ax, 1.62, 1.18, 1.14, 0.5, "Weight norm (toy) or\nmean activation\nnorm (ResNets)", ORANGE)
+    box(ax, 1.62, 0.36, 1.14, 0.5, "Effects that\npersist under the\nscale control", BLUE)
     box(ax, 2.92, 0.78, 0.92, 0.42, "Superposition\nmeasure", INK)
 
     arrow(ax, (0.83, 0.9), (1.04, 1.12), ORANGE)
@@ -56,11 +57,11 @@ def main():
     arrow(ax, (2.20, 1.12), (2.45, 0.9), ORANGE)
     arrow(ax, (2.20, 0.44), (2.45, 0.66), BLUE)
 
-    # the scale control: a dashed outline around the size box, labeled above it
-    ax.add_patch(FancyBboxPatch((1.62 - 0.64, 1.18 - 0.26), 1.28, 0.52, boxstyle="round,pad=0.02,rounding_size=0.05",
+    # the scale control: a dashed outline around the scale box, labeled above it
+    ax.add_patch(FancyBboxPatch((1.62 - 0.64, 1.18 - 0.3), 1.28, 0.6, boxstyle="round,pad=0.02,rounding_size=0.05",
                                 linewidth=1.0, linestyle=(0, (3, 2)), edgecolor=CONTROL, facecolor="none", zorder=1,
                                 clip_on=False))
-    ax.text(1.62, 1.555, "held fixed by the scale control", ha="center", va="center", fontsize=6.4, color=MUTED,
+    ax.text(1.62, 1.585, "matched by the scale control", ha="center", va="center", fontsize=6.4, color=MUTED,
             style="italic")
 
     OUT.mkdir(exist_ok=True)
