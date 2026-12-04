@@ -31,11 +31,15 @@ HF_TOKEN_IMAGENET (a read token that has; used only to read ImageNet and MadryLa
       python scripts/set_a/week3_c6/set_a_measure.py
   uv run --with huggingface_hub --with scipy python scripts/set_a/week3_c6/set_a_measure.py --report
 Week 5 C3, an earlier stage: add --stage layer3 (or layer2, layer1) to both commands.
+For one-model jobs, add --epsilons 0 first, then --epsilons 1 (or 3, 5) once the same architecture/stage's
+stats.json for epsilon zero is saved. Nonzero-only jobs check that reference before loading images or models.
+The default still measures all four models in order. --report always uses all four and rejects --epsilons.
 """
 
 import argparse
 import csv
 import json
+import math
 import os
 import sys
 import time
@@ -60,6 +64,32 @@ TOPK_ROW_SEED = 0          # --topk-rows: the sampled image x position rows, the
 
 def result_dir(arch: str, eps: int, stage: str) -> str:
     return f"set_a_c6/{arch}/eps_{eps}/{stage}"
+
+
+def measurement_epsilons(requested) -> tuple[int, ...]:
+    """Select released models in registered order, keeping epsilon zero first."""
+    if requested is None:
+        return EPSILONS
+    requested = tuple(requested)
+    if not requested or any(e not in EPSILONS for e in requested):
+        raise ValueError(f"epsilons must be a nonempty selection from {EPSILONS}")
+    return tuple(e for e in EPSILONS if e in requested)
+
+
+def reference_for_selection(arch: str, stage: str, epsilons, hub):
+    """Nonzero-only jobs need the saved same-architecture, same-stage zero norm."""
+    if 0 in epsilons:
+        return None  # The existing epsilon-zero measurement supplies the reference.
+    path = f"{result_dir(arch, 0, stage)}/stats.json"
+    if path not in hub.files:
+        sys.exit(f"epsilon = 0 reference missing: {path}; measure epsilon 0 at this stage first")
+    try:
+        norm = hub.read_json(path)["clean"]["mean_norm"]
+        if isinstance(norm, bool) or not isinstance(norm, (int, float)) or not math.isfinite(norm) or norm <= 0:
+            raise ValueError("expected a finite positive mean norm")
+    except (KeyError, TypeError, ValueError) as err:
+        sys.exit(f"invalid epsilon = 0 reference in {path}: {err}")
+    return norm
 
 
 def topk_file(cond: str, rows) -> str:
@@ -165,6 +195,8 @@ def activation_stats(acts, chunk: int = 500) -> dict:
 
 
 def measure(a, hub: Hub, token: str, seeds) -> None:
+    epsilons = measurement_epsilons(a.epsilons)
+    reference = reference_for_selection(a.arch, a.stage, epsilons, hub)
     import torch
 
     from iuha.measures import count
@@ -180,9 +212,8 @@ def measure(a, hub: Hub, token: str, seeds) -> None:
           f"seeds {seeds}; stage {stage}", flush=True)
     images, labels, ids = base.load_subset_images(token, a.work)
     s1, s2 = seeds
-    reference = None
     t0 = time.perf_counter()
-    for eps in EPSILONS:                         # epsilon = 0 first: its mean norm is the rescale's reference
+    for eps in epsilons:                         # epsilon = 0 first: its mean norm is the rescale's reference
         d = result_dir(a.arch, eps, stage)
         todo = [p for p in files_for(a.arch, eps, stage, a.topk_rows) if p not in hub.files]
         if not todo and eps != 0:
@@ -321,6 +352,9 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--arch", choices=("resnet50", "resnet18"), default="resnet50",
                     help="resnet50 (week 1's architecture); resnet18 is C7's repeat")
+    ap.add_argument("--epsilons", nargs="+", type=int, choices=EPSILONS, default=None,
+                    help="measure only these released epsilons (default: 0 1 3 5, in that order). Nonzero-only "
+                         "jobs require saved epsilon-zero stats for the same architecture and stage; not for --report")
     ap.add_argument("--report", action="store_true", help="collect the results and apply decision.py (no GPU)")
     ap.add_argument("--stage", choices=STAGES, default="layer4",
                     help="layer4 (C6's deepest stage, the default) or an earlier stage (week 5 C3)")
@@ -332,6 +366,8 @@ def main() -> None:
                          "Results go to topk_<cond>_rows<n>.json; give the same value with --report")
     ap.add_argument("--work", type=Path, default=Path.home() / "set_a_work")
     a = ap.parse_args()
+    if a.report and a.epsilons is not None:
+        ap.error("--epsilons selects measurements only; --report always reads all four models")
     token = base.hf_token()                                   # writes the results (algoverse-iua)
     read_token = os.environ.get("HF_TOKEN_IMAGENET") or token # reads ImageNet and MadryLab's models
     a.work.mkdir(parents=True, exist_ok=True)
