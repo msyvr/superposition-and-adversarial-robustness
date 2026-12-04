@@ -60,7 +60,8 @@ def r1(x):
 
 
 def read_values():
-    rows = list(csv.DictReader(open(VALUES, encoding="utf-8")))
+    with VALUES.open(encoding="utf-8") as stream:
+        rows = list(csv.DictReader(stream))
     out = {}
     for m in ("count", "topk"):
         r = [x for x in rows if x["measure"] == m]
@@ -86,7 +87,8 @@ def check_against_json(vals):
         elif isinstance(x, (int, float)) and not isinstance(x, bool):
             numbers.append(float(x))
 
-    walk(json.load(open(PRIMARY_JSON, encoding="utf-8")))
+    with PRIMARY_JSON.open(encoding="utf-8") as stream:
+        walk(json.load(stream))
     for m, v in vals.items():
         for name, y in (("R_P", v["p"]), ("R_G", v["g"]), ("delta", v["p"] - v["g"])):
             for q in slope_ci(v["eps"], y)[:3]:  # estimate and both interval ends
@@ -134,8 +136,10 @@ def fig_primary(vals, out):
 
 
 def fig_p5(out):
-    counts = list(csv.DictReader(open(P5_COUNTS, encoding="utf-8")))
-    topk = list(csv.DictReader(open(P5_TOPK, encoding="utf-8")))
+    with P5_COUNTS.open(encoding="utf-8") as stream:
+        counts = list(csv.DictReader(stream))
+    with P5_TOPK.open(encoding="utf-8") as stream:
+        topk = list(csv.DictReader(stream))
     fits = lambda r: [float(f) for f in r["fits"].split("/")]
     fig, (a, b) = plt.subplots(1, 2, figsize=(6.8, 2.5))
 
@@ -179,7 +183,8 @@ def fig_p5(out):
 
 
 def fig_calibration(out):
-    cal = json.load(open(CALIBRATION, encoding="utf-8"))
+    with CALIBRATION.open(encoding="utf-8") as stream:
+        cal = json.load(stream)
     curve = {float(k): v for k, v in cal["p5_curve"].items()}
     pr, rule = cal["prediction"], cal["rule"]
     fig, (a, b) = plt.subplots(1, 2, figsize=(6.8, 2.4), gridspec_kw={"width_ratios": [1.15, 1]})
@@ -217,7 +222,8 @@ def fig_set_a(out):
     fig, axes = plt.subplots(2, 2, figsize=(6.8, 5.6))
     jitter = 0.09
     for row, (arch, path) in zip(axes, SET_A.items()):
-        res = json.load(open(path, encoding="utf-8"))
+        with path.open(encoding="utf-8") as stream:
+            res = json.load(stream)
         eps = np.array(res["epsilons"], float)
         for ax, m in zip(row, ("count", "topk")):
             o = res["outcomes"][m]

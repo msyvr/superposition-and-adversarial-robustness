@@ -3,6 +3,7 @@ every number in C4's file is reached by the recheck."""
 
 import importlib.util
 import json
+import math
 
 import pytest
 
@@ -154,6 +155,39 @@ def test_the_two_runs_norms_are_compared_where_both_hold_a_row():
     assert len(remeasured) == 2 and all(c["difference"] > c["limit"] for c in remeasured)
 
 
+def assert_report_replay(mine, theirs, path=()):
+    """Keep the report exact except for whitelisted near-zero slope residuals.
+
+    These leaves contain relative discrepancies against C4, not the scientific
+    slopes themselves. Two accepted summation orders can differ by twice A's
+    existing 1e-15 limit. Each discrepancy must still satisfy its route's
+    original limit; the runner's verdict and all other fields remain exact.
+    """
+    assert type(mine) is type(theirs), path
+    if isinstance(mine, dict):
+        assert mine.keys() == theirs.keys(), path
+        for key in mine:
+            assert_report_replay(mine[key], theirs[key], (*path, key))
+    elif isinstance(mine, list):
+        assert len(mine) == len(theirs), path
+        for index, (left, right) in enumerate(zip(mine, theirs)):
+            assert_report_replay(left, right, (*path, index))
+    else:
+        slope_fields = {f"{stat}.{field}" for stat in ("r_p", "r_g", "delta")
+                        for field in ("estimate", "low", "high")}
+        allowed = (len(path) == 5 and path[0] == "measures" and path[1] in ("count", "topk")
+                   and path[2] == "routes" and path[3] in b2.MAX_REL
+                   and (path[4] in slope_fields or (path[1] == "count" and path[4] == "share")))
+        if allowed:
+            assert type(mine) is float, path
+            assert math.isfinite(mine) and math.isfinite(theirs), path
+            assert 0 <= mine <= b2.MAX_REL[path[3]], path
+            assert 0 <= theirs <= b2.MAX_REL[path[3]], path
+            assert abs(mine - theirs) <= 2 * b2.MAX_REL["A"], path
+        else:
+            assert mine == theirs, path
+
+
 @pytest.mark.parametrize("name", list(b2.VERSIONS))
 def test_the_committed_report_is_what_a_rerun_writes(name, tmp_path):
     assert b2.run(b2.VERSIONS[name], tmp_path) is True
@@ -162,4 +196,48 @@ def test_the_committed_report_is_what_a_rerun_writes(name, tmp_path):
                     for p in (tmp_path / f"b2_recheck_{name}.json", committed))
     for result in (mine, theirs):
         result["decision_py"].pop("head_commit")        # the checkout's HEAD moves; the blob does not
-    assert mine == theirs
+    assert_report_replay(mine, theirs)
+
+
+def small_report():
+    return {"inputs": [{"sha256": "pinned"}], "agree": True,
+            "measures": {"count": {"routes": {
+                "A": {"r_p.estimate": 0.0, "p_values": 0.0, "outcome": 0.0},
+                "C": {"delta.high": 0.0, "share": 0.0}}}}}
+
+
+def test_report_replay_accepts_only_roundoff_in_the_slope_discrepancy_summary():
+    mine, theirs = small_report(), small_report()
+    mine["measures"]["count"]["routes"]["A"]["r_p.estimate"] = 3e-16
+    mine["measures"]["count"]["routes"]["C"]["delta.high"] = 5e-16
+    assert_report_replay(mine, theirs)
+
+
+@pytest.mark.parametrize(("route", "field", "value"), [
+    ("A", "r_p.estimate", 1.1e-15),  # even a near-zero discrepancy cannot exceed A's existing limit
+    ("C", "delta.high", 1e-10),     # within C's limit, but not mere replay roundoff
+    ("A", "p_values", 1e-18),      # per-model route A remains bit-exact
+    ("A", "outcome", 1e-18),       # outcome agreement is never relaxed
+    ("A", "r_p.estimate", -1e-16),
+    ("A", "r_p.estimate", float("nan")),
+])
+def test_report_replay_rejects_drift_and_changes_outside_the_whitelist(route, field, value):
+    mine, theirs = small_report(), small_report()
+    mine["measures"]["count"]["routes"][route][field] = value
+    with pytest.raises(AssertionError):
+        assert_report_replay(mine, theirs)
+
+
+@pytest.mark.parametrize("change", ["pin", "verdict", "schema", "type"])
+def test_report_replay_preserves_provenance_verdict_schema_and_types(change):
+    mine, theirs = small_report(), small_report()
+    if change == "pin":
+        mine["inputs"][0]["sha256"] = "changed"
+    elif change == "verdict":
+        mine["agree"] = False
+    elif change == "schema":
+        del mine["measures"]["count"]["routes"]["A"]["outcome"]
+    else:
+        mine["agree"] = 1
+    with pytest.raises(AssertionError):
+        assert_report_replay(mine, theirs)
