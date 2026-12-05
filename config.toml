@@ -365,4 +365,5 @@ conditions = ["raw", "rescale", "standardize"]   # both measures, all three
 rescale_reference = "source"     # the source activations' mean row norm
 check_seed = 1001                # the source's raw count at this seed is checked against P5's stored value
 check_count = 52.366096958810516
+identity_lambda = 0.05           # x-hat's raw count at half the penalty, for the scale-penalty identity
 hf_prefix = "x3/week8_b2"
