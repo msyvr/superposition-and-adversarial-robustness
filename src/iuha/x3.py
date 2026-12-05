@@ -86,8 +86,12 @@ def _tight(y: torch.Tensor, alpha: float) -> torch.Tensor:
     return math.sqrt(alpha) * (u @ vh)
 
 
-def nearest_equal_norm_tight_frame(d: torch.Tensor, iters: int, tol: float):
-    """Alternating projection from D to an equal-norm tight frame with D's energy. Returns (frame, record)."""
+def nearest_equal_norm_tight_frame(d: torch.Tensor, iters: int, tol: float, tightness: float = 1e-8):
+    """Alternating projection from D to an equal-norm tight frame with D's energy. Returns (frame, record).
+
+    Converged means both: successive iterates differ by less than `tol`, and the frame is tight, its Gram matrix
+    within `tightness` of alpha I (relative Frobenius norm). A fixed point that is not tight does not count.
+    """
     c, n = d.shape
     if n < c:
         raise ValueError(f"a tight frame needs at least as many columns as rows: {n} columns, {c} rows")
@@ -101,18 +105,19 @@ def nearest_equal_norm_tight_frame(d: torch.Tensor, iters: int, tol: float):
         y = nxt
         if change < tol:
             break
-    return y, _frame_record(d, y, r2, alpha, k, change, tol)
+    return y, _frame_record(d, y, r2, alpha, k, change, tol, tightness)
 
 
-def _frame_record(d, f, r2, alpha, iterations, change, tol) -> dict:
+def _frame_record(d, f, r2, alpha, iterations, change, tol, tightness) -> dict:
     c, n = d.shape
     gram = f @ f.t()
     target = alpha * torch.eye(c, dtype=f.dtype)
     welch = n * n * r2 * r2 / c                     # ||F^T F||_F^2 of an equal-norm tight frame
+    tight_error = float((gram - target).norm() / target.norm())
     return {
         "rows": c, "columns": n, "column_norm": math.sqrt(r2), "alpha": alpha,
-        "iterations": iterations, "last_change": change, "tol": tol, "converged": change < tol,
-        "tightness_error": float((gram - target).norm() / target.norm()),
+        "iterations": iterations, "last_change": change, "tol": tol, "tightness_tolerance": tightness,
+        "converged": change < tol and tight_error < tightness, "tightness_error": tight_error,
         "frame_potential_over_welch": float((f.t() @ f).pow(2).sum()) / welch,
         "relative_distance": float((f - d).norm() / d.norm()),
         "energy_ratio": float(f.pow(2).sum() / d.pow(2).sum()),

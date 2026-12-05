@@ -8,6 +8,7 @@ from types import SimpleNamespace
 import pytest
 import torch
 
+from iuha import x3_hub
 from iuha.measures import count
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -16,7 +17,7 @@ construct = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(construct)
 
 CFG = {"scale": 2.0, "drop_fraction": 0.25, "drop_seed": 2026120501, "frame_iterations": 1000,
-       "frame_tolerance": 1e-10, "layer": "layer4.1", "model": "test", "sae_seed": 1005}
+       "frame_tolerance": 1e-10, "frame_tightness": 1e-8, "layer": "layer4.1", "model": "test", "sae_seed": 1005}
 
 
 def _inputs(c: int = 8, a: int = 32):
@@ -37,7 +38,7 @@ def test_build_writes_the_four_sets_and_records_them(tmp_path):
     assert rec["tight_frame"]["converged"]
     for name in construct.SETS:
         path = tmp_path / "sets" / f"{name}.pt"
-        assert rec["sets"][name]["sha256"] == construct.sha256(path)
+        assert rec["sets"][name]["sha256"] == x3_hub.sha256(path)
         saved = torch.load(path, weights_only=True)
         assert saved["activations"].shape == acts.shape and saved["set"] == name
     sets = rec["sets"]
@@ -45,7 +46,7 @@ def test_build_writes_the_four_sets_and_records_them(tmp_path):
     assert sets["double"]["norm_over_xhat"] == pytest.approx(2.0, rel=1e-12)
     assert sets["drop"]["norm_over_xhat"] < 1.0
     assert rec["source_mean_norm"] == pytest.approx(count.mean_activation_norm(acts))
-    assert rec["dictionaries_sha256"] == construct.sha256(tmp_path / "sets" / "dictionaries.pt")
+    assert rec["dictionaries_sha256"] == x3_hub.sha256(tmp_path / "sets" / "dictionaries.pt")
 
 
 def test_build_is_reproducible(tmp_path):
@@ -55,15 +56,36 @@ def test_build_is_reproducible(tmp_path):
     assert first == second
 
 
-def test_same_file_by_lfs_sha256_and_by_git_blob(tmp_path):
-    local = tmp_path / "f.json"
-    local.write_bytes(b'{"a": 1}\n')
-    data = local.read_bytes()
-    lfs = SimpleNamespace(lfs={"sha256": hashlib.sha256(data).hexdigest()}, blob_id=None)
-    blob = SimpleNamespace(lfs=None, blob_id=hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest())
-    assert construct.same_file(lfs, local) and construct.same_file(blob, local)
-    local.write_bytes(b'{"a": 2}\n')
-    assert not construct.same_file(lfs, local) and not construct.same_file(blob, local)
+def test_the_dropped_columns_are_exactly_what_the_drop_set_lacks(tmp_path):
+    from iuha import x3
+    acts, state = _inputs()
+    construct.build(CFG, acts, state, tmp_path)
+    d = torch.load(tmp_path / "sets" / "dictionaries.pt", weights_only=True)
+    live, dropped = d["firing_columns"], d["dropped_positions"]
+    w, b = state["encoder.weight"], state["encoder.bias"]
+    drop = torch.load(tmp_path / "sets" / "drop.pt", weights_only=True)["activations"]
+    xhat = torch.load(tmp_path / "sets" / "xhat.pt", weights_only=True)["activations"]
+    missing = x3.synthesize(acts, w, b, live[dropped], d["xhat"][:, dropped])
+    assert torch.allclose(drop + missing, xhat, atol=1e-5)
+    assert 5 not in live.tolist()                                      # the dead atom is not a column
+
+
+def _item(sha):
+    return SimpleNamespace(lfs={"sha256": sha}, blob_id=None)
+
+
+def test_already_built_needs_every_set_and_the_dictionaries_to_match(tmp_path):
+    acts, state = _inputs()
+    rec = construct.build(CFG, acts, state, tmp_path)
+    remote = {f"{n}.pt": _item(rec["sets"][n]["sha256"]) for n in construct.SETS}
+    remote["dictionaries.pt"] = _item(rec["dictionaries_sha256"])
+    assert construct.already_built(rec, remote)
+    assert not construct.already_built(rec, {**remote, "drop.pt": _item("0" * 64)})
+    assert not construct.already_built(rec, {k: v for k, v in remote.items() if k != "tight_frame.pt"})
+
+
+def test_construction_config_leaves_out_the_measurement_settings():
+    assert construct.construction_config({"scale": 2.0, "measure": {"inputs": []}}) == {"scale": 2.0}
 
 
 def test_construct_kernel_embeds_its_sources_byte_for_byte():

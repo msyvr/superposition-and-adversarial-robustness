@@ -175,3 +175,8 @@ def test_synthesize_rejects_activations_that_do_not_match_the_encoder():
     w, b = sae.encoder.weight.detach(), sae.encoder.bias.detach()
     with pytest.raises(ValueError, match="activations"):
         x3.synthesize(torch.randn(5, 7, 3), w, b, torch.arange(5), torch.randn(8, 5, dtype=torch.float64))
+
+
+def test_tight_frame_is_not_converged_unless_tight():
+    _, rec = x3.nearest_equal_norm_tight_frame(_unequal(), iters=5000, tol=1e-10, tightness=0.0)
+    assert not rec["converged"] and rec["tightness_tolerance"] == 0.0

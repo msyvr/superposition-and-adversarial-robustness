@@ -353,6 +353,7 @@ drop_fraction = 0.25             # D less a random quarter of its firing columns
 drop_seed = 2026120501
 frame_iterations = 1000          # alternating projection to the nearest equal-norm tight frame
 frame_tolerance = 1e-10          # relative change between successive iterates
+frame_tightness = 1e-8           # and the Gram matrix within this of alpha I (relative), or it has not converged
 allow_tf32 = false
 hf_prefix = "x3/week7_b2"
 
