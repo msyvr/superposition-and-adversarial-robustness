@@ -363,3 +363,39 @@ This section records the order of events before classifying the already measured
 
 After this record is committed, apply the unchanged within-series decision rule and report its classification with the diagnostic and this no-refit reason beside it. There is one pretrained network per epsilon; the reading is preliminary and SAE seeds are not independent network-training replicates.
 
+### December 5, 2026: X3's expected readings (week 8 B1; B, Mahesh; proposed for review)
+
+**What changes.** This section registers X3's constructions, its measurements and each measure's expected reading. X3 reads the count and the TopK error where the geometry is known and the count is below its ceiling. The section is committed before any synthetic set is built. The constructions are implemented in `src/iuha/x3.py` and `scripts/x3/week7_b2/construct.py` at commit `b928a7bfb5a4a2d3f24e0d8acb69b21900e86144` (branch `mahesh/week7-x3-construct`), with their settings in `config.toml` `[x3]`. Section 11 lists X3's three dictionaries as conventions; the choices below are also conventions, set by X3's owner.
+
+- **The source.** P5's stored layer4.1 activations of set (b)'s ε = 0 run 0 (clean inputs, 10,000 test images; SHA-256 `fcdeb675…abff`) and P5's seed-1005 ℓ1 autoencoder (count.py's settings, λ = 0.1, 2,048 atoms; `78d4ebad…b101`). Both are taken from Hugging Face revision `628480bd`, with no new extraction or fit.
+  - The dictionary D is the tied decoder, the encoder weight transposed. The codes are z = relu(W x + b).
+  - Seed 1005 is used so that the source fit starts from a different initialization than the measurement fits (seeds 1001 and 1002). A measurement fit started where the source fit did could fit x-hat unusually well.
+- **The inputs,** each x' = D'z over the atoms that fire on at least one of the 160,000 rows. An atom that never fires adds nothing to any x', and would otherwise change the frame and the drop.
+  1. **x-hat:** D' = D, the baseline. Every x' rebuilds the reconstruction rather than x, so every change is read against x-hat.
+  2. **Doubled:** D' = 2D. Scale changes; geometry does not.
+  3. **Tight frame:** D' is the equal-norm tight frame reached from D by alternating projection (Tropp et al., 2005), with D's total squared norm kept, 1,000 iterations at most, and a tolerance of 10⁻¹⁰ on successive iterates. It has the lowest average squared overlap for its number of columns at that norm. Unlike the constructed cases' rotation, which keeps each column's norm, it also makes the column norms equal. Its distance from D, its tightness and its frame potential against the Welch bound are recorded.
+  4. **Dropped:** D' is D less a random quarter of its firing columns (seed 2026120501), with their codes. Features are dropped.
+  5. **The source x,** reported beside x-hat to show the reconstruction gap. It carries no expectation.
+- **The measurements.** Both measures, in all three conditions (raw, global rescale and per-channel standardized), with autoencoder seeds 1001 and 1002:
+  - The count uses count.py's `AEConfig` defaults.
+  - The TopK error uses topk.py's `TopKConfig` defaults (50 epochs, every fit to the cap), at k in {8, 16, 32}, with k = 16 primary.
+  - The rescale's reference is the source x's mean row norm, so every input is rescaled to the same norm.
+  - To check the scale–penalty identity directly, the count is also fit on x-hat at λ = 0.05, with the same two seeds.
+  - Everything runs on Kaggle T4s with TF32 off, recording the GPU and the PyTorch version.
+- **The pipeline check, before any reading.** The count on the source x, raw, at seed 1001 must lie within 5 percent of P5's stored value for that seed (52.366, from the same activations and settings). If it does not, X3 stops until the difference is explained.
+- **Expected readings.** Each change is a set's value minus x-hat's in the same measure, condition and seed:
+
+  | Input against x-hat | Count, raw | Count, rescale and standardize | TopK error, all three conditions |
+  |---|---|---|---|
+  | Doubled | Rises. As the scale–penalty identity (P5) gives, it equals the count on x-hat at λ = 0.05 within 5 percent | Unchanged within 5 percent (the factor of 2 cancels) | Unchanged within 5 percent (as P5's TopK readings, #55) |
+  | Tight frame | Falls | Falls | Falls (the constructed cases' table, lower overlap) |
+  | Dropped | Falls (the constructed cases' table) | Falls | Falls (the constructed cases' table) |
+
+  - **Why the tight frame's count falls.** Week 6 B2 takes the count's direction under lower overlap from the toy (week 3, B9). There, the adversarial arm had lower fixed-energy interference and a lower count (−0.72 [−1.21, −0.24]). In the toy the lower overlap came with fewer stored features (−4.69), so this direction is an extrapolation, not a consequence of the definitions. The constructed cases' table leaves the count's direction under lower overlap to be measured, because there the count sits at its ceiling (#14).
+  - **The rule for each expectation.** With two seeds, no interval is computed. A direction is **met** if the change has the expected sign at both seeds, **not met** if it has the opposite sign at both seeds, and **mixed** otherwise. "Unchanged within 5 percent" is met if the change is within 5 percent of x-hat's value at both seeds. The identity is met if the count on the doubled set is within 5 percent of the count on x-hat at λ = 0.05 at both seeds.
+  - **Reporting.** Every reading is reported with both seeds' values, and a reading that differs from its expectation is reported as registered. This is description of one source model and one dictionary per change, not a test across models.
+
+**Why.** Week 6 B2 and week 8 B1 ask for X3's expected readings in a second dated section, committed before X3 is measured. The first dated section, from #81, is in PR #91. "Weeks 7 to 10: plan proposal" (November 30, revised December 1) states the doubled set's and the dropped set's expectations, and leaves the tight frame's reading to this section.
+
+**Data seen.** No synthetic set had been built, so no x', norm, firing-atom count or measure on any x' or on x-hat had been seen. The construction code had been tested only on small random dictionaries, and its tight frame had been timed on a random 512 × 2,048 dictionary. Known beforehand for the same source activations: run 0's C1 values (count 53.98 raw; TopK error 0.0192 rescaled and 0.0206 standardized, k = 16), P5's five counts at λ = 0.1 (52.4 to 56.1, including 55.03 for seed 1005), P5's counts under scale and penalty (#33), and its TopK readings (#55).
+
