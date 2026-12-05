@@ -333,3 +333,35 @@ equal_amplitude = 1.0
 equal_total_energies = [1.0, 2.0]
 midpoint_fraction = 0.5
 numerical_tolerance = 1e-11
+
+# X3 (weeks 7 and 8; B, Mahesh): synthetic activations x' = D'z of known geometry, from set (b)'s epsilon = 0
+# run 0 at layer4.1. The source is P5's stored activations and its seed-1005 l1 autoencoder (count.py defaults),
+# kept apart from the measurement seeds 1001 and 1002 so no measurement fit starts where the source fit did.
+[x3]
+hf_repo = "algoverse-iua/week2-c1-checkpoints"
+source_hf_revision = "628480bdc872429e635bf6f36d18f58aa684dbcb"
+model = "week2_c1/cifar10_resnet18/batch128/eps_0.0/run_0/model.pt"
+layer = "layer4.1"
+activation_hf_path = "week3_c4/p5/cifar10_resnet18/batch128/eps_0.0/run_0/layer4.1/activations_clean.pt"
+activation_sha256 = "fcdeb675e82d0aca4eff9877bbafcf2a22d6f58ce000390eee4b39baf023abff"
+activation_shape = [10000, 512, 16]
+sae_seed = 1005
+sae_hf_path = "week3_c4/p5/cifar10_resnet18/batch128/eps_0.0/run_0/layer4.1/c1_lambda0.1/seed_1005/sae.pt"
+sae_sha256 = "78d4ebad37850d42464156867195c16d01a014b08f04b27c966b43e4a3c9b101"
+scale = 2.0                      # D' = 2D
+drop_fraction = 0.25             # D less a random quarter of its firing columns
+drop_seed = 2026120501
+frame_iterations = 1000          # alternating projection to the nearest equal-norm tight frame
+frame_tolerance = 1e-10          # relative change between successive iterates
+allow_tf32 = false
+hf_prefix = "x3/week7_b2"
+
+[x3.measure]
+inputs = ["source", "xhat", "double", "tight_frame", "drop"]
+baseline = "xhat"                # every change is read against x-hat = Dz
+autoencoder_seeds = [1001, 1002]
+conditions = ["raw", "rescale", "standardize"]   # both measures, all three
+rescale_reference = "source"     # the source activations' mean row norm
+check_seed = 1001                # the source's raw count at this seed is checked against P5's stored value
+check_count = 52.366096958810516
+hf_prefix = "x3/week8_b2"
