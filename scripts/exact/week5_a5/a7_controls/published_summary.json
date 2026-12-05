@@ -1,0 +1,15 @@
+{
+  "group_mean_fraction": {
+    "t4": 0.2874950650849502,
+    "ncsa": 0.29004906236986394,
+    "adversarial": 0.46536902862933993
+  },
+  "adversarial_minus_ncsa_fraction": 0.175319966259476,
+  "adversarial_minus_ncsa_percentage_points": 17.5319966259476,
+  "A5_saved_share_max_absolute_replay_difference": {
+    "t4": 1.5992985935575632e-08,
+    "adversarial": 1.3003278431233944e-05
+  },
+  "new_fits": 0,
+  "new_activation_extractions": 0
+}

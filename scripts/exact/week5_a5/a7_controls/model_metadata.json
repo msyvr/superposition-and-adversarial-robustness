@@ -1,0 +1,231 @@
+{
+  "revision": "d8bc0e094de58f028841deff999762e364502ea2",
+  "repo": "algoverse-iua/week2-c1-checkpoints",
+  "items": [
+    {
+      "path": "week2_c1/cifar10_resnet18/batch128/eps_0.0/run_0/model.pt",
+      "oid": "03558c304495e9b75bf57feb0f219a255ef3fd7b",
+      "size": 44768523,
+      "lfs": {
+        "oid": "8e655acbda04341dee2ab221fe498419e47cc2aeebc786d4b1f461bed29c5ec0",
+        "size": 44768523,
+        "pointerSize": 133
+      },
+      "lastCommit": {
+        "id": "eb956695dc8cad264affbff8272dac00c4025138",
+        "title": "week2_c1/cifar10_resnet18/batch128/eps_0.0/run_0/model.pt",
+        "date": "2026-10-24T02:26:49.000Z"
+      }
+    },
+    {
+      "path": "week2_c1/cifar10_resnet18/batch128/eps_0.0/run_1/model.pt",
+      "oid": "359693dff922e24d6930d8cba6060066bf02b126",
+      "size": 44768523,
+      "lfs": {
+        "oid": "1c28eee8fd244786e55f6057872b84dd367764871b397a4fe0d1b691286e8d75",
+        "size": 44768523,
+        "pointerSize": 133
+      },
+      "lastCommit": {
+        "id": "bd5a80ff63cb0974872cc66dc4342615237ba2fe",
+        "title": "week2_c1/cifar10_resnet18/batch128/eps_0.0/run_1/model.pt",
+        "date": "2026-10-24T06:14:46.000Z"
+      }
+    },
+    {
+      "path": "week2_c1/cifar10_resnet18/batch128/eps_0.0/run_2/model.pt",
+      "oid": "e9fd30411307ef24674a60db6425d4a564367122",
+      "size": 44768523,
+      "lfs": {
+        "oid": "2f7d7dfd74d7c43c5e37df2b7eb2f1b6bb9b87b46b9959ba50777877981b7e3c",
+        "size": 44768523,
+        "pointerSize": 133
+      },
+      "lastCommit": {
+        "id": "0137c03c1cb818f951fc47f2c3f89998f61d631c",
+        "title": "week2_c1/cifar10_resnet18/batch128/eps_0.0/run_2/model.pt",
+        "date": "2026-10-24T15:35:51.000Z"
+      }
+    },
+    {
+      "path": "week2_c1/cifar10_resnet18/batch128/eps_0.0/run_3/model.pt",
+      "oid": "604f48650f99548b7608b389c1820a38d70947ef",
+      "size": 44768523,
+      "lfs": {
+        "oid": "1991d75acfc4825952dde76f5790e8ae6c0d87c6e8a70eac5957f024e62742cb",
+        "size": 44768523,
+        "pointerSize": 133
+      },
+      "lastCommit": {
+        "id": "9e291329b9b37a53867e491311b6d8a9bfe5a4f4",
+        "title": "week2_c1/cifar10_resnet18/batch128/eps_0.0/run_3/model.pt",
+        "date": "2026-11-09T07:46:11.000Z"
+      }
+    },
+    {
+      "path": "week2_c1/cifar10_resnet18/batch128/eps_0.0/run_4/model.pt",
+      "oid": "ddcb84b6f4e86347cd50ad410faa6f08825a765c",
+      "size": 44768523,
+      "lfs": {
+        "oid": "28659702b49ee7deaedc930b1499528711c4efb0758a5c62d9adfbb9d8956be3",
+        "size": 44768523,
+        "pointerSize": 133
+      },
+      "lastCommit": {
+        "id": "abbd49a26bad5ed1b53fdd486f514f1095f17b27",
+        "title": "week2_c1/cifar10_resnet18/batch128/eps_0.0/run_4/model.pt",
+        "date": "2026-11-09T15:05:34.000Z"
+      }
+    },
+    {
+      "path": "set_b_ncsa_controls/cifar10_resnet18/batch128/eps_0.0/run_0/model.pt",
+      "oid": "2fa9700c0f104cc54487f2718b515e03ba8bd33f",
+      "size": 44768130,
+      "lfs": {
+        "oid": "19c5efe1e80e8a8b6053d14004069d3f45c33087506c72746ea713135e8ac085",
+        "size": 44768130,
+        "pointerSize": 133
+      },
+      "lastCommit": {
+        "id": "317cd8c42e4d5229a4cfc506272b6862f17cc8ba",
+        "title": "set_b_ncsa_controls/cifar10_resnet18/batch128/eps_0.0/run_0/model.pt",
+        "date": "2026-11-07T01:33:21.000Z"
+      }
+    },
+    {
+      "path": "set_b_ncsa_controls/cifar10_resnet18/batch128/eps_0.0/run_1/model.pt",
+      "oid": "e25256c62c81f30c3b31fa0b14bdd4335937cb4b",
+      "size": 44768130,
+      "lfs": {
+        "oid": "63bdfb56a07a6b695d8b6c99718d998e29800fa370d98deaa9eb3d0714268653",
+        "size": 44768130,
+        "pointerSize": 133
+      },
+      "lastCommit": {
+        "id": "a1fadd77276461403b7a1f3090d066264c0c887e",
+        "title": "set_b_ncsa_controls/cifar10_resnet18/batch128/eps_0.0/run_1/model.pt",
+        "date": "2026-11-07T01:48:42.000Z"
+      }
+    },
+    {
+      "path": "set_b_ncsa_controls/cifar10_resnet18/batch128/eps_0.0/run_2/model.pt",
+      "oid": "6c9cf5a8477035762809b4650cda68d59ef53787",
+      "size": 44768130,
+      "lfs": {
+        "oid": "4bbbc036fb82f860f9dfe80ef7db01590c7d6f4847b90203f95ffed0923203d5",
+        "size": 44768130,
+        "pointerSize": 133
+      },
+      "lastCommit": {
+        "id": "038ec5e9cfafd53f47444b9cbd90e4047d2b1eeb",
+        "title": "set_b_ncsa_controls/cifar10_resnet18/batch128/eps_0.0/run_2/model.pt",
+        "date": "2026-11-07T02:30:28.000Z"
+      }
+    },
+    {
+      "path": "set_b_ncsa_controls/cifar10_resnet18/batch128/eps_0.0/run_3/model.pt",
+      "oid": "d57cb3efd3572c67512a5db41e9d86350e14998d",
+      "size": 44768130,
+      "lfs": {
+        "oid": "a6b3c583cced3ffe1ae99040ad117d655d92c8001aa83c6399e631eb5969c189",
+        "size": 44768130,
+        "pointerSize": 133
+      },
+      "lastCommit": {
+        "id": "c1a5926e6d6ddfff50b2df04982cf366ff1ec28b",
+        "title": "set_b_ncsa_controls/cifar10_resnet18/batch128/eps_0.0/run_3/model.pt",
+        "date": "2026-11-11T22:40:25.000Z"
+      }
+    },
+    {
+      "path": "set_b_ncsa_controls/cifar10_resnet18/batch128/eps_0.0/run_4/model.pt",
+      "oid": "a62d0592090ce23f5d989540ef95c7f8d8b661b7",
+      "size": 44768130,
+      "lfs": {
+        "oid": "35a6e4ce3378e5ec4e43de6206fac13da677e4c2315c53207d2f1b5990a941c9",
+        "size": 44768130,
+        "pointerSize": 133
+      },
+      "lastCommit": {
+        "id": "e45667bd3ace26f7b2b717fe945e2920bbf75498",
+        "title": "set_b_ncsa_controls/cifar10_resnet18/batch128/eps_0.0/run_4/model.pt",
+        "date": "2026-11-12T23:45:59.000Z"
+      }
+    },
+    {
+      "path": "set_b/cifar10_resnet18/batch128/eps_0.01/run_0/model.pt",
+      "oid": "bb14bc0c5dd79a94e7f0c2d757da4d94bd433349",
+      "size": 44768130,
+      "lfs": {
+        "oid": "d4daaec35d8537f2f72efd29b129eb73c6ccf18d375dbb896a067e3540141940",
+        "size": 44768130,
+        "pointerSize": 133
+      },
+      "lastCommit": {
+        "id": "a8e7f72de4d6586b294d4606744df9e9ac9bbdb3",
+        "title": "set_b/cifar10_resnet18/batch128/eps_0.01/run_0/model.pt",
+        "date": "2026-11-04T15:58:19.000Z"
+      }
+    },
+    {
+      "path": "set_b/cifar10_resnet18/batch128/eps_0.01/run_1/model.pt",
+      "oid": "81d3a2e61359dade6d8d99210f1b6fd87e632aec",
+      "size": 44768130,
+      "lfs": {
+        "oid": "0b5df3b03c1dd42e91d11a3873cf20d35a3241a972f7471a4d04528e2de1e64d",
+        "size": 44768130,
+        "pointerSize": 133
+      },
+      "lastCommit": {
+        "id": "e44ec385a6cbbd9c5f33b611e56d44a4f6080e27",
+        "title": "set_b/cifar10_resnet18/batch128/eps_0.01/run_1/model.pt",
+        "date": "2026-11-04T06:05:07.000Z"
+      }
+    },
+    {
+      "path": "set_b/cifar10_resnet18/batch128/eps_0.01/run_2/model.pt",
+      "oid": "ae6b30020fffb1be2f0d7cad517d01e7019f8109",
+      "size": 44768130,
+      "lfs": {
+        "oid": "2e1ec5a0a53af648f22e4f0a427f7de105054a610060f9df7cd907f55a39e1a9",
+        "size": 44768130,
+        "pointerSize": 133
+      },
+      "lastCommit": {
+        "id": "2487dd29bc7ce9895899ac0d6a594803848b58c4",
+        "title": "set_b/cifar10_resnet18/batch128/eps_0.01/run_2/model.pt",
+        "date": "2026-11-04T15:58:10.000Z"
+      }
+    },
+    {
+      "path": "set_b/cifar10_resnet18/batch128/eps_0.01/run_3/model.pt",
+      "oid": "c42ed5a307b35024a65efc3be30c26cf9da08e3b",
+      "size": 44768130,
+      "lfs": {
+        "oid": "a521b3f8390eca1a387897acc6bf94e3e4467361db41ed34fe50e8608e88765c",
+        "size": 44768130,
+        "pointerSize": 133
+      },
+      "lastCommit": {
+        "id": "9018b3289e9c13f2be725596dda1b63579f0222a",
+        "title": "set_b/cifar10_resnet18/batch128/eps_0.01/run_3/model.pt",
+        "date": "2026-11-08T04:21:46.000Z"
+      }
+    },
+    {
+      "path": "set_b/cifar10_resnet18/batch128/eps_0.01/run_4/model.pt",
+      "oid": "ee07127989e13f5dc23560f0db9a9633d212292d",
+      "size": 44768130,
+      "lfs": {
+        "oid": "69c64a6b95c2ff94515aae63f9aa0f4b934b2974279f32fdf6ea83cc7c10f14b",
+        "size": 44768130,
+        "pointerSize": 133
+      },
+      "lastCommit": {
+        "id": "7cb3aea65115bfa4dbd445121c82c3ae200abd36",
+        "title": "set_b/cifar10_resnet18/batch128/eps_0.01/run_4/model.pt",
+        "date": "2026-11-07T23:57:11.000Z"
+      }
+    }
+  ]
+}
