@@ -1,0 +1,14 @@
+{
+ "id": "edaraumamaheswar/iuha-x3",
+ "title": "iuha x3",
+ "code_file": "x3_kernel.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "dataset_sources": [],
+ "competition_sources": [],
+ "kernel_sources": [],
+ "model_sources": []
+}
