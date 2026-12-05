@@ -1,0 +1,74 @@
+[
+  {
+    "repository": "msyvr/iuha",
+    "commit": "9214f820005753f5d75a84bdee2cb63fcee39c01",
+    "path": "scripts/set_a/week3_c5/imagenet_val_subset.csv",
+    "sha256": "2b5064264686992617c6bfa4fd815e1aee0a5edcb2637195aa980c9195e75b76",
+    "git_blob": "708bb7db592f044ead5b632005c001e70967d9ff",
+    "size_bytes": 378922
+  },
+  {
+    "repository": "msyvr/iuha",
+    "commit": "9214f820005753f5d75a84bdee2cb63fcee39c01",
+    "path": "scripts/set_a/week3_c5/imagenet_val_subset.json",
+    "sha256": "8ab34c8c6b0f5ccc79448e12f7b08ba93de37c04f5223a4adf77d96ee2c0d775",
+    "git_blob": "0bdd48aa2812b6c2d2f096c73cc3072db12bb3f5",
+    "size_bytes": 807
+  },
+  {
+    "repository": "msyvr/iuha",
+    "commit": "9214f820005753f5d75a84bdee2cb63fcee39c01",
+    "path": "scripts/set_a/week3_c6/set_a_measure.py",
+    "sha256": "622ac439cf4a241bffd876e69666a913a61ac1fa386728b9122e92edc824a5aa",
+    "git_blob": "f868cefecbae7dc10bdaddd9c36b24747e2da04d",
+    "size_bytes": 18722
+  },
+  {
+    "repository": "msyvr/iuha",
+    "commit": "9214f820005753f5d75a84bdee2cb63fcee39c01",
+    "path": "scripts/set_a/week3_c6/set_a_stats.py",
+    "sha256": "90259b7e462f47121fe2cb5ca85725bddbf523f420fa390c00b8791084111490",
+    "git_blob": "bf94bfb1cf1b5e9a8dbe29ea92bac989c7583b4a",
+    "size_bytes": 11385
+  },
+  {
+    "repository": "msyvr/iuha",
+    "commit": "9214f820005753f5d75a84bdee2cb63fcee39c01",
+    "path": "src/iuha/measures/count.py",
+    "sha256": "b2c35bf97f66d2c20bdb4733b719c9d3a11d3b373ae1312c4c6868956a4ce02c",
+    "git_blob": "68a74f5b112689978d85bbfce408c2aab8f00ed0",
+    "size_bytes": 16683
+  },
+  {
+    "repository": "msyvr/iuha",
+    "commit": "9214f820005753f5d75a84bdee2cb63fcee39c01",
+    "path": "src/iuha/measures/topk.py",
+    "sha256": "37b96eb6c80d346cedc6c4cb46a5de653424ed56ff29167b361429b2a721f0db",
+    "git_blob": "9a0c4e4c020b2990ffe6aa71452c2fa071675899",
+    "size_bytes": 18284
+  },
+  {
+    "repository": "msyvr/iuha",
+    "commit": "9214f820005753f5d75a84bdee2cb63fcee39c01",
+    "path": "config.toml",
+    "sha256": "90a5046395e93ecc2ab4ed96b780b86f16033b040dceaedbd6a38428385062ff",
+    "git_blob": "d74e3303502b8d430fba0aa8cf0791bdd8159738",
+    "size_bytes": 15765
+  },
+  {
+    "repository": "msyvr/iuha",
+    "commit": "9214f820005753f5d75a84bdee2cb63fcee39c01",
+    "path": "scripts/set_a/week3_c6/set_a_c6_resnet50.json",
+    "sha256": "162bc2f93a77dba38cc32027045679463ae02992f31b48f79f7f6ed64a089e8f",
+    "git_blob": "5382ad6abdeeb6a7e38dcd80f02280a9ec5d42f3",
+    "size_bytes": 2627
+  },
+  {
+    "repository": "msyvr/iuha",
+    "commit": "9214f820005753f5d75a84bdee2cb63fcee39c01",
+    "path": "scripts/set_a/week5_resnet18/outcome.json",
+    "sha256": "063b8c62ab50100000fb3a33735c7494f1d6ffd1915ec3ed60686a6257d00ce9",
+    "git_blob": "5388ce5032200a62920f436b1a3e5fe6b70354df",
+    "size_bytes": 5008
+  }
+]

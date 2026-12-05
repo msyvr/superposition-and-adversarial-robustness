@@ -1,0 +1,125 @@
+FULL-EPSILON EXTENSION - LOCAL REVIEW PROPOSAL
+
+Prepared December 3, 2026. NOT REGISTERED; NOT APPROVED TO RUN.
+
+Question: does filling the released epsilon grid change the sparse four-point within-series trend or reveal curvature? This is an activation-measure sensitivity check, not proof that learned feature geometry causes robustness.
+
+Scope and chronology
+
+The longer-version plan targets inventory on December 7 and reviewed registration on December 8. This draft was actually prepared December 3; the eventual dated section must use its actual commit date. Existing four-point analyses remain primary, with their original status and chronology. The added models and full-grid fits are a prospective secondary extension, not a retroactive replacement or claimed independent confirmation of the already-seen anchors.
+
+All existing ResNet-50 (#54) and ResNet-18 (#78) four-point outcomes were seen; #78 also disclosed TopK values seen before its no-refit decision. Public checkpoint accuracies/hashes were inspected. No added-radius measurement was inspected or run in this preparation; each author must disclose any such prior exposure before registration.
+
+Exact checkpoint inventory
+
+Model repo madrylab/robust-imagenet-models at 3f04ac96136001cfe402022100728124cbe3fac5. The manifest pins all 26 checkpoints, including 12 original/planned anchors and 14 additions. One released network per radius; SAE seeds are not training replication.
+
+L2 ResNet-18 and ResNet-50: epsilon 0, 0.01, 0.03, 0.05, 0.1, 0.25, 0.5, 1, 3, 5. Existing anchors 0, 1, 3, 5; six additions each. Absolute L2 radii in unnormalized [0, 1] RGB coordinates, with that inherited unit convention for owner confirmation.
+
+Linf ResNet-18: file numerators 0, 0.5, 1, 2, 4, 8 over 255. Added 0.5/255 and 2/255; four-point anchors 0, 1/255, 4/255, 8/255 are inferred from the addition list and need owner confirmation. Linf eps 0 and L2 eps 0 have different file hashes: do not silently substitute their checkpoints or normalization references.
+
+Fourteen additions: exact filenames and SHA-256
+
+resnet18_l2_eps0.01.ckpt  629a82377947785e5481eeaf4e22e3ca59a2eedeb4e385730ee2392b2678407d
+
+resnet18_l2_eps0.03.ckpt  599f757516a67d716dcc5bbeab54a70db431f7fdc6c4b04617af6e8cb4b27e86
+
+resnet18_l2_eps0.05.ckpt  00912b1aa6d60cf7536b52762ed702e0b9cae822187200f42fe4f6a678771bed
+
+resnet18_l2_eps0.1.ckpt  2477188559680d096a4eccf5bc7610317cab4b46a97094072d38a29a11bfa8fc
+
+resnet18_l2_eps0.25.ckpt  2bed566c554755a0f6f82ddbe83c707d259801308f966e787bcd287f969c7911
+
+resnet18_l2_eps0.5.ckpt  69a10462280f266ab855547fde0649ac909f06174ed8df83b8bf2ea0f6fc8150
+
+resnet50_l2_eps0.01.ckpt  53d7a7c09d2733b113e255ac9fc578091f44adb8d00eee274c0e71dd1f4dc41e
+
+resnet50_l2_eps0.03.ckpt  e375df3bf07bf1360c04b0aff5cc19bb215e850b1af713327c87cf0353a5598f
+
+resnet50_l2_eps0.05.ckpt  e09d8763fcf825542f07389a1904adf15930451b8661a0de209c3bc39828c2ea
+
+resnet50_l2_eps0.1.ckpt  3298f8cf689e514d096df883ab491a11ee32c3b8d456d674add29d7b50721a43
+
+resnet50_l2_eps0.25.ckpt  26c9eefb5f24ddf765c3e24659ab9879501715f3ab403fb972940582c9d951e8
+
+resnet50_l2_eps0.5.ckpt  a5fc6fcc54946b73af7bd74289b0003cc9d2744fa0ff55c1a3d9fb2bce8fbd30
+
+resnet18_linf_eps0.5.ckpt  48d5e933d4ec99b390a0b7c628a4303343f9517a46245cbd7d2f2c034cbd93ee
+
+resnet18_linf_eps2.0.ckpt  bf2611291cc5f792c7f8f17ff6f841f9a0ede32dbe575cbd5bc57233139ae8bd
+
+Existing/planned anchors: exact filenames and SHA-256
+
+resnet18_l2_eps0.ckpt  d762c58693a2ecaf93160060bb2c32493598540a08852fb3068e95e88f032623
+
+resnet18_l2_eps1.ckpt  92e6c37af550167c7c49c77ad31aad027de4e1f47fbef57546a48ef43626ebcf
+
+resnet18_l2_eps3.ckpt  b4315784a1a10257b05906aee94d6884678f7b77412d10100d7c05daa959eab0
+
+resnet18_l2_eps5.ckpt  d3ef126afdf9144a22020988dc46f552a0c39347e954c34359a3cb6bf83df186
+
+resnet50_l2_eps0.ckpt  72d4a99582db5d7fa86c3fd2a089f0bfd6a10f69d635bca51f6ad72ac6b458f0
+
+resnet50_l2_eps1.ckpt  09f5273a568830ae23caf9162a06f4831a920293e0da1801aa182289052dcf90
+
+resnet50_l2_eps3.ckpt  380b14e6f9750bffa1447cf7017f65da4dc5ce71a3dd112f107515dcf7b14d9d
+
+resnet50_l2_eps5.ckpt  c50db4bbd9a61bc0e0a33290e1f07a79080e16489aa5ada869efc88306f497be
+
+resnet18_linf_eps0.ckpt  de129f83759af4f5572abdf30344b955b71413a96059bf3b69ab1c9e1e7e7bab
+
+resnet18_linf_eps1.0.ckpt  b49800111d38197deefb0c236055fbdd9d91a0607e55d6cc0bce15504adc9582
+
+resnet18_linf_eps4.0.ckpt  6f8ccef1ae4958c381617081e9e0fb5f50e7cccd4965192d1caa452fd6c5cd1e
+
+resnet18_linf_eps8.0.ckpt  3c0b894521fbc7a8a38d6441fa07b884657b98644cbb729c3da72b54c36f00a4
+
+Inputs and measurement settings
+
+Use the exact committed 10000-image, 10-per-class subset; seed 2001; imagenet-1 k revision 49e2ee26f3810fb5a7536bbf732a7b07389a47b5. CSV SHA-256 2b5064264686992617c6bfa4fd815e1aee0a5edcb2637195aa980c9195e75b76. Ordered IDs SHA-256 2d5e20894b9ce92d78345377fe64c7704935f72b24e4f77553fa2c583a6809f2.
+
+Resize shorter side 256, center crop 224, RGB uint 8 -> float32/255; normalize by mean(0.485, 0.456, 0.406), std(0.229, 0.224, 0.225). Strip module.model. keys, strict load into torchvision architecture. Clean inputs only; no attack/readout extension.
+
+Layer 4 post-final-block output (normalized-wrapper hook net.layer 4), 49 positions per image, 490000 activation rows. ResNet-18 has 512 channels; ResNet-50 has 2048. Match the same architecture/family epsilon-zero mean row norm, not another family's zero. Proposed inherited references: ResNet-18 L2 35.365158762226024, ResNet-50 L2 35.281117537825516. Linf own-zero reference is not yet available.
+
+Count: raw P, globally rescaled G, standardized supplementary; lambda 0.1;4 x-channel dictionary; Adam learning rate 0.001; batch 128; max 800 epochs; patience 50;10000 fit rows; score all 490000 rows.
+
+TopK: standardized P and globally rescaled G; primary k 16. Preserve reviewed-main executed k 8, 16, 32;8 x-channel dictionary; batch 4096; learning rate 0.0005; all 50 epochs; stop_early=False; AuxK512/coefficient1; all 490000 rows, no new sampling. SAE seeds 1001, 1002, averaged within each network. TF 32 off. Exact GPU and torch/torchvision pins await reviewed launch manifest.
+
+Analysis and uncertainty
+
+Normalize each P and G series by its own epsilon-zero score. Keep the four-point linear-epsilon results primary. Full-grid linear fits include zero: 10 L2 points per architecture (df 8) and 6 Linf points (df 4). The planned natural-log-epsilon secondary applies to every full series and excludes zero while retaining epsilon-zero normalization: 9 L2 points (df 7) and 5 Linf points (df 3). Report P, G and paired per-network P-G slopes with 95% t intervals using n-2 df, plus every per-radius value. Do not pool architectures/norms or treat SAE fits as network-training replicates. Retain the reviewed set (a) published directions and decision conventions; formal cross-series calls remain governed by their separately reviewed rule.
+
+These intervals describe residual spread across fixed released networks/radii, not training-seed variability. Additional density may expose curvature; it does not create replicated training or isolate a mechanism. Report the entire predefined grid including unfavorable or unresolved outcomes.
+
+Decisions required before registration/execution
+
+D1: Approve exact grids, units and separate Linf zero checkpoint/reference.
+
+Proposed, not approved: L2 ten radii per architecture; Linf six numerators 0, 0.5, 1, 2, 4, 8 divided by 255. Linf planned anchors 0, 1, 4, 8 inferred from the 14-addition list; owner must confirm before registration.
+
+D2: Approve reuse of existing L2 anchors and their original mean-norm reference records across hardware.
+
+Proposed, not approved: Reuse committed four-point measurements unchanged, recording old/new measurement GPU and PyTorch versions. Do not silently refit anchors or use a new zero baseline. Any anchor remeasurement requires separately approved scope.
+
+D3 (resolved): Preserve reviewed-main k = 8, 16, 32 execution defaults; k = 16 remains primary. This is not an additional scientific-registration gate.
+
+D4 (resolved): The live plan applies the secondary log-epsilon fit to every full released series, including Linf. Exclude zero: 9 L2 points and 5 Linf points. No separate Linf-log scope gate is inferred.
+
+D5: Approve implementation/pins, output namespace and hardware before launching.
+
+Proposed, not approved: A reviewed float-safe, norm-aware loader/runner must consume exact filenames and separate Linf from L2. Write added records under a new norm-qualified namespace; never overwrite original four-point results. Current script and PR 86 do not implement fractional/norm selection.
+
+D6: Fix the convergence check and any follow-up rule prospectively for new radii.
+
+Proposed, not approved: Retain all 50 epochs and per-epoch losses; report late decline by epsilon and SAE seed using the existing B 2 formula. The old endpoint no-refit decision does not authorize ignoring a new differential convergence flag; owner must fix the extension trigger/action before measurement.
+
+Output and stopping boundary
+
+Current set_a_measure.py and PR 86 only support the original integer L2 grid. No runnable full-grid command is claimed. A reviewed fractional-radius/norm-aware adapter must use exact filenames and a norm-qualified output namespace, with pinned subset/reference checks and no overwrite of original results. Proposed added-record namespace: set_a_full_eps/{norm}/{arch}/eps_{file_radius_label}/layer4/. Final summary must pin every old/new source path, SHA, HF output revision, software/GPU and per-model mean norm. Preserve missing/failed fits explicitly.
+
+Stop after the 14 predefined additions. Hash/subset/reference mismatch stops the affected run; no fallback model, radius extension, favorable-sign stopping or selective omission. Missing data leaves the extension incomplete. Do not silently rerun anchors, alter epochs or add other experiments.
+
+Source pins are in source_pins.json. Machine-readable settings, all 26 checkpoint hashes and unresolved decisions are in proposal_manifest.json. No weights/images were downloaded, scientific fits run, source files edited, commits/pushes made or external messages sent.
+
+Live-plan clarification, December 3, 2026: the existing 48 full-size set (b) jobs need neither a sampled-row code change nor a new sampling preregistration. The earlier ReLU/dead-channel and all-k cost questions are not additional launch gates in the current plan. Resource, credential, job-interface and duplicate checks are operational; they are not extra scientific-registration requirements.

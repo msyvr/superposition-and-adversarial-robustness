@@ -1,0 +1,47 @@
+{
+  "checks": [
+    {
+      "case": "duplicate checkpoint path",
+      "rejected": true,
+      "reason": "expected 26 unique checkpoint paths"
+    },
+    {
+      "case": "duplicate checkpoint hash",
+      "rejected": true,
+      "reason": "expected 26 distinct checkpoint hash pins"
+    },
+    {
+      "case": "Linf numerator confused with pixel radius",
+      "rejected": true,
+      "reason": "radius unit conversion mismatch"
+    },
+    {
+      "case": "anchor incorrectly counted as new model",
+      "rejected": true,
+      "reason": "expected exactly 14 additions"
+    },
+    {
+      "case": "zero included in L2 log-fit sample size",
+      "rejected": true,
+      "reason": "log zero exclusion/df mismatch"
+    },
+    {
+      "case": "unapproved switch to k16-only execution",
+      "rejected": true,
+      "reason": "preserve all-k defaults and primary k16"
+    },
+    {
+      "case": "proposal falsely made executable",
+      "rejected": true,
+      "reason": "proposal must remain unregistered"
+    },
+    {
+      "case": "pinned historical source hash changed",
+      "rejected": true,
+      "reason": "source SHA-256 mismatch: scripts/set_a/week3_c5/imagenet_val_subset.csv"
+    }
+  ],
+  "invalid_cases_rejected": 8,
+  "scientific_fits": 0,
+  "network_access": false
+}
