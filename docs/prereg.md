@@ -363,3 +363,48 @@ This section records the order of events before classifying the already measured
 
 After this record is committed, apply the unchanged within-series decision rule and report its classification with the diagnostic and this no-refit reason beside it. There is one pretrained network per epsilon; the reading is preliminary and SAE seeds are not independent network-training replicates.
 
+### December 5, 2026: the rule for calling a sign difference between model series, with the comparisons' and X6's predictions (week 6 A3; B, Mahesh, from Indranil's #81; proposed for review)
+
+**What changes.** This section registers the comparison across model series (the proposal's package Z, as revised on November 30) and X6's predictions. The input is Indranil's, in PR #81: `scripts/exact/week6_a4/pretravel_review_input.md` at merge commit `9214f820005753f5d75a84bdee2cb63fcee39c01` (December 1), which Monica approved on November 19 and Ashlesha on November 20. No rule for sets (a), (b) or (c) changes.
+
+- **The comparisons.** Each is between two series of MadryLab's released ImageNet models that differ in one property:
+  1. **Capacity:** ResNet-18 ℓ2 against ResNet-50 ℓ2 (set (a)), both at ε 0, 1, 3 and 5.
+  2. **Perturbation model:** ResNet-18 ℓ∞ at ε 0, 1, 4 and 8 (in units of 1/255) against the ResNet-18 ℓ2 series. Pairing the ℓ∞ radii with the ℓ2 radii by clean accuracy is the plan's convention, not an equal threat-set size.
+
+  The task-complexity comparison (CIFAR-10 ResNet-50s against set (a)) was dropped on November 30 and is not registered here. If the main-track version of weeks 7 to 10 is confirmed, it is registered in its own dated section before any of its models is measured.
+- **What is measured.** Set (a)'s settings at the deepest stage, on clean inputs:
+  - the count, raw (P) and under the global rescale (G);
+  - the TopK error at k = 16, per-channel standardized (P) and under the global rescale (G);
+  - two autoencoder seeds per fit;
+  - the clean top-1 accuracy beside each model.
+
+  Each series keeps one pinned sampling, autoencoder recipe and set of recorded metadata. Within a series, each measure's response is the least-squares slope across ε of the values normalized by the series' ε = 0 model, with its 95 percent t interval as section 3 defines it (one model per ε, so two degrees of freedom).
+- **The rule for a sign difference.** It applies to each pair, measure and condition.
+  - A series has a supported positive sign only if its whole interval lies above zero, a supported negative sign only if it lies below zero, and an unresolved sign otherwise.
+  - The two series have **opposite** supported signs only if both intervals exclude zero on opposite sides, and **matching** supported signs only if both exclude zero on the same side.
+  - If either interval includes zero, the call is **unresolved**. That is not evidence that the signs are equal.
+  - Both conditions are reported, and neither is selected.
+  - These are separate directional descriptions. They are not a test of the difference between the slopes, not an equivalence test, and not a familywise 95 percent guarantee.
+  - All eight calls are reported with their constituent intervals (two pairs × two measures × two conditions; #81's twelve, less the dropped pair). There is no pooled claim that at least one call is significant.
+  - Raw slope magnitudes are not compared across series, whose ε have different units. One checkpoint per ε cannot estimate the spread between training seeds.
+- **Predictions.** For the count, the proposal reads Bereska et al.'s complexity-and-capacity account as "Beyond scale: additional factors" stated it on November 7: the larger network moves the response toward a rise at fixed task. The account's other half, that a more complex task moves the response toward a fall at fixed capacity, belongs to the dropped task comparison. There is no directional prediction for the TopK error, and none for the perturbation-model comparison. These are qualitative extrapolations: a shift can occur without crossing zero, so the absence of opposite supported signs does not by itself falsify the predicted movement. That limitation is reported, and no second threshold is set after the results are seen.
+- **The TopK late-decline check, before each series' TopK reading** (week 4 B2's comparison, as restated on November 18). Refit the series' lowest and highest ε for 150 epochs only if two things hold: their declines over epochs 41 to 50 differ by more than the seed spread, and the direction of the difference could move R_P's or R_G's interval across zero. Otherwise, record the diagnostic and the reason. The restatement follows two cases the November 8 wording did not name: the ResNet-18 ℓ2 series (#78, whose endpoint declines are equal) and the NCSA baseline (#82, a bias that can only steepen the rise).
+- **X6, if Indranil runs it.** The models are Zhang et al.'s released CIFAR-100 checkpoints, trained with and without their class-purity intervention (NCL and CL), measured on the projected features. There is no new training.
+  - **Settings.** Both measures, raw, rescaled and standardized, with two autoencoder seeds per fit. The global reference is the CL model's mean norm.
+  - **Predictions.** The TopK error, standardized and rescaled, is lower for NCL than for CL. This is a conditional bridge hypothesis: higher class purity does not imply easier sparse reconstruction. The raw TopK error's direction is reported without a prediction, since pure scale can move finite-budget fits. The count has no directional prediction in any condition; NCL minus CL is reported, along with whether the raw difference survives the rescale.
+  - **Limits.** Zhang et al.'s purity values (CL 0.010, NCL 0.115) are data already seen, not a prospective validation outcome. One checkpoint pair supports description only, and the two autoencoder seeds quantify fitting variation only.
+  - **Before X6 runs,** its owner reviews and pins the checkpoint hashes, the projected-feature hook, the sample indices, the pipeline commit, and the autoencoder seeds and settings. The pair is then measured once under that recipe, with no search over layers or settings for a desired sign.
+- **X4's rule is not registered:** X4 was dropped on November 30.
+
+**Why.** Week 6 A3 asks for the predictions of weeks 7 to 10 in a dated section committed before any of their models is measured. Mahesh commits it, since Indranil was travelling from November 21. It moved to December 1 on November 30, when the plan for weeks 7 to 10 ("Weeks 7 to 10: plan proposal") was settled. X3's expected readings go into a second dated section, and the main-track version's added models into a third.
+
+**Data seen.**
+
+- **The capacity comparison:** both series were measured and classified before this rule was written. Their counts, TopK errors, late-decline diagnostics and within-series classifications had been seen:
+  - the ResNet-50 ℓ2 series in set (a) (PR #54, merge commit `6f114882`, November 9);
+  - the ResNet-18 ℓ2 series (PR #78, merge commit `727144b9`, November 18; preliminary, with the dated section of November 16).
+
+  This rule is therefore not prospective for the capacity comparison, as #78's section records. It was taken from #81 as approved and was not changed to fit the signs observed.
+- **The perturbation-model comparison:** only its ℓ2 half had been seen, as above. No ℓ∞ model had been loaded or measured. The repository had no ℓ∞ measurement loader. #89 (merged December 5) adds opt-in loading helpers with pinned hashes, but its tests use fabricated files and load no checkpoint. The ℓ∞ checkpoints' published clean accuracies are known.
+- **X6:** no measure on Zhang et al.'s checkpoints had been computed. Their purity values are known from the paper.
+
