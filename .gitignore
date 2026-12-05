@@ -24,3 +24,5 @@ wheels/
 *.safetensors
 *.npy
 *.npz
+docs/ihor_iuha
+docs/ihor_iuha-2
