@@ -1,0 +1,30 @@
+{
+  "prepared_date": "2026-12-03",
+  "base_commit": "9214f820005753f5d75a84bdee2cb63fcee39c01",
+  "legacy_source_checks": [
+    {
+      "path": "scripts/set_a/week3_c6/set_a_stats.py",
+      "git_lf_sha256": "90259b7e462f47121fe2cb5ca85725bddbf523f420fa390c00b8791084111490",
+      "unchanged": true
+    },
+    {
+      "path": "scripts/set_a/week3_c6/set_a_measure.py",
+      "git_lf_sha256": "622ac439cf4a241bffd876e69666a913a61ac1fa386728b9122e92edc824a5aa",
+      "unchanged": true
+    }
+  ],
+  "focused_pytest": {
+    "passed": 24,
+    "command": "uv run --no-sync pytest tests/test_set_a_extension_loading.py -q"
+  },
+  "ruff": "full repository passed",
+  "full_pytest_run": false,
+  "checkpoint_inventory_entries": 26,
+  "checkpoint_contents_verified": false,
+  "real_weights_or_images_downloaded": 0,
+  "gpu_calls": 0,
+  "scientific_fits": 0,
+  "measurement_cli_added": false,
+  "hub_result_writer_added": false,
+  "registration_or_execution_authorized": false
+}
