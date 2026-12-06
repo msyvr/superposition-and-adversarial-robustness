@@ -3,7 +3,7 @@ message: "If you use this code or its result files, please cite the paper."
 title: "Superposition and Adversarial Robustness Under Controlled Scale"
 type: software
 license: MIT
-repository-code: "https://github.com/msyvr/iuha"
+repository-code: "https://github.com/msyvr/superposition-and-adversarial-robustness"
 authors:
   - family-names: Das
     given-names: Indranil
@@ -26,3 +26,5 @@ preferred-citation:
     - family-names: Spisar
       given-names: Monica
   year: 2026
+  doi: "10.48550/arXiv.2612.00222"
+  url: "https://arxiv.org/abs/2612.00222"

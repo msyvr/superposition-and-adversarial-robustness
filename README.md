@@ -1,8 +1,8 @@
 # Superposition and Adversarial Robustness Under Controlled Scale
 
-Code and result files for the paper of that title by Indranil Das, Ashlesha Chaudhari, Umamaheswar Edara and Monica Spisar (arXiv link to be added).
+Code and result files for the paper of that title by Indranil Das, Ashlesha Chaudhari, Umamaheswar Edara and Monica Spisar ([arXiv:2612.00222](https://arxiv.org/abs/2612.00222)).
 
-Two published measures disagree on how adversarial training affects superposition: one finds that it falls, the other that it rises. Adversarial training changes the size of weights and activations, and each measure responds to size, so the paper tests the role of scale with a global rescale of activations to a common norm and a preregistered decision rule. In Gorton and Lewis's toy model, a weight penalty that shrinks the weights as much as adversarial training does is at least as robust, so the fall of both weight measures is a scale artifact. On twenty CIFAR-10 ResNet-18s, the effective feature count still rises under the rescale, and the normalized TopK error also rises, opposite to its published fall.
+Two published measures disagree on how adversarial training affects superposition: one finds that it falls, the other that it rises. Adversarial training changes the size of weights and activations, and the weight measures and the effective count respond to size by construction, so the paper tests the role of scale with a global rescale of activations to a common norm and a preregistered decision rule. In Gorton and Lewis's toy model, a weight penalty that shrinks the weights as much as adversarial training does is at least as robust, so the fall of both weight measures is a scale artifact. On twenty CIFAR-10 ResNet-18s, the effective feature count still rises under the rescale, and the normalized TopK error also rises, opposite to its published fall.
 
 The preregistration is `docs/prereg.md`, frozen at commit `a0564d7` (October 30, 2026, pull request #13); later changes are dated sections in the same file.
 
@@ -11,8 +11,8 @@ The preregistration is `docs/prereg.md`, frozen at commit `a0564d7` (October 30,
 Install [uv](https://docs.astral.sh/uv/), then:
 
 ```
-git clone https://github.com/msyvr/iuha.git
-cd iuha
+git clone https://github.com/msyvr/superposition-and-adversarial-robustness.git
+cd superposition-and-adversarial-robustness
 uv sync
 uv run pytest
 ```
@@ -37,12 +37,13 @@ Each result's code sits beside its result files; the pull request that added the
 | Robustness readouts | #57, #71 | `scripts/set_b/week5_c1/noise_accuracy.json`; `scripts/set_a/week5_c3/set_a_robustness_resnet50.json` |
 | Figures 1, 2 and 5 | #84 | `scripts/paper/` |
 | Figure 4 | #83 | `scripts/set_b/week6_c1/figures.py` |
+| Figures 4 and 5 as redrawn for arXiv v2, and the three appendix figures | #95 | `scripts/paper/arxiv_v2_figures.py`; `paper-figures/arxiv-v2/` |
 
 The measures are in `src/iuha/measures/` and the registered decision rule in `src/iuha/decision.py`.
 
 ## Authors
 
-Indranil Das, Ashlesha Chaudhari and Umamaheswar Edara contributed equally; Monica Spisar supervised the project.
+Indranil Das, Ashlesha Chaudhari and Umamaheswar Edara contributed equally; Monica Spisar supervised the research.
 
 ## Repository layout
 
