@@ -1,6 +1,6 @@
 """Remove unregistered C5 direction labels, replaying only pinned saved results.
 
-The November 9 review of PR41 requires slopes/intervals without outcome labels
+The November 6 review of PR41 requires slopes/intervals without outcome labels
 for the count at earlier stages. No fit, network access, source-value change or primary
 reclassification occurs. Historical numerical results remain byte-for-byte
 the same JSON values after an independent CSV-to-slope check.

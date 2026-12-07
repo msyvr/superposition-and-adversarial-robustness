@@ -6,7 +6,7 @@ models, standardize), then decision.py on the count (raw against global rescale)
 
 **Still to come:** the TopK error at k = 16 (standardized against global rescale) at each stage. A7's NCSA baseline is not part of C5.
 
-The mentor's November 9 review of PR #41 requires these earlier-stage count results to be reported without directional outcome labels. The count's published rise was registered only at the deepest stage. The slopes and intervals below are descriptive secondary summaries, not registered reproduction or scale-artifact outcomes. The deepest-stage primary and TopK's existing contract are unchanged.
+The mentor's November 6 review of PR #41 requires these earlier-stage count results to be reported without directional outcome labels. The count's published rise was registered only at the deepest stage. The slopes and intervals below are descriptive secondary summaries, not registered reproduction or scale-artifact outcomes. The deepest-stage primary and TopK's existing contract are unchanged.
 
 ## decision.py on the count, each stage
 

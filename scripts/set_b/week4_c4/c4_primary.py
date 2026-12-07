@@ -137,7 +137,10 @@ def table_lines(results, stage):
     """Never assign a direction to the earlier count; preserve any TopK outcomes."""
     classified = stage == STAGES[0] or any("outcome" in r for r in results.values())
     columns = ("| outcome | share Δ/R_P |", "| --- | --- |") if classified else ("| availability |", "| --- |")
-    lines = ["| measure | P | G | R_P | R_G | Δ | norm ratio, clean (adversarial) " + columns[0],
+    has_adversarial_ratio = any("norm_ratio_adversarial" in r for r in results.values())
+    norm_header = ("norm ratio, clean (adversarial)" if stage == STAGES[0] or has_adversarial_ratio
+                   else "norm ratio, clean")
+    lines = ["| measure | P | G | R_P | R_G | Δ | " + norm_header + " " + columns[0],
              "| --- | --- | --- | --- | --- | --- | --- " + columns[1]]
 
     def iv(d):

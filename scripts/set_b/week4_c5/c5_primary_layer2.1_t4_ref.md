@@ -6,7 +6,7 @@ Values and intervals are unchanged from the pinned saved computation; only inter
 Slopes use each condition's own epsilon-zero normalization, 95% t intervals and 10 degrees of freedom.
 Delta is the paired per-model raw-minus-rescaled slope.
 
-| measure | P | G | R_P | R_G | Δ | norm ratio, clean (adversarial) | availability |
+| measure | P | G | R_P | R_G | Δ | norm ratio, clean | availability |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | count | raw | rescale | +0.217 [-1.062, +1.496] | -0.793 [-2.429, +0.842] | +1.011 [+0.385, +1.636] | 1.5586 | computed |
 | TopK error, k = 16 | standardize | rescale | | | | | not yet measured |
