@@ -27,7 +27,7 @@ def _acts(n: int = 5, c: int = 8, p: int = 3, seed: int = 1):
 def _unequal(c: int = 16, n: int = 64, seed: int = 2):
     g = torch.Generator().manual_seed(seed)
     d = torch.randn(c, n, generator=g, dtype=torch.float64)
-    return d * torch.linspace(0.2, 3.0, n, dtype=torch.float64)       # columns of unequal norm
+    return d * torch.linspace(0.5, 2.0, n, dtype=torch.float64)       # columns of unequal norm, a fourfold range
 
 
 # --- codes and the dictionary ---------------------------------------------------
@@ -63,46 +63,101 @@ def test_scaled_is_exact():
         x3.scaled(d, 0.0)
 
 
-def test_tight_frame_is_equal_norm_tight_and_keeps_energy():
+def test_tight_frame_is_tight_and_keeps_each_columns_own_norm():
     d = _unequal()
-    f, rec = x3.nearest_equal_norm_tight_frame(d, iters=5000, tol=1e-10)
-    c, n = d.shape
-    r2 = d.pow(2).sum() / n
-    alpha = n * r2 / c
+    f, rec = x3.nearest_tight_frame_keeping_norms(d, iters=5000, tol=1e-10)
+    c, _ = d.shape
+    alpha = d.pow(2).sum() / c
     assert rec["converged"]
-    assert torch.allclose(f.pow(2).sum(0), r2.expand(n), rtol=1e-12)              # equal norms, exactly
+    assert torch.allclose(f.norm(dim=0), d.norm(dim=0), rtol=1e-12)                # every column's own norm, exactly
     assert torch.allclose(f @ f.t(), alpha * torch.eye(c, dtype=f.dtype), atol=1e-6 * alpha)
     assert f.pow(2).sum().item() == pytest.approx(d.pow(2).sum().item(), rel=1e-12)
+    assert rec["alpha"] == pytest.approx(alpha.item())
     assert rec["tightness_error"] < 1e-6
-    assert rec["frame_potential_over_welch"] == pytest.approx(1.0, abs=1e-6)
+    assert rec["frame_potential_over_tight_bound"] == pytest.approx(1.0, abs=1e-6)
+    assert rec["max_relative_norm_change"] < 1e-12
+    assert rec["column_norm_min"] == pytest.approx(d.norm(dim=0).min().item())
+    assert rec["column_norm_max"] == pytest.approx(d.norm(dim=0).max().item())
+
+
+def test_tight_frame_changes_the_angles_not_the_amplitudes():
+    d = _unequal()
+    f, rec = x3.nearest_tight_frame_keeping_norms(d, iters=5000, tol=1e-10)
+    cosines = rec["mean_squared_cosine"]
+    assert cosines["source"] == pytest.approx(x3.mean_squared_cosine(d))
+    assert cosines["frame"] == pytest.approx(x3.mean_squared_cosine(f))
+    assert cosines["welch_bound"] == pytest.approx(x3.welch_bound(*d.shape))
+    assert cosines["welch_bound"] <= cosines["frame"] < cosines["source"]         # lower overlap, bounded by Welch
+    assert not torch.allclose(f, d, atol=1e-3)
 
 
 def test_tight_frame_lands_near_its_start():
     d = _unequal()
-    f, rec = x3.nearest_equal_norm_tight_frame(d, iters=5000, tol=1e-10)
-    other, _ = x3.nearest_equal_norm_tight_frame(_unequal(seed=99), iters=5000, tol=1e-10)
-    other = other * (f.norm() / other.norm())
+    f, rec = x3.nearest_tight_frame_keeping_norms(d, iters=5000, tol=1e-10)
+    other, _ = x3.nearest_tight_frame_keeping_norms(_unequal(seed=99), iters=5000, tol=1e-10)
     assert (f - d).norm() < (other - d).norm()
     assert rec["relative_distance"] == pytest.approx(((f - d).norm() / d.norm()).item())
 
 
-def test_tight_frame_fixes_an_equal_norm_tight_frame():
+def test_tight_frame_fixes_a_tight_frame_of_unequal_norms():
     q, _ = torch.linalg.qr(torch.randn(8, 8, generator=torch.Generator().manual_seed(3), dtype=torch.float64))
-    entf = 1.5 * torch.cat([torch.eye(8, dtype=torch.float64), q], dim=1)        # two orthonormal bases
-    f, rec = x3.nearest_equal_norm_tight_frame(entf, iters=100, tol=1e-12)
-    assert torch.allclose(f, entf, atol=1e-10)
-    assert rec["iterations"] <= 2
+    tight = torch.cat([1.5 * torch.eye(8, dtype=torch.float64), 0.5 * q], dim=1)   # two scaled orthonormal bases
+    f, rec = x3.nearest_tight_frame_keeping_norms(tight, iters=100, tol=1e-12)
+    assert torch.allclose(f, tight, atol=1e-10)
+    assert rec["iterations"] <= 2 and rec["converged"]
 
 
 def test_tight_frame_needs_at_least_as_many_columns_as_rows():
     with pytest.raises(ValueError, match="columns"):
-        x3.nearest_equal_norm_tight_frame(torch.randn(8, 4, dtype=torch.float64), iters=10, tol=1e-8)
+        x3.nearest_tight_frame_keeping_norms(torch.randn(8, 4, dtype=torch.float64), iters=10, tol=1e-8)
+
+
+def test_tight_frame_refuses_norms_no_tight_frame_can_have():
+    d = _unequal(c=8, n=16)
+    d[:, 0] *= 100.0                           # one column holds more than a 1/C share of the energy
+    with pytest.raises(ValueError, match="no tight frame"):
+        x3.nearest_tight_frame_keeping_norms(d, iters=10, tol=1e-8)
+
+
+def _with_largest_share(share: float, c: int = 8, n: int = 24):
+    """A dictionary whose first column's squared norm is `share` times the energy over the rows (alpha)."""
+    d = torch.randn(c, n, generator=torch.Generator().manual_seed(5), dtype=torch.float64)
+    rest = d[:, 1:].pow(2).sum()
+    d[:, 0] *= torch.sqrt(share * rest / (c - share)) / d[:, 0].norm()
+    assert (d[:, 0].pow(2).sum() / (d.pow(2).sum() / c)).item() == pytest.approx(share)
+    return d
+
+
+def test_tight_frame_existence_is_decided_at_the_boundary():
+    with pytest.raises(ValueError, match="no tight frame"):
+        x3.nearest_tight_frame_keeping_norms(_with_largest_share(1.01), iters=1, tol=1e-8)
+    _, rec = x3.nearest_tight_frame_keeping_norms(_with_largest_share(0.95), iters=1, tol=1e-8)   # admissible
+    assert rec["max_squared_norm_over_alpha"] == pytest.approx(0.95)
+
+
+def test_tight_frame_refuses_a_zero_column():
+    d = _unequal()
+    d[:, 3] = 0.0
+    with pytest.raises(ValueError, match="zero"):
+        x3.nearest_tight_frame_keeping_norms(d, iters=10, tol=1e-8)
 
 
 def test_tight_frame_reports_non_convergence():
-    _, rec = x3.nearest_equal_norm_tight_frame(_unequal(), iters=1, tol=1e-14)
+    _, rec = x3.nearest_tight_frame_keeping_norms(_unequal(), iters=1, tol=1e-14)
     assert not rec["converged"]
     assert rec["iterations"] == 1
+
+
+def test_mean_squared_cosine_and_its_welch_bound():
+    eye = torch.eye(4, dtype=torch.float64)
+    assert x3.mean_squared_cosine(eye) == 0.0
+    assert x3.mean_squared_cosine(torch.cat([eye[:, :1], 3.0 * eye[:, :1]], dim=1)) == pytest.approx(1.0)
+    q, _ = torch.linalg.qr(torch.randn(8, 8, generator=torch.Generator().manual_seed(3), dtype=torch.float64))
+    entf = torch.cat([torch.eye(8, dtype=torch.float64), q], dim=1)                # an equal-norm tight frame
+    assert x3.mean_squared_cosine(entf) == pytest.approx(x3.welch_bound(8, 16))    # which attains the bound
+    assert x3.mean_squared_cosine(7.0 * entf) == pytest.approx(x3.welch_bound(8, 16))
+    assert x3.welch_bound(8, 16) == pytest.approx((16 - 8) / (8 * 15))
+    assert x3.mean_squared_cosine(_unequal()) > x3.welch_bound(16, 64)
 
 
 def test_drop_columns_is_seeded_and_drops_a_quarter():
@@ -163,10 +218,12 @@ def test_synthesize_checks_shapes():
         x3.synthesize(_acts(), w, b, torch.arange(5), torch.randn(8, 6, dtype=torch.float64))
 
 
-def test_equal_norm_step_gives_a_zero_column_the_common_norm():
+def test_norm_step_gives_each_column_its_target_norm():
     y = torch.tensor([[3.0, 0.0, 1.0], [4.0, 0.0, 0.0]], dtype=torch.float64)
-    out = x3._equal_norm(y, 2.0)
-    assert torch.allclose(out.norm(dim=0), torch.full((3,), 2.0, dtype=torch.float64))
+    target = torch.tensor([2.0, 0.5, 7.0], dtype=torch.float64)
+    out = x3._with_norms(y, target)
+    assert torch.allclose(out.norm(dim=0), target)                            # a zero column gets its norm too
+    assert torch.allclose(out[:, 0], torch.tensor([1.2, 1.6], dtype=torch.float64))
     assert torch.equal(y[:, 1], torch.zeros(2, dtype=torch.float64))          # the input is not changed
 
 
@@ -178,5 +235,5 @@ def test_synthesize_rejects_activations_that_do_not_match_the_encoder():
 
 
 def test_tight_frame_is_not_converged_unless_tight():
-    _, rec = x3.nearest_equal_norm_tight_frame(_unequal(), iters=5000, tol=1e-10, tightness=0.0)
+    _, rec = x3.nearest_tight_frame_keeping_norms(_unequal(), iters=5000, tol=1e-10, tightness=0.0)
     assert not rec["converged"] and rec["tightness_tolerance"] == 0.0

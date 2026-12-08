@@ -351,7 +351,7 @@ sae_sha256 = "78d4ebad37850d42464156867195c16d01a014b08f04b27c966b43e4a3c9b101"
 scale = 2.0                      # D' = 2D
 drop_fraction = 0.25             # D less a random quarter of its firing columns
 drop_seed = 2026120501
-frame_iterations = 1000          # alternating projection to the nearest equal-norm tight frame
+frame_iterations = 1000          # alternating projection to the nearest tight frame with D's own column norms
 frame_tolerance = 1e-10          # relative change between successive iterates
 frame_tightness = 1e-8           # and the Gram matrix within this of alpha I (relative), or it has not converged
 allow_tf32 = false

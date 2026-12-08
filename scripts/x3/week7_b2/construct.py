@@ -6,14 +6,17 @@ Written by team iuha (Track B). Settings are config.toml's [x3]; the constructio
       images) and P5's seed-1005 l1 autoencoder, fit with count.py's settings. No new extraction or fit: both are
       downloaded at a pinned revision and checked against their SHA-256. D is the tied decoder; z = relu(W x + b).
   B2  x' = D'z over the atoms that fire on at least one row, for D' = D (x-hat, the baseline), 2D, the nearest
-      equal-norm tight frame, and D less a random quarter of its columns.
+      tight frame with D's own column norms, and D less a random quarter of its columns.
 
 Each set is saved as P5's activations are ({"activations": [N, C, P] float32, ...}). The four sets, D' and the
 column indices (dictionaries.pt), and construction.json, which records every hash, norm and the frame's
 convergence, are published to the team's private Hugging Face repository under [x3].hf_prefix in one commit
-(src/iuha/x3_hub.py), never overwriting a different file. If construction.json is already there and the published
-sets match it, nothing is rebuilt. construction.json is the one file committed to git
-(scripts/x3/week7_b2/construction.json). No count or TopK error is computed here.
+(src/iuha/x3_hub.py), never overwriting a different file. If construction.json is already there, it is reused only
+if it was built from the current recipe (the same [x3] settings and source pins, and byte-identical x3.py,
+count.py and construct.py) and the published sets match its hashes; then nothing is rebuilt. A construction
+published from a different recipe stops the run: a changed construction goes under a new [x3].hf_prefix.
+construction.json is the one file committed to git (scripts/x3/week7_b2/construction.json). No count or TopK error
+is computed here.
 
   HF_TOKEN=... uv run --with huggingface_hub python scripts/x3/week7_b2/construct.py --work /tmp/x3 --out out
 On Kaggle it runs as the kernel's construct stage (scripts/x3/build_kernel.py).
@@ -37,6 +40,7 @@ from iuha.measures import count
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 SETS = ("xhat", "double", "tight_frame", "drop")
+SOURCES = ("src/iuha/x3.py", "src/iuha/measures/count.py", "scripts/x3/week7_b2/construct.py")   # they decide every x'
 PUBLISHED = (*(f"{name}.pt" for name in SETS), "dictionaries.pt", "construction.json")
 
 
@@ -53,6 +57,37 @@ def construction_config(cfg: dict) -> dict:
     return {k: v for k, v in cfg.items() if k != "measure"}
 
 
+def recipe(cfg: dict) -> dict:
+    """What decides the published files: [x3]'s settings and source pins, and the code that builds from them.
+
+    The code is identified by the SHA-256 of each file in SOURCES, so an edit that leaves the version strings alone
+    still makes a different recipe; the version strings are kept beside the hashes because they can be read.
+    """
+    return {"config": construction_config(cfg), "sources": {name: x3_hub.sha256(ROOT / name) for name in SOURCES},
+            "x3_version": x3.VERSION, "count_version": count.VERSION}
+
+
+def recipe_differences(record: dict, cfg: dict) -> list[str]:
+    """The recipe entries on which a construction.json differs from the current recipe; empty if it has none."""
+    current = json.loads(json.dumps(recipe(cfg)))                      # as construction.json stores it
+    missing = object()
+    differences = []
+    for key, value in current.items():
+        saved = record.get(key, missing)
+        if isinstance(value, dict) and isinstance(saved, dict):
+            differences += [f"{key}.{k}" for k in sorted(value.keys() | saved.keys())
+                            if value.get(k, missing) != saved.get(k, missing)]
+        elif saved != value:
+            differences.append(key)
+    return differences
+
+
+def manifest(built: dict, cfg: dict) -> dict:
+    """construction.json: what build() made, the recipe it was made from, and where it ran."""
+    return {**built, **recipe(cfg), "commit": commit(), "torch": torch.__version__,
+            "python": platform.python_version(), "device": "cpu"}
+
+
 def fetch(cfg: dict, key: str, work: Path, token: str) -> Path:
     """One source file at the pinned revision, checked against its SHA-256."""
     from huggingface_hub import hf_hub_download
@@ -66,8 +101,8 @@ def fetch(cfg: dict, key: str, work: Path, token: str) -> Path:
 def changed_dictionaries(cfg: dict, d_live: torch.Tensor):
     """{set: (D', positions within the firing columns)}, the tight frame's record, and the dropped positions."""
     every = torch.arange(d_live.shape[1])
-    frame, record = x3.nearest_equal_norm_tight_frame(d_live, cfg["frame_iterations"], cfg["frame_tolerance"],
-                                                      cfg["frame_tightness"])
+    frame, record = x3.nearest_tight_frame_keeping_norms(d_live, cfg["frame_iterations"], cfg["frame_tolerance"],
+                                                         cfg["frame_tightness"])
     if not record["converged"]:
         sys.exit(f"the tight frame did not converge: {record}")
     kept, dropped = x3.drop_columns(d_live.shape[1], cfg["drop_fraction"], cfg["drop_seed"])
@@ -125,14 +160,23 @@ def already_built(record: dict, remote: dict) -> bool:
 
 
 def published_record(api, cfg: dict, work: Path, token: str) -> dict | None:
-    """construction.json from the Hub if the construction is complete there; exits if it is there but inconsistent."""
-    from huggingface_hub import hf_hub_download
+    """construction.json from the Hub if this recipe's construction is complete there; None if nothing is there.
+
+    Exits if a construction is there but was built from a different recipe, or if its sets do not match it: files
+    that agree with their own construction.json are not thereby the construction asked for now.
+    """
     remote = x3_hub.remote_items(api, cfg["hf_repo"], cfg["hf_prefix"], PUBLISHED)
     if "construction.json" not in remote:
         return None
+    from huggingface_hub import hf_hub_download
     path = hf_hub_download(cfg["hf_repo"], f"{cfg['hf_prefix']}/construction.json", token=token,
                            local_dir=work / "published")
     record = json.loads(Path(path).read_text(encoding="utf-8"))
+    stale = recipe_differences(record, cfg)
+    if stale:
+        sys.exit(f"the construction published under {cfg['hf_prefix']} was built from a different recipe "
+                 f"(differs in: {', '.join(stale)}). Published files are never overwritten: publish the changed "
+                 "construction under a new [x3].hf_prefix")
     if not already_built(record, remote):
         sys.exit("construction.json is published but the sets on the Hub do not match it")
     return record
@@ -157,16 +201,14 @@ def main() -> None:
         if list(acts.shape) != cfg["activation_shape"]:
             sys.exit(f"activations are {tuple(acts.shape)}, expected {cfg['activation_shape']}")
         state = torch.load(fetch(cfg, "sae", args.work, token), map_location="cpu", weights_only=True)
-        record = {**build(cfg, acts, state, args.work), "config": construction_config(cfg), "commit": commit(),
-                  "x3_version": x3.VERSION, "count_version": count.VERSION, "torch": torch.__version__,
-                  "python": platform.python_version(), "device": "cpu"}
+        record = manifest(build(cfg, acts, state, args.work), cfg)
         sets_dir = args.work / "sets"
         (sets_dir / "construction.json").write_text(json.dumps(record, indent=1) + "\n", encoding="utf-8")
         result = x3_hub.publish(api, CommitOperationAdd, cfg["hf_repo"], cfg["hf_prefix"], sets_dir, PUBLISHED,
                                 "X3 week 7 B2: the source dictionary and three synthetic sets")
         print(f"published: {result}", flush=True)
     else:
-        print("already built: the published sets match construction.json", flush=True)
+        print("already built: the published construction is this recipe's, and its sets match it", flush=True)
     (args.out / "construction.json").write_text(json.dumps(record, indent=1) + "\n", encoding="utf-8")
     print(json.dumps({k: record[k] for k in ("atoms_firing", "dropped_columns", "xhat_squared_gap_to_source")}),
           flush=True)
