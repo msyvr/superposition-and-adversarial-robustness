@@ -55,6 +55,7 @@ def test_readings_as_registered():
     assert len(primary) == 18 and all(r["reading"] == "met" for r in primary)
     assert len(out["readings"]) == 18 + 2 * 9                         # TopK also at k 8 and 32, as secondary
     assert out["identity"]["reading"] == "met"
+    assert out["identity"]["doubled_mean"] == pytest.approx(sum(out["identity"]["doubled_raw_count"].values()) / 2)
 
 
 def test_a_reading_against_its_expectation_is_reported_as_such():
@@ -78,6 +79,19 @@ def test_missing_results_are_named():
         measure.check_complete(res, M)
 
 
+def test_results_from_another_construction_are_named():
+    res = _results(_as_registered, lambda *a: 0.02)
+    for files in res.values():
+        for result in files.values():
+            result["construction_sha256"] = "a" * 64
+    measure.check_construction(res, "a" * 64)
+    res["drop"]["topk_raw.json"]["construction_sha256"] = "b" * 64       # measured on an earlier build
+    del res["xhat"]["count_raw_seed1001.json"]["construction_sha256"]    # or not recorded at all
+    with pytest.raises(SystemExit, match="drop/topk_raw.json") as stopped:
+        measure.check_construction(res, "a" * 64)
+    assert "xhat/count_raw_seed1001.json" in str(stopped.value)
+
+
 def test_values_table_has_a_row_per_fit():
     res = _results(_as_registered, lambda *a: 0.02)
     rows = measure.values_table(res, M, KS)
@@ -87,10 +101,14 @@ def test_values_table_has_a_row_per_fit():
 
 def test_the_registration_guard(tmp_path):
     doc = tmp_path / "prereg.md"
-    doc.write_text("### December 5, 2026: X3's expected readings (week 8 B1; B, Mahesh; proposed for review)\n")
+    heading = "### December 5, 2026: X3's expected readings (week 8 B1; B, Mahesh; proposed for review; revised December 8)\n"
+    doc.write_text(heading + "\n**Revised December 8, 2026,** after Monica's and Indranil's reviews.\n")
     measure.require_registration(doc)
     doc.write_text("no such section\n")
     with pytest.raises(SystemExit, match="registered"):
+        measure.require_registration(doc)
+    doc.write_text("### December 5, 2026: X3's expected readings (week 8 B1; B, Mahesh; proposed for review)\n")
+    with pytest.raises(SystemExit, match="December 8"):                # the section as it stood before its revision
         measure.require_registration(doc)
 
 
@@ -116,6 +134,6 @@ def test_readings_markdown():
     res = _results(_as_registered, lambda n, c, k, s: {"tight_frame": 0.01, "drop": 0.012}.get(n, 0.02))
     text = measure.readings_markdown(measure.readings(res, M, KS))
     assert "Pipeline check" in text and "| tight_frame | count | raw |  | falls |" in text
-    assert "32 (secondary)" in text and "identity" in text
+    assert "32 (secondary)" in text and "identity" in text and "two-seed means" in text
     bad = _results(lambda n, c, s: 60.0 if n == "source" else 50.0, lambda *a: 0.02)
     assert "readings withheld" in measure.readings_markdown(measure.readings(bad, M, KS))
