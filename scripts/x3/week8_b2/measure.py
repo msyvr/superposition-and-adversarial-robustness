@@ -1,8 +1,8 @@
 """X3 measured (week 8, B2): both measures on X3's five inputs, and the registered readings.
 
 Written by team iuha (Track B). Settings are config.toml's [x3.measure]; the rule is src/iuha/x3_readings.py; the
-registration is docs/prereg.md's "December 5, 2026: X3's expected readings". The script refuses to run unless that
-section is in docs/prereg.md.
+registration is docs/prereg.md's "December 5, 2026: X3's expected readings", as revised on December 8. The script
+refuses to run unless that revised section is in docs/prereg.md.
 
 Inputs: the source x (P5's activations, pinned revision and SHA-256), and the four sets built in week 7 B2
 (x-hat, doubled, tight frame, dropped), each checked against scripts/x3/week7_b2/construction.json. Each input gets
@@ -33,12 +33,17 @@ ROOT = HERE.parents[2]
 PREREG = ROOT / "docs" / "prereg.md"
 CONSTRUCTION = HERE.parent / "week7_b2" / "construction.json"
 REGISTRATION = "### December 5, 2026: X3's expected readings (week 8 B1"
+REVISION = "**Revised December 8, 2026,**"       # the section with the norm-keeping frame and the identity on the mean
 PRIMARY_K = 16
 
 
 def require_registration(prereg: Path = PREREG) -> None:
-    if REGISTRATION not in Path(prereg).read_text(encoding="utf-8"):
+    text = Path(prereg).read_text(encoding="utf-8")
+    if REGISTRATION not in text:
         sys.exit("X3's expected readings are not registered in docs/prereg.md: nothing is measured before they are")
+    if REVISION not in text:
+        sys.exit("docs/prereg.md holds X3's section as it stood before its December 8 revision: nothing is measured "
+                 "before the revised section is in")
 
 
 # ---------------------------------------------------------------------------
@@ -65,6 +70,15 @@ def check_complete(results: dict, m: dict) -> None:
                if f not in results.get(name, {})]
     if missing:
         sys.exit(f"results missing: {missing}")
+
+
+def check_construction(results: dict, construction_sha256: str) -> None:
+    """Every result must have been measured against the committed construction.json, not an earlier build's."""
+    stale = [f"{name}/{f}" for name, files in results.items() for f, result in files.items()
+             if result.get("construction_sha256") != construction_sha256]
+    if stale:
+        sys.exit(f"results measured against another construction.json: {stale}. Results are never overwritten: a "
+                 "changed construction is measured under a new [x3.measure].hf_prefix")
 
 
 def _counts(results, name, cond, seeds, lam=None) -> dict:
@@ -113,7 +127,7 @@ def readings(results: dict, m: dict, ks) -> dict:
                                       _topk(results, "xhat", cond, k, seeds)), "k": k, "primary": k == PRIMARY_K})
     doubled = _counts(results, "double", "raw", seeds)
     half = _counts(results, "xhat", "raw", seeds, m["identity_lambda"])
-    identity = {"doubled_raw_count": doubled, "xhat_raw_count_half_lambda": half, "reading": R.identity(doubled, half)}
+    identity = {"doubled_raw_count": doubled, "xhat_raw_count_half_lambda": half, **R.identity(doubled, half)}
     return {"pipeline_check": check, "readings": rows, "identity": identity}
 
 
@@ -191,6 +205,7 @@ def measure_inputs(cfg: dict, names, work: Path, token: str) -> None:
 def report(cfg: dict, work: Path, out: Path, token: str) -> None:
     from huggingface_hub import hf_hub_download
 
+    from iuha import x3_hub
     from iuha.measures import topk
     m = cfg["measure"]
     results = {name: {f: json.loads(Path(hf_hub_download(cfg["hf_repo"], f"{m['hf_prefix']}/{name}/{f}",
@@ -198,6 +213,7 @@ def report(cfg: dict, work: Path, out: Path, token: str) -> None:
                       for f in files}
                for name, files in result_names(m).items()}
     check_complete(results, m)
+    check_construction(results, x3_hub.sha256(CONSTRUCTION))
     rows = values_table(results, m, topk.K_VALUES)
     out.mkdir(parents=True, exist_ok=True)
     with (out / "values.csv").open("w", newline="", encoding="utf-8") as f:
@@ -225,8 +241,12 @@ def readings_markdown(summary: dict) -> str:
         changes = ", ".join(f"{v:+.5g}" for v in r["changes"].values())
         lines.append(f"| {r['input']} | {r['measure']} | {r['condition']} | {k} | {r['expected']} | {changes} | "
                      f"{r['reading']} |")
-    lines += ["", (f"Scale-penalty identity (doubled raw count against x-hat at half the penalty): "
-                   f"{summary['identity']['reading']}.")]
+    ident = summary["identity"]
+    seeds = ", ".join(f"seed {s}: {ident['doubled_raw_count'][s]:.3f} against {ident['xhat_raw_count_half_lambda'][s]:.3f} "
+                      f"({ident['relative_difference_at_each_seed'][s]:+.2%})" for s in ident["doubled_raw_count"])
+    lines += ["", (f"Scale-penalty identity (doubled raw count against x-hat at half the penalty, two-seed means): "
+                   f"{ident['doubled_mean']:.3f} against {ident['half_penalty_mean']:.3f} "
+                   f"({ident['relative_difference']:+.2%}): {ident['reading']}. At each seed: {seeds}.")]
     return "\n".join(lines) + "\n"
 
 

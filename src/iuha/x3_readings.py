@@ -6,14 +6,16 @@ autoencoder seed. With two seeds no interval is computed:
   direction   "met" if the change has the expected sign at both seeds, "not met" if the opposite sign at both,
               "mixed" otherwise (a zero change has no sign).
   unchanged   "met" if the change is within 5 percent of x-hat's value at both seeds, otherwise "not met".
-  identity    "met" if the doubled set's raw count is within 5 percent of x-hat's raw count at lambda = 0.05 at both
-              seeds (the scale-penalty identity, P5), otherwise "not met".
+  identity    "met" if the two-seed mean of the doubled set's raw count is within 5 percent of the two-seed mean of
+              x-hat's raw count at lambda = 0.05 (the scale-penalty identity, P5), otherwise "not met". Each seed's
+              difference is reported beside it. Read on the mean since the December 8 revision: at a single seed,
+              P5's own fits sit at the edge of 5 percent.
 
 The pipeline check comes first: the source's raw count at seed 1001 within 5 percent of P5's stored value.
 """
 from __future__ import annotations
 
-VERSION = "x3_readings.py 2026-12-05 v1"
+VERSION = "x3_readings.py 2026-12-08 v2"
 TOLERANCE = 0.05                       # P5's convention
 CONDITIONS = ("raw", "rescale", "standardize")
 SIGN = {"rises": 1, "falls": -1}
@@ -59,11 +61,15 @@ def unchanged(change: dict, baseline: dict) -> str:
     return "met" if ok else "not met"
 
 
-def identity(doubled: dict, half_penalty: dict) -> str:
-    """The doubled set's raw count against x-hat's raw count at half the penalty, within 5 percent at every seed."""
+def identity(doubled: dict, half_penalty: dict) -> dict:
+    """The doubled set's raw count against x-hat's raw count at half the penalty: the two-seed means, within 5 percent."""
     _two_seeds(doubled)
-    ok = all(abs(doubled[s] - half_penalty[s]) <= TOLERANCE * abs(half_penalty[s]) for s in changes(doubled, half_penalty))
-    return "met" if ok else "not met"
+    at_each_seed = {seed: delta / half_penalty[seed] for seed, delta in changes(doubled, half_penalty).items()}
+    doubled_mean = sum(doubled.values()) / len(doubled)
+    half_mean = sum(half_penalty.values()) / len(half_penalty)
+    rel = (doubled_mean - half_mean) / half_mean
+    return {"doubled_mean": doubled_mean, "half_penalty_mean": half_mean, "relative_difference": rel,
+            "relative_difference_at_each_seed": at_each_seed, "reading": "met" if abs(rel) <= TOLERANCE else "not met"}
 
 
 def pipeline_check(source_count: float, p5_count: float) -> dict:
