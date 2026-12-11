@@ -31,6 +31,13 @@ HF_TOKEN_IMAGENET (a read token that has; used only to read ImageNet and MadryLa
       python scripts/set_a/week3_c6/set_a_measure.py
   uv run --with huggingface_hub --with scipy python scripts/set_a/week3_c6/set_a_measure.py --report
 Week 5 C3, an earlier stage: add --stage layer3 (or layer2, layer1) to both commands.
+Week 7 Z1, the l-inf series (the perturbation-model comparison, docs/prereg.md, December 5, 2026): add
+--arch resnet18 --norm linf to both commands. It measures MadryLab's ResNet-18s trained at l-inf epsilon 0, 1, 4 and
+8 (in units of 1/255) the same way, at the deepest stage, loading each checkpoint through week 8's pinned loader
+(scripts/set_a/week8_full_epsilon_loading, #89: SHA-256 and size checked before unpickling). Results go under
+set_a_c6/resnet18_linf/; --report writes set_a_c6_resnet18_linf.* to scripts/set_a/week7_linf/ (or --out). Before
+anything is written for an epsilon > 0 model, its clean top-1 accuracy on the subset is checked against the model card's
+published value: a gap of more than 1 point stops the run (week 7's "if you observe X, do Y").
 For one-model jobs, add --epsilons 0 first, then --epsilons 1 (or 3, 5) once the same architecture/stage's
 stats.json for epsilon zero is saved. Nonzero-only jobs check that reference before loading images or models.
 The default still measures all four models in order. --report always uses all four and rejects --epsilons.
@@ -60,27 +67,46 @@ COUNT_CONDITIONS = ("raw", "rescale", "standardize")
 TOPK_CONDITIONS = ("standardize", "rescale")
 TOPK_MIN_VERSION = 2
 TOPK_ROW_SEED = 0          # --topk-rows: the sampled image x position rows, the same for every model at a stage
+NORMS = ("l2", "linf")
+LINF_EPSILONS = (0, 1, 4, 8)   # week 7 Z1: l-inf radii in units of 1/255 (docs/prereg.md, December 5, 2026)
+WEEK7_LINF = ROOT / "scripts" / "set_a" / "week7_linf"
+# Published clean top-1 % of the l-inf ResNet-18s, from the model card at the pinned revision
+# (scripts/set_a/week8_full_epsilon_protocol/model_card_source.json, "Standard Accuracy of Linf-Robust ImageNet
+# Models"). The card lists no l-inf epsilon = 0 value, so that model's accuracy is recorded, not checked.
+LINF_PUBLISHED_ACCURACY = {1: 63.46, 4: 52.49, 8: 42.11}
+ACCURACY_TOLERANCE = 1.0   # points; week 7's convention
 
 
-def result_dir(arch: str, eps: int, stage: str) -> str:
-    return f"set_a_c6/{arch}/eps_{eps}/{stage}"
+def result_dir(arch: str, eps: int, stage: str, norm: str = "l2") -> str:
+    """l2 keeps C6's paths; the l-inf series gets its own namespace, so no l2 file is read or replaced."""
+    return f"set_a_c6/{arch}/eps_{eps}/{stage}" if norm == "l2" else f"set_a_c6/{arch}_{norm}/eps_{eps}/{stage}"
 
 
-def measurement_epsilons(requested) -> tuple[int, ...]:
-    """Select released models in registered order, keeping epsilon zero first."""
-    if requested is None:
+def series_epsilons(norm: str = "l2") -> tuple[int, ...]:
+    """The registered four models of a series: l2 0, 1, 3, 5; l-inf 0, 1, 4, 8 (units of 1/255)."""
+    if norm == "l2":
         return EPSILONS
+    if norm == "linf":
+        return LINF_EPSILONS
+    raise ValueError(f"norm must be l2 or linf, got {norm!r}")
+
+
+def measurement_epsilons(requested, norm: str = "l2") -> tuple[int, ...]:
+    """Select released models in registered order, keeping epsilon zero first."""
+    series = EPSILONS if norm == "l2" else series_epsilons(norm)
+    if requested is None:
+        return series
     requested = tuple(requested)
-    if not requested or any(e not in EPSILONS for e in requested):
-        raise ValueError(f"epsilons must be a nonempty selection from {EPSILONS}")
-    return tuple(e for e in EPSILONS if e in requested)
+    if not requested or any(e not in series for e in requested):
+        raise ValueError(f"epsilons must be a nonempty selection from {series}")
+    return tuple(e for e in series if e in requested)
 
 
-def reference_for_selection(arch: str, stage: str, epsilons, hub):
-    """Nonzero-only jobs need the saved same-architecture, same-stage zero norm."""
+def reference_for_selection(arch: str, stage: str, epsilons, hub, norm: str = "l2"):
+    """Nonzero-only jobs need the saved same-architecture, same-norm, same-stage zero norm."""
     if 0 in epsilons:
         return None  # The existing epsilon-zero measurement supplies the reference.
-    path = f"{result_dir(arch, 0, stage)}/stats.json"
+    path = f"{result_dir(arch, 0, stage, norm)}/stats.json"
     if path not in hub.files:
         sys.exit(f"epsilon = 0 reference missing: {path}; measure epsilon 0 at this stage first")
     try:
@@ -98,8 +124,8 @@ def topk_file(cond: str, rows) -> str:
     return f"topk_{cond}.json" if rows is None else f"topk_{cond}_rows{rows}.json"
 
 
-def files_for(arch: str, eps: int, stage: str, rows=None) -> list[str]:
-    d = result_dir(arch, eps, stage)
+def files_for(arch: str, eps: int, stage: str, rows=None, norm: str = "l2") -> list[str]:
+    d = result_dir(arch, eps, stage, norm)
     return ([f"{d}/stats.json"] + [f"{d}/count_{c}.json" for c in COUNT_CONDITIONS]
             + [f"{d}/{topk_file(c, rows)}" for c in TOPK_CONDITIONS])
 
@@ -126,6 +152,37 @@ def load_topk():
         sys.exit(f"topk.py is {version or 'unversioned'!r}; C6 needs v{TOPK_MIN_VERSION} or later (PR #37), "
                  "since it starts once both measures are merged.")
     return topk
+
+
+def load_linf_model(token: str, arch: str, eps: int, work: Path):
+    """An l-inf checkpoint through week 8's pinned loader (#89): the file is resolved from its exact label (eps / 255)
+    and its SHA-256 and size are checked against the pinned inventory before it is unpickled. The four registered
+    l-inf models are measured under the December 5 dated section; the helper's opt-in flag is its own name for any
+    file beyond C6's integer l2 names."""
+    import importlib.util
+    path = ROOT / "scripts" / "set_a" / "week8_full_epsilon_loading" / "checkpoints.py"
+    spec = importlib.util.spec_from_file_location("week8_checkpoints", path)
+    ckpts = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ckpts)
+    entry = ckpts.resolve(arch, "linf", str(eps), allow_extension=True)
+    return ckpts.load_model(token, entry, work, allow_extension=True)
+
+
+def accuracy_check(norm: str, eps: int, measured: float):
+    """Week 7: an l-inf model whose clean accuracy is more than 1 point from its published value is not measured."""
+    if norm != "linf":
+        return None
+    published = LINF_PUBLISHED_ACCURACY.get(eps)
+    check = {"published_top1": published, "tolerance_points": ACCURACY_TOLERANCE,
+             "source": "model card at the pinned revision (week8_full_epsilon_protocol/model_card_source.json)"}
+    if published is None:
+        return {**check, "gap_points": None, "within": None, "note": "the model card lists no l-inf epsilon = 0 value"}
+    gap = measured - published
+    if abs(gap) > ACCURACY_TOLERANCE:
+        sys.exit(f"l-inf eps {eps}/255: clean top-1 {measured:.2f}% against the published {published:.2f}% "
+                 f"({gap:+.2f} points, more than {ACCURACY_TOLERANCE:g}): nothing written; post it and fix the loader "
+                 "before this series is measured")
+    return {**check, "gap_points": gap, "within": True}
 
 
 class Hub:
@@ -195,8 +252,9 @@ def activation_stats(acts, chunk: int = 500) -> dict:
 
 
 def measure(a, hub: Hub, token: str, seeds) -> None:
-    epsilons = measurement_epsilons(a.epsilons)
-    reference = reference_for_selection(a.arch, a.stage, epsilons, hub)
+    norm = getattr(a, "norm", "l2")
+    epsilons = measurement_epsilons(a.epsilons, norm)
+    reference = reference_for_selection(a.arch, a.stage, epsilons, hub, norm)
     import torch
 
     from iuha.measures import count
@@ -214,8 +272,8 @@ def measure(a, hub: Hub, token: str, seeds) -> None:
     s1, s2 = seeds
     t0 = time.perf_counter()
     for eps in epsilons:                         # epsilon = 0 first: its mean norm is the rescale's reference
-        d = result_dir(a.arch, eps, stage)
-        todo = [p for p in files_for(a.arch, eps, stage, a.topk_rows) if p not in hub.files]
+        d = result_dir(a.arch, eps, stage, norm)
+        todo = [p for p in files_for(a.arch, eps, stage, a.topk_rows, norm) if p not in hub.files]
         if not todo and eps != 0:
             print(f"{a.arch} eps {eps}: all done", flush=True)
             continue
@@ -223,18 +281,28 @@ def measure(a, hub: Hub, token: str, seeds) -> None:
             reference = hub.read_json(f"{d}/stats.json")["clean"]["mean_norm"]
             print(f"{a.arch} eps 0: all done; reference mean norm {reference:.4f}", flush=True)
             continue
-        print(f"\n=== {a.arch} l2 eps {eps}, {stage} ===", flush=True)
-        model, info = base.load_model(token, a.arch, eps, a.work)
+        print(f"\n=== {a.arch} {norm} eps {eps}{'/255' if norm == 'linf' else ''}, {stage} ===", flush=True)
+        if norm == "linf":
+            model, info = load_linf_model(token, a.arch, eps, a.work)
+        else:
+            model, info = base.load_model(token, a.arch, eps, a.work)
         wrapped = count.load_for_measurement(normalized(model).to(device))
         acts = count.extract_activations(wrapped, images, f"net.{stage}", batch_size=100)
-        record = {"arch": a.arch, "l2_epsilon": eps, "stage": stage, "checkpoint": info,
+        series = ({"l2_epsilon": eps} if norm == "l2" else
+                  {"norm": "linf", "linf_epsilon": eps, "epsilon_units": "1/255", "epsilon_pixel": f"{eps}/255"})
+        record = {"arch": a.arch, **series, "stage": stage, "checkpoint": info,
                   "models_repo": base.MODELS_REPO, "models_revision": base.MODELS_REVISION, "images": len(ids),
                   "gpu": gpu, "torch": torch.__version__, "allow_tf32": False, "count_version": count.VERSION,
                   "topk_version": topk.VERSION}
         if f"{d}/stats.json" in todo:
+            top1 = accuracy(wrapped, images, labels, device)
+            check = accuracy_check(norm, eps, top1)          # stops here, before any write, on a > 1 point gap
+            print(f"clean top-1 {top1:.2f}%" + (f" (published {check['published_top1']:.2f}%, "
+                  f"{check['gap_points']:+.2f} points)" if check and check["published_top1"] is not None else ""),
+                  flush=True)
             st = activation_stats(acts)
-            hub.write_json({**record, "top1_accuracy": accuracy(wrapped, images, labels, device), "clean": st},
-                           f"{d}/stats.json")
+            hub.write_json({**record, "top1_accuracy": top1, **({"accuracy_check": check} if check else {}),
+                            "clean": st}, f"{d}/stats.json")
             own_norm = st["mean_norm"]
         else:
             own_norm = hub.read_json(f"{d}/stats.json")["clean"]["mean_norm"]
@@ -280,12 +348,14 @@ def measure(a, hub: Hub, token: str, seeds) -> None:
 def report(a, hub: Hub) -> None:
     from iuha import decision
     stage = a.stage
-    missing = [p for eps in EPSILONS for p in files_for(a.arch, eps, stage, a.topk_rows) if p not in hub.files]
+    norm = getattr(a, "norm", "l2")
+    series = series_epsilons(norm)
+    missing = [p for eps in series for p in files_for(a.arch, eps, stage, a.topk_rows, norm) if p not in hub.files]
     if missing:
         sys.exit("results missing:\n  " + "\n  ".join(missing))
-    rec = {eps: {Path(p).stem.split("_rows")[0]: hub.read_json(p) for p in files_for(a.arch, eps, stage, a.topk_rows)}
-           for eps in EPSILONS}
-    eps = list(EPSILONS)
+    rec = {eps: {Path(p).stem.split("_rows")[0]: hub.read_json(p)
+                 for p in files_for(a.arch, eps, stage, a.topk_rows, norm)} for eps in series}
+    eps = list(series)
     norms = [rec[e]["stats"]["clean"]["mean_norm"] for e in eps]
     values = {f"count_{c}": [rec[e][f"count_{c}"]["count"] for e in eps] for c in COUNT_CONDITIONS}
     for c in TOPK_CONDITIONS:
@@ -304,11 +374,15 @@ def report(a, hub: Hub) -> None:
         except decision.UncoveredOutcome as err:
             outcomes[name] = {"p": p_key, "g": g_key, "outcome": "uncovered", "reason": str(err)}
 
-    summary = {"arch": a.arch, "stage": stage, "epsilons": eps, "reading": "a trend: four models, one per epsilon",
+    summary = {"arch": a.arch, **({} if norm == "l2" else {"norm": norm, "epsilon_units": "1/255"}),
+               "stage": stage, "epsilons": eps, "reading": "a trend: four models, one per epsilon",
                **({"topk_rows": a.topk_rows} if a.topk_rows else {}),
                "clean_mean_norms": norms, "top1_accuracy": [rec[e]["stats"]["top1_accuracy"] for e in eps],
                "values": values, "outcomes": outcomes, "gpus": sorted({rec[e]["stats"]["gpu"] for e in eps})}
-    if stage == "layer4":                     # C6's files, unchanged
+    if norm == "linf":
+        summary["published_top1_accuracy"] = [LINF_PUBLISHED_ACCURACY.get(e) for e in eps]
+        out, name, title = a.out or WEEK7_LINF, f"set_a_c6_{a.arch}_linf", "week 7 Z2, the l-inf series"
+    elif stage == "layer4":                   # C6's files, unchanged
         out, name, title = a.out or HERE, f"set_a_c6_{a.arch}", "week 3 C6"
     else:
         out, name, title = a.out or WEEK5_C3, f"set_a_{a.arch}_{stage}", "week 5 C3"
@@ -318,7 +392,7 @@ def report(a, hub: Hub) -> None:
     (out / f"{name}.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
     with (out / f"{name}.csv").open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["l2_epsilon", "top1_accuracy", "clean_mean_norm", *values])
+        w.writerow([f"{norm}_epsilon", "top1_accuracy", "clean_mean_norm", *values])
         for i, e in enumerate(eps):
             w.writerow([e, summary["top1_accuracy"][i], norms[i], *(v[i] for v in values.values())])
 
@@ -326,7 +400,7 @@ def report(a, hub: Hub) -> None:
         return f"{d['estimate']:+.4f} [{d['low']:+.4f}, {d['high']:+.4f}]"
     where = f"deepest stage ({stage})" if stage == "layer4" else f"stage {stage}"
     lines = [f"# Set (a), {a.arch}, {where}: {title}", "",
-             ("| l2 ε | top-1 % | mean norm | count raw | count rescale | count standardize | "
+             (f"| {'l2 ε' if norm == 'l2' else 'l∞ ε (/255)'} | top-1 % | mean norm | count raw | count rescale | count standardize | "
               "TopK std k=8 / 16 / 32 | TopK rescale k=8 / 16 / 32 |"),
              "| --- | --- | --- | --- | --- | --- | --- | --- |"]
     for i, e in enumerate(eps):
@@ -352,9 +426,12 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--arch", choices=("resnet50", "resnet18"), default="resnet50",
                     help="resnet50 (week 1's architecture); resnet18 is C7's repeat")
-    ap.add_argument("--epsilons", nargs="+", type=int, choices=EPSILONS, default=None,
-                    help="measure only these released epsilons (default: 0 1 3 5, in that order). Nonzero-only "
-                         "jobs require saved epsilon-zero stats for the same architecture and stage; not for --report")
+    ap.add_argument("--epsilons", nargs="+", type=int, default=None,
+                    help="measure only these released epsilons (default: 0 1 3 5 for l2, 0 1 4 8 for linf, in that "
+                         "order). Nonzero-only jobs require saved epsilon-zero stats for the same architecture, norm "
+                         "and stage; not for --report")
+    ap.add_argument("--norm", choices=("l2", "linf"), default="l2",
+                    help="l2 (C6, the default) or linf (week 7 Z1: ResNet-18 only, deepest stage, eps in units of 1/255)")
     ap.add_argument("--report", action="store_true", help="collect the results and apply decision.py (no GPU)")
     ap.add_argument("--stage", choices=STAGES, default="layer4",
                     help="layer4 (C6's deepest stage, the default) or an earlier stage (week 5 C3)")
@@ -368,6 +445,12 @@ def main() -> None:
     a = ap.parse_args()
     if a.report and a.epsilons is not None:
         ap.error("--epsilons selects measurements only; --report always reads all four models")
+    if a.norm == "linf" and (a.arch != "resnet18" or a.stage != "layer4"):
+        ap.error("--norm linf is registered for --arch resnet18 at the deepest stage (layer4) only")
+    if a.norm == "linf" and a.topk_rows is not None:
+        ap.error("--norm linf fits every row at layer4, as set (a)'s settings do")
+    if a.epsilons is not None and any(e not in ((0, 1, 3, 5) if a.norm == "l2" else (0, 1, 4, 8)) for e in a.epsilons):
+        ap.error(f"--epsilons for --norm {a.norm}: choose from {(0, 1, 3, 5) if a.norm == 'l2' else (0, 1, 4, 8)}")
     token = base.hf_token()                                   # writes the results (algoverse-iua)
     read_token = os.environ.get("HF_TOKEN_IMAGENET") or token # reads ImageNet and MadryLab's models
     a.work.mkdir(parents=True, exist_ok=True)
