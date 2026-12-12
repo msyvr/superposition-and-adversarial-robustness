@@ -411,11 +411,11 @@ def report(a, hub: Hub) -> None:
     lines += ["", "## decision.py (four models and no seeds: read as a trend)", "",
               "| measure | P | G | R_P | R_G | Δ | norm ratio | outcome |",
               "| --- | --- | --- | --- | --- | --- | --- | --- |"]
-    for name, o in outcomes.items():
+    for measure, o in outcomes.items():   # not `name`, which names the report's files
         if o["outcome"] == "uncovered":
-            lines.append(f"| {name} | {o['p']} | {o['g']} | | | | | uncovered: {o['reason']} |")
+            lines.append(f"| {measure} | {o['p']} | {o['g']} | | | | | uncovered: {o['reason']} |")
         else:
-            lines.append(f"| {name} | {o['p']} | {o['g']} | {iv(o['r_p'])} | {iv(o['r_g'])} | {iv(o['delta'])} | "
+            lines.append(f"| {measure} | {o['p']} | {o['g']} | {iv(o['r_p'])} | {iv(o['r_g'])} | {iv(o['delta'])} | "
                          f"{o['norm_ratio']:.4f} | {o['outcome']} (trend) |")
     lines += ["", f"GPU: {', '.join(summary['gpus'])}. Two seeds per value (config.toml [seeds] autoencoder s1, s2)."]
     (out / f"{name}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
