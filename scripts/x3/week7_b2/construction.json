@@ -1,0 +1,93 @@
+{
+ "atoms": 2048,
+ "atoms_firing": 1055,
+ "dropped_columns": 263,
+ "tight_frame": {
+  "rows": 512,
+  "columns": 1055,
+  "alpha": 1.6060172725608384,
+  "column_norm_min": 0.600011446399413,
+  "column_norm_max": 1.201628807710611,
+  "column_norm_rms": 0.8828437697857026,
+  "max_squared_norm_over_alpha": 0.8990636752104588,
+  "iterations": 146,
+  "last_change": 9.013581900401883e-11,
+  "tol": 1e-10,
+  "tightness_tolerance": 1e-08,
+  "converged": true,
+  "tightness_error": 5.102991332818111e-10,
+  "frame_potential_over_tight_bound": 0.9999999999999994,
+  "max_relative_norm_change": 2.071695787360849e-15,
+  "mean_squared_cosine": {
+   "source": 0.002054708132529217,
+   "frame": 0.0012278449274680894,
+   "welch_bound": 0.0010062114563567362
+  },
+  "relative_distance": 0.44018928969643245,
+  "energy_ratio": 0.9999999999999998
+ },
+ "source_mean_norm": 5.011674202764777,
+ "sets": {
+  "xhat": {
+   "sha256": "c2baf1a64bee7024ce92196e919a3feb951387387aca18cb5b4d5559a6e21082",
+   "mean_norm": 4.983657819504724,
+   "norm_over_xhat": 1.0,
+   "squared_gap_to_xhat": 0.0
+  },
+  "double": {
+   "sha256": "b6bc429fb3a4b59bd3e7ce8008ca8b381fec90d59b46ad86b6af71614cec165b",
+   "mean_norm": 9.967315639009447,
+   "norm_over_xhat": 2.0,
+   "squared_gap_to_xhat": 1.0
+  },
+  "tight_frame": {
+   "sha256": "b8e91f273ab706cffc887ced1e1cf06e3c7d952df6b391a1cffa5fe310988564",
+   "mean_norm": 4.864441257264087,
+   "norm_over_xhat": 0.976078501663165,
+   "squared_gap_to_xhat": 0.21567465838274513
+  },
+  "drop": {
+   "sha256": "b546c0541f378f7acce07365e5c2fa8a04fc98790013ea08c40f171c44aa2cc0",
+   "mean_norm": 3.900960076163081,
+   "norm_over_xhat": 0.7827503848469995,
+   "squared_gap_to_xhat": 0.2732173740639069
+  }
+ },
+ "xhat_squared_gap_to_source": 0.0042841331990211675,
+ "dictionaries_sha256": "34b23db018a8a5bdb3c65fc0d930e6409ccfdd809b8277285069ac2380077bf6",
+ "config": {
+  "hf_repo": "algoverse-iua/week2-c1-checkpoints",
+  "source_hf_revision": "628480bdc872429e635bf6f36d18f58aa684dbcb",
+  "model": "week2_c1/cifar10_resnet18/batch128/eps_0.0/run_0/model.pt",
+  "layer": "layer4.1",
+  "activation_hf_path": "week3_c4/p5/cifar10_resnet18/batch128/eps_0.0/run_0/layer4.1/activations_clean.pt",
+  "activation_sha256": "fcdeb675e82d0aca4eff9877bbafcf2a22d6f58ce000390eee4b39baf023abff",
+  "activation_shape": [
+   10000,
+   512,
+   16
+  ],
+  "sae_seed": 1005,
+  "sae_hf_path": "week3_c4/p5/cifar10_resnet18/batch128/eps_0.0/run_0/layer4.1/c1_lambda0.1/seed_1005/sae.pt",
+  "sae_sha256": "78d4ebad37850d42464156867195c16d01a014b08f04b27c966b43e4a3c9b101",
+  "scale": 2.0,
+  "drop_fraction": 0.25,
+  "drop_seed": 2026120501,
+  "frame_iterations": 1000,
+  "frame_tolerance": 1e-10,
+  "frame_tightness": 1e-08,
+  "allow_tf32": false,
+  "hf_prefix": "x3/week7_b2"
+ },
+ "sources": {
+  "src/iuha/x3.py": "50f769b1c7e9132f4124045621830831b7edeeb7d145181821447b9af2f83831",
+  "src/iuha/measures/count.py": "b2c35bf97f66d2c20bdb4733b719c9d3a11d3b373ae1312c4c6868956a4ce02c",
+  "scripts/x3/week7_b2/construct.py": "13f584b3338b79dbe36b764240271ce08e1d170bb25f04a57f261fb605569872"
+ },
+ "x3_version": "x3.py 2026-12-08 v2",
+ "count_version": "count.py 2026-10-28 v2",
+ "commit": "5c9140c4398be3d1467b58749fd632008fd410e9",
+ "torch": "2.11.0+cpu",
+ "python": "3.13.18",
+ "device": "cpu"
+}
