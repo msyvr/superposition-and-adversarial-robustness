@@ -10,6 +10,8 @@ Figures (each recomputes its slopes from the per-model values and checks them ag
   p5               P5: the count and the TopK error against the activations' scale c                       #33
   calibration      week 4 C3: P5's curve at the measured norm ratio, predicted against observed change     #36
   set_a            set (a), layer4, ImageNet ResNet-50s (#54) and ResNet-18s (#78), P and G against epsilon (preliminary)
+  comparisons      week 8 Z1: the three ImageNet series side by side, P and G against each series' own epsilon  #96
+  sign_calls       week 8 Z1: the eight registered sign calls, each series' interval against zero              #96
 Still to come: the other stages (week 4 C5).
 """
 import argparse
@@ -31,6 +33,12 @@ P5_TOPK = ROOT / "scripts/set_b/week3_c4/p5_topk.csv"
 CALIBRATION = ROOT / "scripts/set_b/week4_c3/c3_calibration.json"
 SET_A = {"ResNet-50": ROOT / "scripts/set_a/week3_c6/set_a_c6_resnet50.json",
          "ResNet-18": ROOT / "scripts/set_a/week5_resnet18/outcome.json"}
+# Week 8 Z1: the series of the December 5 comparisons, keyed as week 7 Z3's sign_calls.json keys them.
+SERIES = {"resnet50_l2": ("ResNet-50 ℓ2", SET_A["ResNet-50"], "Training ε (ℓ2)"),
+          "resnet18_l2": ("ResNet-18 ℓ2", SET_A["ResNet-18"], "Training ε (ℓ2)"),
+          "resnet18_linf": ("ResNet-18 ℓ∞", ROOT / "scripts/set_a/week7_linf/set_a_c6_resnet18_linf.json",
+                            "Training ε (ℓ∞, ×1/255)")}
+SIGN_CALLS = ROOT / "scripts/set_a/week7_linf/sign_calls.json"
 
 # Two categorical slots (blue, orange), validated for colour-vision deficiency; marker shape repeats the identity.
 C_P, C_G = "#2a78d6", "#eb6834"
@@ -247,6 +255,91 @@ def fig_set_a(out):
     save(fig, out, "set_a")
 
 
+def series_panel(ax, res, measure, xlabel, legend=True):
+    """One series and measure: P and G normalized by the series' epsilon = 0 model, with the committed slopes."""
+    eps = np.array(res["epsilons"], float)
+    jitter = 0.018 * float(eps.max())
+    o = res["outcomes"][measure]
+    for key, colour, marker, dx in (("p", C_P, "o", -jitter), ("g", C_G, "s", jitter)):
+        v = np.array(res["values"][o[key]], float)
+        y = v / v[0]
+        s, lo, hi, b = slope_ci(eps, y)
+        ref = o["r_" + key]
+        assert abs(s - ref["estimate"]) < 1e-9 and abs(lo - ref["low"]) < 1e-9, f"{measure} {key}: slope differs"
+        name = "P" if key == "p" else "G"
+        ax.plot(eps + dx, y, marker, color=colour, markersize=5, markeredgecolor="white", markeredgewidth=0.6,
+                zorder=3, label=f"{name}: {s:+.3f} [{lo:+.3f}, {hi:+.3f}]")
+        ax.plot([0, eps.max()], [b, b + eps.max() * s], color=colour, linewidth=1.6, zorder=2)
+    ax.axhline(1, color=MUTED, linewidth=0.6, zorder=1)
+    ax.set_xticks(eps, [f"{e:g}" for e in eps])
+    ax.set_xlabel(xlabel)
+    if legend:
+        ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.27), handletextpad=0.3, fontsize=6.5)
+    return o["outcome"]
+
+
+def fig_comparisons(out):
+    """Week 8 Z1: the three series of the December 5 comparisons, each against its own epsilon, P and G normalized by
+    its own epsilon = 0 model. Slopes are per unit of each series' epsilon, so magnitudes are not comparable across
+    columns; the registered rule reads only each interval's sign."""
+    missing = [label for label, path, _ in SERIES.values() if not path.exists()]
+    if missing:
+        print(f"skipped comparisons: no committed result for {', '.join(missing)}")
+        return
+    fig, axes = plt.subplots(2, 3, figsize=(7.2, 5.6), sharey="row")
+    for col, (label, path, xlabel) in enumerate(SERIES.values()):
+        with path.open(encoding="utf-8") as stream:
+            res = json.load(stream)
+        for row, m in enumerate(("count", "topk")):
+            outcome = series_panel(axes[row][col], res, m, xlabel)
+            axes[row][col].set_title(f"{label}\n{LABELS[m]} ({outcome})", loc="left", color=INK, fontsize=7.5)
+    for row in axes:
+        row[0].set_ylabel("Value / ε = 0 model")
+    fig.tight_layout(h_pad=1.8, w_pad=1.2)
+    save(fig, out, "comparisons")
+
+
+def fig_sign_calls(out):
+    """Week 8 Z1: week 7 Z3's eight calls. For each pair and measure, each series' 95% interval for P and G against
+    zero; a call is matching or opposite only if both intervals exclude zero. Each interval is in its own series' units
+    of epsilon, so the axes show sign, not comparable magnitude."""
+    if not SIGN_CALLS.exists():
+        print("skipped sign_calls: no committed sign_calls.json")
+        return
+    with SIGN_CALLS.open(encoding="utf-8") as stream:
+        result = json.load(stream)
+    names = {k: v[0] for k, v in SERIES.items()}
+    panels = [("capacity", "count"), ("capacity", "topk"), ("perturbation model", "count"),
+              ("perturbation model", "topk")]
+    fig, axes = plt.subplots(2, 2, figsize=(6.8, 4.4))
+    for ax, (comparison, measure) in zip(axes.flat, panels):
+        rows = [c for c in result["calls"] if c["comparison"] == comparison and c["measure"] == measure]
+        assert len(rows) == 2, f"{comparison} {measure}: {len(rows)} calls"
+        series_keys = [x["series"] for x in rows[0]["series"]]
+        ticks = []
+        for i, key in enumerate(series_keys):
+            for c in rows:
+                iv = next(x for x in c["series"] if x["series"] == key)["interval"]
+                colour, marker, dy = (C_P, "o", 0.12) if c["condition"] == "P" else (C_G, "s", -0.12)
+                y = len(series_keys) - 1 - i + dy
+                ax.plot([iv["low"], iv["high"]], [y, y], color=colour, linewidth=2, solid_capstyle="round", zorder=2)
+                ax.plot([iv["estimate"]], [y], marker, color=colour, markersize=5, markeredgecolor="white",
+                        markeredgewidth=0.6, zorder=3, label=c["condition"] if i == 0 else None)
+            ticks.append(names[key])
+        ax.axvline(0, color=INK, linewidth=0.8, zorder=1)
+        ax.set_yticks(range(len(series_keys)), list(reversed(ticks)))
+        ax.set_ylim(-0.6, len(series_keys) - 0.4)
+        ax.grid(axis="y", visible=False)
+        calls = ", ".join(f"{c['condition']}: {c['call']}" for c in rows)
+        ax.set_title(f"{comparison.capitalize()}, {LABELS[measure]}\n{calls}", loc="left", color=INK, fontsize=7.5)
+        ax.set_xlabel("Slope per unit of the series' ε (sign only)", fontsize=7)
+    handles, _ = axes.flat[0].get_legend_handles_labels()
+    fig.legend(handles, ["P (count raw; TopK standardized)", "G (global rescale)"], loc="upper center", ncol=2,
+               bbox_to_anchor=(0.5, 1.03), fontsize=7)
+    fig.tight_layout(h_pad=1.6, w_pad=2, rect=(0, 0, 1, 0.97))
+    save(fig, out, "sign_calls")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", type=Path, default=ROOT / "paper-figures")
@@ -258,6 +351,8 @@ def main():
     fig_p5(a.out)
     fig_calibration(a.out)
     fig_set_a(a.out)
+    fig_comparisons(a.out)
+    fig_sign_calls(a.out)
     print("not yet: the other stages (week 4 C5)")
 
 
