@@ -72,6 +72,23 @@ def check_complete(results: dict, m: dict) -> None:
         sys.exit(f"results missing: {missing}")
 
 
+def missing_results(m: dict, present) -> list[str]:
+    """The result files not on the Hub, as input/file; `present(input, files)` gives the ones that are."""
+    return [f"{name}/{f}" for name, files in result_names(m).items() for f in files if f not in present(name, files)]
+
+
+def provenance(results: dict) -> dict:
+    """The commits and measure versions the results record; more than one version of a measure is refused."""
+    every = [(f, r) for files in results.values() for f, r in files.items()]
+    versions = {kind: sorted({r.get("version") for f, r in every if f.startswith(kind)}, key=str)
+                for kind in ("count", "topk")}
+    mixed = [kind for kind, found in versions.items() if len(found) > 1]
+    if mixed:
+        sys.exit(f"results were measured with more than one version of {' and '.join(mixed)}: {versions}")
+    return {"result_commits": sorted({r.get("commit") for _, r in every}, key=str),
+            "count_versions": versions["count"], "topk_versions": versions["topk"]}
+
+
 def check_construction(results: dict, construction_sha256: str) -> None:
     """Every result must have been measured against the committed construction.json, not an earlier build's."""
     stale = [f"{name}/{f}" for name, files in results.items() for f, result in files.items()
@@ -156,6 +173,13 @@ def load_input(cfg: dict, name: str, construction: dict, work: Path, token: str)
     return torch.load(path, map_location="cpu", weights_only=True)["activations"]
 
 
+def check_gpu(found: str | None, registered: str) -> None:
+    """X3 is registered on one GPU type; a fit on another, or on the CPU, would be published and never overwritten."""
+    if found != registered:
+        sys.exit(f"X3 is registered on {registered}; this device is {found or 'the CPU'}. In the Kaggle editor choose "
+                 "the GPU T4 x2 accelerator")
+
+
 def fit(name: str, file: str, acts, m: dict, ref: float, device):
     """The one result `file` names, as a dict."""
     from iuha.measures import count, topk
@@ -180,6 +204,7 @@ def measure_inputs(cfg: dict, names, work: Path, token: str) -> None:
     torch.backends.cuda.matmul.allow_tf32 = cfg["allow_tf32"]
     torch.backends.cudnn.allow_tf32 = cfg["allow_tf32"]
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    check_gpu(torch.cuda.get_device_name(0) if device.type == "cuda" else None, m["gpu"])
     construction = json.loads(CONSTRUCTION.read_text(encoding="utf-8"))
     ref = construction["source_mean_norm"]
     for name in names:
@@ -203,11 +228,15 @@ def measure_inputs(cfg: dict, names, work: Path, token: str) -> None:
 
 
 def report(cfg: dict, work: Path, out: Path, token: str) -> None:
-    from huggingface_hub import hf_hub_download
+    from huggingface_hub import HfApi, hf_hub_download
 
     from iuha import x3_hub
     from iuha.measures import topk
-    m = cfg["measure"]
+    m, api = cfg["measure"], HfApi(token=token)
+    missing = missing_results(m, lambda name, files: x3_hub.remote_items(api, cfg["hf_repo"],
+                                                                         f"{m['hf_prefix']}/{name}", files))
+    if missing:
+        sys.exit(f"results missing on the Hub: {missing}")
     results = {name: {f: json.loads(Path(hf_hub_download(cfg["hf_repo"], f"{m['hf_prefix']}/{name}/{f}",
                                                           token=token, local_dir=work / "report")).read_text())
                       for f in files}
@@ -220,8 +249,9 @@ def report(cfg: dict, work: Path, out: Path, token: str) -> None:
         writer = csv.DictWriter(f, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
-    summary = {**readings(results, m, topk.K_VALUES), "commit": _commit(),
-               "construction_sha256": json.loads(CONSTRUCTION.read_text())["dictionaries_sha256"]}
+    summary = {**readings(results, m, topk.K_VALUES), "commit": _commit(), **provenance(results),
+               "construction_sha256": x3_hub.sha256(CONSTRUCTION),
+               "dictionaries_sha256": json.loads(CONSTRUCTION.read_text(encoding="utf-8"))["dictionaries_sha256"]}
     (out / "x3_readings.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
     (out / "readings.md").write_text(readings_markdown(summary), encoding="utf-8")
 

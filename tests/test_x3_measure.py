@@ -92,6 +92,38 @@ def test_results_from_another_construction_are_named():
     assert "xhat/count_raw_seed1001.json" in str(stopped.value)
 
 
+def test_results_from_two_measure_versions_are_refused():
+    res = _results(_as_registered, lambda *a: 0.02)
+    for files in res.values():
+        for name, result in files.items():
+            result["version"] = "topk.py v2" if name.startswith("topk") else "count.py v2"
+            result["commit"] = "c" * 40
+    assert measure.provenance(res) == {"result_commits": ["c" * 40], "count_versions": ["count.py v2"],
+                                       "topk_versions": ["topk.py v2"]}
+    res["drop"]["count_raw_seed1002.json"]["commit"] = "d" * 40          # a rerun from a rebuilt kernel: recorded
+    assert measure.provenance(res)["result_commits"] == ["c" * 40, "d" * 40]
+    res["drop"]["topk_raw.json"]["version"] = "topk.py v3"               # another measure version: refused
+    with pytest.raises(SystemExit, match="topk"):
+        measure.provenance(res)
+
+
+def test_missing_on_the_hub_names_every_missing_file():
+    names = measure.result_names(M)
+    present = {name: set(files) for name, files in names.items()}
+    present["drop"].discard("topk_raw.json")
+    present["xhat"].discard("count_raw_lambda0.05_seed1002.json")
+    assert measure.missing_results(M, lambda name, files: present[name]) == [
+        "xhat/count_raw_lambda0.05_seed1002.json", "drop/topk_raw.json"]
+    assert measure.missing_results(M, lambda name, files: set(files)) == []
+
+
+def test_only_the_registered_gpu_measures():
+    measure.check_gpu("Tesla T4", "Tesla T4")
+    for other in ("Tesla P100-PCIE-16GB", None):                         # another GPU type, or the CPU
+        with pytest.raises(SystemExit, match="Tesla T4"):
+            measure.check_gpu(other, "Tesla T4")
+
+
 def test_values_table_has_a_row_per_fit():
     res = _results(_as_registered, lambda *a: 0.02)
     rows = measure.values_table(res, M, KS)

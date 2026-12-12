@@ -103,3 +103,79 @@ def test_remote_hashes(tmp_path):
     hub = FakeHub({"x3/p/a.pt": b"A", "x3/p/c.json": b"{}"})
     got = H.remote_items(hub, "org/repo", "x3/p", ["a.pt", "b.pt", "c.json"])
     assert set(got) == {"a.pt", "c.json"}
+
+
+# --- two chains publishing at once: a commit made on a stale head is retried ---------------------------------------
+
+class _Stale(Exception):
+    """What the Hub raises when parent_commit is no longer the head (HTTP 412)."""
+
+    def __init__(self, status=412):
+        super().__init__(f"{status} {'Precondition Failed' if status == 412 else 'Forbidden'}")
+        self.response = SimpleNamespace(status_code=status)
+
+
+class RacingHub(FakeHub):
+    """Another publisher adds a file between our look at the head and our commit, `races` times."""
+
+    def __init__(self, files=None, races=1, error=_Stale):
+        super().__init__(files)
+        self.races, self.error, self.attempts = races, error, 0
+
+    def create_commit(self, repo_id, operations, commit_message, repo_type="model", parent_commit=None):
+        self.attempts += 1
+        if self.races > 0:
+            self.races -= 1
+            self.files[f"x3/p/other{self.races}.json"] = b"theirs"       # the other chain's result lands first
+            self.head = f"other{self.races}"
+            raise self.error()
+        return super().create_commit(repo_id, operations, commit_message, repo_type, parent_commit)
+
+
+def test_publish_retries_when_another_commit_lands_first(tmp_path):
+    (tmp_path / "a.json").write_bytes(b"mine")
+    hub, waits = RacingHub(races=2), []
+    result = H.publish(hub, _add, "org/repo", "x3/p", tmp_path, ["a.json"], "msg", sleep=waits.append)
+    assert result["uploaded"] == ["a.json"] and hub.files["x3/p/a.json"] == b"mine"
+    assert hub.attempts == 3 and len(waits) == 2                       # two stale heads, then the commit
+    assert hub.commits == [("msg", ["x3/p/a.json"])]                   # committed once, on the head it re-read
+    assert set(hub.files) == {"x3/p/a.json", "x3/p/other1.json", "x3/p/other0.json"}   # theirs are untouched
+
+
+def test_publish_gives_up_after_its_attempts(tmp_path):
+    (tmp_path / "a.json").write_bytes(b"mine")
+    hub = RacingHub(races=99)
+    with pytest.raises(_Stale):
+        H.publish(hub, _add, "org/repo", "x3/p", tmp_path, ["a.json"], "msg", sleep=lambda s: None)
+    assert hub.attempts == H.PUBLISH_ATTEMPTS and "x3/p/a.json" not in hub.files
+
+
+def test_publish_does_not_retry_other_errors(tmp_path):
+    (tmp_path / "a.json").write_bytes(b"mine")
+    for error in (lambda: _Stale(status=403), lambda: RuntimeError("network down")):
+        hub = RacingHub(races=1, error=error)
+        with pytest.raises(Exception, match="403|network down"):
+            H.publish(hub, _add, "org/repo", "x3/p", tmp_path, ["a.json"], "msg", sleep=lambda s: None)
+        assert hub.attempts == 1
+
+
+def test_publish_retries_a_precondition_failure_reported_without_a_status(tmp_path):
+    (tmp_path / "a.json").write_bytes(b"mine")
+    hub = RacingHub(races=1, error=lambda: RuntimeError("412 Client Error: Precondition Failed for url"))
+    assert H.publish(hub, _add, "org/repo", "x3/p", tmp_path, ["a.json"], "msg", sleep=lambda s: None)["commit"]
+    assert hub.attempts == 2
+
+
+def test_publish_still_refuses_a_different_file_that_appeared_during_a_retry(tmp_path):
+    (tmp_path / "a.json").write_bytes(b"mine")
+
+    class Clobber(RacingHub):
+        def create_commit(self, *args, **kwargs):
+            if self.races > 0:
+                self.files["x3/p/a.json"] = b"theirs"                  # the other publisher wrote OUR path
+            return super().create_commit(*args, **kwargs)
+
+    hub = Clobber(races=1)
+    with pytest.raises(H.Conflict, match="a.json"):
+        H.publish(hub, _add, "org/repo", "x3/p", tmp_path, ["a.json"], "msg", sleep=lambda s: None)
+    assert hub.files["x3/p/a.json"] == b"theirs"
