@@ -1,0 +1,471 @@
+{
+  "scope": "Secondary saved-data numeric summary; no outcome classification",
+  "question": "How does earlier-stage TopK respond across training radius?",
+  "stage": "layer3.1",
+  "hub_revision": "ce300d2851e4c0df193c7ae2fda400e0a78006b8",
+  "execution_source_commit": "9214f820005753f5d75a84bdee2cb63fcee39c01",
+  "record_pins": [
+    {
+      "path": "week4_c1/t4_ref/t4/eps_0.0/run_0/layer3.1/topk_standardize.json",
+      "sha256": "7d2b22821535d836ccc1ae796ff150f3cc767c5556bdb65d85c9bf9fe6e7ffd3"
+    },
+    {
+      "path": "week4_c1/t4_ref/t4/eps_0.0/run_0/layer3.1/topk_rescale.json",
+      "sha256": "ba652a47d1a6fafe0aa69d3e9c8a867502fbfeb9ca204aa7e28d927b30cd722f"
+    },
+    {
+      "path": "week4_c1/t4_ref/t4/eps_0.0/run_1/layer3.1/topk_standardize.json",
+      "sha256": "8cbecfc0af85c3adbd1102f34e7a99e04629821eb1a24e988b231d1a18b71bb5"
+    },
+    {
+      "path": "week4_c1/t4_ref/t4/eps_0.0/run_1/layer3.1/topk_rescale.json",
+      "sha256": "c9fb53d38efd26d49ffb4c9bbb171046e5706c209b87feb3298a3d21c9c2ec43"
+    },
+    {
+      "path": "week4_c1/t4_ref/t4/eps_0.0/run_2/layer3.1/topk_standardize.json",
+      "sha256": "2298d0ab2503348b39768e5f3ebee1551550b7246ce6ec251d124e9525ca4753"
+    },
+    {
+      "path": "week4_c1/t4_ref/t4/eps_0.0/run_2/layer3.1/topk_rescale.json",
+      "sha256": "43c4d75dabbe6c8e0929848b50044daa0cdc1047dfb5e82a1e27c8e5b822de8f"
+    },
+    {
+      "path": "week4_c1/t4_ref/adversarial/eps_0.01/run_0/layer3.1/topk_standardize.json",
+      "sha256": "f9b156af6dd46d776093cd893ca24578b1d5558203f6d15418eb5983dd524efd"
+    },
+    {
+      "path": "week4_c1/t4_ref/adversarial/eps_0.01/run_0/layer3.1/topk_rescale.json",
+      "sha256": "d56d34d12aaae2bce74d1decdeb2382a42a995e8ff59aa9f3230b13af0c05e18"
+    },
+    {
+      "path": "week4_c1/t4_ref/adversarial/eps_0.01/run_1/layer3.1/topk_standardize.json",
+      "sha256": "db7b5d2ce659582f1b546e1285180c844574455f8d932829e54bc69fef767f49"
+    },
+    {
+      "path": "week4_c1/t4_ref/adversarial/eps_0.01/run_1/layer3.1/topk_rescale.json",
+      "sha256": "7201d3033f42d3df0eb32b66815f3efc558a75a6aaf93402d28a0a8c6c0bbcb5"
+    },
+    {
+      "path": "week4_c1/t4_ref/adversarial/eps_0.01/run_2/layer3.1/topk_standardize.json",
+      "sha256": "885f35bbe6eb6e68d8a6d1d005e84da2d11145eff4e54a0f76a4edba6a568b37"
+    },
+    {
+      "path": "week4_c1/t4_ref/adversarial/eps_0.01/run_2/layer3.1/topk_rescale.json",
+      "sha256": "83c08c6eefaa444d08da6d7ae4966f27e2e61f113ddd41de397782e2f0e06ed1"
+    },
+    {
+      "path": "week4_c1/t4_ref/adversarial/eps_0.02/run_0/layer3.1/topk_standardize.json",
+      "sha256": "737b6c3bd226ecad364638417bc1d9d0c10d7a09c3f0eb9aa225184d1150808a"
+    },
+    {
+      "path": "week4_c1/t4_ref/adversarial/eps_0.02/run_0/layer3.1/topk_rescale.json",
+      "sha256": "5fd638e29a304b1383bcac9d1013beb99f595faf3729f257abdc3ade7e0a4401"
+    },
+    {
+      "path": "week4_c1/t4_ref/adversarial/eps_0.02/run_1/layer3.1/topk_standardize.json",
+      "sha256": "8c30fa58032404685308c1c827947707290ee6c361d1fce228b8cb6ce13224d3"
+    },
+    {
+      "path": "week4_c1/t4_ref/adversarial/eps_0.02/run_1/layer3.1/topk_rescale.json",
+      "sha256": "22d6eaa070ba90ec40c7458fce27811f9b0e5ddcc99a6d888e29865d84ee4995"
+    },
+    {
+      "path": "week4_c1/t4_ref/adversarial/eps_0.02/run_2/layer3.1/topk_standardize.json",
+      "sha256": "89c2555272b4203a08af8c5d95412efc9a8772b5dac1f12f9396e386ca36251e"
+    },
+    {
+      "path": "week4_c1/t4_ref/adversarial/eps_0.02/run_2/layer3.1/topk_rescale.json",
+      "sha256": "754b043936a2ee8675f7393c736fb0bf091da9e4d758bf8750e53a500a520424"
+    },
+    {
+      "path": "week4_c1/t4_ref/adversarial/eps_0.03/run_0/layer3.1/topk_standardize.json",
+      "sha256": "f7a8470a7e5a378d0c696d2b5253e4fad35886fef95dd6b666832f09faabb612"
+    },
+    {
+      "path": "week4_c1/t4_ref/adversarial/eps_0.03/run_0/layer3.1/topk_rescale.json",
+      "sha256": "578d5da82ac9fbc6412443ffa87c0920a4ce725c3b20d3b708a6b99ebe900fff"
+    },
+    {
+      "path": "week4_c1/t4_ref/adversarial/eps_0.03/run_1/layer3.1/topk_standardize.json",
+      "sha256": "dcc7aac13e04140d5877682e92e4aa9d13f819573a7f48260d3aee93a5ef6dc1"
+    },
+    {
+      "path": "week4_c1/t4_ref/adversarial/eps_0.03/run_1/layer3.1/topk_rescale.json",
+      "sha256": "811a59dd9124b7f1316c02d3078bdffb0e69716c5c5d528baf978c45c0b2b83d"
+    },
+    {
+      "path": "week4_c1/t4_ref/adversarial/eps_0.03/run_2/layer3.1/topk_standardize.json",
+      "sha256": "edc0532c77d74992346c0166f89c0b0fecd0da3b4a1c33270c5753d8ad5fd91f"
+    },
+    {
+      "path": "week4_c1/t4_ref/adversarial/eps_0.03/run_2/layer3.1/topk_rescale.json",
+      "sha256": "f49bffe710ce1a05665ca66c23378baf0bca10d4dd3f46427dc64fe6d2b3a79f"
+    }
+  ],
+  "summary_source_sha256": "13c6ece6b54fad3f52cd087cec377615f8519cdcff765bebdb26a7159dba9ef3",
+  "decision_sha256_lf": "fdc20e233a51c310fd7e04d42ccbe36574f6cd0ae79d464be10ce57951d4c6a3",
+  "late_decline_source_sha256_lf": "e54bc4b6d5a366193c00932588464bc98eb4c8bd8bfbc7e93c5db58c56ca8ec6",
+  "models": 12,
+  "fit_records": 24,
+  "fits": 144,
+  "summaries": [
+    {
+      "k": 8,
+      "condition": "standardize",
+      "slope": {
+        "estimate": 1.9098192926438085,
+        "low": 1.180225558963639,
+        "high": 2.639413026323978,
+        "df": 10
+      },
+      "epsilon_zero_score_mean": 0.2395724903767523,
+      "epsilon_003_score_mean": 0.25390104780842543,
+      "endpoint_ratio": 1.0598088595612125,
+      "late_decline": {
+        "runs": [
+          0,
+          1,
+          2
+        ],
+        "condition": "standardize",
+        "k": 8,
+        "by_epsilon": {
+          "0.0": {
+            "mean": 0.0018686936088568476,
+            "min": -0.000280941082001186,
+            "max": 0.002520419232687549,
+            "fits": 6
+          },
+          "0.01": {
+            "mean": 0.00749298274032931,
+            "min": 0.0067483938651038055,
+            "max": 0.00809591774069284,
+            "fits": 6
+          },
+          "0.02": {
+            "mean": 0.007714877156808042,
+            "min": 0.0075023969243011275,
+            "max": 0.007926903359320498,
+            "fits": 6
+          },
+          "0.03": {
+            "mean": 0.007825588127599982,
+            "min": 0.007559211769776743,
+            "max": 0.008370562735868966,
+            "fits": 6
+          }
+        },
+        "seed_spread_mean": 0.000526012647108494,
+        "seed_spread_max": 0.0027904597457873354,
+        "between_epsilon_range": 0.005956894518743134,
+        "eps0_minus_eps003": -0.005956894518743134,
+        "range_over_seed_spread": 11.324622233872791
+      }
+    },
+    {
+      "k": 8,
+      "condition": "rescale",
+      "slope": {
+        "estimate": 1.7527953018865574,
+        "low": 1.0951354352144353,
+        "high": 2.4104551685586797,
+        "df": 10
+      },
+      "epsilon_zero_score_mean": 0.23905282231139993,
+      "epsilon_003_score_mean": 0.2518572638238737,
+      "endpoint_ratio": 1.0535632308736944,
+      "late_decline": {
+        "runs": [
+          0,
+          1,
+          2
+        ],
+        "condition": "rescale",
+        "k": 8,
+        "by_epsilon": {
+          "0.0": {
+            "mean": 0.01676015636320667,
+            "min": -0.007586315934824453,
+            "max": 0.03834518393403803,
+            "fits": 6
+          },
+          "0.01": {
+            "mean": 0.0069474704847629284,
+            "min": 0.006346505832376386,
+            "max": 0.007686532610838279,
+            "fits": 6
+          },
+          "0.02": {
+            "mean": 0.007494083595666726,
+            "min": 0.007203773307298206,
+            "max": 0.008226641802305545,
+            "fits": 6
+          },
+          "0.03": {
+            "mean": 0.007440887177794123,
+            "min": 0.0069752848925788815,
+            "max": 0.00775308042862651,
+            "fits": 6
+          }
+        },
+        "seed_spread_mean": 0.00609602402192446,
+        "seed_spread_max": 0.034342448728128604,
+        "between_epsilon_range": 0.009812685878443743,
+        "eps0_minus_eps003": 0.009319269185412548,
+        "range_over_seed_spread": 1.6096862222248867
+      }
+    },
+    {
+      "k": 8,
+      "condition": "paired_standardize_minus_rescale",
+      "slope": {
+        "estimate": 0.15702399075725168,
+        "low": -0.11065358547840146,
+        "high": 0.42470156699290484,
+        "df": 10
+      }
+    },
+    {
+      "k": 16,
+      "condition": "standardize",
+      "slope": {
+        "estimate": 10.199377649819183,
+        "low": 6.994974030108477,
+        "high": 13.40378126952989,
+        "df": 10
+      },
+      "epsilon_zero_score_mean": 0.09622349685000425,
+      "epsilon_003_score_mean": 0.12733404272431495,
+      "endpoint_ratio": 1.3233154779524032,
+      "late_decline": {
+        "runs": [
+          0,
+          1,
+          2
+        ],
+        "condition": "standardize",
+        "k": 16,
+        "by_epsilon": {
+          "0.0": {
+            "mean": -0.0008996060752454168,
+            "min": -0.001984844879876425,
+            "max": -4.091150873682264e-05,
+            "fits": 6
+          },
+          "0.01": {
+            "mean": 0.002357744870007675,
+            "min": 0.001314090006157129,
+            "max": 0.0036927431867477076,
+            "fits": 6
+          },
+          "0.02": {
+            "mean": 0.0036924532883728005,
+            "min": 0.002673552852580221,
+            "max": 0.005721289987826221,
+            "fits": 6
+          },
+          "0.03": {
+            "mean": 0.0046356075472600315,
+            "min": 0.003562781167673438,
+            "max": 0.0066227732952472826,
+            "fits": 6
+          }
+        },
+        "seed_spread_mean": 0.0009250284333712555,
+        "seed_spread_max": 0.003047737135246,
+        "between_epsilon_range": 0.005535213622505448,
+        "eps0_minus_eps003": -0.005535213622505448,
+        "range_over_seed_spread": 5.983830791376245
+      }
+    },
+    {
+      "k": 16,
+      "condition": "rescale",
+      "slope": {
+        "estimate": 10.138144072536223,
+        "low": 6.989732567584563,
+        "high": 13.286555577487881,
+        "df": 10
+      },
+      "epsilon_zero_score_mean": 0.09651175423058671,
+      "epsilon_003_score_mean": 0.12746543940047575,
+      "endpoint_ratio": 1.3207245108811745,
+      "late_decline": {
+        "runs": [
+          0,
+          1,
+          2
+        ],
+        "condition": "rescale",
+        "k": 16,
+        "by_epsilon": {
+          "0.0": {
+            "mean": 0.012505098175240453,
+            "min": 0.00724296920507892,
+            "max": 0.015158645204480849,
+            "fits": 6
+          },
+          "0.01": {
+            "mean": 0.0038309944279289413,
+            "min": 0.0034342908529004425,
+            "max": 0.004049701459633039,
+            "fits": 6
+          },
+          "0.02": {
+            "mean": 0.004402890355156991,
+            "min": 0.004172177662794099,
+            "max": 0.00468922417663108,
+            "fits": 6
+          },
+          "0.03": {
+            "mean": 0.005437868566345186,
+            "min": 0.004526516445343315,
+            "max": 0.006448385552455565,
+            "fits": 6
+          }
+        },
+        "seed_spread_mean": 0.001382947565203265,
+        "seed_spread_max": 0.007179398556756782,
+        "between_epsilon_range": 0.008674103747311512,
+        "eps0_minus_eps003": 0.007067229608895267,
+        "range_over_seed_spread": 6.272185558992322
+      }
+    },
+    {
+      "k": 16,
+      "condition": "paired_standardize_minus_rescale",
+      "slope": {
+        "estimate": 0.06123357728296455,
+        "low": -0.34911176181228776,
+        "high": 0.4715789163782169,
+        "df": 10
+      }
+    },
+    {
+      "k": 32,
+      "condition": "standardize",
+      "slope": {
+        "estimate": 40.903636541741726,
+        "low": 30.161458314213817,
+        "high": 51.645814769269634,
+        "df": 10
+      },
+      "epsilon_zero_score_mean": 0.013810111531008177,
+      "epsilon_003_score_mean": 0.03137027085448615,
+      "endpoint_ratio": 2.271543628308122,
+      "late_decline": {
+        "runs": [
+          0,
+          1,
+          2
+        ],
+        "condition": "standardize",
+        "k": 32,
+        "by_epsilon": {
+          "0.0": {
+            "mean": 0.0017928737766615696,
+            "min": -0.0012290257327345917,
+            "max": 0.007347245336533671,
+            "fits": 6
+          },
+          "0.01": {
+            "mean": 0.001623389526569409,
+            "min": 0.0011162047275066877,
+            "max": 0.0021942499663736353,
+            "fits": 6
+          },
+          "0.02": {
+            "mean": 0.001810788800819212,
+            "min": 0.00120605009200321,
+            "max": 0.0026290715350902674,
+            "fits": 6
+          },
+          "0.03": {
+            "mean": 0.001752298700422486,
+            "min": 0.0014853222381357555,
+            "max": 0.0022874454644592804,
+            "fits": 6
+          }
+        },
+        "seed_spread_mean": 0.0009035593511795824,
+        "seed_spread_max": 0.004671815505616592,
+        "between_epsilon_range": 0.00018739927424980297,
+        "eps0_minus_eps003": 4.0575076239083565e-05,
+        "range_over_seed_spread": 0.20740117846730952
+      }
+    },
+    {
+      "k": 32,
+      "condition": "rescale",
+      "slope": {
+        "estimate": 41.45851737954589,
+        "low": 30.30048703629292,
+        "high": 52.616547722798856,
+        "df": 10
+      },
+      "epsilon_zero_score_mean": 0.013785653407103679,
+      "epsilon_003_score_mean": 0.03155954099599109,
+      "endpoint_ratio": 2.2893032389548265,
+      "late_decline": {
+        "runs": [
+          0,
+          1,
+          2
+        ],
+        "condition": "rescale",
+        "k": 32,
+        "by_epsilon": {
+          "0.0": {
+            "mean": 0.0016121686361721692,
+            "min": -9.094740771588964e-05,
+            "max": 0.003896276114374715,
+            "fits": 6
+          },
+          "0.01": {
+            "mean": 0.0008817182349920887,
+            "min": 0.00027307035648159,
+            "max": 0.0015661834107479327,
+            "fits": 6
+          },
+          "0.02": {
+            "mean": 0.0015804933551848495,
+            "min": 0.0009639765731862679,
+            "max": 0.002178912826448314,
+            "fits": 6
+          },
+          "0.03": {
+            "mean": 0.002125556717509313,
+            "min": 0.0015021475626929603,
+            "max": 0.0026418596238518915,
+            "fits": 6
+          }
+        },
+        "seed_spread_mean": 0.0008972664178253414,
+        "seed_spread_max": 0.0038567312075836373,
+        "between_epsilon_range": 0.0012438384825172242,
+        "eps0_minus_eps003": -0.0005133880813371439,
+        "range_over_seed_spread": 1.386253244083125
+      }
+    },
+    {
+      "k": 32,
+      "condition": "paired_standardize_minus_rescale",
+      "slope": {
+        "estimate": -0.5548808378041664,
+        "low": -1.2807750497283283,
+        "high": 0.17101337411999562,
+        "df": 10
+      }
+    }
+  ],
+  "nonpositive_training_loss_declines": 11,
+  "outcome": null,
+  "refit_decision": "Not assigned by this script",
+  "limitations": [
+    "Training-loss declines are not convergence proof.",
+    "Outcome withheld pending convergence interpretation.",
+    "SAE seeds are averaged within networks, not extra network replicates.",
+    "Intervals condition on fitted scores and epsilon-zero baseline normalization.",
+    "No new fit, causal mechanism or feature recovery is established."
+  ]
+}
