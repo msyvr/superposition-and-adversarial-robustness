@@ -1,0 +1,9 @@
+% AI-assisted wording inserted into shared aaai/toy.tex on December 12, 2026.
+% Requested by Indranil after Monica's author review in Slack.
+% Replacement for the former unqualified robustness sentence only:
+On the registered normalized vulnerability score, the matched penalty arm performs better than the adversarial arm, so both weight measures meet the registered scale-artifact rule (Figure~\ref{fig:toy}).
+
+% Additional paragraph before the existing figure. The existing setup,
+% fixed-energy interference and stored-count comparisons remain unchanged.
+% Post-review absolute-error audit: scripts/exact/week9_toy_wording_review/toy_absolute_errors.json; audit_toy_absolute_errors.py replays committed B8 records.
+The ordering depends on the robustness readout. A post-review replay of the same 26 sparsities, averaged within each of ten restarts, gives absolute attacked error $0.053967$ for adversarial training and $0.054172$ for the penalty arm: adversarial minus penalty is $-0.000205$ (95\% Welch interval $[-0.000246,-0.000165]$). Absolute attacked error therefore favors adversarial training, whereas the registered normalized score favors the penalty arm. These intervals use the existing unpaired Welch convention and do not model shared-seed covariance; the saved one-step attack does not establish robustness to stronger attacks. The registered outcomes are unchanged.
