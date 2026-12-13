@@ -8,12 +8,20 @@
   "scientific_results_exactly_match_previous_audit": true,
   "by_sparsity_csv_byte_identical": true,
   "standalone_ruff": "pass",
-  "full_suite_rerun": false,
+  "full_suite_rerun": true,
   "new_fits": 0,
   "new_evaluation_attacks": 0,
   "shared_manuscript_changed": false,
   "mahesh_files_changed": false,
   "commit_or_push": false,
   "ai_assisted": true,
-  "author_review_pending": true
+  "author_review_pending": true,
+  "full_suite": {
+    "passed": 672,
+    "skipped": 1,
+    "subtests_passed": 8,
+    "seconds": 222.6,
+    "cwd": "repository root",
+    "source_base": "3003cc62d85cd4ae4bac993c6f7964ef1d1b78ee"
+  }
 }
