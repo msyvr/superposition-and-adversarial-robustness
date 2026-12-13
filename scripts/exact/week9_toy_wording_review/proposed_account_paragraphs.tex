@@ -1,0 +1,38 @@
+% AI-assisted local wording proposal; author review required before editing.
+% Derived from Indranil's local December11 marked account proposal.
+% NOT a diff against the current shared Overleaf text.
+% Scope: Indranil's marked account paragraphs only; preserve Mahesh's setup,
+% figures, conclusions and any other authors' text. No automatic insertion.
+\paragraph{FPD and squared-dot interference.}
+Shrinking a fixed code lowers FPD and squared-dot interference, while
+leaving the fixed-energy overlap quantity unchanged. B9 reproduces their
+decreases under adversarial training: $0.4155$ for FPD and $0.00411$ for
+squared-dot interference. The matched penalty arm reduces the registered
+normalized vulnerability by $0.0422$ relative to standard training, and
+the adversarial arm's score is $0.0167$ higher than the penalty arm's.
+Both weight readouts therefore meet their registered scale-artifact rule.
+Here vulnerability is the attacked/clean reconstruction-error ratio
+divided by the same arm and restart's sparsity-zero ratio. The fixed-energy
+weight difference does not identify a unique cause of robustness.
+
+\paragraph{Absolute-error qualification.}
+A post-review replay of the original 26 retained sparsities, averaged
+within each of ten restarts, gives absolute attacked errors of $0.055161$
+(standard), $0.053967$ (adversarial) and $0.054172$ (penalty).
+Adversarial minus penalty is $-0.000205$ (95\% Welch interval
+$[-0.000246,-0.000165]$). Both improve the aggregate over standard;
+absolute attacked error and attacked/clean favor adversarial training,
+whereas the further normalized vulnerability favors the penalty arm.
+The registered outcomes are unchanged. These Welch summaries do not model
+shared-seed covariance, and the saved one-step attack does not establish
+stronger-attack robustness. The audit also does not establish that the
+original authors used the same arm-specific normalizer convention.
+
+\paragraph{Effective count and fixed-detector context.}
+The fitted count falls by about $0.72$ with or without global rescaling,
+whereas the stored count falls by $4.69$. Agreement in overall direction
+does not validate the fitted count as a feature inventory. A2 supplies a
+separate fixed-detector readout under Gaussian code-coordinate noise;
+these continuous-amplitude readouts do not directly test the separate
+binary-detection boundary. The distinct losses, comparators and noise
+conventions must remain explicit.

@@ -1,0 +1,64 @@
+{
+  "fpd_adv_minus_standard": {
+    "estimate": -0.41545467706827033,
+    "low": -0.421705667317584,
+    "high": -0.40920368681895664,
+    "df": 17.051522804643405
+  },
+  "interference_adv_minus_standard": {
+    "estimate": -0.004108447457950276,
+    "low": -0.004185013546305193,
+    "high": -0.004031881369595359,
+    "df": 15.71362376495882
+  },
+  "vulnerability_adversarial_minus_penalty": {
+    "estimate": 0.01673639656579029,
+    "low": 0.015897810980117222,
+    "high": 0.01757498215146336,
+    "df": 17.98080913447514
+  },
+  "vulnerability_penalty_minus_standard": {
+    "estimate": -0.04221986614109641,
+    "low": -0.04301629175339406,
+    "high": -0.041423440528798754,
+    "df": 17.904291197252537
+  },
+  "count_adv_minus_standard": {
+    "raw": {
+      "estimate": -0.7231752751858238,
+      "low": -1.2066742032935627,
+      "high": -0.23967634707808494,
+      "df": 12.92809758313861
+    },
+    "rescale": {
+      "estimate": -0.7239792578739355,
+      "low": -1.204940084188454,
+      "high": -0.24301843155941671,
+      "df": 12.899608969993093
+    },
+    "standardize": {
+      "estimate": 0.014630968801434108,
+      "low": 5.4292274441716804e-05,
+      "high": 0.0292076453284265,
+      "df": 13.742483549106302
+    }
+  },
+  "stored_count_adv_minus_standard": {
+    "estimate": -4.692307692307693,
+    "low": -5.003123072066199,
+    "high": -4.381492312549188,
+    "df": 17.868758797129345
+  },
+  "absolute_attacked_error_means": {
+    "standard": 0.05516092382400081,
+    "adversarial": 0.053967330023359794,
+    "penalty": 0.05417243544592594
+  },
+  "absolute_attacked_error_adversarial_minus_penalty": {
+    "estimate": -0.00020510542256614583,
+    "low": -0.0002456846170262099,
+    "high": -0.0001645262281060818,
+    "df": 17.854964135172448
+  },
+  "scope": "Exact values for author-reviewed proposed wording; not a diff against live manuscript; A2notreplayed"
+}

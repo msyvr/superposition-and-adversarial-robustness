@@ -1,0 +1,19 @@
+{
+  "base_commit": "3003cc62d85cd4ae4bac993c6f7964ef1d1b78ee",
+  "source_pins_verified": 11,
+  "saved_ratio_records_checked": 900,
+  "retained_sparsities": 26,
+  "restart_means_per_arm": 10,
+  "registered_weight_outcomes_replayed": 2,
+  "scientific_results_exactly_match_previous_audit": true,
+  "by_sparsity_csv_byte_identical": true,
+  "standalone_ruff": "pass",
+  "full_suite_rerun": false,
+  "new_fits": 0,
+  "new_evaluation_attacks": 0,
+  "shared_manuscript_changed": false,
+  "mahesh_files_changed": false,
+  "commit_or_push": false,
+  "ai_assisted": true,
+  "author_review_pending": true
+}
