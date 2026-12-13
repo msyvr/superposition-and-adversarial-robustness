@@ -1,0 +1,80 @@
+{
+ "purpose": "exploratory, unregistered: the count's slopes by input type",
+ "sources": {
+  "raw": "scripts/set_b/week5_c4/c1_values_t4_ref.csv",
+  "rescale": "scripts/set_b/week5_c4/c1_values_t4x5_ref.csv",
+  "registered_primary": "scripts/set_b/week5_c5/c4_primary_t4x5_ref.json"
+ },
+ "reproduces_registered_primary": true,
+ "results": {
+  "count": {
+   "r_p": {
+    "estimate": 163.26976718014214,
+    "low": 143.68960496181546,
+    "high": 182.84992939846882,
+    "df": 18
+   },
+   "r_g": {
+    "estimate": 147.83355743961656,
+    "low": 130.48879003286743,
+    "high": 165.17832484636568,
+    "df": 18
+   },
+   "delta": {
+    "estimate": 15.436209740525552,
+    "low": 12.57219487830149,
+    "high": 18.300224602749616,
+    "df": 18
+   },
+   "share": 0.09454420133700661,
+   "outcome": "remains",
+   "models": 20
+  },
+  "count_clean": {
+   "r_p": {
+    "estimate": 164.82432428867745,
+    "low": 145.25748114856003,
+    "high": 184.39116742879486,
+    "df": 18
+   },
+   "r_g": {
+    "estimate": 148.34836865504454,
+    "low": 131.48829018829753,
+    "high": 165.20844712179155,
+    "df": 18
+   },
+   "delta": {
+    "estimate": 16.4759556336329,
+    "low": 12.884806044608949,
+    "high": 20.067105222656853,
+    "df": 18
+   },
+   "share": 0.09996070485795834,
+   "outcome": "remains",
+   "models": 20
+  },
+  "count_adversarial": {
+   "r_p": {
+    "estimate": 161.72426045360908,
+    "low": 142.10983397855057,
+    "high": 181.33868692866758,
+    "df": 18
+   },
+   "r_g": {
+    "estimate": 147.31843872343043,
+    "low": 129.45120969947266,
+    "high": 165.1856677473882,
+    "df": 18
+   },
+   "delta": {
+    "estimate": 14.40582173017864,
+    "low": 12.095064053018916,
+    "high": 16.716579407338365,
+    "df": 18
+   },
+   "share": 0.08907644214771956,
+   "outcome": "remains",
+   "models": 20
+  }
+ }
+}

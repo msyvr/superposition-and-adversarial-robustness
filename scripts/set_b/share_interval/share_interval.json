@@ -1,0 +1,10 @@
+{
+ "purpose": "exploratory, unregistered: a 95% interval for the share Delta / R_P",
+ "method": "percentile bootstrap; models resampled with replacement within each epsilon, paired across conditions",
+ "resamples": 10000,
+ "seed": 2026121201,
+ "share": 0.09454420133700661,
+ "low": 0.0857932098135566,
+ "high": 0.10416317527009489,
+ "reproduces_registered_share": true
+}
