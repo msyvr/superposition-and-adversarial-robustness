@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this code or its result files, please cite the paper."
+title: "Superposition and Adversarial Robustness Under Controlled Scale"
+type: software
+license: MIT
+repository-code: "https://github.com/msyvr/superposition-and-adversarial-robustness"
+authors:
+  - family-names: Das
+    given-names: Indranil
+  - family-names: Chaudhari
+    given-names: Ashlesha
+  - family-names: Edara
+    given-names: Umamaheswar
+  - family-names: Spisar
+    given-names: Monica
+preferred-citation:
+  type: article
+  title: "Superposition and Adversarial Robustness Under Controlled Scale"
+  authors:
+    - family-names: Das
+      given-names: Indranil
+    - family-names: Chaudhari
+      given-names: Ashlesha
+    - family-names: Edara
+      given-names: Umamaheswar
+    - family-names: Spisar
+      given-names: Monica
+  year: 2026
+  doi: "10.48550/arXiv.2612.00222"
+  url: "https://arxiv.org/abs/2612.00222"
