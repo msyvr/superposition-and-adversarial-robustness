@@ -22,6 +22,9 @@
     "subtests_passed": 8,
     "seconds": 222.6,
     "cwd": "repository root",
-    "source_base": "3003cc62d85cd4ae4bac993c6f7964ef1d1b78ee"
-  }
+    "source_base": "3003cc62d85cd4ae4bac993c6f7964ef1d1b78ee",
+    "scope_note": "Full suite on preceding handoff snapshot; later changes only proposed prose and two existing result fields exported by the standalone replay. Focused replay and Ruff rerun."
+  },
+  "required_registered_companion_diagnostics_retained": true,
+  "latest_focused_replay": "pass after adding exact companion evidence fields; 900 saved ratios and both original weight outcomes reproduced"
 }

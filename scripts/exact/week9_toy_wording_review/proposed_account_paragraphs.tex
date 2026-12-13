@@ -13,7 +13,12 @@ the adversarial arm's score is $0.0167$ higher than the penalty arm's.
 Both weight readouts therefore meet their registered scale-artifact rule.
 Here vulnerability is the attacked/clean reconstruction-error ratio
 divided by the same arm and restart's sparsity-zero ratio. The fixed-energy
-weight difference does not identify a unique cause of robustness.
+interference difference (adversarial minus penalty) is
+$-0.000139\,[-0.000232,-0.0000461]$; the adversarial arm stores
+$0.78\,[0.51,1.06]$ fewer features. These registered companion diagnostics
+remain beside the outcome: the count difference prevents interpreting
+fixed-energy interference as an isolated change in feature arrangement,
+and the weight difference does not identify a unique cause of robustness.
 
 \paragraph{Absolute-error qualification.}
 A post-review replay of the original 26 retained sparsities, averaged

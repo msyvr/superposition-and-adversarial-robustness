@@ -11,6 +11,18 @@
     "high": -0.004031881369595359,
     "df": 15.71362376495882
   },
+  "fixed_energy_interference_adv_minus_penalty": {
+    "estimate": -0.00013912436093071676,
+    "low": -0.0002321500499924336,
+    "high": -4.609867186899992e-05,
+    "df": 17.905310999808933
+  },
+  "stored_count_adv_minus_penalty": {
+    "estimate": -0.7846153846153854,
+    "low": -1.063979075394459,
+    "high": -0.5052516938363119,
+    "df": 17.68501346656891
+  },
   "vulnerability_adversarial_minus_penalty": {
     "estimate": 0.01673639656579029,
     "low": 0.015897810980117222,

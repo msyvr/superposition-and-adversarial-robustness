@@ -107,6 +107,8 @@ count_result = json.loads((SOURCE / 'scripts/toy/week3_b9/outcome_count.json').r
 wording_evidence = {
     'fpd_adv_minus_standard': fpd['reproduction'],
     'interference_adv_minus_standard': interference['reproduction'],
+    'fixed_energy_interference_adv_minus_penalty': interference['fixed_energy_adv_minus_pen'],
+    'stored_count_adv_minus_penalty': interference['stored_count_adv_minus_pen'],
     'vulnerability_adversarial_minus_penalty': fpd['vulnerability_adv_minus_pen'],
     'vulnerability_penalty_minus_standard': fpd['vulnerability_pen_minus_std'],
     'count_adv_minus_standard': count_result['count_adv_minus_std'],
