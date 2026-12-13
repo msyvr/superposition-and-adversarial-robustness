@@ -38,6 +38,7 @@ Each result's code sits beside its result files; the pull request that added the
 | Figures 1, 2 and 5 | #84 | `scripts/paper/` |
 | Figure 4 | #83 | `scripts/set_b/week6_c1/figures.py` |
 | Figures 4 and 5 as redrawn for arXiv v2, and the three appendix figures | #95 | `scripts/paper/arxiv_v2_figures.py`; `paper-figures/arxiv-v2/` |
+| arXiv v2's exploratory checks: the count's slopes on clean inputs alone, and an interval for the share of the slope the rescale removes | #97 | `scripts/set_b/clean_input/clean_input_slopes.json`; `scripts/set_b/share_interval/share_interval.json` |
 
 The measures are in `src/iuha/measures/` and the registered decision rule in `src/iuha/decision.py`.
 
