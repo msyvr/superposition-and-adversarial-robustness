@@ -65,6 +65,7 @@
     "low": -0.030217439362781744,
     "high": -0.019541110864145745
    },
+   "nonpositive_declines": [],
    "longer_training_moves_slope": "down",
    "direction_could_cross_zero": false,
    "refit": false
@@ -117,11 +118,12 @@
     "low": -0.03284749490271778,
     "high": -0.020175327142173318
    },
+   "nonpositive_declines": [],
    "longer_training_moves_slope": "down",
    "direction_could_cross_zero": false,
    "refit": false
   }
  ],
  "refit_needed": false,
- "verdict": "No refit: the diagnostic and the reason are recorded. standardize: longer training would move the slope down, away from zero, since r_p's interval lies below zero; rescale: longer training would move the slope down, away from zero, since r_g's interval lies below zero."
+ "verdict": "No refit: the diagnostic and the reason are recorded. standardize: by the direction of the late decline, longer training would move the slope down, away from zero, since r_p's interval lies below zero; rescale: by the direction of the late decline, longer training would move the slope down, away from zero, since r_g's interval lies below zero. The direction is a diagnostic judgment from the late decline, not a bound on what longer training would give."
 }

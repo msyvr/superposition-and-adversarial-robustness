@@ -29,6 +29,7 @@ Writes sign_calls.json and .md beside this script. Exits 1 if an input is missin
 import argparse
 import hashlib
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -42,6 +43,21 @@ SERIES = {
 PAIRS = (("capacity", "resnet18_l2", "resnet50_l2"), ("perturbation model", "resnet18_linf", "resnet18_l2"))
 MEASURES = {"count": ("count_raw", "count_rescale"), "topk": ("topk_standardize_k16", "topk_rescale_k16")}
 CONDITIONS = (("P", "r_p"), ("G", "r_g"))
+
+
+def interval_problem(iv) -> str | None:
+    """None if iv is a well-formed interval: finite numbers (not booleans) with low <= estimate <= high."""
+    if not isinstance(iv, dict):
+        return "has no interval"
+    vals = [iv.get(x) for x in ("estimate", "low", "high")]
+    if not all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in vals):
+        return "has no interval"
+    if not all(math.isfinite(v) for v in vals):
+        return "has a nonfinite interval"
+    est, low, high = vals
+    if not low <= est <= high:
+        return f"has a malformed interval (low {low}, estimate {est}, high {high})"
+    return None
 
 
 def sign(iv: dict) -> str:
@@ -73,10 +89,12 @@ def load(root: Path) -> tuple[dict, list[str]]:
             if (o.get("p"), o.get("g")) != (p, g):
                 problems.append(f"{rel}: {m} compares {o.get('p')} with {o.get('g')}, expected {p} with {g}")
             for _, k in CONDITIONS:
-                iv = o.get(k) or {}
-                if not all(isinstance(iv.get(x), (int, float)) for x in ("estimate", "low", "high")):
-                    problems.append(f"{rel}: {m} {k} has no interval")
-        series[key] = {"label": label, "file": rel, "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                problem = interval_problem(o.get(k))
+                if problem:
+                    problems.append(f"{rel}: {m} {k} {problem}")
+        # hashed with line endings normalized to LF, so a Windows (CRLF) checkout records the same hash as any other
+        lf = path.read_bytes().replace(b"\r\n", b"\n")
+        series[key] = {"label": label, "file": rel, "sha256": hashlib.sha256(lf).hexdigest(),
                        "epsilons": eps, "outcomes": data.get("outcomes")}
     return series, problems
 

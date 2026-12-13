@@ -5,7 +5,7 @@
   "resnet50_l2": {
    "label": "ResNet-50 \u21132",
    "file": "scripts/set_a/week3_c6/set_a_c6_resnet50.json",
-   "sha256": "93e758c042a182151cfe00678a355dd22d74af13c3df81bea11115326163f9ce",
+   "sha256": "162bc2f93a77dba38cc32027045679463ae02992f31b48f79f7f6ed64a089e8f",
    "epsilons": [
     0,
     1,
@@ -27,7 +27,7 @@
   "resnet18_linf": {
    "label": "ResNet-18 \u2113\u221e",
    "file": "scripts/set_a/week7_linf/set_a_c6_resnet18_linf.json",
-   "sha256": "685af523315ed5cfa3faebc7887bb1e9d83f63f9911461ddb93e62664b64d3cd",
+   "sha256": "b7f9c3b3b74650e62e2de8952d210735d4c6b5228e6cf6019b2721e51c3c4d32",
    "epsilons": [
     0,
     1,

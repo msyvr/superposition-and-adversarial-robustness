@@ -15,4 +15,4 @@ Slope across ε of each series' values normalized by its own ε = 0 model, 95% t
 
 0 opposite, 2 matching, 6 unresolved, of 8. Separate directional descriptions: not tests of the difference between slopes, not equivalence tests, and not a familywise 95 percent guarantee.
 
-Inputs: `scripts/set_a/week3_c6/set_a_c6_resnet50.json` (sha256 93e758c042a1); `scripts/set_a/week5_resnet18/outcome.json` (sha256 063b8c62ab50); `scripts/set_a/week7_linf/set_a_c6_resnet18_linf.json` (sha256 685af523315e).
+Inputs: `scripts/set_a/week3_c6/set_a_c6_resnet50.json` (sha256 162bc2f93a77); `scripts/set_a/week5_resnet18/outcome.json` (sha256 063b8c62ab50); `scripts/set_a/week7_linf/set_a_c6_resnet18_linf.json` (sha256 b7f9c3b3b746).

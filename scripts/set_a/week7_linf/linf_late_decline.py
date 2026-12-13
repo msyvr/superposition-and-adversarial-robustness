@@ -25,6 +25,7 @@ Writes linf_late_decline.json and .md beside this script.
 
 import argparse
 import json
+import math
 import statistics
 import sys
 from pathlib import Path
@@ -55,6 +56,11 @@ def k16_curves(record: dict) -> dict:
         losses = f["fit"]["epoch_losses"]
         if len(losses) < LAST or f["fit"]["epochs_run"] < LAST:
             raise ValueError(f"seed {f['seed']}: only {len(losses)} epochs recorded")
+        window = losses[FIRST - 1:LAST]
+        if not all(isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) for v in window):
+            raise ValueError(f"seed {f['seed']}: a nonfinite or non-numeric loss in epochs {FIRST} to {LAST}")
+        if not window[0] > 0:
+            raise ValueError(f"seed {f['seed']}: the epoch-{FIRST} loss is {window[0]}, not positive")
         if f["seed"] in curves:
             raise ValueError(f"two k = {K} fits at seed {f['seed']}")
         curves[f["seed"]] = losses
@@ -78,6 +84,7 @@ def condition_check(records: dict, condition: str, interval: dict) -> dict:
     means = {e: statistics.mean(d.values()) for e, d in declines.items()}
     spreads = {e: abs(d[SEEDS[0]] - d[SEEDS[1]]) for e, d in declines.items()}
     spread = statistics.mean(spreads.values())
+    nonpositive = [f"{e}/{s}" for e, d in declines.items() for s, v in d.items() if v <= 0]
     endpoint = means[EPSILONS[0]] - means[EPSILONS[-1]]
     exceeds = abs(endpoint) > spread
     could = direction_could_cross(endpoint, interval["low"], interval["high"])
@@ -89,6 +96,7 @@ def condition_check(records: dict, condition: str, interval: dict) -> dict:
             "exceeds_seed_spread": exceeds,
             "interval": {"which": CONDITIONS[condition], "estimate": interval["estimate"], "low": interval["low"],
                          "high": interval["high"]},
+            "nonpositive_declines": nonpositive,
             "longer_training_moves_slope": "up" if endpoint > 0 else "down" if endpoint < 0 else "nowhere",
             "direction_could_cross_zero": could, "refit": exceeds and could}
 
@@ -135,16 +143,21 @@ def run(read) -> dict:
         if not c["exceeds_seed_spread"]:
             reasons.append(f"{c['condition']}: the endpoint declines differ by no more than the seed spread")
         elif not c["direction_could_cross_zero"]:
-            reasons.append(f"{c['condition']}: longer training would move the slope {c['longer_training_moves_slope']}, "
-                           f"away from zero, since {c['interval']['which']}'s interval lies "
-                           f"{'above' if c['longer_training_moves_slope'] == 'up' else 'below'} zero")
+            reasons.append(f"{c['condition']}: by the direction of the late decline, longer training would move the slope "
+                           f"{c['longer_training_moves_slope']}, away from zero, since {c['interval']['which']}'s "
+                           f"interval lies {'above' if c['longer_training_moves_slope'] == 'up' else 'below'} zero")
         else:
             reasons.append(f"{c['condition']}: the declines differ by more than the seed spread and the direction "
                            "could move the interval across zero")
+        if c["nonpositive_declines"]:
+            reasons.append(f"{c['condition']}: fits whose loss did not fall over epochs {FIRST} to {LAST} "
+                           f"(ε/seed): {', '.join(c['nonpositive_declines'])}")
     verdict = ("Both conditions of the rule hold by direction: post the diagnostic before the TopK reading. Whether the "
                "shift could be large enough to reach zero is the owner's call, posted with its reason (as #78 and #82 "
                "were); if it could, refit ε = 0 and ε = 8/255 for 150 epochs. " if refit else
-               "No refit: the diagnostic and the reason are recorded. ") + "; ".join(reasons) + "."
+               "No refit: the diagnostic and the reason are recorded. ") + "; ".join(reasons) + (
+               ". The direction is a diagnostic judgment from the late decline, not a bound on what longer training "
+               "would give.")
     return {"task": "week 7 Z3, late-decline check", "arch": ARCH, "norm": NORM, "stage": STAGE,
             "epsilons": list(EPSILONS), "epsilon_units": "1/255", "k": K, "epochs": [FIRST, LAST],
             "rule": "docs/prereg.md, December 5, 2026 (week 6 A3), restating November 18", "checks": checks,
