@@ -458,36 +458,59 @@ After this record is committed, apply the unchanged within-series decision rule 
   - The frame's convention rests on these norms. The expected directions are those of December 5.
 - **Known beforehand** for the same source activations: run 0's C1 values (count 53.98 raw; TopK error 0.0192 rescaled and 0.0206 standardized, k = 16), P5's five counts at λ = 0.1 (52.4 to 56.1, including 55.03 for seed 1005), P5's counts under scale and penalty (#33), and its TopK readings (#55).
 
-### DRAFT, not registered: the main-track version's added models (week 9 B0; B, Mahesh; date set when committed)
+### DRAFT, not registered: the main-track version's added models (week 9 B0; B, Mahesh, with Part 2 from Indranil; date set when committed)
 
-**Status of this draft.** Only the CIFAR-10 ResNet-50 part is drafted, on a branch, as agreed with Monica on December 8. The full-ε ImageNet part is added from Indranil's ten-point design, and the two are committed as one dated section. Nothing here is registered until that section is reviewed and merged, and none of these models is measured before then.
+**Status of this draft.** Both parts are drafted, on a branch. Part 2 is Indranil's revised full-ε proposal of December 11 and 12, restated here. Nothing is registered until this section is reviewed and merged, and none of these models is measured before then. The points still open are listed at the end; the section's date and its Data seen are set on the day it is committed, and are not backdated.
 
-**What changes.** This section registers the models the main-track version adds (confirmed on December 6). Part 1 restores the task-complexity comparison, which was dropped on November 30 and left out of the December 5 section on the comparisons. No rule for sets (a), (b) or (c) changes, and the sign-call rule of the December 5 section is used as it stands.
+**What changes.** This section registers the models the main-track version adds (confirmed on December 6). Part 1 restores the task-complexity comparison, which was dropped on November 30 and left out of the December 5 section on the comparisons. Part 2 adds complete series over every released ε as secondary analyses. No rule for sets (a), (b) or (c) changes. The four-point analyses already registered keep their primary status, and the sign-call rule of the December 5 section is used as it stands.
 
 - **Part 1: the CIFAR-10 ResNet-50s and the task-complexity comparison.**
-  - **The series.** MadryLab's released CIFAR-10 ResNet-50s from the robustness library, trained under ℓ2 attacks at ε 0, 0.25, 0.5 and 1.0, one model per ε. There is no new training.
-  - **The comparison.** Task complexity: this series against set (a)'s ImageNet ResNet-50 ℓ2 series (ε 0, 1, 3 and 5). The plan treats the two as differing in the task. They also differ in input resolution and in the ε grid, so the radii are not paired and raw slope magnitudes are not compared, as the sign-call rule already states.
+  - **The series.** MadryLab's released CIFAR-10 ResNet-50s from the robustness library, trained under ℓ2 attacks at ε 0, 0.25, 0.5 and 1.0, one model per ε. There is no new training. The loader and the four files' SHA-256 pins are Ashlesha's (#101, `scripts/set_a/week9_cifar10_resnet50/checkpoints.json`).
+  - **The comparison.** Task complexity: this series against set (a)'s ImageNet ResNet-50 ℓ2 series (ε 0, 1, 3 and 5). The plan treats the two as differing in the task. They also differ in input resolution, in the network's stem and in the ε grid, so the radii are not paired and raw slope magnitudes are not compared, as the sign-call rule already states.
   - **What is measured.** As the December 5 section sets for the other comparisons: set (a)'s settings at the deepest stage, on clean inputs; the count raw (P) and under the global rescale (G); the TopK error at k = 16, per-channel standardized (P) and under the global rescale (G); two autoencoder seeds per fit; the clean top-1 accuracy beside each model. The series' response is the least-squares slope across ε of the values normalized by its ε = 0 model, with its 95 percent t interval on two degrees of freedom (section 3).
-  - **The inputs.** The 10,000 CIFAR-10 test images, which is set (a)'s subset size, so no images are sampled.
+  - **The inputs.** The 10,000 CIFAR-10 test images, which is set (a)'s subset size, so no images are sampled. The stage is layer4, 2,048 channels at 4 × 4 positions, so 160,000 rows, all of them used.
   - **The loader check.** Each checkpoint's clean accuracy must lie within 1 point of its published value (week 7's convention). A series that fails is not measured until its loader is fixed.
   - **One platform.** All four models are measured on one GPU type with TF32 off, and each record names the GPU and the PyTorch version (Monica, December 6).
   - **The rule.** The sign-call rule of the December 5 section, applied to this pair for each measure and condition. That adds four calls to its eight, which gives the twelve of #81's input. All four are reported with their intervals.
   - **Prediction.** For the count, the proposal reads Bereska et al.'s complexity-and-capacity account as "Beyond scale: additional factors" stated it on November 7: the more complex task moves the response toward a fall at fixed capacity. Here that means the ImageNet series' count response lies toward a fall relative to the CIFAR-10 series'. There is no directional prediction for the TopK error. As in the December 5 section, this is a qualitative extrapolation: a shift can occur without crossing zero, so the absence of opposite supported signs does not by itself falsify it, and no second threshold is set after the results are seen.
   - **The TopK late-decline check** is run on this series' fits before its TopK reading, as the December 5 section restates it.
-- **Part 2: the full-ε ImageNet series.** Not drafted. From Indranil's list of added models and his ten-point design (#88, as revised after Monica's comments of December 4 to 6).
+- **Part 2: the full-ε ImageNet series** (Indranil's design).
+  - **The series.** Three complete series of MadryLab's released ImageNet models, 26 checkpoints, all measured afresh:
+    1. ResNet-18 ℓ2 at ε 0, 0.01, 0.03, 0.05, 0.1, 0.25, 0.5, 1, 3 and 5;
+    2. ResNet-50 ℓ2 at the same ten ε;
+    3. ResNet-18 ℓ∞ at ε 0, 0.5, 1, 2, 4 and 8, in units of 1/255.
 
-**Why.** Week 9 B0 asks for a third dated section, under the main-track version only, committed before any of its models is measured. "Weeks 7 to 10: plan proposal" (November 30, revised December 1) restores the task-complexity step through the CIFAR-10 ResNet-50s.
+    Fourteen of the 26 are added radii. The other twelve are the radii of the four-point series, measured again. The file names, sizes and SHA-256 values are in Indranil's checkpoint inventory, which equals the one merged in #88 (`scripts/set_a/week8_full_epsilon_protocol/proposal_manifest.json`) on all 26.
+  - **Their status.** Each complete series is a separate, secondary analysis. The four-point ℓ2 analyses already committed stay primary and unchanged. The four-point ℓ∞ comparison of the December 5 section (ε 0, 1, 4 and 8) stays as registered and is not replaced by the denser grid.
+  - **One platform per series.** Every value in a fresh series, its ε = 0 included, comes from one GPU type and runtime, with TF32 off. Fresh fits at the added radii are not joined to the committed fits at the old ones.
+  - **Settings.** Set (a)'s, unchanged: the pinned ImageNet revision `49e2ee26`, the ordered 10,000-image validation subset (ten per class, selection seed 2001), its preprocessing, layer4, and all 490,000 rows. Autoencoder seeds 1001 and 1002. The count and the TopK error use the settings of sections 7 and 11, every TopK fit runs all 50 epochs, and k = 16 is primary with k = 8 and 32 as sensitivity readings.
+  - **References.** Each fresh series uses its own fresh ε = 0 model twice, and the two uses are kept apart: its mean activation row norm sets the global rescale, and its fitted score normalizes the series. No reference is borrowed from another architecture or norm, or from the committed four-point fits. The old and new ε = 0 fits are compared as a diagnostic only (same-seed differences, the difference of the two-seed means, and both seed spreads). The cutoff proposed on December 6, the old seed spread, is withdrawn.
+  - **Analysis.** For each series, the least-squares slope across ε, ε = 0 included, of P, of G and of P − G per network, with 95 percent t intervals: ten points and 8 degrees of freedom for ℓ2, six points and 4 for ℓ∞. As a second analysis, the same slopes against ln ε, with ε = 0 left out of the fit and kept as the normalizer: nine points and 7 degrees of freedom for ℓ2, five and 3 for ℓ∞. The released networks at different ε are not independent training replicates, and two autoencoder seeds do not supply that replication.
+  - **Shape is described, not tested.** At the six small ℓ2 radii the count's shape is reported without a claim that two seeds resolve its curvature. The TopK error's shape is shown for every k and condition. A difference between the linear and the log slope is not a curvature test. A formal curvature test would need its own section before any value is read.
+  - **The TopK late-decline check** of the December 5 section is run on each fresh series before its TopK reading: the lowest and highest ε are refit for 150 epochs only if their declines differ by more than the seed spread and the direction could move an interval across zero; otherwise the diagnostic and the reason are recorded.
+  - **Stopping.** The grid is fixed. A failed or missing fit is reported as such, and nothing stops early on a favorable sign.
 
-**Data seen.** For Part 1, when this draft was written (December 10):
+**Why.** Week 9 B0 asks for a third dated section, under the main-track version only, committed before any of its models is measured. "Weeks 7 to 10: plan proposal" (November 30, revised December 1) restores the task-complexity step through the CIFAR-10 ResNet-50s and adds the full-ε series. Part 2 follows Monica's comments on #88 (December 4 to 6): the added small radii and the old large ones came from different platforms, so each complete series is measured afresh on one.
 
-- Set (a)'s ImageNet ResNet-50 ℓ2 series had been measured and classified (PR #54, merge commit `6f114882`, November 9), so its counts, TopK errors and within-series outcome were known. The comparison is therefore not prospective for that half, and the prediction's wording was taken from the proposal as written before, not fitted to those signs.
-- Set (b)'s results, on CIFAR-10 ResNet-18s under ℓ∞ training, were known. Those models differ from this series in architecture, perturbation model and training recipe.
-- No CIFAR-10 ResNet-50 checkpoint had been loaded or measured, and the repository had no loader for them. Their published clean accuracies are known.
+**Data seen.** As known when this draft was written (December 13). It is restated, with each author's own statement, on the day the section is committed.
+
+- **Part 1.**
+  - Set (a)'s ImageNet ResNet-50 ℓ2 series had been measured and classified (PR #54, merge commit `6f114882`, November 9), so its counts, TopK errors and within-series outcome were known. The comparison is not prospective for that half. The prediction's wording was taken from the proposal as written before, not fitted to those signs.
+  - Set (b)'s results, on CIFAR-10 ResNet-18s under ℓ∞ training, were known. Those models differ from this series in architecture, perturbation model and training recipe.
+  - The four CIFAR-10 ResNet-50 checkpoints had been loaded and their clean accuracies measured (#101, December 13): 95.25, 92.77, 90.83 and 81.62 percent, each equal to its published value. No activation had been extracted from them and no measure computed.
+- **Part 2.**
+  - The four-point ℓ2 series of both architectures had been measured and classified (#54 and #78), with their mean norms and convergence diagnostics.
+  - The four-point ℓ∞ series had been measured and reported (#96, merged December 13): the count in every condition, the TopK error at k = 8, 16 and 32 in both conditions, the mean norms and the accuracies at ε 0, 1, 4 and 8. The six-point ℓ∞ series is therefore not unseen at four of its six points.
+  - The zero-refit and platform discussion in #88 had been read, with the same-seed refit differences it cites.
+  - No fit at any of the fourteen added radii had been run in Indranil's audit. Whether any author has seen a value at an added radius is each author's to state.
 
 **Open before this is committed** (for Monica, Indranil and Ashlesha):
 
-1. The stage hook and the row sample for the CIFAR-10 ResNet-50s. Set (a)'s script fixes them for ImageNet inputs; the loader's owner (Ashlesha, week 9 Z3) pins them, with the checkpoint hashes, before any model is measured.
-2. Whether "all 10,000 test images" is right for the inputs, or a seeded sample as set (a) draws from ImageNet's validation set.
-3. The GPU type for this series.
-4. The section's date and its Data seen, both restated on the day it is committed.
+1. Mentor approval of Part 2's scope, including that shape is described and not tested.
+2. Each author's statement of what they have seen at the fourteen added radii, and when.
+3. The execution source's commit, the hashed launch manifest, and the GPU type, runtime and library versions for each fresh series. No fit runs before they are reviewed and pinned.
+4. Where each fresh ε = 0 reference is written, and its values and hashes once measured, before they are used by a nonzero-ε job or an analysis.
+5. Where Indranil's inventory and manifest are committed, so this section can cite them at a commit.
+6. For Part 1: the GPU type; and Ashlesha's confirmation of layer4 and all 160,000 rows as the measured stage and sample.
+7. If compute cannot cover all 26 fresh measurements, a separate recorded decision before anything runs. Platforms are not mixed and normalizers are not switched without one.
 
