@@ -1,0 +1,129 @@
+{
+ "task": "week 7 Z3, late-decline check",
+ "arch": "resnet18",
+ "norm": "linf",
+ "stage": "layer4",
+ "epsilons": [
+  0,
+  1,
+  4,
+  8
+ ],
+ "epsilon_units": "1/255",
+ "k": 16,
+ "epochs": [
+  41,
+  50
+ ],
+ "rule": "docs/prereg.md, December 5, 2026 (week 6 A3), restating November 18",
+ "checks": [
+  {
+   "condition": "standardize",
+   "k": 16,
+   "epochs": [
+    41,
+    50
+   ],
+   "declines": {
+    "0": {
+     "seeds": {
+      "1001": 0.008721381700792445,
+      "1002": 0.008583163474337838
+     },
+     "mean": 0.008652272587565141
+    },
+    "1": {
+     "seeds": {
+      "1001": 0.008038787230075648,
+      "1002": 0.00823873781239489
+     },
+     "mean": 0.00813876252123527
+    },
+    "4": {
+     "seeds": {
+      "1001": 0.008864542462897463,
+      "1002": 0.009169732870977899
+     },
+     "mean": 0.00901713766693768
+    },
+    "8": {
+     "seeds": {
+      "1001": 0.00958864952822634,
+      "1002": 0.009686661328461429
+     },
+     "mean": 0.009637655428343885
+    }
+   },
+   "seed_spread_mean": 0.0001853427542723436,
+   "seed_spread_max": 0.0003051904080804361,
+   "endpoint_difference": -0.0009853828407787434,
+   "endpoint_over_seed_spread": 5.31654363639604,
+   "exceeds_seed_spread": true,
+   "interval": {
+    "which": "r_p",
+    "estimate": -0.024879275113463745,
+    "low": -0.030217439362781744,
+    "high": -0.019541110864145745
+   },
+   "nonpositive_declines": [],
+   "longer_training_moves_slope": "down",
+   "direction_could_cross_zero": false,
+   "refit": false
+  },
+  {
+   "condition": "rescale",
+   "k": 16,
+   "epochs": [
+    41,
+    50
+   ],
+   "declines": {
+    "0": {
+     "seeds": {
+      "1001": 0.009017978878502862,
+      "1002": 0.00867632885072525
+     },
+     "mean": 0.008847153864614056
+    },
+    "1": {
+     "seeds": {
+      "1001": 0.008386794899389722,
+      "1002": 0.008385381780550765
+     },
+     "mean": 0.008386088339970243
+    },
+    "4": {
+     "seeds": {
+      "1001": 0.009082530038634122,
+      "1002": 0.009087121289654379
+     },
+     "mean": 0.009084825664144251
+    },
+    "8": {
+     "seeds": {
+      "1001": 0.010308609862871845,
+      "1002": 0.010386539987484539
+     },
+     "mean": 0.010347574925178193
+    }
+   },
+   "seed_spread_mean": 0.00010639613056237984,
+   "seed_spread_max": 0.00034165002777761244,
+   "endpoint_difference": -0.001500421060564137,
+   "endpoint_over_seed_spread": 14.10221455078616,
+   "exceeds_seed_spread": true,
+   "interval": {
+    "which": "r_g",
+    "estimate": -0.02651141102244555,
+    "low": -0.03284749490271778,
+    "high": -0.020175327142173318
+   },
+   "nonpositive_declines": [],
+   "longer_training_moves_slope": "down",
+   "direction_could_cross_zero": false,
+   "refit": false
+  }
+ ],
+ "refit_needed": false,
+ "verdict": "No refit: the diagnostic and the reason are recorded. standardize: by the direction of the late decline, longer training would move the slope down, away from zero, since r_p's interval lies below zero; rescale: by the direction of the late decline, longer training would move the slope down, away from zero, since r_g's interval lies below zero. The direction is a diagnostic judgment from the late decline, not a bound on what longer training would give."
+}
