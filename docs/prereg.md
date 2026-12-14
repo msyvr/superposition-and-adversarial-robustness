@@ -462,7 +462,7 @@ After this record is committed, apply the unchanged within-series decision rule 
 
 **What changes.** Set (a)'s four released ImageNet ResNet-50s (ℓ2 ε 0, 1, 3 and 5) are measured at three earlier stages, layer3, layer2 and layer1, as week 5 C3 asks. The count is computed on every image × position row, as registered. The TopK error is fitted and scored on a fixed sample of 490,000 rows per stage, the row count of layer4, instead of every row. No rule for set (a)'s layer4, for set (b) or for set (c) changes, and nothing already measured is refitted.
 
-**Why a sample.** Every-row TopK is costly at these stages. ResNet-50's layer3 has 1.96 million rows on the 10,000-image subset (1,024 channels at 14 × 14), layer2 7.84 million (512 at 28 × 28) and layer1 31.36 million (256 at 56 × 56), against 490,000 at layer4 (2,048 at 7 × 7). Their activations alone take about 8, 16 and 32 GB of CPU memory as float32 before the fits' own copies. On set (b), TopK on every row at relu took 82 minutes per model on an A100, against about 5 at layer4.1. As the mentor agreed in Slack on November 10, these stages' TopK error is computed on a fixed sample of rows. Set (b)'s earlier stages are not in this section: they are being fitted on every row on NCSA (Indranil; layer3.1 completed, layer2.1 queued).
+**Why a sample.** Every-row TopK is costly at these stages. ResNet-50's layer3 has 1.96 million rows on the 10,000-image subset (1,024 channels at 14 × 14), layer2 7.84 million (512 at 28 × 28) and layer1 31.36 million (256 at 56 × 56), against 490,000 at layer4 (2,048 at 7 × 7). Their activations alone take about 8, 16 and 32 GB of CPU memory as float32 before the fits' own copies. On set (b), TopK on every row at relu took 82 minutes per model on an A100, against about 5 at layer4.1. As the mentor agreed in Slack on November 10, these stages' TopK error is computed on a fixed sample of rows. Set (b)'s earlier stages are not in this section: they are being fitted on every row on NCSA (Indranil; layer3.1 and layer2.1 completed, layer1.1 running).
 
 **Models, inputs and stages.**
 - The four ResNet-50s of week 3 C6, loaded and preprocessed as there: the ordered 10,000-image validation subset (week 3 C5, ImageNet revision `49e2ee26`), resize 256, center crop 224, ImageNet normalization.
@@ -478,7 +478,7 @@ After this record is committed, apply the unchanged within-series decision rule 
 - The TopK late-decline check, as the December 5 section restates it, is applied to each stage's fits before its TopK reading.
 - One platform: all four models at all three stages on one GPU type (Colab A100), torch 2.11.0+cu130, TF32 off. Each record names the GPU and the PyTorch version.
 
-**Status of the results.** Secondary, like set (b)'s earlier stages (#41): no direction is registered at these stages, so the slopes are reported with their intervals as descriptions, not as within-series outcomes. The sampled TopK error is reported with #52's caveat that 50-epoch fits understate the normalized rise.
+**Status of the results.** Secondary, like set (b)'s earlier stages (#41): no direction is registered at these stages, so the slopes are reported with their intervals as descriptions, not as within-series outcomes. The TopK error is still falling at the 50-epoch cap, so each stage's slopes are read with the late-decline check.
 
 **Files.** Each sampled TopK result is written to its own file, `topk_<condition>_rows490000.json`, recording the rows drawn, the stage's total rows and the seed. The stage's report goes to `scripts/set_a/week5_c3/set_a_resnet50_<stage>_rows490000.*`. A sampled file neither replaces nor reads an every-row file at the same stage (#71's review ask). One command per stage measures the count on every row and the TopK error on the sample: `set_a_measure.py --stage <stage> --topk-rows 490000`, then the same with `--report`.
 
@@ -486,7 +486,7 @@ After this record is committed, apply the unchanged within-series decision rule 
 
 **Data seen.** As known on the day this section is committed.
 - Set (a)'s layer4 results for these four models: the count, the TopK error, the norms and the within-series outcomes (week 3 C6, #54), and their robustness readouts (week 5 C3, part 1, #71).
-- Set (b)'s earlier stages: the count, the comparison statistic and the activation statistics at relu, layer1.1, layer2.1 and layer3.1 (#41); the relu-channel check (#100); and Indranil's layer3.1 TopK summary on every row (December 11), with its outcome withheld.
+- Set (b)'s earlier stages: the count, the comparison statistic and the activation statistics at relu, layer1.1, layer2.1 and layer3.1 (#41); the relu-channel check (#100); and Indranil's TopK summaries on every row: layer3.1 (#103), with its outcome withheld, and layer2.1, posted in Slack on December 13 (at k = 16 the error falls 36.1% standardized and 34.4% rescaled).
 - Set (b)'s every-row TopK fits at relu for the three T4 ε = 0 models, run only to time the stage. They are not part of any result.
 - At set (a)'s layer1, layer2 and layer3, no count, norm, activation statistic or TopK value has been computed or seen.
 
