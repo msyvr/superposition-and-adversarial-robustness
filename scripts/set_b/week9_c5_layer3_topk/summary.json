@@ -102,7 +102,7 @@
       "sha256": "f49bffe710ce1a05665ca66c23378baf0bca10d4dd3f46427dc64fe6d2b3a79f"
     }
   ],
-  "summary_source_sha256": "13c6ece6b54fad3f52cd087cec377615f8519cdcff765bebdb26a7159dba9ef3",
+  "summary_source_sha256": "365056bb70fe3089846396ed9dcf6e56bb7fec73a2c2cf2f76f9331a24cedd3a",
   "decision_sha256_lf": "fdc20e233a51c310fd7e04d42ccbe36574f6cd0ae79d464be10ce57951d4c6a3",
   "late_decline_source_sha256_lf": "e54bc4b6d5a366193c00932588464bc98eb4c8bd8bfbc7e93c5db58c56ca8ec6",
   "models": 12,
@@ -463,7 +463,7 @@
   "refit_decision": "Not assigned by this script",
   "limitations": [
     "Training-loss declines are not convergence proof.",
-    "Outcome withheld pending convergence interpretation.",
+    "No outcome registered at this stage; the late-decline refit decision remains open.",
     "SAE seeds are averaged within networks, not extra network replicates.",
     "Intervals condition on fitted scores and epsilon-zero baseline normalization.",
     "No new fit, causal mechanism or feature recovery is established."

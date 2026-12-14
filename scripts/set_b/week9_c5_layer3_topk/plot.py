@@ -41,7 +41,7 @@ axes[0].set_ylabel('TopK error / own-condition ε=0 network mean')
 axes[1].legend(frameon=False, loc='lower right', fontsize=8)
 fig.suptitle('Layer3.1 TopK k=16: saved full-row measurements')
 fig.text(.5, .025, 'Each point averages two SAE seeds for one network; three network runs per radius.\n'
-         'Outcome withheld pending convergence interpretation; intervals condition on fits and baseline.',
+         'No outcome registered; refit decision open. Intervals condition on fits and baseline.',
          ha='center', fontsize=8)
 fig.tight_layout(rect=[0, .10, 1, .94])
 fig.savefig(out/'topk_layer3.png', dpi=160)

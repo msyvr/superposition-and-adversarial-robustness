@@ -23,6 +23,10 @@ P minus G, not a difference of independent marginal intervals.
 | Rescaled G slope | 10.13814 | [6.98973, 13.28656] |
 | Paired P−G slope | 0.06123 | [−0.34911, 0.47158] |
 
+Rounded directly from the saved precision to two decimals, the standardized
+interval is 10.20 [6.99, 13.40] and the rescaled interval is
+10.14 [6.99, 13.29]. Do not round an already rounded interval again.
+
 Mean endpoint error ratios are 1.323315 standardized and 1.320725 rescaled.
 The paired interval including zero is not an equivalence finding. Results
 for k=8 and32 are retained in summary.json, without favorable-k selection.
@@ -39,9 +43,9 @@ The existing B2 epoch41-to50 formula gives k16 mean declines:
 Eleven of144 fits have nonpositive late declines, including all six k16
 standardized fits for the epsilon-zero networks. Training-loss diagnostics
 are not convergence bounds or extrapolations of held-out reconstruction
-error. The primary k16 outcome remains withheld pending interpretation
-under the existing reviewed convergence rule. No automatic refit or outcome
-label is assigned; no new fits were run.
+error. No outcome is registered at these earlier stages; only the refit
+decision under the existing reviewed late-decline rule remains open.
+No automatic refit or outcome label is assigned; no new fits were run.
 
 ## Scope
 

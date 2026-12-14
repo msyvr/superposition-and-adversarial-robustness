@@ -113,7 +113,7 @@ def main():
               'nonpositive_training_loss_declines': sum(f['late_decline'] <= 0 for f in declines),
               'outcome': None, 'refit_decision': 'Not assigned by this script',
               'limitations': ['Training-loss declines are not convergence proof.',
-                              'Outcome withheld pending convergence interpretation.',
+                              'No outcome registered at this stage; the late-decline refit decision remains open.',
                               'SAE seeds are averaged within networks, not extra network replicates.',
                               'Intervals condition on fitted scores and epsilon-zero baseline normalization.',
                               'No new fit, causal mechanism or feature recovery is established.']}
