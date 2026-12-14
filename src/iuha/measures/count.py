@@ -155,8 +155,13 @@ def channel_stats(acts: torch.Tensor, chunk: int = 1000):
     return mean, std
 
 
-def apply_condition(acts: torch.Tensor, condition: str, reference_norm: float | None = None):
-    """Returns (transformed activations [N, C, P] float32, info dict)."""
+def apply_condition(acts: torch.Tensor, condition: str, reference_norm: float | None = None, chunk: int = 100):
+    """Returns (transformed activations [N, C, P] float32, info dict).
+
+    The rescale and standardize conditions are computed in float64 one chunk of images at a time and written into a
+    float32 output, so the peak memory is the activations plus the output plus one chunk, not two full float64
+    copies. Each element is computed exactly as before, so the output is bit-for-bit the unchunked one.
+    """
     _check(acts)
     if condition not in CONDITIONS:
         raise ValueError(f"condition must be one of {CONDITIONS}, got {condition!r}")
@@ -164,21 +169,25 @@ def apply_condition(acts: torch.Tensor, condition: str, reference_norm: float | 
     info = {"condition": condition, "mean_activation_norm": own_norm}
     if condition == "raw":
         return acts.float(), info
+    if condition == "rescale" and (reference_norm is None or reference_norm <= 0):
+        raise ValueError("the global rescale needs a positive reference_norm")
+    out = torch.empty(acts.shape, dtype=torch.float32, device=acts.device)
     if condition == "rescale":
-        if reference_norm is None or reference_norm <= 0:
-            raise ValueError("the global rescale needs a positive reference_norm")
         scale = reference_norm / own_norm
         info.update(reference_norm=reference_norm, scale=scale)
-        return (acts.double() * scale).float(), info
+        for i in range(0, acts.shape[0], chunk):
+            out[i:i + chunk] = (acts[i:i + chunk].double() * scale).float()
+        return out, info
     # standardize
     mean, std = channel_stats(acts)
     # Dead or constant channels (e.g. ReLU channels that never fire) have zero spread: dividing by it
     # would give NaN or inf. They become 0 after centering. The tolerance catches float round-off.
     constant = std <= 1e-12 * max(float(std.max()), 1.0)
     safe_std = torch.where(constant, torch.ones_like(std), std)
-    out = (acts.double() - mean[None, :, None]) / safe_std[None, :, None]
+    for i in range(0, acts.shape[0], chunk):
+        out[i:i + chunk] = ((acts[i:i + chunk].double() - mean[None, :, None]) / safe_std[None, :, None]).float()
     info.update(constant_channels=int(constant.sum().item()))
-    return out.float(), info
+    return out, info
 
 
 # ---------------------------------------------------------------------------
