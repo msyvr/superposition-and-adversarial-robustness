@@ -17,7 +17,6 @@
   "execution_commit_ready": false,
   "old_runner_or_core_measure_changed": false,
   "mahesh_code_changed": false,
-  "commit_or_push_by_this_agent": false,
   "pending": [
     "Independent code review and actual source freeze",
     "Reviewed dated registration identity",
@@ -35,5 +34,8 @@
     "cpu_threads": 2
   },
   "runtime_import_repair": "Eight checked imports pass; real ImageNet adapter execution remains untested.",
-  "initial_uncapped_suite": "Aborted at the slow toy-readout tests; no failure verdict. Repeated with OMP/MKL/OPENBLAS threads capped at 2."
+  "initial_uncapped_suite": "Aborted at the slow toy-readout tests; no failure verdict. Repeated with OMP/MKL/OPENBLAS threads capped at 2.",
+  "preparation_agent_committed_or_pushed": false,
+  "parent_committed_locally": true,
+  "published_at_validation_time": false
 }

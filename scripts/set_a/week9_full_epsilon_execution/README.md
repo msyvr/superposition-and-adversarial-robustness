@@ -37,4 +37,4 @@ The first command prints an inventory-only dry-run plan and needs no token,GPU,c
 4. Review the model-card accuracy-check policy for newly added labels. This proposal retains the existing runner's1point checks for known Linf1,4,8; all other accuracies are reported. It does not silently invent new stopping thresholds or new reference choices.
 5. Offline contracts have not exercised a real model load, preprocessing, extraction, fitting, upload, or real Hub conflict. There is no full-suite or real-runtime success claim. Frozen measurements can still have optimization/convergence limitations; a recipe guard does not establish scientific validity.
 
-Teammate X3 code, branches and shared Overleaf are outside this task and remain untouched. No commit, push, external post or production submission is made by this preparation.
+Teammate X3 code, branches and shared Overleaf are outside this task and remain untouched. The parent committed the reviewed local proposal after the offline checks; publication requires the owner's claim check. No full-epsilon production submission has been made.
