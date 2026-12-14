@@ -26,11 +26,11 @@ The separately prepared adapter in this folder uses main `39f96fc4efb1768305da90
 
 Fresh zero references are `set_a_full_eps/l2/resnet18/eps_0/layer4/stats.json`, `set_a_full_eps/l2/resnet50/eps_0/layer4/stats.json`, and the exact Linf zero label resolved by the pinned loader under `set_a_full_eps/linf/resnet18/`. The loader's exact filename labels, not rounded floats, determine every path. The generated dry-run plans show those exact paths. Zero norm values and hashes cannot be supplied before measurement; they are pinned before any nonzero job uses them. Fitted-score normalization remains a separate analysis step.
 
-## Remaining decisions
+## Decisions and remaining execution gates, updated December 14
 
-1. Mentor approval of the full-series secondary scope and descriptive-only shape analysis.
-2. Every other author's own data-seen statement.
-3. Review of this adapter, the final launch-manifest hash and the GPU/runtime/resource preflight.
-4. An explicit accuracy-check policy for added labels; the adapter currently preserves the inherited checks for Linf 1, 4 and 8/255 and reports other accuracies. It does not invent an unreviewed failure threshold.
+1. Monica approved Part 2's three fresh same-platform secondary series, fresh-zero normalization, unchanged four-point primaries, linear slopes with log-radius slopes secondary, and descriptive-only shape analysis in Slack on December 13. The dated section is still not merged or executable registration here.
+2. All four authors have supplied their own data-seen statements covering no added-radius count, TopK or activation-norm measurements. Ashlesha, Monica and Indranil explicitly include published model-card accuracy metadata in what they have seen. Mahesh's statement records the four-point series and Part 1's CIFAR-10 ResNet-50 clean accuracies in #101; this file does not add model-card viewing to his statement. Preserve each author's own wording in the dated section.
+3. Review of this adapter, its actual frozen source and final launch-manifest hash, and the ImageNet GPU/runtime/resource preflight remain pending. The proposal manifest remains non-executable with source, registration and actual runtime fields unset.
+4. Monica specified on #104 that every checkpoint with a published model-card clean accuracy is gated at one percentage point on the same 10,000-image subset: all 20 L2 checkpoints and Linf 0.5, 1, 2, 4 and 8/255. Linf zero has no published card value and is reported ungated. The local implementation reads the exact pinned card by filename, rejects a gap greater than one point before features/fits, and rechecks saved stats. This code still requires review; no additional-radius model has been loaded or measured.
 
 Part 1 is separate: Ashlesha has confirmed its layer4, all 160,000 rows and Colab A100/Torch 2.11.0+cu130 platform. Those are not substitutions for the three Part 2 fresh-series pins.

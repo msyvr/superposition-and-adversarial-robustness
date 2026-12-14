@@ -11,12 +11,17 @@ import re
 import subprocess
 import sys
 from dataclasses import asdict
+from decimal import Decimal
 from fractions import Fraction
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 REPO = "algoverse-iua/week2-c1-checkpoints"
+MODEL_CARD = ROOT/"scripts/set_a/week8_full_epsilon_protocol/model_card_source.json"
+MODEL_CARD_SHA256 = "85e8187ad382adf5253ebd86c43ffab0b34cab15bcdd9c829344b8b365f94f7b"
+ACCURACY_POLICY = {"published_tolerance_points": 1.0, "images": 10000,
+                   "ungated_file": "resnet18_linf_eps0.ckpt", "model_card_sha256": MODEL_CARD_SHA256}
 GRIDS = {
     ("resnet18", "l2"): ("0", "0.01", "0.03", "0.05", "0.1", "0.25", "0.5", "1", "3", "5"),
     ("resnet50", "l2"): ("0", "0.01", "0.03", "0.05", "0.1", "0.25", "0.5", "1", "3", "5"),
@@ -28,6 +33,7 @@ PINNED_SOURCE = (
     "scripts/set_a/week9_full_epsilon_execution/measure.py",
     "scripts/set_a/week8_full_epsilon_loading/checkpoints.py",
     "scripts/set_a/week8_full_epsilon_loading/checkpoints.json",
+    "scripts/set_a/week8_full_epsilon_protocol/model_card_source.json",
     "scripts/set_a/week3_c6/set_a_measure.py", "scripts/set_a/week3_c6/set_a_stats.py",
     "scripts/set_a/week3_c5/imagenet_val_subset.csv", "scripts/set_a/week3_c5/imagenet_val_subset.json",
     "src/iuha/measures/count.py", "src/iuha/measures/topk.py", "config.toml",
@@ -48,6 +54,53 @@ def load_module(name, path):
 
 def loader():
     return load_module("full_epsilon_pinned_loader", ROOT/"scripts/set_a/week8_full_epsilon_loading/checkpoints.py")
+
+
+def published_accuracy(pin, card_path=MODEL_CARD):
+    """Read the published percentage by exact pinned filename, never by a rounded radius."""
+    ckpts = loader()
+    entry = ckpts.resolve(pin["architecture"], pin["norm"], pin["epsilon_file_label"], allow_extension=True)
+    if asdict(entry) != pin:
+        raise ValueError("Accuracy check checkpoint differs from the pinned inventory")
+    source = json.loads(Path(card_path).read_text(encoding="utf-8"))
+    expected_url = f"https://huggingface.co/{ckpts.MODELS_REPO}/raw/{ckpts.MODELS_REVISION}/README.md"
+    content = source.get("content_utf8")
+    if (source.get("url") != expected_url or source.get("sha256") != MODEL_CARD_SHA256
+            or not isinstance(content, str) or hashlib.sha256(content.encode()).hexdigest() != MODEL_CARD_SHA256):
+        raise ValueError("Accuracy model-card source differs from its fixed revision/content pin")
+    pattern = r"\[([0-9]+(?:\.[0-9]+)?)\]\(https://huggingface\.co/madrylab/robust-imagenet-models/resolve/main/([^/)]+)\)"
+    values = {}
+    for number, filename in re.findall(pattern, content):
+        value = Decimal(number)
+        if not 0 <= value <= 100 or (filename in values and values[filename] != value):
+            raise ValueError("Ambiguous or invalid published accuracy")
+        values[filename] = value
+    value = values.get(pin["file"])
+    if value is None and pin["file"] != ACCURACY_POLICY["ungated_file"]:
+        raise ValueError("Pinned checkpoint lacks its required published accuracy")
+    return value, source["url"]
+
+
+def accuracy_check(pin, measured, card_path=MODEL_CARD):
+    """The reviewed one-percentage-point convention; Linf zero alone has no published gate."""
+    if isinstance(measured, bool) or not isinstance(measured, (int, float)) or not math.isfinite(measured) or not 0 <= measured <= 100:
+        raise ValueError("Measured accuracy must be a finite percentage in [0,100]")
+    published, url = published_accuracy(pin, card_path)
+    gap = None if published is None else Decimal(str(measured)) - published
+    if gap is not None and abs(gap) > Decimal(1):
+        raise ValueError(f"{pin['file']}: accuracy differs by {gap} percentage points; stop before features/fits and inspect")
+    return {"published_top1": None if published is None else float(published), "tolerance_points": 1.0,
+            "gap_points": None if gap is None else float(gap), "within": None if gap is None else True,
+            "source_url": url, "source_content_sha256": MODEL_CARD_SHA256,
+            "note": "No published clean accuracy; reported without a gate" if published is None else "Reviewed one-point convention"}
+
+
+def checked_activations(wrapped, images, labels, device, pin, accuracy_fn, extract_fn, saved_stats=None):
+    """Fail the accuracy gate before extracting features, fitting, or publishing any record."""
+    top1 = accuracy_fn(wrapped, images, labels, device) if saved_stats is None else saved_stats["top1_accuracy"]
+    check = accuracy_check(pin, top1)
+    acts = extract_fn(wrapped, images, "net.layer4", batch_size=100)
+    return acts, top1, check
 
 
 def plan(arch, norm, requested=None, ckpts=None):
@@ -90,6 +143,8 @@ def validate_manifest(manifest, git_root=ROOT):
         raise ValueError("Wrong repository or measurement seeds")
     if manifest.get("stage") != "layer4" or manifest.get("images") != 10000 or manifest.get("topk_rows") is not None:
         raise ValueError("Only deepest-stage full-row measurements are proposed")
+    if manifest.get("accuracy_policy") != ACCURACY_POLICY:
+        raise ValueError("Exact reviewed model-card accuracy policy required")
     runtime = manifest.get("runtime", {})
     if set(runtime) != {"gpu", "torch", "torchvision", "python"} or any(not isinstance(v, str) or not v for v in runtime.values()):
         raise ValueError("Exact reviewed GPU/runtime required")
@@ -130,6 +185,7 @@ def recipe(manifest, arch, norm):
             "grid": list(GRIDS[(arch, norm)]), "runtime": manifest["runtime"],
             "registration_commit": manifest["registration_commit"],
             "source_commit": manifest["execution_source_commit"],
+            "accuracy_policy": manifest["accuracy_policy"],
             "seeds": manifest["seeds"], "count_config": manifest["count_config"],
             "topk_config": manifest["topk_config"]}
 
@@ -152,6 +208,8 @@ def validate_record(record, expected_recipe, checkpoint, reference=None, path=No
         required = "count" if name.startswith("count_") else "error" if name.startswith("topk_") else "clean"
         if required not in record:
             raise ValueError("Existing result lacks its required measurement payload")
+        if name == "stats.json" and record.get("accuracy_check") != accuracy_check(checkpoint, record.get("top1_accuracy")):
+            raise ValueError("Saved stats lack the reviewed accuracy check")
     if "count" in record:
         if isinstance(record["count"], bool) or not isinstance(record["count"], (int, float)) or not math.isfinite(record["count"]) or record["count"] <= 0:
             raise ValueError("Invalid saved count")
@@ -295,7 +353,9 @@ def execute(manifest, items, work):
         entry = ckpts.resolve(arch, norm, pin["epsilon_file_label"], allow_extension=True)
         model, checkpoint = ckpts.load_model(read_token, entry, work, allow_extension=True)
         wrapped = count.load_for_measurement(legacy.normalized(model).to(device))
-        acts = count.extract_activations(wrapped, images, "net.layer4", batch_size=100)
+        saved_stats = hub.read_json(stats_path) if stats_path in hub.files else None
+        acts, top1, check = checked_activations(wrapped, images, labels, device, pin,
+                                               legacy.accuracy, count.extract_activations, saved_stats)
         expected_channels = 512 if arch == "resnet18" else 2048
         if tuple(acts.shape) != (10000, expected_channels, 49):
             raise ValueError("Wrong full-row deepest-stage activation shape")
@@ -303,8 +363,6 @@ def execute(manifest, items, work):
                   "arch": arch, "norm": norm, "epsilon_pixel_fraction": item["epsilon_pixel_fraction"],
                   "stage": "layer4", "images": len(ids), "runtime": observed, "allow_tf32": False}
         if stats_path not in hub.files:
-            top1 = legacy.accuracy(wrapped, images, labels, device)
-            check = legacy.accuracy_check(norm, Fraction(pin["epsilon_file_label"]), top1)
             stats = {**common, "clean": legacy.activation_stats(acts),
                      "top1_accuracy": top1, "accuracy_check": check}
             hub.write_json(stats, stats_path)

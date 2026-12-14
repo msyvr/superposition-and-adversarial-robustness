@@ -38,9 +38,10 @@
     "stop_early": false
   },
   "source_pins": {
-    "scripts/set_a/week9_full_epsilon_execution/measure.py": "ae827ea86c15a8a3362a0a458002b58f0aea2509532d6cec77d153da34cbfd55",
+    "scripts/set_a/week9_full_epsilon_execution/measure.py": "fa6fd9bf92b91fbdf79d9c86397212843eccd5c947ec4dd026c4712e02472dcb",
     "scripts/set_a/week8_full_epsilon_loading/checkpoints.py": "150a67dd9a64c4db0ed0b14e2f2172ecde6ef58d6409e2c0b21529b40e695a90",
     "scripts/set_a/week8_full_epsilon_loading/checkpoints.json": "7b3411cd87bfc51082f8d380dfe71aaa487ca596752addc50ca5ebd25857ee7f",
+    "scripts/set_a/week8_full_epsilon_protocol/model_card_source.json": "8f396011eaf558f087acd7864f12696f534d41bd12fc892788e893e10bb7216d",
     "scripts/set_a/week3_c6/set_a_measure.py": "1821da2a1b89fb915e21387f4289cd3cf4faef2ae2b8f065f4454ced058f828c",
     "scripts/set_a/week3_c6/set_a_stats.py": "90259b7e462f47121fe2cb5ca85725bddbf523f420fa390c00b8791084111490",
     "scripts/set_a/week3_c5/imagenet_val_subset.csv": "2b5064264686992617c6bfa4fd815e1aee0a5edcb2637195aa980c9195e75b76",
@@ -51,9 +52,14 @@
   },
   "readiness_notes": [
     "No checkpoint, image, feature, fit or upload executed during adapter preparation.",
-    "Source pin for the proposed adapter must be regenerated if code changes before final freeze.",
-    "Final source/registration/runtime require author review and real-runtime preflight.",
-    "Existing accuracy_check retained for known Linf1,4,8; the reviewer must fix any additional model-card accuracy-check policy before execution.",
-    "Recent NCSA torch._utils failure means candidate runtime remains pending repair and preflight."
-  ]
+    "Full-series scope approved by mentor in Slack; dated registration and source/runtime freeze remain pending.",
+    "The pinned model card gates 25/26 models at one percentage point; Linf zero is reported ungated. Implementation requires code review.",
+    "The repaired runtime completed a separate CIFAR layer1.1 baseline; real ImageNet adapter preflight remains untested."
+  ],
+  "accuracy_policy": {
+    "published_tolerance_points": 1.0,
+    "images": 10000,
+    "ungated_file": "resnet18_linf_eps0.ckpt",
+    "model_card_sha256": "85e8187ad382adf5253ebd86c43ffab0b34cab15bcdd9c829344b8b365f94f7b"
+  }
 }

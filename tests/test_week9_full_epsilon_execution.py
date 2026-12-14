@@ -2,6 +2,7 @@
 import copy
 import hashlib
 import importlib.util
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -22,7 +23,8 @@ def manifest():
             "results_repo": M.REPO, "seeds": [1001, 1002], "stage": "layer4", "images": 10000,
             "topk_rows": None, "runtime": {"gpu": "Declared GPU", "torch": "Declared Torch",
                                           "torchvision": "Declared torchvision", "python": "Declared Python"},
-            "count_config": {"l1_lambda": .1}, "topk_config": {"max_epochs": 50}}
+            "count_config": {"l1_lambda": .1}, "topk_config": {"max_epochs": 50},
+            "accuracy_policy": M.ACCURACY_POLICY.copy()}
 
 
 def identities():
@@ -31,7 +33,8 @@ def identities():
     zero = M.asdict(ckpts.resolve("resnet18", "l2", "0", allow_extension=True))
     recipe = M.recipe(manifest(), "resnet18", "l2")
     record = {"execution_recipe": recipe, "checkpoint_pin": zero, "runtime": recipe["runtime"],
-              "allow_tf32": False, "stage": "layer4", "images": 10000, "clean": {"mean_norm": 35.}}
+              "allow_tf32": False, "stage": "layer4", "images": 10000, "clean": {"mean_norm": 35.},
+              "top1_accuracy": 69.79, "accuracy_check": M.accuracy_check(zero, 69.79)}
     return item, zero, recipe, record
 
 
@@ -278,3 +281,80 @@ def test_concurrently_appeared_result_and_legacy_write_are_rejected(tmp_path, mo
     with pytest.raises(ValueError, match="concurrently"):
         hub.write_json({}, "set_a_full_eps/l2/resnet18/eps_0/layer4/stats.json")
     assert not list(tmp_path.iterdir())
+
+
+def test_accuracy_policy_covers_25_exact_filenames_with_one_explicit_exception():
+    rows = [x for family in M.GRIDS for x in M.plan(*family)]
+    gated = []
+    ungated = []
+    for row in rows:
+        pin = row["checkpoint"]
+        published, _ = M.published_accuracy(pin)
+        if published is None:
+            ungated.append(pin["file"])
+            check = M.accuracy_check(pin, 1.0)
+            assert check["within"] is None and check["gap_points"] is None
+        else:
+            gated.append(pin["file"])
+            check = M.accuracy_check(pin, float(published))
+            assert check["within"] is True and check["gap_points"] == 0
+    assert len(gated) == 25 and ungated == ["resnet18_linf_eps0.ckpt"]
+    assert M.published_accuracy(M.plan("resnet18", "linf", ["0.5"])[0]["checkpoint"])[0] == M.Decimal("66.13")
+    assert M.published_accuracy(M.plan("resnet50", "l2", ["0.01"])[0]["checkpoint"])[0] == M.Decimal("75.68")
+
+
+@pytest.mark.parametrize("offset", [-1, 1])
+def test_exact_one_point_boundary_passes_but_strictly_larger_gap_fails(offset):
+    pin = M.plan("resnet18", "l2", ["0.01"])[0]["checkpoint"]
+    published, _ = M.published_accuracy(pin)
+    assert M.accuracy_check(pin, float(published + offset))["within"] is True
+    with pytest.raises(ValueError, match="stop before features"):
+        M.accuracy_check(pin, float(published + M.Decimal(str(offset)) * M.Decimal("1.000001")))
+
+
+@pytest.mark.parametrize("measured", [True, None, "70", -1, 101, float("nan"), float("inf")])
+def test_bad_accuracy_is_rejected_even_for_ungated_zero(measured):
+    pin = M.plan("resnet18", "linf", ["0"])[0]["checkpoint"]
+    with pytest.raises(ValueError, match="finite percentage"):
+        M.accuracy_check(pin, measured)
+
+
+def test_accuracy_source_and_checkpoint_integrity_fail_closed(tmp_path):
+    pin = M.plan("resnet18", "l2", ["0"])[0]["checkpoint"]
+    with pytest.raises(ValueError, match="pinned inventory"):
+        M.accuracy_check({**pin, "sha256": "0"*64}, 69.79)
+    source = json.loads(M.MODEL_CARD.read_text())
+    path = tmp_path/"model_card.json"
+    source["content_utf8"] = source["content_utf8"].replace("69.79", "69.80")
+    source["sha256"] = hashlib.sha256(source["content_utf8"].encode()).hexdigest()
+    path.write_text(json.dumps(source))
+    with pytest.raises(ValueError, match="fixed revision/content pin"):
+        M.accuracy_check(pin, 69.79, path)
+
+
+def test_accuracy_gate_stops_before_feature_extraction_and_rechecks_saved_stats():
+    pin = M.plan("resnet18", "l2", ["0"])[0]["checkpoint"]
+    calls = []
+    def extract(*args, **kwargs):
+        calls.append("features")
+        return "activations"
+    def accuracy(*args):
+        calls.append("accuracy")
+        return 80.0
+    with pytest.raises(ValueError, match="stop before features"):
+        M.checked_activations(None, None, None, None, pin, accuracy, extract)
+    assert calls == ["accuracy"]
+    with pytest.raises(ValueError, match="stop before features"):
+        M.checked_activations(None, None, None, None, pin, accuracy, extract, {"top1_accuracy": 80.0})
+    assert calls == ["accuracy"]
+    acts, value, check = M.checked_activations(None, None, None, None, pin, accuracy, extract, {"top1_accuracy": 69.79})
+    assert acts == "activations" and value == 69.79 and check["within"] is True
+    assert calls == ["accuracy", "features"]
+
+
+def test_saved_accuracy_check_is_required_and_not_trusted_when_tampered():
+    _, zero, recipe, record = identities()
+    M.validate_record(record, recipe, zero, path="stats.json")
+    record["accuracy_check"]["gap_points"] = .4
+    with pytest.raises(ValueError, match="reviewed accuracy check"):
+        M.validate_record(record, recipe, zero, path="stats.json")
