@@ -1,0 +1,59 @@
+{
+  "status": "PROPOSAL_NOT_REGISTERED_NOT_RUNTIME_VALIDATED",
+  "base_source_candidate": "39f96fc4efb1768305da903dd5b76fa0e1fe056f",
+  "registration_commit": null,
+  "registration_marker": null,
+  "execution_source_commit": null,
+  "results_repo": "algoverse-iua/week2-c1-checkpoints",
+  "seeds": [
+    1001,
+    1002
+  ],
+  "stage": "layer4",
+  "images": 10000,
+  "topk_rows": null,
+  "runtime": {
+    "gpu": null,
+    "torch": null,
+    "torchvision": null,
+    "python": null
+  },
+  "count_config": {
+    "l1_lambda": 0.1,
+    "expansion": 4.0,
+    "learning_rate": 0.001,
+    "batch_size": 128,
+    "max_epochs": 800,
+    "patience": 50,
+    "n_fit_rows": 10000
+  },
+  "topk_config": {
+    "expansion": 8,
+    "batch_size": 4096,
+    "learning_rate": 0.0005,
+    "max_epochs": 50,
+    "tolerance": 0.01,
+    "aux_k": 512,
+    "aux_coefficient": 1.0,
+    "stop_early": false
+  },
+  "source_pins": {
+    "scripts/set_a/week9_full_epsilon_execution/measure.py": "ae827ea86c15a8a3362a0a458002b58f0aea2509532d6cec77d153da34cbfd55",
+    "scripts/set_a/week8_full_epsilon_loading/checkpoints.py": "150a67dd9a64c4db0ed0b14e2f2172ecde6ef58d6409e2c0b21529b40e695a90",
+    "scripts/set_a/week8_full_epsilon_loading/checkpoints.json": "7b3411cd87bfc51082f8d380dfe71aaa487ca596752addc50ca5ebd25857ee7f",
+    "scripts/set_a/week3_c6/set_a_measure.py": "1821da2a1b89fb915e21387f4289cd3cf4faef2ae2b8f065f4454ced058f828c",
+    "scripts/set_a/week3_c6/set_a_stats.py": "90259b7e462f47121fe2cb5ca85725bddbf523f420fa390c00b8791084111490",
+    "scripts/set_a/week3_c5/imagenet_val_subset.csv": "2b5064264686992617c6bfa4fd815e1aee0a5edcb2637195aa980c9195e75b76",
+    "scripts/set_a/week3_c5/imagenet_val_subset.json": "8ab34c8c6b0f5ccc79448e12f7b08ba93de37c04f5223a4adf77d96ee2c0d775",
+    "src/iuha/measures/count.py": "b2c35bf97f66d2c20bdb4733b719c9d3a11d3b373ae1312c4c6868956a4ce02c",
+    "src/iuha/measures/topk.py": "37b96eb6c80d346cedc6c4cb46a5de653424ed56ff29167b361429b2a721f0db",
+    "config.toml": "ac1302946779c118dc8e4ff038ac6f4c9b4de2fcadba6b54ef9ea4d5caaa9507"
+  },
+  "readiness_notes": [
+    "No checkpoint, image, feature, fit or upload executed during adapter preparation.",
+    "Source pin for the proposed adapter must be regenerated if code changes before final freeze.",
+    "Final source/registration/runtime require author review and real-runtime preflight.",
+    "Existing accuracy_check retained for known Linf1,4,8; the reviewer must fix any additional model-card accuracy-check policy before execution.",
+    "Recent NCSA torch._utils failure means candidate runtime remains pending repair and preflight."
+  ]
+}
