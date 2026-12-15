@@ -129,6 +129,14 @@ def test_chunked_condition_is_bit_for_bit_the_unchunked_one(condition, chunk):
     assert info == default_info
 
 
+@pytest.mark.parametrize("chunk", [0, -1, 1.5, True, None])
+@pytest.mark.parametrize("condition", ["raw", "rescale", "standardize"])
+def test_nonpositive_or_non_integer_chunk_raises(condition, chunk):
+    ref = 5.0 if condition == "rescale" else None
+    with pytest.raises(ValueError, match="chunk must be a positive integer"):
+        C.apply_condition(toy_acts(n=10, seed=5), condition, reference_norm=ref, chunk=chunk)
+
+
 def test_chunked_condition_leaves_its_input_unchanged():
     acts = toy_acts(n=50, seed=4)
     before = acts.clone()

@@ -165,6 +165,8 @@ def apply_condition(acts: torch.Tensor, condition: str, reference_norm: float | 
     _check(acts)
     if condition not in CONDITIONS:
         raise ValueError(f"condition must be one of {CONDITIONS}, got {condition!r}")
+    if isinstance(chunk, bool) or not isinstance(chunk, int) or chunk < 1:
+        raise ValueError(f"chunk must be a positive integer, got {chunk!r}")
     own_norm = mean_activation_norm(acts)
     info = {"condition": condition, "mean_activation_norm": own_norm}
     if condition == "raw":
