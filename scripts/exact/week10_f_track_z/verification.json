@@ -1,0 +1,227 @@
+{
+ "task": "week 10 F, Track Z",
+ "checks": 44,
+ "failed": 0,
+ "results": [
+  {
+   "check": "l-inf count r_p recomputed",
+   "passes": true,
+   "detail": "max difference from the outcome file 6.07e-17"
+  },
+  {
+   "check": "l-inf count r_g recomputed",
+   "passes": true,
+   "detail": "max difference from the outcome file 1.14e-16"
+  },
+  {
+   "check": "l-inf count delta recomputed",
+   "passes": true,
+   "detail": "max difference from the outcome file 2.98e-19"
+  },
+  {
+   "check": "l-inf count r_p as printed",
+   "passes": true,
+   "detail": "recomputed (0.0003, -0.0109, 0.0115), paper (0.0003, -0.0109, 0.0115)"
+  },
+  {
+   "check": "l-inf count r_g as printed",
+   "passes": true,
+   "detail": "recomputed (0.0002, -0.0145, 0.0149), paper (0.0002, -0.0145, 0.0149)"
+  },
+  {
+   "check": "l-inf topk r_p recomputed",
+   "passes": true,
+   "detail": "max difference from the outcome file 5.20e-17"
+  },
+  {
+   "check": "l-inf topk r_g recomputed",
+   "passes": true,
+   "detail": "max difference from the outcome file 4.86e-17"
+  },
+  {
+   "check": "l-inf topk delta recomputed",
+   "passes": true,
+   "detail": "max difference from the outcome file 6.51e-19"
+  },
+  {
+   "check": "l-inf topk r_p as printed",
+   "passes": true,
+   "detail": "recomputed (-0.0249, -0.0302, -0.0195), paper (-0.0249, -0.0302, -0.0195)"
+  },
+  {
+   "check": "l-inf topk r_g as printed",
+   "passes": true,
+   "detail": "recomputed (-0.0265, -0.0328, -0.0202), paper (-0.0265, -0.0328, -0.0202)"
+  },
+  {
+   "check": "l-inf norm ratio",
+   "passes": true,
+   "detail": "0.7521"
+  },
+  {
+   "check": "l2 ResNet-18 norm ratio",
+   "passes": true,
+   "detail": "0.8169"
+  },
+  {
+   "check": "linf count r_p as printed",
+   "passes": true,
+   "detail": "file (0.0003, -0.0109, 0.0115), paper (0.0003, -0.0109, 0.0115)"
+  },
+  {
+   "check": "linf count r_g as printed",
+   "passes": true,
+   "detail": "file (0.0002, -0.0145, 0.0149), paper (0.0002, -0.0145, 0.0149)"
+  },
+  {
+   "check": "linf topk r_p as printed",
+   "passes": true,
+   "detail": "file (-0.0249, -0.0302, -0.0195), paper (-0.0249, -0.0302, -0.0195)"
+  },
+  {
+   "check": "linf topk r_g as printed",
+   "passes": true,
+   "detail": "file (-0.0265, -0.0328, -0.0202), paper (-0.0265, -0.0328, -0.0202)"
+  },
+  {
+   "check": "r18_l2 count r_p as printed",
+   "passes": true,
+   "detail": "file (0.0002, -0.022, 0.0224), paper (0.0002, -0.022, 0.0224)"
+  },
+  {
+   "check": "r18_l2 count r_g as printed",
+   "passes": true,
+   "detail": "file (0.0013, -0.0173, 0.0199), paper (0.0013, -0.0173, 0.0199)"
+  },
+  {
+   "check": "r18_l2 topk r_p as printed",
+   "passes": true,
+   "detail": "file (-0.0249, -0.0473, -0.0025), paper (-0.0249, -0.0473, -0.0025)"
+  },
+  {
+   "check": "r18_l2 topk r_g as printed",
+   "passes": true,
+   "detail": "file (-0.0263, -0.0463, -0.0063), paper (-0.0263, -0.0463, -0.0063)"
+  },
+  {
+   "check": "r50_l2 count r_p as printed",
+   "passes": true,
+   "detail": "file (0.0444, -0.0186, 0.1074), paper (0.0444, -0.0186, 0.1074)"
+  },
+  {
+   "check": "r50_l2 count r_g as printed",
+   "passes": true,
+   "detail": "file (0.0572, 0.0183, 0.0961), paper (0.0572, 0.0183, 0.0961)"
+  },
+  {
+   "check": "r50_l2 topk r_p as printed",
+   "passes": true,
+   "detail": "file (-0.0057, -0.0463, 0.0348), paper (-0.0057, -0.0463, 0.0348)"
+  },
+  {
+   "check": "r50_l2 topk r_g as printed",
+   "passes": true,
+   "detail": "file (-0.0042, -0.0462, 0.0377), paper (-0.0042, -0.0462, 0.0377)"
+  },
+  {
+   "check": "call capacity count P",
+   "passes": true,
+   "detail": "derived unresolved, sign_calls.json unresolved, paper unresolved"
+  },
+  {
+   "check": "call capacity count G",
+   "passes": true,
+   "detail": "derived unresolved, sign_calls.json unresolved, paper unresolved"
+  },
+  {
+   "check": "call capacity topk P",
+   "passes": true,
+   "detail": "derived unresolved, sign_calls.json unresolved, paper unresolved"
+  },
+  {
+   "check": "call capacity topk G",
+   "passes": true,
+   "detail": "derived unresolved, sign_calls.json unresolved, paper unresolved"
+  },
+  {
+   "check": "call perturbation model count P",
+   "passes": true,
+   "detail": "derived unresolved, sign_calls.json unresolved, paper unresolved"
+  },
+  {
+   "check": "call perturbation model count G",
+   "passes": true,
+   "detail": "derived unresolved, sign_calls.json unresolved, paper unresolved"
+  },
+  {
+   "check": "call perturbation model topk P",
+   "passes": true,
+   "detail": "derived matching, sign_calls.json matching, paper matching"
+  },
+  {
+   "check": "call perturbation model topk G",
+   "passes": true,
+   "detail": "derived matching, sign_calls.json matching, paper matching"
+  },
+  {
+   "check": "call tally",
+   "passes": true,
+   "detail": "{'opposite': 0, 'matching': 2, 'unresolved': 6}"
+  },
+  {
+   "check": "late decline standardize",
+   "passes": true,
+   "detail": "5.32 x the seed spread"
+  },
+  {
+   "check": "late decline rescale",
+   "passes": true,
+   "detail": "14.10 x the seed spread"
+  },
+  {
+   "check": "CIFAR-10 ResNet-50 eps 0",
+   "passes": true,
+   "detail": "measured 95.25, published 95.25"
+  },
+  {
+   "check": "CIFAR-10 ResNet-50 eps 0.25",
+   "passes": true,
+   "detail": "measured 92.77, published 92.77"
+  },
+  {
+   "check": "CIFAR-10 ResNet-50 eps 0.5",
+   "passes": true,
+   "detail": "measured 90.83, published 90.83"
+  },
+  {
+   "check": "CIFAR-10 ResNet-50 eps 1.0",
+   "passes": true,
+   "detail": "measured 81.62, published 81.62"
+  },
+  {
+   "check": "stage relu count",
+   "passes": true,
+   "detail": "file ((15.55, 11.02, 20.09), (8.73, 4.89, 12.58), (6.82, 4.9, 8.74))"
+  },
+  {
+   "check": "stage layer1.1 count",
+   "passes": true,
+   "detail": "file ((-1.42, -5.45, 2.61), (-3.84, -9.24, 1.57), (2.41, 0.25, 4.58))"
+  },
+  {
+   "check": "stage layer2.1 count",
+   "passes": true,
+   "detail": "file ((0.22, -1.06, 1.5), (-0.79, -2.43, 0.84), (1.01, 0.39, 1.64))"
+  },
+  {
+   "check": "stage layer3.1 count",
+   "passes": true,
+   "detail": "file ((2.02, 1.07, 2.96), (3.36, 2.01, 4.72), (-1.35, -1.97, -0.72))"
+  },
+  {
+   "check": "stage norm ratios",
+   "passes": true,
+   "detail": "1.5586 to 1.9920"
+  }
+ ]
+}
