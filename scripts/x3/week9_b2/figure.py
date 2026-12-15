@@ -8,6 +8,9 @@ and for the TopK error at k = 16 (the primary). The shaded region of each cell i
 ("December 5, 2026: X3's expected readings", revised December 8): a rise, a fall, or no change within 5 percent. A
 hollow marker is a reading the rule called not met. The script stops if the values and the report disagree.
 
+The tight frame lowers the overlap between columns and also makes D'D'^T proportional to the identity, so a reading
+on it cannot be put down to overlap alone; the figure's label for that input names both changes.
+
 Writes paper-figures/x3_readings.pdf (and a .png beside it).
 
 Run from the repository root:
@@ -37,7 +40,9 @@ PRIMARY_K = 16
 UNCHANGED_PERCENT = 5.0                     # the registered tolerance
 SEEDS = (1001, 1002)
 INPUTS = ("double", "tight_frame", "drop")
-INPUT_LABELS = {"double": "Doubled\n$D' = 2D$", "tight_frame": "Tight frame\nlower overlap",
+# The tight frame changes two things: the overlap between columns falls, and D'D'^T becomes proportional to the
+# identity, which evens out the synthetic activations' covariance. Its label names both (Monica's review of #106).
+INPUT_LABELS = {"double": "Doubled\n$D' = 2D$", "tight_frame": "Tight frame\nlower overlap,\n$D'D'^{\\top} \\propto I$",
                 "drop": "Dropped\n25% of columns"}
 MEASURES = {"count": "Effective count", "topk": f"TopK error ($k = {PRIMARY_K}$)"}
 # Blue and orange keep their meaning from the paper's other figures (standardized, globally rescaled); the three
