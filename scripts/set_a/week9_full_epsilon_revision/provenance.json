@@ -1,0 +1,13 @@
+{
+  "prepared_date": "December 12, 2026",
+  "ai_assisted_author_review_required": true,
+  "local_amendment_sha256": "2a9fc70dd95e0c26d01317d633623325bbba0f07d09ec565c33a2eef571cf433",
+  "checkpoint_identity_fields_unchanged": true,
+  "historical_role_labels_made_explicit": true,
+  "historical_dec06_proposal_modified": false,
+  "docs_prereg_modified": false,
+  "mahesh_branch_modified": false,
+  "shared_overleaf_modified": false,
+  "new_fits": 0,
+  "validation": "Run validate.py in this folder; no checkpoint download or GPU inference."
+}

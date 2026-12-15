@@ -1,0 +1,20 @@
+{
+  "base_commit": "3003cc62d85cd4ae4bac993c6f7964ef1d1b78ee",
+  "proposal_commit": "6e51ad1",
+  "ruff": "entire repository passes",
+  "offline_full_epsilon": "26 checkpoint identities and original input/settings verified; no weights loaded",
+  "toy_replay": "900 saved ratios, 26 retained sparsities, ten restart means per arm; two original weight outcomes reproduced",
+  "full_suite": {
+    "passed": 672,
+    "skipped": 1,
+    "subtests_passed": 8,
+    "seconds": 222.6,
+    "cwd": "repository root",
+    "source_base": "3003cc62d85cd4ae4bac993c6f7964ef1d1b78ee"
+  },
+  "initial_wrong_cwd_attempt": "stopped; not treated as a scientific regression",
+  "existing_collaborator_files_changed": false,
+  "prereg_or_shared_overleaf_changed": false,
+  "new_fits": 0,
+  "owner_claim_check_pending": true
+}
