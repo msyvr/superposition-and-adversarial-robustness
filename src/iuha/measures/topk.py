@@ -50,7 +50,7 @@ Seeds
     (config.toml [seeds].autoencoder's s1 and s2, as for the count).
 Memory
     The rows are the condition's output reshaped, one float32 copy of the activations; the transformed activations
-    are released once the rows exist. count.apply_condition("standardize") briefly holds a float64 copy.
+    are released once the rows exist. count.apply_condition holds a float64 copy of one chunk of images at a time.
 """
 from __future__ import annotations
 
