@@ -458,7 +458,7 @@ After this record is committed, apply the unchanged within-series decision rule 
   - The frame's convention rests on these norms. The expected directions are those of December 5.
 - **Known beforehand** for the same source activations: run 0's C1 values (count 53.98 raw; TopK error 0.0192 rescaled and 0.0206 standardized, k = 16), P5's five counts at λ = 0.1 (52.4 to 56.1, including 55.03 for seed 1005), P5's counts under scale and penalty (#33), and its TopK readings (#55).
 
-### December 13, 2026: set (a)'s earlier stages, with the TopK error on a fixed row sample (week 5 C3, part 2; C, Ashlesha; proposed for review)
+### December 15, 2026: set (a)'s earlier stages, with the TopK error on a fixed row sample (week 5 C3, part 2; C, Ashlesha; proposed for review)
 
 **What changes.** Set (a)'s four released ImageNet ResNet-50s (ℓ2 ε 0, 1, 3 and 5) are measured at three earlier stages, layer3, layer2 and layer1, as week 5 C3 asks. The count is computed on every image × position row, as registered. The TopK error is fitted and scored on a fixed sample of 490,000 rows per stage, the row count of layer4, instead of every row. No rule for set (a)'s layer4, for set (b) or for set (c) changes, and nothing already measured is refitted.
 
