@@ -1,0 +1,266 @@
+[
+  {
+    "epsilon": 0.0,
+    "run": 0,
+    "condition": "standardize",
+    "constant_channels": 44,
+    "k32_error": 3.6112617289738555e-06,
+    "k32_dead_latents": [
+      469,
+      472
+    ]
+  },
+  {
+    "epsilon": 0.0,
+    "run": 1,
+    "condition": "standardize",
+    "constant_channels": 40,
+    "k32_error": 7.0895439798991086e-06,
+    "k32_dead_latents": [
+      470,
+      470
+    ]
+  },
+  {
+    "epsilon": 0.0,
+    "run": 2,
+    "condition": "standardize",
+    "constant_channels": 47,
+    "k32_error": 3.188980030097711e-07,
+    "k32_dead_latents": [
+      443,
+      468
+    ]
+  },
+  {
+    "epsilon": 0.01,
+    "run": 0,
+    "condition": "standardize",
+    "constant_channels": 30,
+    "k32_error": 2.581346135111352e-06,
+    "k32_dead_latents": [
+      436,
+      445
+    ]
+  },
+  {
+    "epsilon": 0.01,
+    "run": 1,
+    "condition": "standardize",
+    "constant_channels": 33,
+    "k32_error": 2.012797561524099e-06,
+    "k32_dead_latents": [
+      452,
+      455
+    ]
+  },
+  {
+    "epsilon": 0.01,
+    "run": 2,
+    "condition": "standardize",
+    "constant_channels": 26,
+    "k32_error": 7.2113737582024316e-06,
+    "k32_dead_latents": [
+      424,
+      424
+    ]
+  },
+  {
+    "epsilon": 0.02,
+    "run": 0,
+    "condition": "standardize",
+    "constant_channels": 17,
+    "k32_error": 6.298801137877649e-06,
+    "k32_dead_latents": [
+      431,
+      435
+    ]
+  },
+  {
+    "epsilon": 0.02,
+    "run": 1,
+    "condition": "standardize",
+    "constant_channels": 23,
+    "k32_error": 6.60981017372072e-06,
+    "k32_dead_latents": [
+      423,
+      433
+    ]
+  },
+  {
+    "epsilon": 0.02,
+    "run": 2,
+    "condition": "standardize",
+    "constant_channels": 15,
+    "k32_error": 2.712474469698229e-05,
+    "k32_dead_latents": [
+      391,
+      377
+    ]
+  },
+  {
+    "epsilon": 0.03,
+    "run": 0,
+    "condition": "standardize",
+    "constant_channels": 12,
+    "k32_error": 3.816355885255587e-05,
+    "k32_dead_latents": [
+      388,
+      355
+    ]
+  },
+  {
+    "epsilon": 0.03,
+    "run": 1,
+    "condition": "standardize",
+    "constant_channels": 21,
+    "k32_error": 6.146795031541066e-06,
+    "k32_dead_latents": [
+      428,
+      426
+    ]
+  },
+  {
+    "epsilon": 0.03,
+    "run": 2,
+    "condition": "standardize",
+    "constant_channels": 9,
+    "k32_error": 4.967660705252909e-05,
+    "k32_dead_latents": [
+      375,
+      339
+    ]
+  },
+  {
+    "epsilon": 0.0,
+    "run": 0,
+    "condition": "rescale",
+    "constant_channels": null,
+    "k32_error": 3.459783671088681e-06,
+    "k32_dead_latents": [
+      471,
+      472
+    ]
+  },
+  {
+    "epsilon": 0.0,
+    "run": 1,
+    "condition": "rescale",
+    "constant_channels": null,
+    "k32_error": 1.6947422079953595e-05,
+    "k32_dead_latents": [
+      480,
+      468
+    ]
+  },
+  {
+    "epsilon": 0.0,
+    "run": 2,
+    "condition": "rescale",
+    "constant_channels": null,
+    "k32_error": 5.265489586749093e-06,
+    "k32_dead_latents": [
+      476,
+      474
+    ]
+  },
+  {
+    "epsilon": 0.01,
+    "run": 0,
+    "condition": "rescale",
+    "constant_channels": null,
+    "k32_error": 1.1285136336977086e-05,
+    "k32_dead_latents": [
+      460,
+      458
+    ]
+  },
+  {
+    "epsilon": 0.01,
+    "run": 1,
+    "condition": "rescale",
+    "constant_channels": null,
+    "k32_error": 1.0093380159920621e-05,
+    "k32_dead_latents": [
+      465,
+      465
+    ]
+  },
+  {
+    "epsilon": 0.01,
+    "run": 2,
+    "condition": "rescale",
+    "constant_channels": null,
+    "k32_error": 4.441506563840632e-05,
+    "k32_dead_latents": [
+      444,
+      444
+    ]
+  },
+  {
+    "epsilon": 0.02,
+    "run": 0,
+    "condition": "rescale",
+    "constant_channels": null,
+    "k32_error": 5.7445986826948434e-05,
+    "k32_dead_latents": [
+      425,
+      438
+    ]
+  },
+  {
+    "epsilon": 0.02,
+    "run": 1,
+    "condition": "rescale",
+    "constant_channels": null,
+    "k32_error": 2.2603427346042776e-05,
+    "k32_dead_latents": [
+      447,
+      447
+    ]
+  },
+  {
+    "epsilon": 0.02,
+    "run": 2,
+    "condition": "rescale",
+    "constant_channels": null,
+    "k32_error": 0.00010460250913066197,
+    "k32_dead_latents": [
+      420,
+      416
+    ]
+  },
+  {
+    "epsilon": 0.03,
+    "run": 0,
+    "condition": "rescale",
+    "constant_channels": null,
+    "k32_error": 0.00010474774094988998,
+    "k32_dead_latents": [
+      421,
+      406
+    ]
+  },
+  {
+    "epsilon": 0.03,
+    "run": 1,
+    "condition": "rescale",
+    "constant_channels": null,
+    "k32_error": 3.4980256356834e-05,
+    "k32_dead_latents": [
+      448,
+      444
+    ]
+  },
+  {
+    "epsilon": 0.03,
+    "run": 2,
+    "condition": "rescale",
+    "constant_channels": null,
+    "k32_error": 0.00011753882730910069,
+    "k32_dead_latents": [
+      411,
+      375
+    ]
+  }
+]
