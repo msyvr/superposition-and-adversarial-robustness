@@ -1,0 +1,65 @@
+{
+  "status": "PROPOSAL_NOT_REGISTERED_NOT_RUNTIME_VALIDATED",
+  "base_source_candidate": "39f96fc4efb1768305da903dd5b76fa0e1fe056f",
+  "registration_commit": null,
+  "registration_marker": null,
+  "execution_source_commit": null,
+  "results_repo": "algoverse-iua/week2-c1-checkpoints",
+  "seeds": [
+    1001,
+    1002
+  ],
+  "stage": "layer4",
+  "images": 10000,
+  "topk_rows": null,
+  "runtime": {
+    "gpu": null,
+    "torch": null,
+    "torchvision": null,
+    "python": null
+  },
+  "count_config": {
+    "l1_lambda": 0.1,
+    "expansion": 4.0,
+    "learning_rate": 0.001,
+    "batch_size": 128,
+    "max_epochs": 800,
+    "patience": 50,
+    "n_fit_rows": 10000
+  },
+  "topk_config": {
+    "expansion": 8,
+    "batch_size": 4096,
+    "learning_rate": 0.0005,
+    "max_epochs": 50,
+    "tolerance": 0.01,
+    "aux_k": 512,
+    "aux_coefficient": 1.0,
+    "stop_early": false
+  },
+  "source_pins": {
+    "scripts/set_a/week9_full_epsilon_execution/measure.py": "fa6fd9bf92b91fbdf79d9c86397212843eccd5c947ec4dd026c4712e02472dcb",
+    "scripts/set_a/week8_full_epsilon_loading/checkpoints.py": "150a67dd9a64c4db0ed0b14e2f2172ecde6ef58d6409e2c0b21529b40e695a90",
+    "scripts/set_a/week8_full_epsilon_loading/checkpoints.json": "7b3411cd87bfc51082f8d380dfe71aaa487ca596752addc50ca5ebd25857ee7f",
+    "scripts/set_a/week8_full_epsilon_protocol/model_card_source.json": "8f396011eaf558f087acd7864f12696f534d41bd12fc892788e893e10bb7216d",
+    "scripts/set_a/week3_c6/set_a_measure.py": "1821da2a1b89fb915e21387f4289cd3cf4faef2ae2b8f065f4454ced058f828c",
+    "scripts/set_a/week3_c6/set_a_stats.py": "90259b7e462f47121fe2cb5ca85725bddbf523f420fa390c00b8791084111490",
+    "scripts/set_a/week3_c5/imagenet_val_subset.csv": "2b5064264686992617c6bfa4fd815e1aee0a5edcb2637195aa980c9195e75b76",
+    "scripts/set_a/week3_c5/imagenet_val_subset.json": "8ab34c8c6b0f5ccc79448e12f7b08ba93de37c04f5223a4adf77d96ee2c0d775",
+    "src/iuha/measures/count.py": "b2c35bf97f66d2c20bdb4733b719c9d3a11d3b373ae1312c4c6868956a4ce02c",
+    "src/iuha/measures/topk.py": "37b96eb6c80d346cedc6c4cb46a5de653424ed56ff29167b361429b2a721f0db",
+    "config.toml": "ac1302946779c118dc8e4ff038ac6f4c9b4de2fcadba6b54ef9ea4d5caaa9507"
+  },
+  "readiness_notes": [
+    "No checkpoint, image, feature, fit or upload executed during adapter preparation.",
+    "Full-series scope approved by mentor in Slack; dated registration and source/runtime freeze remain pending.",
+    "The pinned model card gates 25/26 models at one percentage point; Linf zero is reported ungated. Implementation requires code review.",
+    "The repaired runtime completed a separate CIFAR layer1.1 baseline; real ImageNet adapter preflight remains untested."
+  ],
+  "accuracy_policy": {
+    "published_tolerance_points": 1.0,
+    "images": 10000,
+    "ungated_file": "resnet18_linf_eps0.ckpt",
+    "model_card_sha256": "85e8187ad382adf5253ebd86c43ffab0b34cab15bcdd9c829344b8b365f94f7b"
+  }
+}
