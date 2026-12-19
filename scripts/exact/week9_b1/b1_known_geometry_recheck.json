@@ -1,0 +1,2475 @@
+{
+ "task": "week 9 B1, second check of the known-geometry numbers",
+ "inputs": {
+  "scripts/exact/week2_a1/pentagon_table.csv": {
+   "commit": "39fa9d30893a8fd891db97861ad8da1cfe7a8ade",
+   "sha256": "0a6a618f26f6f232c662857f0aacd546b72b633b0ce9ea6447f9f1302ffc74b3"
+  },
+  "scripts/exact/week2_a1/pentagon_features.csv": {
+   "commit": "39fa9d30893a8fd891db97861ad8da1cfe7a8ade",
+   "sha256": "30c7f19ac8868770ad4232c990ada6c4724d613636b8ac894576a11af0251334"
+  },
+  "scripts/exact/week2_a1/toy_table.csv": {
+   "commit": "39fa9d30893a8fd891db97861ad8da1cfe7a8ade",
+   "sha256": "04a1263413d7e367bdc9ff1fb0ad2a23edfa10d1a027be4484e155b667ea2cb4"
+  },
+  "scripts/exact/week2_a1/toy_features.csv": {
+   "commit": "39fa9d30893a8fd891db97861ad8da1cfe7a8ade",
+   "sha256": "6b77cb392ef05a57b1351084785161fe91c8115e7c2898ff9f93a5498f860fe9"
+  },
+  "scripts/exact/week2_a1/summary.json": {
+   "commit": "39fa9d30893a8fd891db97861ad8da1cfe7a8ade",
+   "sha256": "3a781d3028371d99786699754ef935fe7e5437475b93fb49040c4d51cfb4b278"
+  },
+  "scripts/exact/week3_a1/figure1.csv": {
+   "commit": "39fa9d30893a8fd891db97861ad8da1cfe7a8ade",
+   "sha256": "a33e5bdcb6cb83f1e483a7c11a0df193e22d229a86d2c87a2dfdf1c8b03bfe0a"
+  },
+  "scripts/exact/week3_a1/fit_records.json": {
+   "commit": "39fa9d30893a8fd891db97861ad8da1cfe7a8ade",
+   "sha256": "495bca53020689be798d04b21b838e7b47984f3313379eb65863203aca32ea4f"
+  }
+ },
+ "toy_checkpoint": {
+  "file": "s29_r01.npz",
+  "sha256": "65293342321babcf6baff0c31bf4c7eaf4083f56b80667ac2fd9a17b3ec6599e"
+ },
+ "tolerance": {
+  "absolute": 1e-12,
+  "relative": 1e-09
+ },
+ "pentagon": {
+  "angle_offsets_degrees": [
+   -9.960032653229051,
+   -4.589805234485739,
+   -6.695380189585762,
+   -1.3804780449141285,
+   5.00456106517194
+  ],
+  "drop_column_one_based": 1,
+  "base_mean_code_norm": 0.44397454141570925,
+  "risks": {
+   "base": [
+    0.5293219226714386,
+    0.5008831707886493,
+    0.4998701267096978,
+    0.6263570585481544
+   ],
+   "scale": [
+    0.5008831707886493,
+    0.4998701267096978,
+    0.6263570585481544,
+    1.0290284134864653
+   ],
+   "rotation": [
+    0.39836052650759574,
+    0.3963227929058987,
+    0.4467701426284412,
+    0.6187004251067342
+   ],
+   "drop": [
+    0.43250314874076673,
+    0.43345333042261863,
+    0.4601539769685855,
+    0.6033144387998327
+   ]
+  },
+  "readouts": {
+   "base": {
+    "energy": 2.0,
+    "fpd": 1.0,
+    "squared_dot_interference": 0.06068313733703151,
+    "fixed_energy_interference": 0.37926960835644685,
+    "stored_count": 5
+   },
+   "scale": {
+    "energy": 0.5,
+    "fpd": 0.25,
+    "squared_dot_interference": 0.0037926960835644695,
+    "fixed_energy_interference": 0.37926960835644685,
+    "stored_count": 0
+   },
+   "rotation": {
+    "energy": 2.0,
+    "fpd": 1.0,
+    "squared_dot_interference": 0.059999999999999984,
+    "fixed_energy_interference": 0.37499999999999983,
+    "stored_count": 5
+   },
+   "drop": {
+    "energy": 1.6,
+    "fpd": 0.8,
+    "squared_dot_interference": 0.03574245792293873,
+    "fixed_energy_interference": 0.3490474406536985,
+    "stored_count": 4
+   }
+  }
+ },
+ "toy": {
+  "drop_column_one_based": 83,
+  "frame_potential_bound": 474.80292998961386,
+  "monte_carlo": {
+   "seed": 2026121901,
+   "samples": 100000,
+   "risks": {
+    "base": [
+     10.13891,
+     11.88574,
+     17.13658,
+     26.84863
+    ],
+    "scale": [
+     11.88574,
+     17.13658,
+     26.84863,
+     36.65045
+    ],
+    "drop": [
+     10.04228,
+     11.77895,
+     17.00296,
+     26.6556
+    ]
+   },
+   "standard_errors": {
+    "base": [
+     0.01332286437318008,
+     0.013129812277550066,
+     0.01263674229809879,
+     0.012467538876067571
+    ],
+    "scale": [
+     0.013129812277550066,
+     0.01263674229809879,
+     0.012467538876067571,
+     0.012062806600788676
+    ],
+    "drop": [
+     0.013219934632316334,
+     0.013046722620823646,
+     0.012584700875704645,
+     0.012434147838928277
+    ]
+   }
+  },
+  "readouts": {
+   "base": {
+    "energy": 97.4477223940728,
+    "fpd": 4.8723861197036396,
+    "squared_dot_interference": 0.038157420672702835,
+    "fixed_energy_interference": 0.04018237700590592,
+    "stored_count": 98
+   },
+   "scale": {
+    "energy": 24.3619305985182,
+    "fpd": 1.2180965299259099,
+    "squared_dot_interference": 0.002384838792043927,
+    "fixed_energy_interference": 0.04018237700590592,
+    "stored_count": 49
+   },
+   "rotation": {
+    "energy": 97.4477223940728,
+    "fpd": 4.8723861197036396,
+    "squared_dot_interference": 0.03814959620726752,
+    "fixed_energy_interference": 0.04017413730797957,
+    "stored_count": 98
+   },
+   "drop": {
+    "energy": 96.64093053945075,
+    "fpd": 4.832046526972538,
+    "squared_dot_interference": 0.03749607760811313,
+    "fixed_energy_interference": 0.04014797391505735,
+    "stored_count": 97
+   }
+  }
+ },
+ "not_checked": [
+  "The rotated toy code's weights are not committed, so its readouts are checked against the values a tight frame with the base's column norms must have, and its risk row is not checked.",
+  "The trained toy's risks are replayed on the registered draws, and run again with another seed. The second run agrees within sampling error only (5 combined standard errors); its twelve comparisons share one set of draws, so they are close to one comparison. Both runs set the noise from the registered base mean code norm, which is checked by an estimate, not recomputed from week 2 B1's inputs.",
+  "The 80 autoencoder fits are not refitted: figure 1's fitted rows are recomputed from the fit records."
+ ],
+ "checks": [
+  {
+   "group": "pentagon readouts",
+   "name": "pentagon base energy",
+   "recomputed": 2.0,
+   "recorded": 2.0,
+   "abs_diff": 0.0,
+   "allowed": 2.001e-09,
+   "ok": true
+  },
+  {
+   "group": "pentagon readouts",
+   "name": "pentagon base fpd",
+   "recomputed": 1.0,
+   "recorded": 1.0,
+   "abs_diff": 0.0,
+   "allowed": 1.0010000000000002e-09,
+   "ok": true
+  },
+  {
+   "group": "pentagon readouts",
+   "name": "pentagon base squared_dot_interference",
+   "recomputed": 0.06068313733703151,
+   "recorded": 0.060683137337031526,
+   "abs_diff": 1.3877787807814457e-17,
+   "allowed": 6.168313733703153e-11,
+   "ok": true
+  },
+  {
+   "group": "pentagon readouts",
+   "name": "pentagon base fixed_energy_interference",
+   "recomputed": 0.37926960835644685,
+   "recorded": 0.37926960835644696,
+   "abs_diff": 1.1102230246251565e-16,
+   "allowed": 3.8026960835644697e-10,
+   "ok": true
+  },
+  {
+   "group": "pentagon readouts",
+   "name": "pentagon base stored_count",
+   "recomputed": 5,
+   "recorded": 5,
+   "abs_diff": 0.0,
+   "allowed": 5.001e-09,
+   "ok": true
+  },
+  {
+   "group": "pentagon readouts",
+   "name": "pentagon base mean M",
+   "recomputed": 0.6312629115019032,
+   "recorded": 0.6312629115019032,
+   "abs_diff": 0.0,
+   "allowed": 6.322629115019032e-10,
+   "ok": true
+  },
+  {
+   "group": "pentagon readouts",
+   "name": "pentagon scale energy",
+   "recomputed": 0.5,
+   "recorded": 0.5,
+   "abs_diff": 0.0,
+   "allowed": 5.01e-10,
+   "ok": true
+  },
+  {
+   "group": "pentagon readouts",
+   "name": "pentagon scale fpd",
+   "recomputed": 0.25,
+   "recorded": 0.25,
+   "abs_diff": 0.0,
+   "allowed": 2.51e-10,
+   "ok": true
+  },
+  {
+   "group": "pentagon readouts",
+   "name": "pentagon scale squared_dot_interference",
+   "recomputed": 0.0037926960835644695,
+   "recorded": 0.0037926960835644704,
+   "abs_diff": 8.673617379884035e-19,
+   "allowed": 4.792696083564471e-12,
+   "ok": true
+  },
+  {
+   "group": "pentagon readouts",
+   "name": "pentagon scale fixed_energy_interference",
+   "recomputed": 0.37926960835644685,
+   "recorded": 0.37926960835644696,
+   "abs_diff": 1.1102230246251565e-16,
+   "allowed": 3.8026960835644697e-10,
+   "ok": true
+  },
+  {
+   "group": "pentagon readouts",
+   "name": "pentagon scale stored_count",
+   "recomputed": 0,
+   "recorded": 0,
+   "abs_diff": 0.0,
+   "allowed": 1e-12,
+   "ok": true
+  },
+  {
+   "group": "pentagon readouts",
+   "name": "pentagon scale mean M",
+   "recomputed": 0.6312629115019032,
+   "recorded": 0.6312629115019032,
+   "abs_diff": 0.0,
+   "allowed": 6.322629115019032e-10,
+   "ok": true
+  },
+  {
+   "group": "pentagon readouts",
+   "name": "pentagon rotation energy",
+   "recomputed": 2.0,
+   "recorded": 2.0,
+   "abs_diff": 0.0,
+   "allowed": 2.001e-09,
+   "ok": true
+  },
+  {
+   "group": "pentagon readouts",
+   "name": "pentagon rotation fpd",
+   "recomputed": 1.0,
+   "recorded": 1.0,
+   "abs_diff": 0.0,
+   "allowed": 1.0010000000000002e-09,
+   "ok": true
+  },
+  {
+   "group": "pentagon readouts",
+   "name": "pentagon rotation squared_dot_interference",
+   "recomputed": 0.059999999999999984,
+   "recorded": 0.06000000000000001,
+   "abs_diff": 2.7755575615628914e-17,
+   "allowed": 6.100000000000001e-11,
+   "ok": true
+  },
+  {
+   "group": "pentagon readouts",
+   "name": "pentagon rotation fixed_energy_interference",
+   "recomputed": 0.37499999999999983,
+   "recorded": 0.375,
+   "abs_diff": 1.6653345369377348e-16,
+   "allowed": 3.7600000000000005e-10,
+   "ok": true
+  },
+  {
+   "group": "pentagon readouts",
+   "name": "pentagon rotation stored_count",
+   "recomputed": 5,
+   "recorded": 5,
+   "abs_diff": 0.0,
+   "allowed": 5.001e-09,
+   "ok": true
+  },
+  {
+   "group": "pentagon readouts",
+   "name": "pentagon rotation mean M",
+   "recomputed": 0.6324555320336758,
+   "recorded": 0.6324555320336758,
+   "abs_diff": 0.0,
+   "allowed": 6.334555320336758e-10,
+   "ok": true
+  },
+  {
+   "group": "pentagon readouts",
+   "name": "pentagon drop energy",
+   "recomputed": 1.6,
+   "recorded": 1.6,
+   "abs_diff": 0.0,
+   "allowed": 1.6010000000000004e-09,
+   "ok": true
+  },
+  {
+   "group": "pentagon readouts",
+   "name": "pentagon drop fpd",
+   "recomputed": 0.8,
+   "recorded": 0.8,
+   "abs_diff": 0.0,
+   "allowed": 8.010000000000001e-10,
+   "ok": true
+  },
+  {
+   "group": "pentagon readouts",
+   "name": "pentagon drop squared_dot_interference",
+   "recomputed": 0.03574245792293873,
+   "recorded": 0.03574245792293873,
+   "abs_diff": 0.0,
+   "allowed": 3.6742457922938734e-11,
+   "ok": true
+  },
+  {
+   "group": "pentagon readouts",
+   "name": "pentagon drop fixed_energy_interference",
+   "recomputed": 0.3490474406536985,
+   "recorded": 0.3490474406536985,
+   "abs_diff": 0.0,
+   "allowed": 3.500474406536985e-10,
+   "ok": true
+  },
+  {
+   "group": "pentagon readouts",
+   "name": "pentagon drop stored_count",
+   "recomputed": 4,
+   "recorded": 4,
+   "abs_diff": 0.0,
+   "allowed": 4.0010000000000006e-09,
+   "ok": true
+  },
+  {
+   "group": "pentagon readouts",
+   "name": "pentagon drop mean M",
+   "recomputed": 0.6905184090510506,
+   "recorded": 0.6905184090510506,
+   "abs_diff": 0.0,
+   "allowed": 6.915184090510506e-10,
+   "ok": true
+  },
+  {
+   "group": "pentagon risk",
+   "name": "pentagon base mean code norm",
+   "recomputed": 0.44397454141570925,
+   "recorded": 0.4439745414157093,
+   "abs_diff": 5.551115123125783e-17,
+   "allowed": 4.449745414157093e-10,
+   "ok": true
+  },
+  {
+   "group": "pentagon risk",
+   "name": "pentagon base risk at noise 0.05",
+   "recomputed": 0.5293219226714386,
+   "recorded": 0.5293219226714386,
+   "abs_diff": 0.0,
+   "allowed": 5.303219226714387e-10,
+   "ok": true
+  },
+  {
+   "group": "pentagon risk",
+   "name": "pentagon base risk at noise 0.1",
+   "recomputed": 0.5008831707886493,
+   "recorded": 0.5008831707886493,
+   "abs_diff": 0.0,
+   "allowed": 5.018831707886493e-10,
+   "ok": true
+  },
+  {
+   "group": "pentagon risk",
+   "name": "pentagon base risk at noise 0.2",
+   "recomputed": 0.4998701267096978,
+   "recorded": 0.4998701267096979,
+   "abs_diff": 5.551115123125783e-17,
+   "allowed": 5.008701267096979e-10,
+   "ok": true
+  },
+  {
+   "group": "pentagon risk",
+   "name": "pentagon base risk at noise 0.4",
+   "recomputed": 0.6263570585481544,
+   "recorded": 0.6263570585481544,
+   "abs_diff": 0.0,
+   "allowed": 6.273570585481544e-10,
+   "ok": true
+  },
+  {
+   "group": "pentagon risk",
+   "name": "pentagon scale risk at noise 0.05",
+   "recomputed": 0.5008831707886493,
+   "recorded": 0.5008831707886493,
+   "abs_diff": 0.0,
+   "allowed": 5.018831707886493e-10,
+   "ok": true
+  },
+  {
+   "group": "pentagon risk",
+   "name": "pentagon scale risk at noise 0.1",
+   "recomputed": 0.4998701267096978,
+   "recorded": 0.4998701267096979,
+   "abs_diff": 5.551115123125783e-17,
+   "allowed": 5.008701267096979e-10,
+   "ok": true
+  },
+  {
+   "group": "pentagon risk",
+   "name": "pentagon scale risk at noise 0.2",
+   "recomputed": 0.6263570585481544,
+   "recorded": 0.6263570585481544,
+   "abs_diff": 0.0,
+   "allowed": 6.273570585481544e-10,
+   "ok": true
+  },
+  {
+   "group": "pentagon risk",
+   "name": "pentagon scale risk at noise 0.4",
+   "recomputed": 1.0290284134864653,
+   "recorded": 1.0290284134864656,
+   "abs_diff": 2.220446049250313e-16,
+   "allowed": 1.0300284134864657e-09,
+   "ok": true
+  },
+  {
+   "group": "pentagon risk",
+   "name": "pentagon rotation risk at noise 0.05",
+   "recomputed": 0.39836052650759574,
+   "recorded": 0.39836052650759574,
+   "abs_diff": 0.0,
+   "allowed": 3.993605265075958e-10,
+   "ok": true
+  },
+  {
+   "group": "pentagon risk",
+   "name": "pentagon rotation risk at noise 0.1",
+   "recomputed": 0.3963227929058987,
+   "recorded": 0.39632279290589867,
+   "abs_diff": 5.551115123125783e-17,
+   "allowed": 3.973227929058987e-10,
+   "ok": true
+  },
+  {
+   "group": "pentagon risk",
+   "name": "pentagon rotation risk at noise 0.2",
+   "recomputed": 0.4467701426284412,
+   "recorded": 0.44677014262844134,
+   "abs_diff": 1.1102230246251565e-16,
+   "allowed": 4.4777014262844136e-10,
+   "ok": true
+  },
+  {
+   "group": "pentagon risk",
+   "name": "pentagon rotation risk at noise 0.4",
+   "recomputed": 0.6187004251067342,
+   "recorded": 0.6187004251067342,
+   "abs_diff": 0.0,
+   "allowed": 6.197004251067342e-10,
+   "ok": true
+  },
+  {
+   "group": "pentagon risk",
+   "name": "pentagon drop risk at noise 0.05",
+   "recomputed": 0.43250314874076673,
+   "recorded": 0.4325031487407668,
+   "abs_diff": 5.551115123125783e-17,
+   "allowed": 4.335031487407668e-10,
+   "ok": true
+  },
+  {
+   "group": "pentagon risk",
+   "name": "pentagon drop risk at noise 0.1",
+   "recomputed": 0.43345333042261863,
+   "recorded": 0.43345333042261874,
+   "abs_diff": 1.1102230246251565e-16,
+   "allowed": 4.3445333042261876e-10,
+   "ok": true
+  },
+  {
+   "group": "pentagon risk",
+   "name": "pentagon drop risk at noise 0.2",
+   "recomputed": 0.4601539769685855,
+   "recorded": 0.46015397696858557,
+   "abs_diff": 5.551115123125783e-17,
+   "allowed": 4.611539769685856e-10,
+   "ok": true
+  },
+  {
+   "group": "pentagon risk",
+   "name": "pentagon drop risk at noise 0.4",
+   "recomputed": 0.6033144387998327,
+   "recorded": 0.6033144387998328,
+   "abs_diff": 1.1102230246251565e-16,
+   "allowed": 6.043144387998329e-10,
+   "ok": true
+  },
+  {
+   "group": "pentagon features",
+   "name": "pentagon base column norms, largest difference",
+   "recomputed": 0.0,
+   "recorded": 0.0,
+   "abs_diff": 0.0,
+   "allowed": 1.0010000000000002e-09,
+   "ok": true
+  },
+  {
+   "group": "pentagon features",
+   "name": "pentagon base per-feature M, largest difference",
+   "recomputed": 0.0,
+   "recorded": 0.0,
+   "abs_diff": 0.0,
+   "allowed": 1.0010000000000002e-09,
+   "ok": true
+  },
+  {
+   "group": "pentagon features",
+   "name": "pentagon base features with M undefined",
+   "recomputed": 0,
+   "recorded": 0,
+   "abs_diff": 0.0,
+   "allowed": 1e-12,
+   "ok": true
+  },
+  {
+   "group": "pentagon features",
+   "name": "pentagon scale column norms, largest difference",
+   "recomputed": 0.0,
+   "recorded": 0.0,
+   "abs_diff": 0.0,
+   "allowed": 1.0010000000000002e-09,
+   "ok": true
+  },
+  {
+   "group": "pentagon features",
+   "name": "pentagon scale per-feature M, largest difference",
+   "recomputed": 0.0,
+   "recorded": 0.0,
+   "abs_diff": 0.0,
+   "allowed": 1.0010000000000002e-09,
+   "ok": true
+  },
+  {
+   "group": "pentagon features",
+   "name": "pentagon scale features with M undefined",
+   "recomputed": 0,
+   "recorded": 0,
+   "abs_diff": 0.0,
+   "allowed": 1e-12,
+   "ok": true
+  },
+  {
+   "group": "pentagon features",
+   "name": "pentagon rotation column norms, largest difference",
+   "recomputed": 0.0,
+   "recorded": 0.0,
+   "abs_diff": 0.0,
+   "allowed": 1.0010000000000002e-09,
+   "ok": true
+  },
+  {
+   "group": "pentagon features",
+   "name": "pentagon rotation per-feature M, largest difference",
+   "recomputed": 0.0,
+   "recorded": 0.0,
+   "abs_diff": 0.0,
+   "allowed": 1.0010000000000002e-09,
+   "ok": true
+  },
+  {
+   "group": "pentagon features",
+   "name": "pentagon rotation features with M undefined",
+   "recomputed": 0,
+   "recorded": 0,
+   "abs_diff": 0.0,
+   "allowed": 1e-12,
+   "ok": true
+  },
+  {
+   "group": "pentagon features",
+   "name": "pentagon drop column norms, largest difference",
+   "recomputed": 0.0,
+   "recorded": 0.0,
+   "abs_diff": 0.0,
+   "allowed": 1.0010000000000002e-09,
+   "ok": true
+  },
+  {
+   "group": "pentagon features",
+   "name": "pentagon drop per-feature M, largest difference",
+   "recomputed": 0.0,
+   "recorded": 0.0,
+   "abs_diff": 0.0,
+   "allowed": 1.0010000000000002e-09,
+   "ok": true
+  },
+  {
+   "group": "pentagon features",
+   "name": "pentagon drop features with M undefined",
+   "recomputed": 1,
+   "recorded": 1,
+   "abs_diff": 0.0,
+   "allowed": 1.0010000000000002e-09,
+   "ok": true
+  },
+  {
+   "group": "figure 1 exact rows",
+   "name": "pentagon scale fpd base_value",
+   "recomputed": 1.0,
+   "recorded": 1.0,
+   "abs_diff": 0.0,
+   "allowed": 1.0010000000000002e-09,
+   "ok": true
+  },
+  {
+   "group": "figure 1 exact rows",
+   "name": "pentagon scale fpd changed_value",
+   "recomputed": 0.25,
+   "recorded": 0.25,
+   "abs_diff": 0.0,
+   "allowed": 2.51e-10,
+   "ok": true
+  },
+  {
+   "group": "figure 1 exact rows",
+   "name": "pentagon scale fpd change_minus_base",
+   "recomputed": -0.75,
+   "recorded": -0.75,
+   "abs_diff": 0.0,
+   "allowed": 7.510000000000001e-10,
+   "ok": true
+  },
+  {
+   "group": "figure 1 exact rows",
+   "name": "pentagon scale squared_dot_interference base_value",
+   "recomputed": 0.06068313733703151,
+   "recorded": 0.060683137337031526,
+   "abs_diff": 1.3877787807814457e-17,
+   "allowed": 6.168313733703153e-11,
+   "ok": true
+  },
+  {
+   "group": "figure 1 exact rows",
+   "name": "pentagon scale squared_dot_interference changed_value",
+   "recomputed": 0.0037926960835644695,
+   "recorded": 0.0037926960835644704,
+   "abs_diff": 8.673617379884035e-19,
+   "allowed": 4.792696083564471e-12,
+   "ok": true
+  },
+  {
+   "group": "figure 1 exact rows",
+   "name": "pentagon scale squared_dot_interference change_minus_base",
+   "recomputed": -0.05689044125346704,
+   "recorded": -0.05689044125346705,
+   "abs_diff": 1.3877787807814457e-17,
+   "allowed": 5.789044125346706e-11,
+   "ok": true
+  },
+  {
+   "group": "figure 1 exact rows",
+   "name": "pentagon scale fixed_energy_interference base_value",
+   "recomputed": 0.37926960835644685,
+   "recorded": 0.37926960835644696,
+   "abs_diff": 1.1102230246251565e-16,
+   "allowed": 3.8026960835644697e-10,
+   "ok": true
+  },
+  {
+   "group": "figure 1 exact rows",
+   "name": "pentagon scale fixed_energy_interference changed_value",
+   "recomputed": 0.37926960835644685,
+   "recorded": 0.37926960835644696,
+   "abs_diff": 1.1102230246251565e-16,
+   "allowed": 3.8026960835644697e-10,
+   "ok": true
+  },
+  {
+   "group": "figure 1 exact rows",
+   "name": "pentagon scale fixed_energy_interference change_minus_base",
+   "recomputed": 0.0,
+   "recorded": 0.0,
+   "abs_diff": 0.0,
+   "allowed": 1e-12,
+   "ok": true
+  },
+  {
+   "group": "figure 1 exact rows",
+   "name": "pentagon rotation fpd base_value",
+   "recomputed": 1.0,
+   "recorded": 1.0,
+   "abs_diff": 0.0,
+   "allowed": 1.0010000000000002e-09,
+   "ok": true
+  },
+  {
+   "group": "figure 1 exact rows",
+   "name": "pentagon rotation fpd changed_value",
+   "recomputed": 1.0,
+   "recorded": 1.0,
+   "abs_diff": 0.0,
+   "allowed": 1.0010000000000002e-09,
+   "ok": true
+  },
+  {
+   "group": "figure 1 exact rows",
+   "name": "pentagon rotation fpd change_minus_base",
+   "recomputed": 0.0,
+   "recorded": 0.0,
+   "abs_diff": 0.0,
+   "allowed": 1e-12,
+   "ok": true
+  },
+  {
+   "group": "figure 1 exact rows",
+   "name": "pentagon rotation squared_dot_interference base_value",
+   "recomputed": 0.06068313733703151,
+   "recorded": 0.060683137337031526,
+   "abs_diff": 1.3877787807814457e-17,
+   "allowed": 6.168313733703153e-11,
+   "ok": true
+  },
+  {
+   "group": "figure 1 exact rows",
+   "name": "pentagon rotation squared_dot_interference changed_value",
+   "recomputed": 0.059999999999999984,
+   "recorded": 0.06000000000000001,
+   "abs_diff": 2.7755575615628914e-17,
+   "allowed": 6.100000000000001e-11,
+   "ok": true
+  },
+  {
+   "group": "figure 1 exact rows",
+   "name": "pentagon rotation squared_dot_interference change_minus_base",
+   "recomputed": -0.000683137337031528,
+   "recorded": -0.0006831373370315141,
+   "abs_diff": 1.3877787807814457e-17,
+   "allowed": 1.6831373370315142e-12,
+   "ok": true
+  },
+  {
+   "group": "figure 1 exact rows",
+   "name": "pentagon rotation fixed_energy_interference base_value",
+   "recomputed": 0.37926960835644685,
+   "recorded": 0.37926960835644696,
+   "abs_diff": 1.1102230246251565e-16,
+   "allowed": 3.8026960835644697e-10,
+   "ok": true
+  },
+  {
+   "group": "figure 1 exact rows",
+   "name": "pentagon rotation fixed_energy_interference changed_value",
+   "recomputed": 0.37499999999999983,
+   "recorded": 0.375,
+   "abs_diff": 1.6653345369377348e-16,
+   "allowed": 3.7600000000000005e-10,
+   "ok": true
+  },
+  {
+   "group": "figure 1 exact rows",
+   "name": "pentagon rotation fixed_energy_interference change_minus_base",
+   "recomputed": -0.004269608356447019,
+   "recorded": -0.004269608356446963,
+   "abs_diff": 5.551115123125783e-17,
+   "allowed": 5.269608356446963e-12,
+   "ok": true
+  },
+  {
+   "group": "figure 1 exact rows",
+   "name": "pentagon drop fpd base_value",
+   "recomputed": 1.0,
+   "recorded": 1.0,
+   "abs_diff": 0.0,
+   "allowed": 1.0010000000000002e-09,
+   "ok": true
+  },
+  {
+   "group": "figure 1 exact rows",
+   "name": "pentagon drop fpd changed_value",
+   "recomputed": 0.8,
+   "recorded": 0.8,
+   "abs_diff": 0.0,
+   "allowed": 8.010000000000001e-10,
+   "ok": true
+  },
+  {
+   "group": "figure 1 exact rows",
+   "name": "pentagon drop fpd change_minus_base",
+   "recomputed": -0.19999999999999996,
+   "recorded": -0.19999999999999996,
+   "abs_diff": 0.0,
+   "allowed": 2.0099999999999995e-10,
+   "ok": true
+  },
+  {
+   "group": "figure 1 exact rows",
+   "name": "pentagon drop squared_dot_interference base_value",
+   "recomputed": 0.06068313733703151,
+   "recorded": 0.060683137337031526,
+   "abs_diff": 1.3877787807814457e-17,
+   "allowed": 6.168313733703153e-11,
+   "ok": true
+  },
+  {
+   "group": "figure 1 exact rows",
+   "name": "pentagon drop squared_dot_interference changed_value",
+   "recomputed": 0.03574245792293873,
+   "recorded": 0.03574245792293873,
+   "abs_diff": 0.0,
+   "allowed": 3.6742457922938734e-11,
+   "ok": true
+  },
+  {
+   "group": "figure 1 exact rows",
+   "name": "pentagon drop squared_dot_interference change_minus_base",
+   "recomputed": -0.02494067941409278,
+   "recorded": -0.024940679414092795,
+   "abs_diff": 1.3877787807814457e-17,
+   "allowed": 2.5940679414092797e-11,
+   "ok": true
+  },
+  {
+   "group": "figure 1 exact rows",
+   "name": "pentagon drop fixed_energy_interference base_value",
+   "recomputed": 0.37926960835644685,
+   "recorded": 0.37926960835644696,
+   "abs_diff": 1.1102230246251565e-16,
+   "allowed": 3.8026960835644697e-10,
+   "ok": true
+  },
+  {
+   "group": "figure 1 exact rows",
+   "name": "pentagon drop fixed_energy_interference changed_value",
+   "recomputed": 0.3490474406536985,
+   "recorded": 0.3490474406536985,
+   "abs_diff": 0.0,
+   "allowed": 3.500474406536985e-10,
+   "ok": true
+  },
+  {
+   "group": "figure 1 exact rows",
+   "name": "pentagon drop fixed_energy_interference change_minus_base",
+   "recomputed": -0.030222167702748326,
+   "recorded": -0.030222167702748437,
+   "abs_diff": 1.1102230246251565e-16,
+   "allowed": 3.122216770274844e-11,
+   "ok": true
+  },
+  {
+   "group": "pentagon code",
+   "name": "pentagon dropped column (one-based)",
+   "recomputed": 1,
+   "recorded": 1,
+   "abs_diff": 0.0,
+   "allowed": 1.0010000000000002e-09,
+   "ok": true
+  },
+  {
+   "group": "pentagon code",
+   "name": "pentagon angle offsets (degrees)",
+   "recomputed": [
+    -9.960032653229051,
+    -4.589805234485739,
+    -6.695380189585762,
+    -1.3804780449141285,
+    5.00456106517194
+   ],
+   "recorded": [
+    -9.960032653229053,
+    -4.58980523448574,
+    -6.695380189585762,
+    -1.3804780449141276,
+    5.00456106517194
+   ],
+   "abs_diff": 1.7763568394002505e-15,
+   "allowed": 9.961032653229054e-09,
+   "ok": true
+  },
+  {
+   "group": "risk scale identity",
+   "name": "pentagon shrunk risk at 0.05 against base risk at 0.1",
+   "recomputed": 0.5008831707886493,
+   "recorded": 0.5008831707886493,
+   "abs_diff": 0.0,
+   "allowed": 5.018831707886493e-10,
+   "ok": true
+  },
+  {
+   "group": "risk scale identity",
+   "name": "pentagon shrunk risk at 0.1 against base risk at 0.2",
+   "recomputed": 0.4998701267096979,
+   "recorded": 0.4998701267096979,
+   "abs_diff": 0.0,
+   "allowed": 5.008701267096979e-10,
+   "ok": true
+  },
+  {
+   "group": "risk scale identity",
+   "name": "pentagon shrunk risk at 0.2 against base risk at 0.4",
+   "recomputed": 0.6263570585481544,
+   "recorded": 0.6263570585481544,
+   "abs_diff": 0.0,
+   "allowed": 6.273570585481544e-10,
+   "ok": true
+  },
+  {
+   "group": "risk scale identity",
+   "name": "toy shrunk risk at 0.05 against base risk at 0.1",
+   "recomputed": 11.9188,
+   "recorded": 11.9188,
+   "abs_diff": 0.0,
+   "allowed": 1.19198e-08,
+   "ok": true
+  },
+  {
+   "group": "risk scale identity",
+   "name": "toy shrunk risk at 0.1 against base risk at 0.2",
+   "recomputed": 17.17197,
+   "recorded": 17.17197,
+   "abs_diff": 0.0,
+   "allowed": 1.7172970000000005e-08,
+   "ok": true
+  },
+  {
+   "group": "risk scale identity",
+   "name": "toy shrunk risk at 0.2 against base risk at 0.4",
+   "recomputed": 26.8696,
+   "recorded": 26.8696,
+   "abs_diff": 0.0,
+   "allowed": 2.68706e-08,
+   "ok": true
+  },
+  {
+   "group": "figure 1 fits",
+   "name": "pentagon drop effective_count base_value",
+   "recomputed": 3.9884791577030994,
+   "recorded": 3.9884791577030994,
+   "abs_diff": 0.0,
+   "allowed": 3.9894791577030995e-09,
+   "ok": true
+  },
+  {
+   "group": "figure 1 fits",
+   "name": "pentagon drop effective_count changed_value",
+   "recomputed": 3.866115637195038,
+   "recorded": 3.866115637195038,
+   "abs_diff": 0.0,
+   "allowed": 3.867115637195039e-09,
+   "ok": true
+  },
+  {
+   "group": "figure 1 fits",
+   "name": "pentagon drop effective_count change_minus_base",
+   "recomputed": -0.12236352050806154,
+   "recorded": -0.12236352050806154,
+   "abs_diff": 0.0,
+   "allowed": 1.2336352050806154e-10,
+   "ok": true
+  },
+  {
+   "group": "figure 1 fits",
+   "name": "pentagon drop effective_count same-seed differences",
+   "recomputed": [
+    -0.1482800392799275,
+    -0.012874772840722581,
+    -0.14008609047481757,
+    -0.1615991798887917,
+    -0.14897752005605103
+   ],
+   "recorded": [
+    -0.1482800392799275,
+    -0.012874772840722581,
+    -0.14008609047481757,
+    -0.1615991798887917,
+    -0.14897752005605103
+   ],
+   "abs_diff": 0.0,
+   "allowed": 1.625991798887917e-10,
+   "ok": true
+  },
+  {
+   "group": "figure 1 fits",
+   "name": "pentagon drop normalized_topk_error base_value",
+   "recomputed": 0.027373523999851407,
+   "recorded": 0.027373523999851407,
+   "abs_diff": 0.0,
+   "allowed": 2.8373523999851408e-11,
+   "ok": true
+  },
+  {
+   "group": "figure 1 fits",
+   "name": "pentagon drop normalized_topk_error changed_value",
+   "recomputed": 0.03507260306834413,
+   "recorded": 0.03507260306834413,
+   "abs_diff": 0.0,
+   "allowed": 3.607260306834413e-11,
+   "ok": true
+  },
+  {
+   "group": "figure 1 fits",
+   "name": "pentagon drop normalized_topk_error change_minus_base",
+   "recomputed": 0.007699079068492723,
+   "recorded": 0.007699079068492723,
+   "abs_diff": 0.0,
+   "allowed": 8.699079068492724e-12,
+   "ok": true
+  },
+  {
+   "group": "figure 1 fits",
+   "name": "pentagon drop normalized_topk_error same-seed differences",
+   "recomputed": [
+    0.016199903566536403,
+    -0.009991915246891477,
+    -0.004697733265480383,
+    0.027412349940097225,
+    0.009572790348201844
+   ],
+   "recorded": [
+    0.016199903566536403,
+    -0.009991915246891477,
+    -0.004697733265480383,
+    0.027412349940097225,
+    0.009572790348201844
+   ],
+   "abs_diff": 0.0,
+   "allowed": 2.8412349940097226e-11,
+   "ok": true
+  },
+  {
+   "group": "figure 1 fits",
+   "name": "pentagon rotation effective_count base_value",
+   "recomputed": 3.9884791577030994,
+   "recorded": 3.9884791577030994,
+   "abs_diff": 0.0,
+   "allowed": 3.9894791577030995e-09,
+   "ok": true
+  },
+  {
+   "group": "figure 1 fits",
+   "name": "pentagon rotation effective_count changed_value",
+   "recomputed": 4.395712209720545,
+   "recorded": 4.395712209720545,
+   "abs_diff": 0.0,
+   "allowed": 4.396712209720546e-09,
+   "ok": true
+  },
+  {
+   "group": "figure 1 fits",
+   "name": "pentagon rotation effective_count change_minus_base",
+   "recomputed": 0.4072330520174461,
+   "recorded": 0.4072330520174461,
+   "abs_diff": 0.0,
+   "allowed": 4.082330520174461e-10,
+   "ok": true
+  },
+  {
+   "group": "figure 1 fits",
+   "name": "pentagon rotation effective_count same-seed differences",
+   "recomputed": [
+    1.0259339793079216,
+    0.9797778999629818,
+    0.011333249581893856,
+    0.006837478556995791,
+    0.012282652677435113
+   ],
+   "recorded": [
+    1.0259339793079216,
+    0.9797778999629818,
+    0.011333249581893856,
+    0.006837478556995791,
+    0.012282652677435113
+   ],
+   "abs_diff": 0.0,
+   "allowed": 1.0269339793079218e-09,
+   "ok": true
+  },
+  {
+   "group": "figure 1 fits",
+   "name": "pentagon rotation normalized_topk_error base_value",
+   "recomputed": 0.027373523999851407,
+   "recorded": 0.027373523999851407,
+   "abs_diff": 0.0,
+   "allowed": 2.8373523999851408e-11,
+   "ok": true
+  },
+  {
+   "group": "figure 1 fits",
+   "name": "pentagon rotation normalized_topk_error changed_value",
+   "recomputed": 0.03550193146478043,
+   "recorded": 0.03550193146478043,
+   "abs_diff": 0.0,
+   "allowed": 3.6501931464780437e-11,
+   "ok": true
+  },
+  {
+   "group": "figure 1 fits",
+   "name": "pentagon rotation normalized_topk_error change_minus_base",
+   "recomputed": 0.008128407464929023,
+   "recorded": 0.008128407464929023,
+   "abs_diff": 0.0,
+   "allowed": 9.128407464929024e-12,
+   "ok": true
+  },
+  {
+   "group": "figure 1 fits",
+   "name": "pentagon rotation normalized_topk_error same-seed differences",
+   "recomputed": [
+    0.015928839320498545,
+    -0.003962657179456687,
+    0.03316457641962478,
+    0.003122877974346329,
+    -0.0076115992103678465
+   ],
+   "recorded": [
+    0.015928839320498545,
+    -0.003962657179456687,
+    0.03316457641962478,
+    0.003122877974346329,
+    -0.0076115992103678465
+   ],
+   "abs_diff": 0.0,
+   "allowed": 3.416457641962478e-11,
+   "ok": true
+  },
+  {
+   "group": "figure 1 fits",
+   "name": "pentagon scale effective_count base_value",
+   "recomputed": 3.9884791577030994,
+   "recorded": 3.9884791577030994,
+   "abs_diff": 0.0,
+   "allowed": 3.9894791577030995e-09,
+   "ok": true
+  },
+  {
+   "group": "figure 1 fits",
+   "name": "pentagon scale effective_count changed_value",
+   "recomputed": 3.9902770407808648,
+   "recorded": 3.9902770407808648,
+   "abs_diff": 0.0,
+   "allowed": 3.991277040780865e-09,
+   "ok": true
+  },
+  {
+   "group": "figure 1 fits",
+   "name": "pentagon scale effective_count change_minus_base",
+   "recomputed": 0.0017978830777654053,
+   "recorded": 0.0017978830777654053,
+   "abs_diff": 0.0,
+   "allowed": 2.7978830777654057e-12,
+   "ok": true
+  },
+  {
+   "group": "figure 1 fits",
+   "name": "pentagon scale effective_count same-seed differences",
+   "recomputed": [
+    0.0010277543316088433,
+    0.0002078347382927781,
+    0.006829639787754971,
+    0.0006639117592586175,
+    0.0002602747719087084
+   ],
+   "recorded": [
+    0.0010277543316088433,
+    0.0002078347382927781,
+    0.006829639787754971,
+    0.0006639117592586175,
+    0.0002602747719087084
+   ],
+   "abs_diff": 0.0,
+   "allowed": 7.829639787754972e-12,
+   "ok": true
+  },
+  {
+   "group": "figure 1 fits",
+   "name": "pentagon scale normalized_topk_error base_value",
+   "recomputed": 0.027373523999851407,
+   "recorded": 0.027373523999851407,
+   "abs_diff": 0.0,
+   "allowed": 2.8373523999851408e-11,
+   "ok": true
+  },
+  {
+   "group": "figure 1 fits",
+   "name": "pentagon scale normalized_topk_error changed_value",
+   "recomputed": 0.038006417419717275,
+   "recorded": 0.038006417419717275,
+   "abs_diff": 0.0,
+   "allowed": 3.900641741971728e-11,
+   "ok": true
+  },
+  {
+   "group": "figure 1 fits",
+   "name": "pentagon scale normalized_topk_error change_minus_base",
+   "recomputed": 0.010632893419865869,
+   "recorded": 0.010632893419865869,
+   "abs_diff": 0.0,
+   "allowed": 1.163289341986587e-11,
+   "ok": true
+  },
+  {
+   "group": "figure 1 fits",
+   "name": "pentagon scale normalized_topk_error same-seed differences",
+   "recomputed": [
+    0.010247758893460197,
+    0.018228306784098508,
+    0.005654949401514571,
+    0.016121035046041704,
+    0.002912416974214349
+   ],
+   "recorded": [
+    0.010247758893460197,
+    0.018228306784098508,
+    0.005654949401514571,
+    0.016121035046041704,
+    0.002912416974214349
+   ],
+   "abs_diff": 0.0,
+   "allowed": 1.922830678409851e-11,
+   "ok": true
+  },
+  {
+   "group": "figure 1 fits",
+   "name": "toy drop effective_count base_value",
+   "recomputed": 39.99558196572233,
+   "recorded": 39.99558196572234,
+   "abs_diff": 7.105427357601002e-15,
+   "allowed": 3.999658196572234e-08,
+   "ok": true
+  },
+  {
+   "group": "figure 1 fits",
+   "name": "toy drop effective_count changed_value",
+   "recomputed": 39.97585719112685,
+   "recorded": 39.97585719112685,
+   "abs_diff": 0.0,
+   "allowed": 3.9976857191126855e-08,
+   "ok": true
+  },
+  {
+   "group": "figure 1 fits",
+   "name": "toy drop effective_count change_minus_base",
+   "recomputed": -0.019724774595481165,
+   "recorded": -0.01972477459548827,
+   "abs_diff": 7.105427357601002e-15,
+   "allowed": 2.072477459548827e-11,
+   "ok": true
+  },
+  {
+   "group": "figure 1 fits",
+   "name": "toy drop effective_count same-seed differences",
+   "recomputed": [
+    -0.02034189306782963,
+    -0.02022649318379166,
+    -0.018091282215436877,
+    -0.01955426251079473,
+    -0.020409941999524506
+   ],
+   "recorded": [
+    -0.02034189306782963,
+    -0.02022649318379166,
+    -0.018091282215436877,
+    -0.01955426251079473,
+    -0.020409941999524506
+   ],
+   "abs_diff": 0.0,
+   "allowed": 2.1409941999524506e-11,
+   "ok": true
+  },
+  {
+   "group": "figure 1 fits",
+   "name": "toy drop normalized_topk_error base_value",
+   "recomputed": 0.6552961191559078,
+   "recorded": 0.6552961191559078,
+   "abs_diff": 0.0,
+   "allowed": 6.562961191559079e-10,
+   "ok": true
+  },
+  {
+   "group": "figure 1 fits",
+   "name": "toy drop normalized_topk_error changed_value",
+   "recomputed": 0.6547846048027519,
+   "recorded": 0.6547846048027519,
+   "abs_diff": 0.0,
+   "allowed": 6.55784604802752e-10,
+   "ok": true
+  },
+  {
+   "group": "figure 1 fits",
+   "name": "toy drop normalized_topk_error change_minus_base",
+   "recomputed": -0.0005115143531558841,
+   "recorded": -0.0005115143531558841,
+   "abs_diff": 0.0,
+   "allowed": 1.5115143531558842e-12,
+   "ok": true
+  },
+  {
+   "group": "figure 1 fits",
+   "name": "toy drop normalized_topk_error same-seed differences",
+   "recomputed": [
+    -0.0006427501949095582,
+    -0.0005813460341747012,
+    -0.000482999377028448,
+    -0.000498628625096087,
+    -0.00035184753457018214
+   ],
+   "recorded": [
+    -0.0006427501949095582,
+    -0.0005813460341747012,
+    -0.000482999377028448,
+    -0.000498628625096087,
+    -0.00035184753457018214
+   ],
+   "abs_diff": 0.0,
+   "allowed": 1.6427501949095581e-12,
+   "ok": true
+  },
+  {
+   "group": "figure 1 fits",
+   "name": "toy rotation effective_count base_value",
+   "recomputed": 39.99558196572233,
+   "recorded": 39.99558196572234,
+   "abs_diff": 7.105427357601002e-15,
+   "allowed": 3.999658196572234e-08,
+   "ok": true
+  },
+  {
+   "group": "figure 1 fits",
+   "name": "toy rotation effective_count changed_value",
+   "recomputed": 39.995648026850276,
+   "recorded": 39.99564802685028,
+   "abs_diff": 7.105427357601002e-15,
+   "allowed": 3.999664802685029e-08,
+   "ok": true
+  },
+  {
+   "group": "figure 1 fits",
+   "name": "toy rotation effective_count change_minus_base",
+   "recomputed": 6.606112794571573e-05,
+   "recorded": 6.606112794571573e-05,
+   "abs_diff": 0.0,
+   "allowed": 1.0660611279457156e-12,
+   "ok": true
+  },
+  {
+   "group": "figure 1 fits",
+   "name": "toy rotation effective_count same-seed differences",
+   "recomputed": [
+    -6.880470734671462e-05,
+    0.00037834323790519875,
+    0.0007284130360574181,
+    -0.0007077387323946027,
+    9.280552148993593e-08
+   ],
+   "recorded": [
+    -6.880470734671462e-05,
+    0.00037834323790519875,
+    0.0007284130360574181,
+    -0.0007077387323946027,
+    9.280552148993593e-08
+   ],
+   "abs_diff": 0.0,
+   "allowed": 1.728413036057418e-12,
+   "ok": true
+  },
+  {
+   "group": "figure 1 fits",
+   "name": "toy rotation normalized_topk_error base_value",
+   "recomputed": 0.6552961191559078,
+   "recorded": 0.6552961191559078,
+   "abs_diff": 0.0,
+   "allowed": 6.562961191559079e-10,
+   "ok": true
+  },
+  {
+   "group": "figure 1 fits",
+   "name": "toy rotation normalized_topk_error changed_value",
+   "recomputed": 0.6552839693578422,
+   "recorded": 0.6552839693578422,
+   "abs_diff": 0.0,
+   "allowed": 6.562839693578423e-10,
+   "ok": true
+  },
+  {
+   "group": "figure 1 fits",
+   "name": "toy rotation normalized_topk_error change_minus_base",
+   "recomputed": -1.2149798065630435e-05,
+   "recorded": -1.2149798065630435e-05,
+   "abs_diff": 0.0,
+   "allowed": 1.0121497980656304e-12,
+   "ok": true
+  },
+  {
+   "group": "figure 1 fits",
+   "name": "toy rotation normalized_topk_error same-seed differences",
+   "recomputed": [
+    3.236832893138697e-05,
+    -4.477029602045768e-05,
+    3.980845711293313e-06,
+    -4.722040691240714e-06,
+    -4.7605828258689975e-05
+   ],
+   "recorded": [
+    3.236832893138697e-05,
+    -4.477029602045768e-05,
+    3.980845711293313e-06,
+    -4.722040691240714e-06,
+    -4.7605828258689975e-05
+   ],
+   "abs_diff": 0.0,
+   "allowed": 1.04760582825869e-12,
+   "ok": true
+  },
+  {
+   "group": "figure 1 fits",
+   "name": "toy scale effective_count base_value",
+   "recomputed": 39.99558196572233,
+   "recorded": 39.99558196572234,
+   "abs_diff": 7.105427357601002e-15,
+   "allowed": 3.999658196572234e-08,
+   "ok": true
+  },
+  {
+   "group": "figure 1 fits",
+   "name": "toy scale effective_count changed_value",
+   "recomputed": 39.995460898644595,
+   "recorded": 39.99546089864459,
+   "abs_diff": 7.105427357601002e-15,
+   "allowed": 3.9996460898644594e-08,
+   "ok": true
+  },
+  {
+   "group": "figure 1 fits",
+   "name": "toy scale effective_count change_minus_base",
+   "recomputed": -0.00012106707773540393,
+   "recorded": -0.00012106707774961478,
+   "abs_diff": 1.4210854715202004e-14,
+   "allowed": 1.1210670777496147e-12,
+   "ok": true
+  },
+  {
+   "group": "figure 1 fits",
+   "name": "toy scale effective_count same-seed differences",
+   "recomputed": [
+    -4.4771364329676544e-05,
+    0.00041830850882718096,
+    -0.00041293533811170846,
+    -0.000728455684154028,
+    0.00016251848906279065
+   ],
+   "recorded": [
+    -4.4771364329676544e-05,
+    0.00041830850882718096,
+    -0.00041293533811170846,
+    -0.000728455684154028,
+    0.00016251848906279065
+   ],
+   "abs_diff": 0.0,
+   "allowed": 1.728455684154028e-12,
+   "ok": true
+  },
+  {
+   "group": "figure 1 fits",
+   "name": "toy scale normalized_topk_error base_value",
+   "recomputed": 0.6552961191559078,
+   "recorded": 0.6552961191559078,
+   "abs_diff": 0.0,
+   "allowed": 6.562961191559079e-10,
+   "ok": true
+  },
+  {
+   "group": "figure 1 fits",
+   "name": "toy scale normalized_topk_error changed_value",
+   "recomputed": 0.6553024850505642,
+   "recorded": 0.6553024850505642,
+   "abs_diff": 0.0,
+   "allowed": 6.563024850505642e-10,
+   "ok": true
+  },
+  {
+   "group": "figure 1 fits",
+   "name": "toy scale normalized_topk_error change_minus_base",
+   "recomputed": 6.365894656412685e-06,
+   "recorded": 6.365894656412685e-06,
+   "abs_diff": 0.0,
+   "allowed": 1.0063658946564126e-12,
+   "ok": true
+  },
+  {
+   "group": "figure 1 fits",
+   "name": "toy scale normalized_topk_error same-seed differences",
+   "recomputed": [
+    -5.707613276340062e-05,
+    8.511205986994064e-06,
+    6.847827096445602e-05,
+    4.1540367216263974e-05,
+    -2.9624238121916946e-05
+   ],
+   "recorded": [
+    -5.707613276340062e-05,
+    8.511205986994064e-06,
+    6.847827096445602e-05,
+    4.1540367216263974e-05,
+    -2.9624238121916946e-05
+   ],
+   "abs_diff": 0.0,
+   "allowed": 1.068478270964456e-12,
+   "ok": true
+  },
+  {
+   "group": "fit facts",
+   "name": "TopK fits that ran all 50 epochs",
+   "recomputed": 40,
+   "recorded": 40,
+   "abs_diff": 0.0,
+   "allowed": 4.0001e-08,
+   "ok": true
+  },
+  {
+   "group": "fit facts",
+   "name": "pentagon firing atoms",
+   "recomputed": [
+    4
+   ],
+   "recorded": [
+    4
+   ],
+   "abs_diff": 0.0,
+   "allowed": 4.0010000000000006e-09,
+   "ok": true
+  },
+  {
+   "group": "fit facts",
+   "name": "toy firing atoms",
+   "recomputed": [
+    40
+   ],
+   "recorded": [
+    40
+   ],
+   "abs_diff": 0.0,
+   "allowed": 4.0001e-08,
+   "ok": true
+  },
+  {
+   "group": "fit facts",
+   "name": "TopK fits declining",
+   "recomputed": 34,
+   "recorded": 34,
+   "abs_diff": 0.0,
+   "allowed": 3.4001e-08,
+   "ok": true
+  },
+  {
+   "group": "fit facts",
+   "name": "toy decline percent, smallest",
+   "recomputed": 0.54,
+   "recorded": 0.54,
+   "abs_diff": 0.0,
+   "allowed": 0.005,
+   "ok": true
+  },
+  {
+   "group": "fit facts",
+   "name": "toy decline percent, largest",
+   "recomputed": 0.59,
+   "recorded": 0.59,
+   "abs_diff": 0.0,
+   "allowed": 0.005,
+   "ok": true
+  },
+  {
+   "group": "fit facts",
+   "name": "pentagon decline percent, smallest",
+   "recomputed": -14.55,
+   "recorded": -14.55,
+   "abs_diff": 0.0,
+   "allowed": 0.005,
+   "ok": true
+  },
+  {
+   "group": "fit facts",
+   "name": "pentagon decline percent, largest",
+   "recomputed": 19.96,
+   "recorded": 19.96,
+   "abs_diff": 0.0,
+   "allowed": 0.005,
+   "ok": true
+  },
+  {
+   "group": "toy readouts",
+   "name": "toy base energy",
+   "recomputed": 97.4477223940728,
+   "recorded": 97.4477223940728,
+   "abs_diff": 0.0,
+   "allowed": 9.74487223940728e-08,
+   "ok": true
+  },
+  {
+   "group": "toy readouts",
+   "name": "toy base fpd",
+   "recomputed": 4.8723861197036396,
+   "recorded": 4.8723861197036396,
+   "abs_diff": 0.0,
+   "allowed": 4.8733861197036406e-09,
+   "ok": true
+  },
+  {
+   "group": "toy readouts",
+   "name": "toy base squared_dot_interference",
+   "recomputed": 0.038157420672702835,
+   "recorded": 0.03815742067270283,
+   "abs_diff": 6.938893903907228e-18,
+   "allowed": 3.915742067270283e-11,
+   "ok": true
+  },
+  {
+   "group": "toy readouts",
+   "name": "toy base fixed_energy_interference",
+   "recomputed": 0.04018237700590592,
+   "recorded": 0.04018237700590591,
+   "abs_diff": 6.938893903907228e-18,
+   "allowed": 4.118237700590592e-11,
+   "ok": true
+  },
+  {
+   "group": "toy readouts",
+   "name": "toy base stored_count",
+   "recomputed": 98,
+   "recorded": 98,
+   "abs_diff": 0.0,
+   "allowed": 9.8001e-08,
+   "ok": true
+  },
+  {
+   "group": "toy readouts",
+   "name": "toy base mean M",
+   "recomputed": 0.45159109196087355,
+   "recorded": 0.45159109196087355,
+   "abs_diff": 0.0,
+   "allowed": 4.5259109196087355e-10,
+   "ok": true
+  },
+  {
+   "group": "toy readouts",
+   "name": "toy scale energy",
+   "recomputed": 24.3619305985182,
+   "recorded": 24.3619305985182,
+   "abs_diff": 0.0,
+   "allowed": 2.43629305985182e-08,
+   "ok": true
+  },
+  {
+   "group": "toy readouts",
+   "name": "toy scale fpd",
+   "recomputed": 1.2180965299259099,
+   "recorded": 1.2180965299259099,
+   "abs_diff": 0.0,
+   "allowed": 1.2190965299259102e-09,
+   "ok": true
+  },
+  {
+   "group": "toy readouts",
+   "name": "toy scale squared_dot_interference",
+   "recomputed": 0.002384838792043927,
+   "recorded": 0.0023848387920439268,
+   "abs_diff": 4.336808689942018e-19,
+   "allowed": 3.384838792043927e-12,
+   "ok": true
+  },
+  {
+   "group": "toy readouts",
+   "name": "toy scale fixed_energy_interference",
+   "recomputed": 0.04018237700590592,
+   "recorded": 0.04018237700590591,
+   "abs_diff": 6.938893903907228e-18,
+   "allowed": 4.118237700590592e-11,
+   "ok": true
+  },
+  {
+   "group": "toy readouts",
+   "name": "toy scale stored_count",
+   "recomputed": 49,
+   "recorded": 49,
+   "abs_diff": 0.0,
+   "allowed": 4.9001e-08,
+   "ok": true
+  },
+  {
+   "group": "toy readouts",
+   "name": "toy scale mean M",
+   "recomputed": 0.45159109196087355,
+   "recorded": 0.45159109196087355,
+   "abs_diff": 0.0,
+   "allowed": 4.5259109196087355e-10,
+   "ok": true
+  },
+  {
+   "group": "toy readouts",
+   "name": "toy rotation energy",
+   "recomputed": 97.4477223940728,
+   "recorded": 97.4477223940728,
+   "abs_diff": 0.0,
+   "allowed": 9.74487223940728e-08,
+   "ok": true
+  },
+  {
+   "group": "toy readouts",
+   "name": "toy rotation fpd",
+   "recomputed": 4.8723861197036396,
+   "recorded": 4.8723861197036396,
+   "abs_diff": 0.0,
+   "allowed": 4.8733861197036406e-09,
+   "ok": true
+  },
+  {
+   "group": "toy readouts",
+   "name": "toy rotation squared_dot_interference",
+   "recomputed": 0.03814959620726752,
+   "recorded": 0.03814959620726753,
+   "abs_diff": 1.3877787807814457e-17,
+   "allowed": 3.914959620726753e-11,
+   "ok": true
+  },
+  {
+   "group": "toy readouts",
+   "name": "toy rotation fixed_energy_interference",
+   "recomputed": 0.04017413730797957,
+   "recorded": 0.040174137307979585,
+   "abs_diff": 1.3877787807814457e-17,
+   "allowed": 4.117413730797959e-11,
+   "ok": true
+  },
+  {
+   "group": "toy readouts",
+   "name": "toy rotation stored_count",
+   "recomputed": 98,
+   "recorded": 98,
+   "abs_diff": 0.0,
+   "allowed": 9.8001e-08,
+   "ok": true
+  },
+  {
+   "group": "toy readouts",
+   "name": "toy rotation mean M",
+   "recomputed": 0.45161748496144655,
+   "recorded": 0.45161748496265214,
+   "abs_diff": 1.2055911824404575e-12,
+   "allowed": 1e-08,
+   "ok": true
+  },
+  {
+   "group": "toy readouts",
+   "name": "toy drop energy",
+   "recomputed": 96.64093053945075,
+   "recorded": 96.64093053945075,
+   "abs_diff": 0.0,
+   "allowed": 9.664193053945076e-08,
+   "ok": true
+  },
+  {
+   "group": "toy readouts",
+   "name": "toy drop fpd",
+   "recomputed": 4.832046526972538,
+   "recorded": 4.832046526972538,
+   "abs_diff": 0.0,
+   "allowed": 4.8330465269725384e-09,
+   "ok": true
+  },
+  {
+   "group": "toy readouts",
+   "name": "toy drop squared_dot_interference",
+   "recomputed": 0.03749607760811313,
+   "recorded": 0.03749607760811313,
+   "abs_diff": 0.0,
+   "allowed": 3.8496077608113136e-11,
+   "ok": true
+  },
+  {
+   "group": "toy readouts",
+   "name": "toy drop fixed_energy_interference",
+   "recomputed": 0.04014797391505735,
+   "recorded": 0.04014797391505735,
+   "abs_diff": 0.0,
+   "allowed": 4.114797391505736e-11,
+   "ok": true
+  },
+  {
+   "group": "toy readouts",
+   "name": "toy drop stored_count",
+   "recomputed": 97,
+   "recorded": 97,
+   "abs_diff": 0.0,
+   "allowed": 9.700100000000001e-08,
+   "ok": true
+  },
+  {
+   "group": "toy readouts",
+   "name": "toy drop mean M",
+   "recomputed": 0.45364281092758063,
+   "recorded": 0.45364281092758063,
+   "abs_diff": 0.0,
+   "allowed": 4.5464281092758064e-10,
+   "ok": true
+  },
+  {
+   "group": "toy readouts",
+   "name": "toy dropped column (one-based)",
+   "recomputed": 83,
+   "recorded": 83,
+   "abs_diff": 0.0,
+   "allowed": 8.3001e-08,
+   "ok": true
+  },
+  {
+   "group": "toy readouts",
+   "name": "toy frame-potential lower bound E²/m",
+   "recomputed": 474.80292998961386,
+   "recorded": 474.802929989614,
+   "abs_diff": 1.1368683772161603e-13,
+   "allowed": 4.7480392998961395e-07,
+   "ok": true
+  },
+  {
+   "group": "toy readouts",
+   "name": "toy rotated code's frame potential against the bound",
+   "recomputed": 474.80292998961386,
+   "recorded": 474.8029299896138,
+   "abs_diff": 5.684341886080802e-14,
+   "allowed": 4.748039299896138e-07,
+   "ok": true
+  },
+  {
+   "group": "toy noise level",
+   "name": "toy base mean code norm (independent estimate)",
+   "recomputed": 1.6824496061940457,
+   "recorded": 1.6828432474005643,
+   "abs_diff": 0.00039364120651863566,
+   "allowed": 0.009436652927103923,
+   "ok": true
+  },
+  {
+   "group": "toy features",
+   "name": "toy base column norms, largest difference",
+   "recomputed": 0.0,
+   "recorded": 0.0,
+   "abs_diff": 0.0,
+   "allowed": 1.0010000000000002e-09,
+   "ok": true
+  },
+  {
+   "group": "toy features",
+   "name": "toy base per-feature M, largest difference",
+   "recomputed": 0.0,
+   "recorded": 0.0,
+   "abs_diff": 0.0,
+   "allowed": 1.0010000000000002e-09,
+   "ok": true
+  },
+  {
+   "group": "toy features",
+   "name": "toy base features with M undefined",
+   "recomputed": 0,
+   "recorded": 0,
+   "abs_diff": 0.0,
+   "allowed": 1e-12,
+   "ok": true
+  },
+  {
+   "group": "toy features",
+   "name": "toy scale column norms, largest difference",
+   "recomputed": 0.0,
+   "recorded": 0.0,
+   "abs_diff": 0.0,
+   "allowed": 1.0010000000000002e-09,
+   "ok": true
+  },
+  {
+   "group": "toy features",
+   "name": "toy scale per-feature M, largest difference",
+   "recomputed": 0.0,
+   "recorded": 0.0,
+   "abs_diff": 0.0,
+   "allowed": 1.0010000000000002e-09,
+   "ok": true
+  },
+  {
+   "group": "toy features",
+   "name": "toy scale features with M undefined",
+   "recomputed": 0,
+   "recorded": 0,
+   "abs_diff": 0.0,
+   "allowed": 1e-12,
+   "ok": true
+  },
+  {
+   "group": "toy features",
+   "name": "toy rotation column norms, largest difference",
+   "recomputed": 4.440892098500626e-16,
+   "recorded": 0.0,
+   "abs_diff": 4.440892098500626e-16,
+   "allowed": 1.0010000000000002e-09,
+   "ok": true
+  },
+  {
+   "group": "toy features",
+   "name": "toy rotation per-feature M, largest difference",
+   "recomputed": 1.1366976804261242e-09,
+   "recorded": 0.0,
+   "abs_diff": 1.1366976804261242e-09,
+   "allowed": 1e-08,
+   "ok": true
+  },
+  {
+   "group": "toy features",
+   "name": "toy rotation features with M undefined",
+   "recomputed": 0,
+   "recorded": 0,
+   "abs_diff": 0.0,
+   "allowed": 1e-12,
+   "ok": true
+  },
+  {
+   "group": "toy features",
+   "name": "toy drop column norms, largest difference",
+   "recomputed": 0.0,
+   "recorded": 0.0,
+   "abs_diff": 0.0,
+   "allowed": 1.0010000000000002e-09,
+   "ok": true
+  },
+  {
+   "group": "toy features",
+   "name": "toy drop per-feature M, largest difference",
+   "recomputed": 0.0,
+   "recorded": 0.0,
+   "abs_diff": 0.0,
+   "allowed": 1.0010000000000002e-09,
+   "ok": true
+  },
+  {
+   "group": "toy features",
+   "name": "toy drop features with M undefined",
+   "recomputed": 1,
+   "recorded": 1,
+   "abs_diff": 0.0,
+   "allowed": 1.0010000000000002e-09,
+   "ok": true
+  },
+  {
+   "group": "toy figure 1 exact rows",
+   "name": "toy scale fpd base_value",
+   "recomputed": 4.8723861197036396,
+   "recorded": 4.8723861197036396,
+   "abs_diff": 0.0,
+   "allowed": 4.8733861197036406e-09,
+   "ok": true
+  },
+  {
+   "group": "toy figure 1 exact rows",
+   "name": "toy scale fpd changed_value",
+   "recomputed": 1.2180965299259099,
+   "recorded": 1.2180965299259099,
+   "abs_diff": 0.0,
+   "allowed": 1.2190965299259102e-09,
+   "ok": true
+  },
+  {
+   "group": "toy figure 1 exact rows",
+   "name": "toy scale fpd change_minus_base",
+   "recomputed": -3.6542895897777297,
+   "recorded": -3.6542895897777297,
+   "abs_diff": 0.0,
+   "allowed": 3.6552895897777297e-09,
+   "ok": true
+  },
+  {
+   "group": "toy figure 1 exact rows",
+   "name": "toy scale squared_dot_interference base_value",
+   "recomputed": 0.038157420672702835,
+   "recorded": 0.03815742067270283,
+   "abs_diff": 6.938893903907228e-18,
+   "allowed": 3.915742067270283e-11,
+   "ok": true
+  },
+  {
+   "group": "toy figure 1 exact rows",
+   "name": "toy scale squared_dot_interference changed_value",
+   "recomputed": 0.002384838792043927,
+   "recorded": 0.0023848387920439268,
+   "abs_diff": 4.336808689942018e-19,
+   "allowed": 3.384838792043927e-12,
+   "ok": true
+  },
+  {
+   "group": "toy figure 1 exact rows",
+   "name": "toy scale squared_dot_interference change_minus_base",
+   "recomputed": -0.035772581880658905,
+   "recorded": -0.035772581880658905,
+   "abs_diff": 0.0,
+   "allowed": 3.677258188065891e-11,
+   "ok": true
+  },
+  {
+   "group": "toy figure 1 exact rows",
+   "name": "toy scale fixed_energy_interference base_value",
+   "recomputed": 0.04018237700590592,
+   "recorded": 0.04018237700590591,
+   "abs_diff": 6.938893903907228e-18,
+   "allowed": 4.118237700590592e-11,
+   "ok": true
+  },
+  {
+   "group": "toy figure 1 exact rows",
+   "name": "toy scale fixed_energy_interference changed_value",
+   "recomputed": 0.04018237700590592,
+   "recorded": 0.04018237700590591,
+   "abs_diff": 6.938893903907228e-18,
+   "allowed": 4.118237700590592e-11,
+   "ok": true
+  },
+  {
+   "group": "toy figure 1 exact rows",
+   "name": "toy scale fixed_energy_interference change_minus_base",
+   "recomputed": 0.0,
+   "recorded": 0.0,
+   "abs_diff": 0.0,
+   "allowed": 1e-12,
+   "ok": true
+  },
+  {
+   "group": "toy figure 1 exact rows",
+   "name": "toy rotation fpd base_value",
+   "recomputed": 4.8723861197036396,
+   "recorded": 4.8723861197036396,
+   "abs_diff": 0.0,
+   "allowed": 4.8733861197036406e-09,
+   "ok": true
+  },
+  {
+   "group": "toy figure 1 exact rows",
+   "name": "toy rotation fpd changed_value",
+   "recomputed": 4.8723861197036396,
+   "recorded": 4.8723861197036396,
+   "abs_diff": 0.0,
+   "allowed": 4.8733861197036406e-09,
+   "ok": true
+  },
+  {
+   "group": "toy figure 1 exact rows",
+   "name": "toy rotation fpd change_minus_base",
+   "recomputed": 0.0,
+   "recorded": 0.0,
+   "abs_diff": 0.0,
+   "allowed": 1e-12,
+   "ok": true
+  },
+  {
+   "group": "toy figure 1 exact rows",
+   "name": "toy rotation squared_dot_interference base_value",
+   "recomputed": 0.038157420672702835,
+   "recorded": 0.03815742067270283,
+   "abs_diff": 6.938893903907228e-18,
+   "allowed": 3.915742067270283e-11,
+   "ok": true
+  },
+  {
+   "group": "toy figure 1 exact rows",
+   "name": "toy rotation squared_dot_interference changed_value",
+   "recomputed": 0.03814959620726752,
+   "recorded": 0.03814959620726753,
+   "abs_diff": 1.3877787807814457e-17,
+   "allowed": 3.914959620726753e-11,
+   "ok": true
+  },
+  {
+   "group": "toy figure 1 exact rows",
+   "name": "toy rotation squared_dot_interference change_minus_base",
+   "recomputed": -7.824465435318784e-06,
+   "recorded": -7.824465435297967e-06,
+   "abs_diff": 2.0816681711721685e-17,
+   "allowed": 1.0078244654352979e-12,
+   "ok": true
+  },
+  {
+   "group": "toy figure 1 exact rows",
+   "name": "toy rotation fixed_energy_interference base_value",
+   "recomputed": 0.04018237700590592,
+   "recorded": 0.04018237700590591,
+   "abs_diff": 6.938893903907228e-18,
+   "allowed": 4.118237700590592e-11,
+   "ok": true
+  },
+  {
+   "group": "toy figure 1 exact rows",
+   "name": "toy rotation fixed_energy_interference changed_value",
+   "recomputed": 0.04017413730797957,
+   "recorded": 0.040174137307979585,
+   "abs_diff": 1.3877787807814457e-17,
+   "allowed": 4.117413730797959e-11,
+   "ok": true
+  },
+  {
+   "group": "toy figure 1 exact rows",
+   "name": "toy rotation fixed_energy_interference change_minus_base",
+   "recomputed": -8.239697926348821e-06,
+   "recorded": -8.239697926328005e-06,
+   "abs_diff": 2.0816681711721685e-17,
+   "allowed": 1.008239697926328e-12,
+   "ok": true
+  },
+  {
+   "group": "toy figure 1 exact rows",
+   "name": "toy drop fpd base_value",
+   "recomputed": 4.8723861197036396,
+   "recorded": 4.8723861197036396,
+   "abs_diff": 0.0,
+   "allowed": 4.8733861197036406e-09,
+   "ok": true
+  },
+  {
+   "group": "toy figure 1 exact rows",
+   "name": "toy drop fpd changed_value",
+   "recomputed": 4.832046526972538,
+   "recorded": 4.832046526972538,
+   "abs_diff": 0.0,
+   "allowed": 4.8330465269725384e-09,
+   "ok": true
+  },
+  {
+   "group": "toy figure 1 exact rows",
+   "name": "toy drop fpd change_minus_base",
+   "recomputed": -0.04033959273110188,
+   "recorded": -0.04033959273110188,
+   "abs_diff": 0.0,
+   "allowed": 4.1339592731101885e-11,
+   "ok": true
+  },
+  {
+   "group": "toy figure 1 exact rows",
+   "name": "toy drop squared_dot_interference base_value",
+   "recomputed": 0.038157420672702835,
+   "recorded": 0.03815742067270283,
+   "abs_diff": 6.938893903907228e-18,
+   "allowed": 3.915742067270283e-11,
+   "ok": true
+  },
+  {
+   "group": "toy figure 1 exact rows",
+   "name": "toy drop squared_dot_interference changed_value",
+   "recomputed": 0.03749607760811313,
+   "recorded": 0.03749607760811313,
+   "abs_diff": 0.0,
+   "allowed": 3.8496077608113136e-11,
+   "ok": true
+  },
+  {
+   "group": "toy figure 1 exact rows",
+   "name": "toy drop squared_dot_interference change_minus_base",
+   "recomputed": -0.0006613430645897034,
+   "recorded": -0.0006613430645896964,
+   "abs_diff": 6.938893903907228e-18,
+   "allowed": 1.6613430645896965e-12,
+   "ok": true
+  },
+  {
+   "group": "toy figure 1 exact rows",
+   "name": "toy drop fixed_energy_interference base_value",
+   "recomputed": 0.04018237700590592,
+   "recorded": 0.04018237700590591,
+   "abs_diff": 6.938893903907228e-18,
+   "allowed": 4.118237700590592e-11,
+   "ok": true
+  },
+  {
+   "group": "toy figure 1 exact rows",
+   "name": "toy drop fixed_energy_interference changed_value",
+   "recomputed": 0.04014797391505735,
+   "recorded": 0.04014797391505735,
+   "abs_diff": 0.0,
+   "allowed": 4.114797391505736e-11,
+   "ok": true
+  },
+  {
+   "group": "toy figure 1 exact rows",
+   "name": "toy drop fixed_energy_interference change_minus_base",
+   "recomputed": -3.4403090848567075e-05,
+   "recorded": -3.4403090848560136e-05,
+   "abs_diff": 6.938893903907228e-18,
+   "allowed": 1.03440309084856e-12,
+   "ok": true
+  },
+  {
+   "group": "toy risk (the registered draws)",
+   "name": "toy base risk at noise 0.05",
+   "recomputed": 10.17314,
+   "recorded": 10.17314,
+   "abs_diff": 0.0,
+   "allowed": 1.017414e-08,
+   "ok": true
+  },
+  {
+   "group": "toy risk (independent Monte Carlo)",
+   "name": "toy base risk at noise 0.05",
+   "recomputed": 10.13891,
+   "recorded": 10.17314,
+   "abs_diff": 0.03423000000000087,
+   "allowed": 0.09420687743104297,
+   "ok": true
+  },
+  {
+   "group": "toy risk (the registered draws)",
+   "name": "toy base risk at noise 0.1",
+   "recomputed": 11.9188,
+   "recorded": 11.9188,
+   "abs_diff": 0.0,
+   "allowed": 1.19198e-08,
+   "ok": true
+  },
+  {
+   "group": "toy risk (independent Monte Carlo)",
+   "name": "toy base risk at noise 0.1",
+   "recomputed": 11.88574,
+   "recorded": 11.9188,
+   "abs_diff": 0.03305999999999898,
+   "allowed": 0.0928417929716204,
+   "ok": true
+  },
+  {
+   "group": "toy risk (the registered draws)",
+   "name": "toy base risk at noise 0.2",
+   "recomputed": 17.17197,
+   "recorded": 17.17197,
+   "abs_diff": 0.0,
+   "allowed": 1.7172970000000005e-08,
+   "ok": true
+  },
+  {
+   "group": "toy risk (independent Monte Carlo)",
+   "name": "toy base risk at noise 0.2",
+   "recomputed": 17.13658,
+   "recorded": 17.17197,
+   "abs_diff": 0.03539000000000314,
+   "allowed": 0.08935526171092531,
+   "ok": true
+  },
+  {
+   "group": "toy risk (the registered draws)",
+   "name": "toy base risk at noise 0.4",
+   "recomputed": 26.8696,
+   "recorded": 26.8696,
+   "abs_diff": 0.0,
+   "allowed": 2.68706e-08,
+   "ok": true
+  },
+  {
+   "group": "toy risk (independent Monte Carlo)",
+   "name": "toy base risk at noise 0.4",
+   "recomputed": 26.84863,
+   "recorded": 26.8696,
+   "abs_diff": 0.02096999999999838,
+   "allowed": 0.08815881283974288,
+   "ok": true
+  },
+  {
+   "group": "toy risk (the registered draws)",
+   "name": "toy scale risk at noise 0.05",
+   "recomputed": 11.9188,
+   "recorded": 11.9188,
+   "abs_diff": 0.0,
+   "allowed": 1.19198e-08,
+   "ok": true
+  },
+  {
+   "group": "toy risk (independent Monte Carlo)",
+   "name": "toy scale risk at noise 0.05",
+   "recomputed": 11.88574,
+   "recorded": 11.9188,
+   "abs_diff": 0.03305999999999898,
+   "allowed": 0.0928417929716204,
+   "ok": true
+  },
+  {
+   "group": "toy risk (the registered draws)",
+   "name": "toy scale risk at noise 0.1",
+   "recomputed": 17.17197,
+   "recorded": 17.17197,
+   "abs_diff": 0.0,
+   "allowed": 1.7172970000000005e-08,
+   "ok": true
+  },
+  {
+   "group": "toy risk (independent Monte Carlo)",
+   "name": "toy scale risk at noise 0.1",
+   "recomputed": 17.13658,
+   "recorded": 17.17197,
+   "abs_diff": 0.03539000000000314,
+   "allowed": 0.08935526171092531,
+   "ok": true
+  },
+  {
+   "group": "toy risk (the registered draws)",
+   "name": "toy scale risk at noise 0.2",
+   "recomputed": 26.8696,
+   "recorded": 26.8696,
+   "abs_diff": 0.0,
+   "allowed": 2.68706e-08,
+   "ok": true
+  },
+  {
+   "group": "toy risk (independent Monte Carlo)",
+   "name": "toy scale risk at noise 0.2",
+   "recomputed": 26.84863,
+   "recorded": 26.8696,
+   "abs_diff": 0.02096999999999838,
+   "allowed": 0.08815881283974288,
+   "ok": true
+  },
+  {
+   "group": "toy risk (the registered draws)",
+   "name": "toy scale risk at noise 0.4",
+   "recomputed": 36.6522,
+   "recorded": 36.6522,
+   "abs_diff": 0.0,
+   "allowed": 3.66532e-08,
+   "ok": true
+  },
+  {
+   "group": "toy risk (independent Monte Carlo)",
+   "name": "toy scale risk at noise 0.4",
+   "recomputed": 36.65045,
+   "recorded": 36.6522,
+   "abs_diff": 0.0017500000000012506,
+   "allowed": 0.0852969234755952,
+   "ok": true
+  },
+  {
+   "group": "toy risk (the registered draws)",
+   "name": "toy drop risk at noise 0.05",
+   "recomputed": 10.0758,
+   "recorded": 10.0758,
+   "abs_diff": 0.0,
+   "allowed": 1.0076799999999999e-08,
+   "ok": true
+  },
+  {
+   "group": "toy risk (independent Monte Carlo)",
+   "name": "toy drop risk at noise 0.05",
+   "recomputed": 10.04228,
+   "recorded": 10.0758,
+   "abs_diff": 0.03351999999999933,
+   "allowed": 0.09347905425353768,
+   "ok": true
+  },
+  {
+   "group": "toy risk (the registered draws)",
+   "name": "toy drop risk at noise 0.1",
+   "recomputed": 11.81094,
+   "recorded": 11.81094,
+   "abs_diff": 0.0,
+   "allowed": 1.1811940000000001e-08,
+   "ok": true
+  },
+  {
+   "group": "toy risk (independent Monte Carlo)",
+   "name": "toy drop risk at noise 0.1",
+   "recomputed": 11.77895,
+   "recorded": 11.81094,
+   "abs_diff": 0.03199000000000041,
+   "allowed": 0.09225426037444326,
+   "ok": true
+  },
+  {
+   "group": "toy risk (the registered draws)",
+   "name": "toy drop risk at noise 0.2",
+   "recomputed": 17.0358,
+   "recorded": 17.0358,
+   "abs_diff": 0.0,
+   "allowed": 1.70368e-08,
+   "ok": true
+  },
+  {
+   "group": "toy risk (independent Monte Carlo)",
+   "name": "toy drop risk at noise 0.2",
+   "recomputed": 17.00296,
+   "recorded": 17.0358,
+   "abs_diff": 0.03283999999999665,
+   "allowed": 0.08898727328415038,
+   "ok": true
+  },
+  {
+   "group": "toy risk (the registered draws)",
+   "name": "toy drop risk at noise 0.4",
+   "recomputed": 26.67243,
+   "recorded": 26.67243,
+   "abs_diff": 0.0,
+   "allowed": 2.667343e-08,
+   "ok": true
+  },
+  {
+   "group": "toy risk (independent Monte Carlo)",
+   "name": "toy drop risk at noise 0.4",
+   "recomputed": 26.6556,
+   "recorded": 26.67243,
+   "abs_diff": 0.01682999999999879,
+   "allowed": 0.0879227025518224,
+   "ok": true
+  }
+ ],
+ "passed": 235,
+ "total": 235,
+ "ok": true
+}
