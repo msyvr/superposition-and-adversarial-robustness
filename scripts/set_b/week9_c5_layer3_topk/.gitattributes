@@ -1,0 +1,2 @@
+# Preserve the exact pinned Hub input bytes on LF and CRLF checkouts.
+records/**/*.json -text
