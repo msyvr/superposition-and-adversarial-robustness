@@ -4,6 +4,7 @@ import importlib.util
 import io
 import json
 import shutil
+import sys
 from pathlib import Path
 
 import pytest
@@ -12,6 +13,13 @@ HERE = Path(__file__).resolve().parents[1] / "scripts/set_c/week10_x6"
 spec = importlib.util.spec_from_file_location("x6_saved_replay", HERE / "replay.py")
 module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
+
+
+def test_replay_leaves_other_readouts_alone():
+    paths, previous = sys.path[:], sys.modules.get("readout")
+    spec.loader.exec_module(importlib.util.module_from_spec(spec))
+    assert sys.path == paths
+    assert sys.modules.get("readout") is previous
 
 
 def test_table_and_pairing():

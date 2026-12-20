@@ -1,6 +1,7 @@
 """Verify the archived X6 records and report both models' values without refitting."""
 import csv
 import hashlib
+import importlib.util
 import io
 import json
 import math
@@ -9,8 +10,11 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
-from readout import readout, require
+# Other tasks also have readout.py. Avoid changing sys.path or sharing their module name.
+_spec = importlib.util.spec_from_file_location("x6_saved_readout", HERE / "readout.py")
+_reader = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_reader)
+readout, require = _reader.readout, _reader.require
 
 
 def close(x, y):
