@@ -72,6 +72,56 @@ def test_actual_protocol_preserves_shared_settings_and_precision(cfg):
     assert cfg["target_lambda"] / cfg["scale"] != 0.0333333
 
 
+def test_november_3_protocol_digest_is_unchanged(cfg):
+    auth = json.loads((Path(run.HERE) / "user_execution_authorization.json").read_text(encoding="utf-8"))
+    assert run.digest(cfg) == auth["protocol_sha256"] == "dfa8ab558aad31a5303e31fea435fcb3169610a2c6d6fd1c9ca076ef02432853"
+    assert cfg["count_sha256"] == "b2c35bf97f66d2c20bdb4733b719c9d3a11d3b373ae1312c4c6868956a4ce02c"
+
+
+def test_current_count_source_is_the_dated_revision(cfg):
+    rev = json.loads(run.COUNT_REVISION.read_text(encoding="utf-8"))
+    assert run.source_sha(run.ROOT / "src/iuha/measures/count.py") == rev["current_count_sha256"]
+    assert rev["previous_count_sha256"] == cfg["count_sha256"] and rev["protocol_sha256"] == run.digest(cfg)
+    assert rev["execution_authorization"] is None
+    assert run.count_source_state(cfg) == "revised"
+
+
+def _revision(tmp_path, cfg, **changes):
+    rev = json.loads(run.COUNT_REVISION.read_text(encoding="utf-8"))
+    rev.update(changes)
+    path = tmp_path / "revision.json"
+    path.write_text(json.dumps(rev), encoding="utf-8")
+    return path
+
+
+def test_pinned_source_needs_no_revision(tmp_path, cfg):
+    source = tmp_path / "count.py"
+    source.write_bytes(b"pinned source")
+    pinned = {**cfg, "count_sha256": run.source_sha(source)}
+    assert run.count_source_state(pinned, source, tmp_path / "missing.json") == "pinned"
+    run.require_execution_authority(pinned, source, tmp_path / "missing.json")
+
+
+@pytest.mark.parametrize("field", ["previous_count_sha256", "current_count_sha256", "protocol_sha256"])
+def test_revision_must_match_exactly(tmp_path, cfg, field):
+    source = run.ROOT / "src/iuha/measures/count.py"
+    with pytest.raises(ValueError, match="differs from the reviewed source pin"):
+        run.count_source_state(cfg, source, _revision(tmp_path, cfg, **{field: "0" * 64}))
+
+
+def test_other_source_is_refused_with_or_without_the_revision(tmp_path, cfg):
+    other = tmp_path / "count.py"
+    other.write_bytes(b"some other count.py")
+    for revision_file in (run.COUNT_REVISION, tmp_path / "missing.json"):
+        with pytest.raises(ValueError, match="differs from the reviewed source pin"):
+            run.count_source_state(cfg, other, revision_file)
+
+
+def test_revision_authorizes_no_execution(cfg):
+    with pytest.raises(ValueError, match="needs an execution authorization of its own"):
+        run.require_execution_authority(cfg)
+
+
 def test_forecast_reads_five_references_and_denominator_is_reference(tmp_path, cfg):
     fake_records(tmp_path, cfg, "protocol")
     forecast = run.forecast_from_references(cfg, tmp_path, "protocol")
