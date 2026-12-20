@@ -1,0 +1,15 @@
+Toy metric provenance check, December 11, 2026
+AI-assisted source review; no claim of access to the published authors' unreleased code.
+
+Primary source: Gorton and Lewis, Adversarial Examples Are Not Bugs, They Are Superposition, arXiv2508.17456v2, Section3.1.3.
+https://arxiv.org/html/2508.17456
+
+The section specifies an evaluation radius at10% of the average input norm and a noise-plus-one-step gradient L2 attack for the main paper. Its final paragraph compares vulnerability with a model at the highest feature density (every feature present). The text inspected does not explicitly fix a separate normalizer for each training arm. It is insufficient to verify that the authors used our exact per-arm ratio convention.
+
+Our code is explicit. src/iuha/toy/full_readouts.py::with_vulnerability divides attacked_over_clean by the same arm/restart's value at sparsity index0. src/iuha/toy/experiment.py::run describes this as the task brief's B3 reading. Its docstring cautions that arms should be compared by attacked_over_clean rather than by the further normalized vulnerability. The current B9 decision code uses vulnerability for the registered weight-outcome comparisons.
+
+This is an interpretation/protocol-clarity issue, not evidence of a floating-point bug or grounds for silently replacing the frozen outcome. The audit retains the registered labels and separately reports the absolute-error and attacked/clean contrasts. The manuscript should name the normalization and avoid claiming exact replication of the authors' baseline convention without further evidence.
+
+Relevance to Project1: a comparison requires its comparator/resource convention to be explicit. Here changing from an absolute error to an arm-specific reference score changes the ordering. That observation does not establish the fixed-resource detection-risk theorem for these reconstruction-trained networks, nor does it prove or disprove that feature sharing causes their attack vulnerability.
+
+Stopping decision: the primary text leaves the arm-specific convention unresolved. Do not chase unrelated reproductions or infer it from a figure. Ask the authors/mentor for clarification only if needed for the next manuscript; no contact was made in this audit. No theorem, new evaluation or scientific-code change was introduced.
