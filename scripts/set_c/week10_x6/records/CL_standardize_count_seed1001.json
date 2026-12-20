@@ -1,0 +1,39 @@
+{
+  "seed": 1001,
+  "count": 95.75943296931362,
+  "entropy": 4.561839139859104,
+  "atoms_firing": 104,
+  "images": 5000,
+  "channels": 256,
+  "positions": 1,
+  "transform": {
+    "condition": "standardize",
+    "mean_activation_norm": 5.451734035791601,
+    "constant_channels": 0
+  },
+  "fit": {
+    "seed": 1001,
+    "dictionary_size": 1024,
+    "fit_rows": 5000,
+    "epochs_run": 657,
+    "best_epoch": 607,
+    "stopped_early": true,
+    "best_epoch_mean_loss": 0.006987186160404235,
+    "fit_reconstruction_loss": 8.691313996678218e-05,
+    "fit_sparsity_loss": 0.006926666479557753,
+    "best_state_checksum": 5365.073535251921,
+    "final_state_checksum": 5364.596018484567,
+    "loaded_state_checksum": 5365.073535251921,
+    "seconds": 18.991127143031918
+  },
+  "ae_config": {
+    "l1_lambda": 0.1,
+    "expansion": 4.0,
+    "learning_rate": 0.001,
+    "batch_size": 128,
+    "max_epochs": 800,
+    "patience": 50,
+    "n_fit_rows": 10000
+  },
+  "version": "count.py 2026-10-28 v2"
+}

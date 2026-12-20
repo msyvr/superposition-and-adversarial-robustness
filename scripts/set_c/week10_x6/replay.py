@@ -1,0 +1,99 @@
+"""Verify the archived X6 records and report both models' values without refitting."""
+import csv
+import hashlib
+import io
+import json
+import math
+import statistics
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from readout import readout, require
+
+
+def close(x, y):
+    require(math.isfinite(x) and math.isclose(x, y, abs_tol=1e-12, rel_tol=1e-12))
+
+
+def compare(actual, expected):
+    require(type(actual) is type(expected))
+    if isinstance(actual, dict):
+        require(actual.keys() == expected.keys())
+        for k in actual:
+            compare(actual[k], expected[k])
+    elif isinstance(actual, list):
+        require(len(actual) == len(expected))
+        for x, y in zip(actual, expected, strict=True):
+            compare(x, y)
+    elif type(actual) is float:
+        close(actual, expected)
+    else:
+        require(actual == expected)
+
+
+def replay(folder=HERE):
+    evidence = json.loads((folder / "evidence.json").read_bytes())
+    files = evidence["records"]
+    require(len(files) == 19 and set(files) == {f.name for f in (folder / "records").glob("*.json")})
+    docs = {}
+    for name, pin in files.items():
+        raw = (folder / "records" / name).read_bytes()
+        require(hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest() == pin)
+        docs[Path(name).stem] = json.loads(raw)
+    cfg = evidence["config"]
+    ex = evidence["extraction"]
+    require(ex["TF32"] is False and [ex["gpu"], ex["torch"]] == evidence["runtime"][:2])
+    require(cfg["seeds"] == [1001, 1002] and cfg["primary_k"] == 16 and cfg["k_values"] == [8, 16, 32])
+    report = readout(docs.__getitem__)
+    compare(report, json.loads((folder / "summary.json").read_bytes()))
+    buf = io.StringIO()
+    table = csv.writer(buf, lineterminator="\n")
+    table.writerow(["condition", "metric", "CL_1001", "CL_1002", "NCL_1001", "NCL_1002",
+                    "CL_mean", "NCL_mean", "delta_1001", "delta_1002", "mean_NCL_minus_CL"])
+    for row in report["rows"]:
+        mode, metric = row["mode"], row["metric"]
+        groups = []
+        for model in ("CL", "NCL"):
+            require(ex["models"][model]["checkpoint_sha256"] == evidence["pair"][model]["sha256"])
+            prefix = model + "_" + mode
+            tk = docs[prefix + "_topk"]
+            require(tk["config"] == cfg["topk"])
+            norm = docs[model + "_raw_topk"]["transform"]["mean_activation_norm"]
+            close(tk["transform"]["mean_activation_norm"], norm)
+            if mode == "rescale":
+                ref = evidence["CL_reference_mean_norm"]
+                close(ref, docs["CL_raw_topk"]["transform"]["mean_activation_norm"])
+                close(tk["transform"]["reference_norm"], ref)
+                close(tk["transform"]["scale"], ref / norm)
+            values = []
+            for seed in cfg["seeds"]:
+                c = docs[f"{prefix}_count_seed{seed}"]
+                f = c["fit"]
+                require(c["transform"] == tk["transform"] and c["ae_config"] == cfg["count"])
+                require(f["seed"] == seed and f["fit_rows"] == cfg["sample_rows"])
+                require(f["dictionary_size"] == cfg["count_dictionary_size"])
+                require(f["loaded_state_checksum"] == f["best_state_checksum"])
+                require(0 < f["best_epoch"] <= f["epochs_run"] <= cfg["count"]["max_epochs"])
+                if metric == "count":
+                    value = math.exp(c["entropy"])
+                    close(value, c["count"])
+                else:
+                    value, = [v["error"] for v in tk["fits"] if (v["k"], v["seed"]) == (metric, seed)]
+                values.append(value)
+            groups.append(values)
+        cl, ncl = groups
+        means = list(map(statistics.mean, groups))
+        delta = [y-x for x, y in zip(cl, ncl, strict=True)]
+        compare(delta, row["NCL_minus_CL"])
+        close(means[1]-means[0], row["mean_delta"])
+        table.writerow([mode, metric, *(f"{x:.10f}" for x in (*cl, *ncl, *means, *delta, means[1]-means[0]))])
+    return buf.getvalue()
+
+
+if __name__ == "__main__":
+    text = replay()
+    if (HERE / "paired.csv").exists():
+        require((HERE / "paired.csv").read_text(encoding="utf-8") == text)
+    sys.stdout.write(text)
