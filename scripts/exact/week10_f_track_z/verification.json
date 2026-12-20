@@ -1,6 +1,6 @@
 {
  "task": "week 10 F, Track Z",
- "checks": 44,
+ "checks": 47,
  "failed": 0,
  "results": [
   {
@@ -222,6 +222,21 @@
    "check": "stage norm ratios",
    "passes": true,
    "detail": "1.5586 to 1.9920"
+  },
+  {
+   "check": "layer3.1 TopK k16 standardize",
+   "passes": true,
+   "detail": "file (10.2, 6.99, 13.4), paper (10.2, 6.99, 13.4)"
+  },
+  {
+   "check": "layer3.1 TopK k16 rescale",
+   "passes": true,
+   "detail": "file (10.14, 6.99, 13.29), paper (10.14, 6.99, 13.29)"
+  },
+  {
+   "check": "layer3.1 TopK k16 paired_standardize_minus_rescale",
+   "passes": true,
+   "detail": "file (0.06, -0.35, 0.47), paper (0.06, -0.35, 0.47)"
   }
  ]
 }
