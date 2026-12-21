@@ -57,3 +57,30 @@ NCSA job 13348907, H100, 5,000 matched CIFAR-100 training examples. Original rec
 | NCL | standardize | 16 | 1002 | 0.003418 | 0.139494 |
 | NCL | standardize | 32 | 1001 | 0.000000 | 0.134755 |
 | NCL | standardize | 32 | 1002 | 0.000000 | 0.132763 |
+
+## Absolute training losses at k = 16
+
+These are epoch training losses, averaged over reader seeds 1001 and 1002.
+The last two columns compare those means before rounding. The registered
+reconstruction errors are evaluated separately in [paired.csv](paired.csv).
+
+| Condition | Epoch | CL | NCL | NCL − CL | NCL / CL |
+|---|---:|---:|---:|---:|---:|
+| standardize | 30 | 0.28494 | 0.41076 | +0.12582 | 1.4416 |
+| standardize | 41 | 0.22147 | 0.33193 | +0.11046 | 1.4988 |
+| standardize | 50 | 0.18832 | 0.28578 | +0.09745 | 1.5175 |
+| rescale | 30 | 0.28522 | 0.39269 | +0.10747 | 1.3768 |
+| rescale | 41 | 0.22132 | 0.31472 | +0.09340 | 1.4220 |
+| rescale | 50 | 0.18806 | 0.27080 | +0.08274 | 1.4400 |
+| raw | 30 | 0.28522 | 0.39242 | +0.10720 | 1.3758 |
+| raw | 41 | 0.22132 | 0.31494 | +0.09362 | 1.4230 |
+| raw | 50 | 0.18806 | 0.27096 | +0.08290 | 1.4408 |
+
+From epoch 41 to 50 the standardized NCL loss fell by 0.04616 and CL by
+0.03315. NCL started higher and lost more in absolute units, while CL
+lost a greater fraction of its starting loss. The absolute gap shrank
+even as the ratio rose in all three conditions. Neither trend tells us
+whether the reconstruction ranking persists after longer training.
+
+Run `python scripts/set_c/week10_x6/training_loss.py` from the repository
+root to reproduce the table after verifying the records with `replay.py`.

@@ -79,3 +79,12 @@ def test_reject_changed_provenance(tmp_path, field):
     (tmp_path / "x6_revision.json").write_bytes(json.dumps(rev).encode())
     with pytest.raises(ValueError):
         module.verify_revision(tmp_path, json.loads((HERE / "evidence.json").read_bytes()))
+
+def test_training_loss_table():
+    source = importlib.util.spec_from_file_location("x6_training_loss", HERE / "training_loss.py")
+    diagnostic = importlib.util.module_from_spec(source)
+    source.loader.exec_module(diagnostic)
+    table = diagnostic.loss_table(HERE)
+    assert table in (HERE / "diagnostics.md").read_text(encoding="utf-8")
+    assert len(table.splitlines()) == 11
+    assert "| standardize | 50 | 0.18832 | 0.28578 | +0.09745 | 1.5175 |" in table
