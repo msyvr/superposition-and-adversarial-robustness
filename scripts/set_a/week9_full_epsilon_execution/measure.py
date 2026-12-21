@@ -190,6 +190,54 @@ def recipe(manifest, arch, norm):
             "topk_config": manifest["topk_config"]}
 
 
+def validate_paired_fits(record, recipe, reference):
+    """Recompute the saved means from paired measurements, including on resume."""
+    def value(v):
+        if type(v) not in (int, float) or not math.isfinite(v) or v < 0:
+            raise ValueError("Invalid individual fit value")
+        return v
+
+    def transform(t):
+        if not isinstance(t, dict) or t.get("condition") != condition:
+            raise ValueError("Wrong transform")
+        own = value(t.get("mean_activation_norm"))
+        if own == 0 or t.get("reference_norm") != ref or (ref is None and "scale" in t):
+            raise ValueError("Wrong transform reference")
+        if ref is not None and value(t.get("scale")) != ref / own:
+            raise ValueError("Wrong transform scale")
+
+    condition = record.get("condition")
+    ref = None
+    if condition == "rescale":
+        ref = value((reference or {}).get("mean_norm"))
+        if ref == 0:
+            raise ValueError("Nonpositive rescale reference")
+    if record.get("reference_norm") != ref or record.get("seeds") != recipe["seeds"]:
+        raise ValueError("Wrong reference norm or seed list")
+    fits = record["fits"]
+    if "count" in record:
+        if [f["fit"].get("seed") for f in fits] != recipe["seeds"]:
+            raise ValueError("Count seed mismatch")
+        for f in fits:
+            transform(f.get("transform"))
+            if f["fit"].get("fit_rows") != recipe["count_config"].get("n_fit_rows", 10000) or value(f.get("count")) <= 0:
+                raise ValueError("Wrong count fit rows or value")
+        if sum(f["count"] for f in fits) / len(fits) != record["count"]:
+            raise ValueError("Count mean differs from saved fits")
+    else:
+        transform(record.get("transform"))
+        if len(fits) != 3 * len(recipe["seeds"]) or len(record["error"]) != 3:
+            raise ValueError("Duplicate TopK reading")
+        for f in fits:
+            info = f["fit"]
+            if (info.get("k"), info.get("seed"), info.get("rows")) != (f["k"], f["seed"], 490000):
+                raise ValueError("Wrong nested TopK fit identity")
+        for k, mean in record["error"].items():
+            pair = [value(f.get("error")) for f in fits if f["k"] == int(k)]
+            if len(pair) != 2 or sum(pair) / len(pair) != mean:
+                raise ValueError("TopK mean differs from saved fits")
+
+
 def validate_record(record, expected_recipe, checkpoint, reference=None, path=None):
     if record.get("execution_recipe") != expected_recipe or record.get("checkpoint_pin") != checkpoint:
         raise ValueError("Existing result/reference has a stale recipe, runtime, source or checkpoint")
@@ -234,6 +282,12 @@ def validate_record(record, expected_recipe, checkpoint, reference=None, path=No
             losses = fit["fit"].get("epoch_losses", [])
             if len(losses) != 50 or any(isinstance(x, bool) or not isinstance(x, (int, float)) or not math.isfinite(x) or x <= 0 for x in losses):
                 raise ValueError("Invalid TopK loss history")
+    if "count" in record or "error" in record:
+        if "count" in record and "error" in record:
+            raise ValueError("Ambiguous result")
+        if any(not isinstance(f.get("fit"), dict) for f in record["fits"]):
+            raise ValueError("Missing nested fit")
+        validate_paired_fits(record, expected_recipe, reference)
 
 
 def fresh_reference(zero, path, expected_recipe, checkpoint):
@@ -381,9 +435,11 @@ def execute(manifest, items, work):
                 continue
             ref = reference["mean_norm"] if condition == "rescale" else None
             fits = [count.measure_count(acts, seed, condition, ref) for seed in manifest["seeds"]]
-            hub.write_json({**common, "condition": condition, "count": sum(f["count"] for f in fits)/2,
-                            "seeds": manifest["seeds"], "fits": fits, "reference_norm": ref,
-                            "fresh_reference": reference}, path)
+            payload = {**common, "condition": condition, "count": sum(f["count"] for f in fits)/2,
+                       "seeds": manifest["seeds"], "fits": fits, "reference_norm": ref,
+                       "fresh_reference": reference}
+            validate_record(payload, expected, pin, reference, path=path)
+            hub.write_json(payload, path)
         for condition in ("standardize", "rescale"):
             path = f"{d}/topk_{condition}.json"
             if path in hub.files:
@@ -391,7 +447,9 @@ def execute(manifest, items, work):
                 continue
             ref = reference["mean_norm"] if condition == "rescale" else None
             result = topk.model_topk(acts, manifest["seeds"], (8, 16, 32), condition, ref, device=device)
-            hub.write_json({**common, **result, "fresh_reference": reference, "reference_norm": ref}, path)
+            payload = {**common, **result, "fresh_reference": reference, "reference_norm": ref}
+            validate_record(payload, expected, pin, reference, path=path)
+            hub.write_json(payload, path)
         del acts
 
 

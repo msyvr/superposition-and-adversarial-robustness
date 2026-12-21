@@ -2,9 +2,15 @@
 
 AI-assisted implementation proposal, updated December 14, 2026. No registration, production source freeze, real checkpoint load, image extraction, fit or Hub upload has occurred in this task. Existing four-point runners, shared numerical helpers and results are unchanged. This folder does not classify or analyze a full series.
 
+## Paired fit integrity, December 21
+
+For each count and TopK file, the adapter checks the nested fit identities and row counts, validates each transform against the declared condition and fresh reference, and recalculates the reported mean from the two fitted values. The same checks run before writing a result and when resuming from one. An extra TopK fit is invalid even when its seed and k already appear in the file. A mismatch stops the run for inspection. No measurement setting or stored outcome changes.
+
+The proposal records the new adapter hash only. Rebuild and review all source pins on the integrated checkout after the source revision. The existing zero-only preflights used the preceding adapter. They do not validate full-fit memory or timing.
+
 ## Question, connection and stopping decision
 
-Can the declared26fresh deepest-stage measurements be selected and resumed without reusing old namespaces, stale fitting recipes or old zero references? Project1 requires explicit resources and comparators before interpreting geometry/readouts; this adapter enforces that execution identity and does not test a detection or reconstruction-selection theorem.
+Can the declared 26 fresh deepest-stage measurements be selected and resumed without reusing old namespaces, stale fitting recipes or old zero references? Project1 requires explicit resources and comparators before interpreting geometry/readouts; this adapter enforces that execution identity and does not test a detection or reconstruction-selection theorem.
 
 The smallest useful test is an offline contract suite using the existing pinned inventory and fake Hub metadata. Stop at deterministic selection/reference/recipe/runtime/source and write-once contracts. Passing those tests is not GPU/runtime validation or proof that the scientific comparison is sufficient. No speculative fit or new analysis rule is included.
 

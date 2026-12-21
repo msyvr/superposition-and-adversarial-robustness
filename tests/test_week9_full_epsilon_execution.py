@@ -358,3 +358,62 @@ def test_saved_accuracy_check_is_required_and_not_trusted_when_tampered():
     record["accuracy_check"]["gap_points"] = .4
     with pytest.raises(ValueError, match="reviewed accuracy check"):
         M.validate_record(record, recipe, zero, path="stats.json")
+
+
+def paired_fixture(kind):
+    _, zero, recipe, r = identities()
+    seeds = recipe["seeds"]
+    reference = {"mean_norm": 35.0}
+    r.update(condition="rescale", seeds=seeds, reference_norm=35., fresh_reference=reference)
+    if kind == "count":
+        r.update(count=45., fits=[
+            {"ae_config": recipe["count_config"], "fit": {"seed": seed, "fit_rows": 10000},
+             "count": v} for seed, v in zip(seeds, [40., 50.], strict=True)])
+    else:
+        r.update(error={str(k): .125 for k in (8, 16, 32)}, rows=490000, config=recipe["topk_config"],
+                 fits=[{"k": k, "seed": seed, "error": v, "fit": {
+                     "k": k, "seed": seed, "epochs_run": 50, "stopped_early": False,
+                     "rows": 490000, "epoch_losses": [1.] * 50}}
+                     for k in (8, 16, 32) for seed, v in zip(seeds, [.0625, .1875], strict=True)])
+    t = {"condition": "rescale", "reference_norm": 35., "mean_activation_norm": 25., "scale": 1.4}
+    if kind == "count":
+        for f in r["fits"]:
+            f["transform"] = t.copy()
+    else:
+        r["transform"] = t
+    return r, recipe, zero, reference, kind + "_rescale.json"
+
+
+@pytest.mark.parametrize("kind", ["count", "topk"])
+def test_valid_paired_payload(kind):
+    M.validate_record(*paired_fixture(kind))
+
+
+@pytest.mark.parametrize("kind,change", [
+    ("count", "wrong_seed"), ("count", "mean"), ("count", "norm"), ("count", "rows"),
+    ("topk", "duplicate"), ("topk", "mean"), ("topk", "norm"), ("topk", "wrong_seed"),
+    ("count", "scale"), ("topk", "scale"), ("topk", "invalid"), ("topk", "rows"), ("topk", "wrong_k")])
+def test_malformed_pair(kind, change):
+    r, *args = paired_fixture(kind)
+    first = r["fits"][0]
+    if change == "duplicate":
+        r["fits"].append(first.copy())
+    if change == "wrong_seed":
+        first["fit"]["seed"] = 1002
+    if change == "wrong_k":
+        first["fit"]["k"] = 32
+    if change == "mean":
+        if kind == "count":
+            r["count"] = 46.
+        else:
+            r["error"]["16"] = .2
+    if change == "norm":
+        r["reference_norm"] = 34.
+    if change == "rows":
+        first["fit"]["fit_rows" if kind == "count" else "rows"] = 3
+    if change == "scale":
+        (first if kind == "count" else r)["transform"]["scale"] = 1.3
+    if change == "invalid":
+        first["error"] = float("nan")
+    with pytest.raises(ValueError):
+        M.validate_record(r, *args)
