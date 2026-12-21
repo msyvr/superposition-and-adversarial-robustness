@@ -101,6 +101,50 @@ def test_rescale_needs_reference():
         C.apply_condition(toy_acts(), "rescale")
 
 
+def unchunked_condition(acts, condition, reference_norm=None):
+    """apply_condition as it was before chunking (count.py v2, October 28): whole-tensor float64 arithmetic."""
+    own = C.mean_activation_norm(acts)
+    if condition == "raw":
+        return acts.float()
+    if condition == "rescale":
+        return (acts.double() * (reference_norm / own)).float()
+    mean, std = C.channel_stats(acts)
+    constant = std <= 1e-12 * max(float(std.max()), 1.0)
+    safe_std = torch.where(constant, torch.ones_like(std), std)
+    return ((acts.double() - mean[None, :, None]) / safe_std[None, :, None]).float()
+
+
+@pytest.mark.parametrize("chunk", [1, 7, 100, 1000])
+@pytest.mark.parametrize("condition", ["raw", "rescale", "standardize"])
+def test_chunked_condition_is_bit_for_bit_the_unchunked_one(condition, chunk):
+    acts = toy_acts(n=203, c=8, p=5, seed=3) * 37.0  # 203 images: no chunk size divides it evenly
+    acts[:, 2, :] = 0.0                              # a dead channel
+    acts[:, 5, :] = 3.0                              # a constant channel
+    ref = 11.0 if condition == "rescale" else None
+    x, info = C.apply_condition(acts, condition, reference_norm=ref, chunk=chunk)
+    expected = unchunked_condition(acts, condition, ref)
+    assert x.dtype == torch.float32 and x.shape == acts.shape
+    assert torch.equal(x, expected)
+    _, default_info = C.apply_condition(acts, condition, reference_norm=ref)
+    assert info == default_info
+
+
+@pytest.mark.parametrize("chunk", [0, -1, 1.5, True, None])
+@pytest.mark.parametrize("condition", ["raw", "rescale", "standardize"])
+def test_nonpositive_or_non_integer_chunk_raises(condition, chunk):
+    ref = 5.0 if condition == "rescale" else None
+    with pytest.raises(ValueError, match="chunk must be a positive integer"):
+        C.apply_condition(toy_acts(n=10, seed=5), condition, reference_norm=ref, chunk=chunk)
+
+
+def test_chunked_condition_leaves_its_input_unchanged():
+    acts = toy_acts(n=50, seed=4)
+    before = acts.clone()
+    for condition, ref in (("rescale", 5.0), ("standardize", None)):
+        C.apply_condition(acts, condition, reference_norm=ref, chunk=7)
+    assert torch.equal(acts, before)
+
+
 # --- the count itself ----------------------------------------------------
 def test_count_uniform_and_single():
     totals = torch.zeros(32)

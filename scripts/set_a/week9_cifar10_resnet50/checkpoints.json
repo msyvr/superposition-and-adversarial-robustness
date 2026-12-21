@@ -1,0 +1,35 @@
+{
+ "source": "https://github.com/MadryLab/robustness (README, Pretrained models, CIFAR10 L2-norm ResNet50)",
+ "pinned_on": "2026-12-13",
+ "architecture": "resnet50 (CIFAR)",
+ "checkpoints": [
+  {
+   "epsilon_l2": "0",
+   "file": "cifar_nat.pt",
+   "sha256": "bd6b72f92d93b4b1fb1aca8b0f39766cd4445c3a5b8043d2865fccba4501759c",
+   "size_bytes": 188522564,
+   "published_clean_top1": 95.25
+  },
+  {
+   "epsilon_l2": "0.25",
+   "file": "cifar_l2_0_25.pt",
+   "sha256": "237824502f1f7a65d09afa737c6f3f698ae36cc1db49ab36d49d8b2e699c5eac",
+   "size_bytes": 188523893,
+   "published_clean_top1": 92.77
+  },
+  {
+   "epsilon_l2": "0.5",
+   "file": "cifar_l2_0_5.pt",
+   "sha256": "d6af43bbae2d7507fc176c21c9cb07478f22f61bbefb7bee1713317e449df994",
+   "size_bytes": 188522353,
+   "published_clean_top1": 90.83
+  },
+  {
+   "epsilon_l2": "1.0",
+   "file": "cifar_l2_1_0.pt",
+   "sha256": "5ca4a9255a8ff3ebb59f6b460d9e5dcabab30e1d76f872d7b1806824b6424507",
+   "size_bytes": 188523864,
+   "published_clean_top1": 81.62
+  }
+ ]
+}

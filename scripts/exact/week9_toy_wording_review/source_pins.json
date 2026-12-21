@@ -1,0 +1,51 @@
+{
+  "source_data_snapshot": "c5609eee0c251f6c8cca5260b64998c8d50e8053",
+  "checked_current_base": "3003cc62d85cd4ae4bac993c6f7964ef1d1b78ee",
+  "line_ending_convention": "CRLF to LF before SHA256; no other normalization",
+  "files": [
+    {
+      "path": "scripts/toy/week3_b9/outcome_fpd.json",
+      "sha256_lf": "9b09b2221f7a5cb91a6bc3725cac7e7babe6631e0c8f3730563db7076c993300"
+    },
+    {
+      "path": "scripts/toy/week3_b9/outcome_interference.json",
+      "sha256_lf": "45894dc687de41b7dbb6cab7907cba74877f8f06bf01df61eb276cca469e6cca"
+    },
+    {
+      "path": "src/iuha/toy/outcomes.py",
+      "sha256_lf": "129081188539c3b02d6522f6a78290ae463a754f5d0948d2ca99f0347e6de66b"
+    },
+    {
+      "path": "src/iuha/decision.py",
+      "sha256_lf": "fdc20e233a51c310fd7e04d42ccbe36574f6cd0ae79d464be10ce57951d4c6a3"
+    },
+    {
+      "path": "uv.lock",
+      "sha256_lf": "c4c4ef7e280df0250643e77ff3707ac540ca86cf5023c70c2a38606925342364"
+    },
+    {
+      "path": "scripts/toy/week3_b8/readouts_standard.json",
+      "sha256_lf": "11124f2b89169c7267de9cfd2a0be7cb520cbd0234edf3f81a07d4b79014d9d9"
+    },
+    {
+      "path": "scripts/toy/week3_b8/readouts_adversarial.json",
+      "sha256_lf": "dc92cbaa6cad96bc1be9df5c8473fad416b765fb6568f0c376d7448cff179dfd"
+    },
+    {
+      "path": "scripts/toy/week3_b8/readouts_penalty.json",
+      "sha256_lf": "8e19325fcc6047eadd7f160281537477b4d6a443ca4fc0eda5b050a36c8a563e"
+    },
+    {
+      "path": "src/iuha/toy/full_readouts.py",
+      "sha256_lf": "29b7fadec66bd8ddd8308242fe7492a836e375588c404a7d2884dc39a7fa2253"
+    },
+    {
+      "path": "src/iuha/toy/experiment.py",
+      "sha256_lf": "7088e0ed6472ff38780b3a2350cb775b75c1525cedbaf426468f73166335f300"
+    },
+    {
+      "path": "scripts/toy/week3_b9/outcome_count.json",
+      "sha256_lf": "66efe58961972c0067488bd87bd025b4f33ce7ad3fa84b85bd57d469abdbe1c8"
+    }
+  ]
+}

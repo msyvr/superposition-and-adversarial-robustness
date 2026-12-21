@@ -1,0 +1,26 @@
+{
+  "status": "offline_handoff_validation_passed",
+  "checkpoint_identities_verified_against_merged_pr88": 26,
+  "fresh_measurements_in_preferred_design": 26,
+  "added_radii_relative_to_four_point_grids": 14,
+  "reported_original_radius_points": 12,
+  "historical_proposal_validation": {
+    "status": "offline_proposal_validation_passed",
+    "prepared_date": "2026-12-03",
+    "checkpoints": 26,
+    "additions": 14,
+    "series": 3,
+    "source_blobs_verified": 9,
+    "checkpoint_contents_verified": false,
+    "weights_or_images_loaded": false,
+    "measurements_run": 0,
+    "registration_or_execution_authorized": false
+  },
+  "unchanged_settings_subset_source_pins": true,
+  "old_sources_or_prereg_edited": false,
+  "weights_or_images_loaded": false,
+  "new_fits": 0,
+  "registration_or_execution_authorized": false,
+  "manifest_sha256": "f0e45e2014d41298a473328cdf9b7c7ad7834af6f4f9fc505e4bf4d704c826e6",
+  "inventory_sha256": "78782d027bdc1ec622342b2e06cb8b8c3296debdf5f9544d36b9b6644b2857bc"
+}

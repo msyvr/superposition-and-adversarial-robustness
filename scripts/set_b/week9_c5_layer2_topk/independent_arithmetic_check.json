@@ -1,0 +1,10 @@
+{
+  "source": "Pinned raw files; explicit design-matrix least squares, residual t intervals",
+  "verified_model_condition_k_rows": 72,
+  "slope_interval_fields_checked": 27,
+  "maximum_interval_field_absolute_difference": 2.1316282072803006e-14,
+  "training_losses_checked_fits": 144,
+  "nonpositive_late_declines": 0,
+  "outcome_assigned": false,
+  "new_fits": 0
+}
