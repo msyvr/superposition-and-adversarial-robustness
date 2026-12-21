@@ -1,12 +1,14 @@
 # Proposed full-epsilon measurement adapter — not execution-ready
 
-AI-assisted implementation proposal, updated December 14, 2026. No registration, production source freeze, real checkpoint load, image extraction, fit or Hub upload has occurred in this task. Existing four-point runners, shared numerical helpers and results are unchanged. This folder does not classify or analyze a full series.
+This proposal integrates main through cb9188e, including the #115 fingerprint repair, with the adapter at a038451. The source candidate is c1b6aed. The proposed manifest records all eleven LF-normalized source hashes from that tree. The three changed hashes cover count.py, topk.py and config.toml. The comparison grid, measurement settings and accuracy rules are unchanged.
+
+The proposed runtime comes from the two original zero-radius checks at d47550e. On an NVIDIA A100 80GB PCIe with TF32 off, Python 3.12.7, Torch 2.6.0+cu124 and torchvision 0.21.0+cu124, clean accuracy on the 10,000-image subset was 70.24% for ResNet-18 and 76.21% for ResNet-50. The layer4 hooks were checked on 100 images per architecture. No new radius, full fit or upload was tested in those checks.
 
 ## Paired fit integrity, December 21
 
 For each count and TopK file, the adapter checks the nested fit identities and row counts, validates each transform against the declared condition and fresh reference, and recalculates the reported mean from the two fitted values. The same checks run before writing a result and when resuming from one. An extra TopK fit is invalid even when its seed and k already appear in the file. A mismatch stops the run for inspection. No measurement setting or stored outcome changes.
 
-The proposal records the new adapter hash only. Rebuild and review all source pins on the integrated checkout after the source revision. The existing zero-only preflights used the preceding adapter. They do not validate full-fit memory or timing.
+The adapter hash matches a038451. The proposed pins use the post-#115 sources. The zero-only preflights used the preceding adapter and do not validate full-fit memory or timing.
 
 ## Question, connection and stopping decision
 
@@ -34,17 +36,14 @@ uv run python scripts/set_a/week9_full_epsilon_execution/measure.py --arch resne
 uv run pytest tests/test_week9_full_epsilon_execution.py
 ```
 
-The first command prints an inventory-only dry-run plan and needs no token,GPU,checkpoint or image. Do not turn `execution_manifest_PROPOSAL.json` into an approval by filling fields casually: its source/registration/runtime fields intentionally remain unset and its status is non-executable. The final source commit can only be named after code review, commit and real-runtime preflight. The manifest's proposed adapter hash must be refreshed after any code change.
+The first command prints the inventory without loading a model. The proposed runtime is recorded for review. The manifest has no registration commit, section marker or execution commit. The adapter rejects this status before loading any checkpoint.
 
-## Remaining execution gates / limitations
+## Remaining steps before measurement
 
-1. The mentor approved the secondary full-series scope in Slack on December 13; the reviewed dated section and code-source/runtime freeze are still required. No unreviewed manifest is accepted by the execute gate.
-2. Review/commit this adapter and freeze its actual source identity, then obtain real GPU/checkpoint/subset-order validation. The repaired NCSA runtime has completed the separate layer1.1 baseline, but that does not establish ImageNet adapter readiness. NCSA's A10080GBPCIe/Torch2.6.0+cu124 remains the proposed platform for this adapter.
-3. Pin exact GPU,Torch,torchvision and Python for all measurements. Actual host/GPUmemory and elapsed time need a bounded resource check. Raw deepest-stage activation storage is roughly0.935GiB(RN18) or3.738GiB(RN50), before copies and fitting state.
-4. The mentor specified the 25-checkpoint accuracy gate on December 13 in #104. Its implementation and frozen manifest still need code review. The one-point margin is the inherited week 7 convention, not a statistical confidence bound; no scientific fit settings or reference choices change.
-5. Offline contracts have not exercised a real model load, preprocessing, extraction, fitting, upload, or real Hub conflict. Exact test-suite scope is recorded in `offline_validation.json`; no real-runtime success is claimed. Frozen measurements can still have optimization/convergence limitations; a recipe guard does not establish scientific validity.
-
-Teammate X3 code, branches and shared Overleaf are outside this task and remain untouched. The earlier proposal is published as draft #104; new updates require the owner's claim check before posting. No full-epsilon production submission has been made.
+1. Review the integrated code, exact runtime and the planned single-platform comparison. The source candidate can be identified independently of the subsequent commit that records its hashes.
+2. Pin the separate full-series dated section after mentor approval and merge. Preserve all previously reported four-point analyses.
+3. Confirm the final clean execution checkout, the merged registration and all eleven hashes. Use a separate approved execution manifest. The earlier hook and accuracy checks leave peak fitting memory and runtime open. Measure those on the registered zero models before expanding the grid.
+4. Keep the original offline test records as historical evidence. The tests do not measure convergence or validate the remote upload path.
 
 ## December 14 policy validation scope
 
