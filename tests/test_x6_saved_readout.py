@@ -62,3 +62,20 @@ def test_reject_corrupt_copy(tmp_path, change):
         p.write_text(json.dumps(data))
     with pytest.raises(ValueError):
         module.replay(folder)
+
+
+@pytest.mark.parametrize("field", [
+    "original_manifest", "revised_manifest_entries", "original_review_packet_sha256",
+    "revised_entries_sha256", "pipeline_commit", "runtime_check",
+])
+def test_reject_changed_provenance(tmp_path, field):
+    rev = json.loads((HERE / "x6_revision.json").read_bytes())
+    if field == "runtime_check":
+        rev[field]["sha256"] = "0" * 64
+    elif field == "pipeline_commit":
+        rev[field] = "0" * 40
+    else:
+        rev[field][next(iter(rev[field]))] = "0" * 64
+    (tmp_path / "x6_revision.json").write_bytes(json.dumps(rev).encode())
+    with pytest.raises(ValueError):
+        module.verify_revision(tmp_path, json.loads((HERE / "evidence.json").read_bytes()))

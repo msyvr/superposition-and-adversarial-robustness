@@ -1,6 +1,6 @@
 # X6 projected features, December 20
 
-NCSA job 13348907, H100, 5,000 matched CIFAR-100 training examples. Original recipe, Linux path correction documented in x6_revision.json. Positive error differences contradict the registered prediction for standardized and globally rescaled k=16 at both seeds. Raw and count differences are descriptive. One predecessor pair, with differing final activations. No causal estimate or claim of convergence.
+NCSA job 13348907, H100, 5,000 matched CIFAR-100 training examples. Original recipe, Linux path correction documented in [x6_revision.json](x6_revision.json). Positive error differences contradict the registered prediction for standardized and globally rescaled k=16 at both seeds. Raw and count differences are descriptive. One predecessor pair, with differing final activations. No causal estimate or claim of convergence.
 
 | Condition | NCL minus CL | Seed 1001 | Seed 1002 | Mean |
 |---|---|---:|---:|---:|

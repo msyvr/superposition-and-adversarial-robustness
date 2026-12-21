@@ -37,8 +37,45 @@ def compare(actual, expected):
         require(actual == expected)
 
 
+def verify_revision(folder, evidence):
+    rev = json.loads((folder / "x6_revision.json").read_bytes())
+    require(rev["pipeline_commit"] == "9a8d18e1c513e057928ce33830bb4ba312ad61eb")
+    require(rev["parent"]["commit"] == "c05298ad5896d57aea52d0e2fd255973bc3d8dfb")
+    delta = rev["revised_entries_sha256"]
+    require(set(delta) == {"dataset_pins.json", "existing_artifact_pins.json"})
+    original = rev["original_review_packet_sha256"]
+    first = rev["original_manifest"]
+    updates = rev["revised_manifest_entries"]
+    prefix = "output/restart_20261217/empirical/x6_ready/"
+    require(len(original) == 17 and len(first) == 51)
+    require(set(updates) == {"decision.json", prefix + "readiness_latest.json",
+                            *(prefix + name for name in delta)})
+    require(sorted([*updates, "source.sha256"]) == rev["files_changed"])
+    require(rev["revision"]["parent_packet"] == rev["parent"]["packet"] == evidence["original_packet"])
+    require(rev["revision"]["packet"] == evidence["packet"])
+    require(rev["source_manifest"] == evidence["source_manifest"])
+    for packet, files, key, pin in (
+        (original, first, "original_packet", rev["parent"]["source_manifest"]),
+        (original | delta, dict(sorted((first | updates).items())), "packet", rev["source_manifest"]),
+    ):
+        require(all(files.get(prefix + name) == h for name, h in packet.items()))
+        digest = hashlib.sha256(json.dumps(packet, sort_keys=True).encode()).hexdigest()
+        require(digest == evidence[key])
+        manifest = "".join(f"{h}  {path}\n" for path, h in files.items())
+        require(hashlib.sha256(manifest.encode()).hexdigest() == pin)
+    ex = evidence["extraction"]
+    require(delta["dataset_pins.json"] == ex["dataset_pins_sha256"])
+    # The input checker rewrites checked_utc just before extraction.
+    runtime = rev["runtime_check"]
+    require(runtime["sha256"] == ex["readiness_sha256"] and runtime["packet"] == evidence["packet"])
+    require(runtime["sample_order_sha256"] == ex["sample_order_sha256"])
+    require(runtime["checked_utc"] < ex["started_utc"])
+    require(original["extract_reviewed_features.py"] == ex["runner_sha256"])
+
+
 def replay(folder=HERE):
     evidence = json.loads((folder / "evidence.json").read_bytes())
+    verify_revision(folder, evidence)
     files = evidence["records"]
     require(len(files) == 19 and set(files) == {f.name for f in (folder / "records").glob("*.json")})
     docs = {}
@@ -50,6 +87,8 @@ def replay(folder=HERE):
     ex = evidence["extraction"]
     require(ex["TF32"] is False and [ex["gpu"], ex["torch"]] == evidence["runtime"][:2])
     require(cfg["seeds"] == [1001, 1002] and cfg["primary_k"] == 16 and cfg["k_values"] == [8, 16, 32])
+    require(cfg["sample_rows"] == 5000 and cfg["topk"]["batch_size"] == 4096)
+    require(cfg["topk"]["max_epochs"] == 50 and cfg["topk"]["stop_early"] is False)
     report = readout(docs.__getitem__)
     compare(report, json.loads((folder / "summary.json").read_bytes()))
     buf = io.StringIO()
