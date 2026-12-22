@@ -28,6 +28,7 @@ FORECAST = f"{TASK}/forecast.json"
 AUTHORIZATION = f"{TASK}/authorization.json"
 USER_AUTHORIZATION = f"{TASK}/user_execution_authorization.json"
 SOURCE_FILES = [f"{TASK}/run.py", "src/iuha/measures/count.py"]
+COUNT_REVISION = HERE / "count_source_revision_2026-12-19.json"
 
 
 def sha(path):
@@ -72,9 +73,32 @@ def protocol(config=None):
         raise ValueError("P5 seed configuration differs")
     if cfg["autoencoder"] != dataclasses.asdict(count.AEConfig()):
         raise ValueError("Shared SAE defaults changed; review a new protocol")
-    if source_sha(ROOT / "src/iuha/measures/count.py") != cfg["count_sha256"]:
-        raise ValueError("Shared count.py differs from the reviewed source pin")
+    count_source_state(cfg)
     return cfg
+
+
+def count_source_state(cfg, path=None, revision_file=None):
+    """'pinned' if count.py is the November 3 pin; 'revised' if it is the current source of the dated revision record
+    (count_source_revision_2026-12-19.json, #107: output bit for bit the same); anything else raises."""
+    current = source_sha(path or ROOT / "src/iuha/measures/count.py")
+    if current == cfg["count_sha256"]:
+        return "pinned"
+    revision_file = Path(revision_file or COUNT_REVISION)
+    if revision_file.exists():
+        rev = json.loads(revision_file.read_text(encoding="utf-8"))
+        if (rev.get("previous_count_sha256") == cfg["count_sha256"] and rev.get("current_count_sha256") == current
+                and rev.get("protocol_sha256") == digest(cfg)):
+            return "revised"
+    raise ValueError("Shared count.py differs from the reviewed source pin")
+
+
+def require_execution_authority(cfg, path=None, revision_file=None):
+    """Fitting, prediction and reporting run only on the pinned source: the revision record authorizes no execution."""
+    if count_source_state(cfg, path, revision_file) == "revised":
+        rev = json.loads(Path(revision_file or COUNT_REVISION).read_text(encoding="utf-8"))
+        if not rev.get("execution_authorization"):
+            raise ValueError("count.py is the dated revision's source (#107); executing this protocol on it needs an "
+                             "execution authorization of its own")
 
 
 def check_approval(cfg, commit, root=ROOT, execution_mode="reviewed-main"):
@@ -371,8 +395,10 @@ def main():
     cfg = protocol()
     if args.stage == "inspect":
         print(json.dumps({"protocol_sha256": digest(cfg), "reference_lambda": cfg["target_lambda"] / cfg["scale"],
-                          "source_count_sha256": cfg["count_sha256"], "this_inspection_runs_no_fits": True}, indent=2))
+                          "source_count_sha256": cfg["count_sha256"], "count_source_state": count_source_state(cfg),
+                          "this_inspection_runs_no_fits": True}, indent=2))
         return
+    require_execution_authority(cfg)
     approved, _ = check_approval(cfg, args.protocol_commit, execution_mode=args.execution_mode)
     if args.stage == "predict":
         if (args.work / "targets").exists():

@@ -1,0 +1,461 @@
+{
+  "hub_revision": "ce300d2851e4c0df193c7ae2fda400e0a78006b8",
+  "source_commit": "9214f820005753f5d75a84bdee2cb63fcee39c01",
+  "stage": "layer3.1",
+  "validation_version": 2,
+  "reference_source_revision": "d8bc0e094de58f028841deff999762e364502ea2",
+  "reference_pins": [
+    {
+      "path": "week4_c1/norms/t4/eps_0.0/run_0.json",
+      "sha256": "fbe529bf1b10d4bac53243e32913003253a47cb80806616f4dc19475762d6a10"
+    },
+    {
+      "path": "week4_c1/norms/t4/eps_0.0/run_1.json",
+      "sha256": "3821952c0a26476cbe22bc707022e86ee5e93e9f2887dba7a6cdae1dfabd1d14"
+    },
+    {
+      "path": "week4_c1/norms/t4/eps_0.0/run_2.json",
+      "sha256": "5327c66fc2afd908804d744548dbc3dfd6dd6300f7c376649c6c0beb575e3e77"
+    }
+  ],
+  "expected_reference_norm": 0.8007275528861758,
+  "question": "Are every completed job and both uploaded condition records complete and consistent?",
+  "scope": "Read-only execution and arithmetic checks, no outcome classification or new fits.",
+  "models": [
+    {
+      "group": "t4",
+      "epsilon": "0.0",
+      "run": 0,
+      "job_id": "12935286",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:06:57",
+      "conditions": {
+        "standardize": {
+          "path": "week4_c1/t4_ref/t4/eps_0.0/run_0/layer3.1/topk_standardize.json",
+          "sha256": "7d2b22821535d836ccc1ae796ff150f3cc767c5556bdb65d85c9bf9fe6e7ffd3",
+          "error_by_k": {
+            "8": 0.24196924907887876,
+            "16": 0.09701106843150445,
+            "32": 0.013300998036174922
+          },
+          "fits_checked": 6,
+          "epochs_per_fit": 50,
+          "all_losses_finite_positive": true
+        },
+        "rescale": {
+          "path": "week4_c1/t4_ref/t4/eps_0.0/run_0/layer3.1/topk_rescale.json",
+          "sha256": "ba652a47d1a6fafe0aa69d3e9c8a867502fbfeb9ca204aa7e28d927b30cd722f",
+          "error_by_k": {
+            "8": 0.24285274225193162,
+            "16": 0.09777265764794896,
+            "32": 0.013426178781515629
+          },
+          "fits_checked": 6,
+          "epochs_per_fit": 50,
+          "all_losses_finite_positive": true
+        }
+      },
+      "validation": "passed"
+    },
+    {
+      "group": "t4",
+      "epsilon": "0.0",
+      "run": 1,
+      "job_id": "12943540",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:06:53",
+      "conditions": {
+        "standardize": {
+          "path": "week4_c1/t4_ref/t4/eps_0.0/run_1/layer3.1/topk_standardize.json",
+          "sha256": "8cbecfc0af85c3adbd1102f34e7a99e04629821eb1a24e988b231d1a18b71bb5",
+          "error_by_k": {
+            "8": 0.240106754443795,
+            "16": 0.09764947883868133,
+            "32": 0.014520560716500895
+          },
+          "fits_checked": 6,
+          "epochs_per_fit": 50,
+          "all_losses_finite_positive": true
+        },
+        "rescale": {
+          "path": "week4_c1/t4_ref/t4/eps_0.0/run_1/layer3.1/topk_rescale.json",
+          "sha256": "c9fb53d38efd26d49ffb4c9bbb171046e5706c209b87feb3298a3d21c9c2ec43",
+          "error_by_k": {
+            "8": 0.23781882145535155,
+            "16": 0.0968305073306199,
+            "32": 0.014297194879267047
+          },
+          "fits_checked": 6,
+          "epochs_per_fit": 50,
+          "all_losses_finite_positive": true
+        }
+      },
+      "validation": "passed"
+    },
+    {
+      "group": "t4",
+      "epsilon": "0.0",
+      "run": 2,
+      "job_id": "12943543",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:06:53",
+      "conditions": {
+        "standardize": {
+          "path": "week4_c1/t4_ref/t4/eps_0.0/run_2/layer3.1/topk_standardize.json",
+          "sha256": "2298d0ab2503348b39768e5f3ebee1551550b7246ce6ec251d124e9525ca4753",
+          "error_by_k": {
+            "8": 0.23664146760758314,
+            "16": 0.094009943279827,
+            "32": 0.013608775840348714
+          },
+          "fits_checked": 6,
+          "epochs_per_fit": 50,
+          "all_losses_finite_positive": true
+        },
+        "rescale": {
+          "path": "week4_c1/t4_ref/t4/eps_0.0/run_2/layer3.1/topk_rescale.json",
+          "sha256": "43c4d75dabbe6c8e0929848b50044daa0cdc1047dfb5e82a1e27c8e5b822de8f",
+          "error_by_k": {
+            "8": 0.2364869032269167,
+            "16": 0.09493209771319125,
+            "32": 0.01363358656052836
+          },
+          "fits_checked": 6,
+          "epochs_per_fit": 50,
+          "all_losses_finite_positive": true
+        }
+      },
+      "validation": "passed"
+    },
+    {
+      "group": "adversarial",
+      "epsilon": "0.01",
+      "run": 0,
+      "job_id": "12943545",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:06:33",
+      "conditions": {
+        "standardize": {
+          "path": "week4_c1/t4_ref/adversarial/eps_0.01/run_0/layer3.1/topk_standardize.json",
+          "sha256": "f9b156af6dd46d776093cd893ca24578b1d5558203f6d15418eb5983dd524efd",
+          "error_by_k": {
+            "8": 0.24530679352333895,
+            "16": 0.11425005138177177,
+            "32": 0.021205098239133968
+          },
+          "fits_checked": 6,
+          "epochs_per_fit": 50,
+          "all_losses_finite_positive": true
+        },
+        "rescale": {
+          "path": "week4_c1/t4_ref/adversarial/eps_0.01/run_0/layer3.1/topk_rescale.json",
+          "sha256": "d56d34d12aaae2bce74d1decdeb2382a42a995e8ff59aa9f3230b13af0c05e18",
+          "error_by_k": {
+            "8": 0.243869251435627,
+            "16": 0.1134261424317875,
+            "32": 0.021254876608842486
+          },
+          "fits_checked": 6,
+          "epochs_per_fit": 50,
+          "all_losses_finite_positive": true
+        }
+      },
+      "validation": "passed"
+    },
+    {
+      "group": "adversarial",
+      "epsilon": "0.01",
+      "run": 1,
+      "job_id": "12943547",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:06:25",
+      "conditions": {
+        "standardize": {
+          "path": "week4_c1/t4_ref/adversarial/eps_0.01/run_1/layer3.1/topk_standardize.json",
+          "sha256": "db7b5d2ce659582f1b546e1285180c844574455f8d932829e54bc69fef767f49",
+          "error_by_k": {
+            "8": 0.2518171784793297,
+            "16": 0.12056335450960468,
+            "32": 0.025024278478815005
+          },
+          "fits_checked": 6,
+          "epochs_per_fit": 50,
+          "all_losses_finite_positive": true
+        },
+        "rescale": {
+          "path": "week4_c1/t4_ref/adversarial/eps_0.01/run_1/layer3.1/topk_rescale.json",
+          "sha256": "7201d3033f42d3df0eb32b66815f3efc558a75a6aaf93402d28a0a8c6c0bbcb5",
+          "error_by_k": {
+            "8": 0.24836019952692656,
+            "16": 0.12029299275378316,
+            "32": 0.02513808825703231
+          },
+          "fits_checked": 6,
+          "epochs_per_fit": 50,
+          "all_losses_finite_positive": true
+        }
+      },
+      "validation": "passed"
+    },
+    {
+      "group": "adversarial",
+      "epsilon": "0.01",
+      "run": 2,
+      "job_id": "12943549",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:06:34",
+      "conditions": {
+        "standardize": {
+          "path": "week4_c1/t4_ref/adversarial/eps_0.01/run_2/layer3.1/topk_standardize.json",
+          "sha256": "885f35bbe6eb6e68d8a6d1d005e84da2d11145eff4e54a0f76a4edba6a568b37",
+          "error_by_k": {
+            "8": 0.24702475361828818,
+            "16": 0.11568432094500006,
+            "32": 0.023202427621100814
+          },
+          "fits_checked": 6,
+          "epochs_per_fit": 50,
+          "all_losses_finite_positive": true
+        },
+        "rescale": {
+          "path": "week4_c1/t4_ref/adversarial/eps_0.01/run_2/layer3.1/topk_rescale.json",
+          "sha256": "83c08c6eefaa444d08da6d7ae4966f27e2e61f113ddd41de397782e2f0e06ed1",
+          "error_by_k": {
+            "8": 0.24549567407397216,
+            "16": 0.11582882522309522,
+            "32": 0.02331665540013326
+          },
+          "fits_checked": 6,
+          "epochs_per_fit": 50,
+          "all_losses_finite_positive": true
+        }
+      },
+      "validation": "passed"
+    },
+    {
+      "group": "adversarial",
+      "epsilon": "0.02",
+      "run": 0,
+      "job_id": "12943550",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:06:26",
+      "conditions": {
+        "standardize": {
+          "path": "week4_c1/t4_ref/adversarial/eps_0.02/run_0/layer3.1/topk_standardize.json",
+          "sha256": "737b6c3bd226ecad364638417bc1d9d0c10d7a09c3f0eb9aa225184d1150808a",
+          "error_by_k": {
+            "8": 0.24995561444177145,
+            "16": 0.12003466802309189,
+            "32": 0.026547063870031303
+          },
+          "fits_checked": 6,
+          "epochs_per_fit": 50,
+          "all_losses_finite_positive": true
+        },
+        "rescale": {
+          "path": "week4_c1/t4_ref/adversarial/eps_0.02/run_0/layer3.1/topk_rescale.json",
+          "sha256": "5fd638e29a304b1383bcac9d1013beb99f595faf3729f257abdc3ade7e0a4401",
+          "error_by_k": {
+            "8": 0.24852625676905285,
+            "16": 0.11973418106819751,
+            "32": 0.02655016256505667
+          },
+          "fits_checked": 6,
+          "epochs_per_fit": 50,
+          "all_losses_finite_positive": true
+        }
+      },
+      "validation": "passed"
+    },
+    {
+      "group": "adversarial",
+      "epsilon": "0.02",
+      "run": 1,
+      "job_id": "12943551",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:06:22",
+      "conditions": {
+        "standardize": {
+          "path": "week4_c1/t4_ref/adversarial/eps_0.02/run_1/layer3.1/topk_standardize.json",
+          "sha256": "8c30fa58032404685308c1c827947707290ee6c361d1fce228b8cb6ce13224d3",
+          "error_by_k": {
+            "8": 0.24815078546818745,
+            "16": 0.1190325379978732,
+            "32": 0.02405984516311005
+          },
+          "fits_checked": 6,
+          "epochs_per_fit": 50,
+          "all_losses_finite_positive": true
+        },
+        "rescale": {
+          "path": "week4_c1/t4_ref/adversarial/eps_0.02/run_1/layer3.1/topk_rescale.json",
+          "sha256": "22d6eaa070ba90ec40c7458fce27811f9b0e5ddcc99a6d888e29865d84ee4995",
+          "error_by_k": {
+            "8": 0.2470065042720263,
+            "16": 0.11883853437015163,
+            "32": 0.02416412599096828
+          },
+          "fits_checked": 6,
+          "epochs_per_fit": 50,
+          "all_losses_finite_positive": true
+        }
+      },
+      "validation": "passed"
+    },
+    {
+      "group": "adversarial",
+      "epsilon": "0.02",
+      "run": 2,
+      "job_id": "12943552",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:06:22",
+      "conditions": {
+        "standardize": {
+          "path": "week4_c1/t4_ref/adversarial/eps_0.02/run_2/layer3.1/topk_standardize.json",
+          "sha256": "89c2555272b4203a08af8c5d95412efc9a8772b5dac1f12f9396e386ca36251e",
+          "error_by_k": {
+            "8": 0.2543473580584129,
+            "16": 0.12586154289442913,
+            "32": 0.030248596194189164
+          },
+          "fits_checked": 6,
+          "epochs_per_fit": 50,
+          "all_losses_finite_positive": true
+        },
+        "rescale": {
+          "path": "week4_c1/t4_ref/adversarial/eps_0.02/run_2/layer3.1/topk_rescale.json",
+          "sha256": "754b043936a2ee8675f7393c736fb0bf091da9e4d758bf8750e53a500a520424",
+          "error_by_k": {
+            "8": 0.25265558953822653,
+            "16": 0.12592709916618386,
+            "32": 0.030490168820037536
+          },
+          "fits_checked": 6,
+          "epochs_per_fit": 50,
+          "all_losses_finite_positive": true
+        }
+      },
+      "validation": "passed"
+    },
+    {
+      "group": "adversarial",
+      "epsilon": "0.03",
+      "run": 0,
+      "job_id": "12943553",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:06:22",
+      "conditions": {
+        "standardize": {
+          "path": "week4_c1/t4_ref/adversarial/eps_0.03/run_0/layer3.1/topk_standardize.json",
+          "sha256": "f7a8470a7e5a378d0c696d2b5253e4fad35886fef95dd6b666832f09faabb612",
+          "error_by_k": {
+            "8": 0.2556030397927389,
+            "16": 0.12585563546597622,
+            "32": 0.0299998716927018
+          },
+          "fits_checked": 6,
+          "epochs_per_fit": 50,
+          "all_losses_finite_positive": true
+        },
+        "rescale": {
+          "path": "week4_c1/t4_ref/adversarial/eps_0.03/run_0/layer3.1/topk_rescale.json",
+          "sha256": "578d5da82ac9fbc6412443ffa87c0920a4ce725c3b20d3b708a6b99ebe900fff",
+          "error_by_k": {
+            "8": 0.25292969002787397,
+            "16": 0.12520164372507891,
+            "32": 0.02996021900492099
+          },
+          "fits_checked": 6,
+          "epochs_per_fit": 50,
+          "all_losses_finite_positive": true
+        }
+      },
+      "validation": "passed"
+    },
+    {
+      "group": "adversarial",
+      "epsilon": "0.03",
+      "run": 1,
+      "job_id": "12943554",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:06:23",
+      "conditions": {
+        "standardize": {
+          "path": "week4_c1/t4_ref/adversarial/eps_0.03/run_1/layer3.1/topk_standardize.json",
+          "sha256": "dcc7aac13e04140d5877682e92e4aa9d13f819573a7f48260d3aee93a5ef6dc1",
+          "error_by_k": {
+            "8": 0.2518258711699406,
+            "16": 0.1250174091321205,
+            "32": 0.029564528700445552
+          },
+          "fits_checked": 6,
+          "epochs_per_fit": 50,
+          "all_losses_finite_positive": true
+        },
+        "rescale": {
+          "path": "week4_c1/t4_ref/adversarial/eps_0.03/run_1/layer3.1/topk_rescale.json",
+          "sha256": "811a59dd9124b7f1316c02d3078bdffb0e69716c5c5d528baf978c45c0b2b83d",
+          "error_by_k": {
+            "8": 0.2493625582825426,
+            "16": 0.12493794996836441,
+            "32": 0.02962834307268309
+          },
+          "fits_checked": 6,
+          "epochs_per_fit": 50,
+          "all_losses_finite_positive": true
+        }
+      },
+      "validation": "passed"
+    },
+    {
+      "group": "adversarial",
+      "epsilon": "0.03",
+      "run": 2,
+      "job_id": "12943555",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:06:13",
+      "conditions": {
+        "standardize": {
+          "path": "week4_c1/t4_ref/adversarial/eps_0.03/run_2/layer3.1/topk_standardize.json",
+          "sha256": "edc0532c77d74992346c0166f89c0b0fecd0da3b4a1c33270c5753d8ad5fd91f",
+          "error_by_k": {
+            "8": 0.2542742324625969,
+            "16": 0.13112908357484815,
+            "32": 0.03454641217031109
+          },
+          "fits_checked": 6,
+          "epochs_per_fit": 50,
+          "all_losses_finite_positive": true
+        },
+        "rescale": {
+          "path": "week4_c1/t4_ref/adversarial/eps_0.03/run_2/layer3.1/topk_rescale.json",
+          "sha256": "f49bffe710ce1a05665ca66c23378baf0bca10d4dd3f46427dc64fe6d2b3a79f",
+          "error_by_k": {
+            "8": 0.2532795431612044,
+            "16": 0.13225672450798392,
+            "32": 0.0350900609103692
+          },
+          "fits_checked": 6,
+          "epochs_per_fit": 50,
+          "all_losses_finite_positive": true
+        }
+      },
+      "validation": "passed"
+    }
+  ],
+  "validated_models": 12,
+  "needs_inspection": 0,
+  "all_twelve_validated": true
+}
