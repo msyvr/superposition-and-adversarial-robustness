@@ -1,0 +1,8 @@
+{
+  "set_b/cifar10_resnet18/batch128/eps_0.03/run_0/model.pt": "d6dd7b33e17ce20cd394d7515b7bc03eaf1ea51dc6bd96cae4b712aca78fff63",
+  "set_b/cifar10_resnet18/batch128/eps_0.03/run_1/model.pt": "ae7e599c310e1df77f61870adec3a364253a0a8a59135b878444a0839621efcb",
+  "set_b/cifar10_resnet18/batch128/eps_0.03/run_2/model.pt": "95c8caed46dcc7d05e7b7deb1cd543e6d26863a3acbc90c5119a930705bf6b84",
+  "week2_c1/cifar10_resnet18/batch128/eps_0.0/run_0/model.pt": "8e655acbda04341dee2ab221fe498419e47cc2aeebc786d4b1f461bed29c5ec0",
+  "week2_c1/cifar10_resnet18/batch128/eps_0.0/run_1/model.pt": "1c28eee8fd244786e55f6057872b84dd367764871b397a4fe0d1b691286e8d75",
+  "week2_c1/cifar10_resnet18/batch128/eps_0.0/run_2/model.pt": "2f7d7dfd74d7c43c5e37df2b7eb2f1b6bb9b87b46b9959ba50777877981b7e3c"
+}
