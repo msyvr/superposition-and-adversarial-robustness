@@ -1,0 +1,9 @@
+{
+  "scripts/set_b/week4_b2/b2_topk_refit.py": "928fb40e0d93e8d880276478c79d7bd8d40c0cc6669dfca328b0285b27d0a526",
+  "scripts/set_b/week4_c1/c1_measure.py": "5ba55c0a03ebda57f01becbaac63f69f88e59b825d7577feb9cca2426b62191f",
+  "src/iuha/measures/count.py": "e9d6b2b6e4c85deeb633139325743b3a2e318cbe617b0aabdb574e414ee1b625",
+  "src/iuha/measures/topk.py": "ec04a052001f1d99d344b3ee1aa2df0ca4eb651a61e2a05f7773fd50e1caf7a8",
+  "scripts/set_b/week4_c1/c1_rescale_t4_ref.json": "499385ad8ad4887cb98d3b7cbb755d6e1129f13433870822c2378b6e23e6eb39",
+  "plan": "317c266ee32d034f0b362d62bdb1870860ff564e015eac384caee2764c5a9e9f",
+  "runner": "7a6f218dba6a56e8f5bcb9d93b7deca1c4f43690d697d6e2315b8a3c54601e74"
+}
