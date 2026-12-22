@@ -30,6 +30,33 @@ retain their original 50-epoch measurements. This comparison gives no
 four-radius slope at 150 epochs, no earlier-stage outcome label and no
 guarantee of convergence. It does not identify a cause for the rise.
 
+## How much does the choice of epoch matter?
+
+The ratio is the mean error at ε = 0.03 divided by the mean at ε = 0
+in the same six networks at each epoch. The final column gives the
+minimum and maximum over all 50 epochs in the indicated window.
+
+| Condition | 50 | 75 | 100 | 125 | 150 | Range, 101–150 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Standardized | 1.3233 | 1.3124 | 1.3060 | 1.3039 | 1.3031 | 1.3022–1.3060 |
+| Rescaled | 1.3207 | 1.2960 | 1.2877 | 1.3050 | 1.2986 | 1.2866–1.3062 |
+
+For each fit, the late decline is 100 × (1 − loss at epoch 150 / loss at
+epoch 141). Entries average six individual percentages at each endpoint.
+Negative values indicate rising training loss.
+
+| Condition | Mean decline, ε = 0 | Mean decline, ε = 0.03 | Fits with rising loss, ε = 0 / ε = 0.03 |
+| --- | ---: | ---: | ---: |
+| Standardized | +0.063% | +0.079% | 0/6 and 0/6 |
+| Rescaled | −0.281% | +0.062% | 3/6 and 0/6 |
+
+Three rescaled ε = 0 fits had declines of −2.97%, −0.79% and −0.21%.
+The largest one-epoch error increase in this group during epochs 101–150
+was 4.60%. Dead latents ranged from 54 to 351 over that window and from
+97 to 167 at epoch 150. Both ratios stayed above one throughout, but the
+rescaled ratio varied more. Read 1.2986 as the value at the specified
+stopping epoch. The standardized ratio was more stable over this window.
+
 ## Why this stage
 
 The team adopted the [late-decline rule](../../../docs/prereg.md) in #110
@@ -63,6 +90,7 @@ Run from the repository root with Python and the project test environment.
 
 ```sh
 python scripts/set_b/week10_c5_layer3_refit/replay.py
+python scripts/set_b/week10_c5_layer3_refit/diagnostics.py
 python -m pytest -q tests/test_week10_c5_layer3_refit.py
 ```
 
@@ -78,6 +106,11 @@ all 640,000 rows from 10,000 test images, an NVIDIA A100 80GB PCIe,
 PyTorch 2.6.0+cu124 and TF32 off. Each fit ran for 150 epochs with
 measurements at 50 and 150. The repository revision was
 `2aea72a3e452e6050f640806d605860361c4f82a`.
+
+The records store individual Slurm job IDs. Array tasks 0 through 5
+of 13368431 correspond in order to 13371116, 13371414, 13371608,
+13371752, 13371925 and 13368431. Tasks 0–2 cover ε = 0.03 runs 0–2
+and tasks 3–5 cover ε = 0 runs 0–2. Each task produced four records.
 
 - [layer3_plan.json](layer3_plan.json) preserves the original pre-merge plan,
   including its waiting status. The [runner](layer3_runner.py) checked
