@@ -1,0 +1,21 @@
+{
+ "record": "Dated revision of the November 3 protocol's count.py source pin (#107)",
+ "date": "2026-12-19",
+ "protocol": "config.toml [exact.week4_sae_scale_validation], November 3, 2026; unchanged by this record",
+ "protocol_sha256": "dfa8ab558aad31a5303e31fea435fcb3169610a2c6d6fd1c9ca076ef02432853",
+ "source": "src/iuha/measures/count.py",
+ "hash_rule": "SHA-256 of the file with CRLF normalized to LF (run.py's source_sha)",
+ "previous_count_sha256": "b2c35bf97f66d2c20bdb4733b719c9d3a11d3b373ae1312c4c6868956a4ce02c",
+ "previous_commit": "9947f6f (main before #107; the November 3 pin)",
+ "current_count_sha256": "e9d6b2b6e4c85deeb633139325743b3a2e318cbe617b0aabdb574e414ee1b625",
+ "current_commit": "fb61d74 (#107's final commit, merged as 86997d0)",
+ "intermediate_count_sha256": {"a289bbb": "e7d9070bac32e5f51295edf08c698a4b2ebf3ac70905250da0db9dd5dadfcf47"},
+ "change": "#107: apply_condition computes the rescale and standardize conditions in float64 one chunk of images at a time (default 100) into a float32 output instead of two whole-tensor float64 copies, and raises for a chunk that is not a positive integer. count.VERSION stays '2026-10-28 v2'.",
+ "output_equivalence": [
+  "#107: tests/test_count.py compares apply_condition with a copy of the unchunked function by torch.equal, for raw, rescale and standardize, at chunk sizes 1, 7, 100 and 1000 on 203 images (no chunk size divides it), with a dead and a constant channel, and checks that the input is unchanged.",
+  "Monica's review of #107 (December 14): on a 257 images x 64 channels x 1,024 positions relu-like tensor with one dead channel, the chunked output equals the whole-tensor arithmetic bit for bit at chunk sizes 1, 100 and 256, for rescale and standardize."
+ ],
+ "decided_by": "Indranil (December 15, Slack): option 2, a dated revision rather than a bare hash replacement; Monica (December 16, Slack): agreed, the record kept outside the [exact.week4_sae_scale_validation] table so the November 3 digest is unchanged",
+ "execution_authorization": null,
+ "execution_note": "This record lets the protocol's guard accept the current count.py for inspection and tests only. It authorizes no fit: run.py refuses the references, predict, targets and report stages on the revised source until an execution authorization of its own is committed. The November 3 protocol, digest and authorization records stay as historical records."
+}

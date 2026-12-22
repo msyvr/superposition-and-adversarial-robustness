@@ -1,0 +1,96 @@
+{
+  "route": "raw per-seederrors -> withinmodelmean -> ownzeronormalization -> normal-equationOLS -> residualtcovariance",
+  "checks": [
+    {
+      "k": 8,
+      "condition": "standardize",
+      "independent_slope_interval": [
+        0.47168811918883286,
+        -12.793015014491955,
+        13.736391252869621
+      ],
+      "max_difference": 9.492406860545088e-15
+    },
+    {
+      "k": 8,
+      "condition": "rescale",
+      "independent_slope_interval": [
+        1.8379829676363026,
+        -10.613371769288005,
+        14.289337704560609
+      ],
+      "max_difference": 1.5987211554602254e-14
+    },
+    {
+      "k": 8,
+      "condition": "paired_standardize_minus_rescale",
+      "independent_slope_interval": [
+        -1.3662948484474744,
+        -6.675333215009243,
+        3.9427435181142934
+      ],
+      "max_difference": 1.7763568394002505e-15
+    },
+    {
+      "k": 16,
+      "condition": "standardize",
+      "independent_slope_interval": [
+        301.8034620839735,
+        168.47185585439607,
+        435.13506831355096
+      ],
+      "max_difference": 1.1368683772161603e-13
+    },
+    {
+      "k": 16,
+      "condition": "rescale",
+      "independent_slope_interval": [
+        200.29855543577935,
+        119.03814427903035,
+        281.55896659252835
+      ],
+      "max_difference": 1.1368683772161603e-13
+    },
+    {
+      "k": 16,
+      "condition": "paired_standardize_minus_rescale",
+      "independent_slope_interval": [
+        101.50490664819425,
+        48.0403548321647,
+        154.9694584642238
+      ],
+      "max_difference": 8.526512829121202e-14
+    },
+    {
+      "k": 32,
+      "condition": "standardize",
+      "independent_slope_interval": [
+        251.48553670198888,
+        54.79219492804279,
+        448.178878475935
+      ],
+      "max_difference": 2.2737367544323206e-13
+    },
+    {
+      "k": 32,
+      "condition": "rescale",
+      "independent_slope_interval": [
+        316.92844023460725,
+        120.34434490238021,
+        513.5125355668342
+      ],
+      "max_difference": 5.684341886080802e-14
+    },
+    {
+      "k": 32,
+      "condition": "paired_standardize_minus_rescale",
+      "independent_slope_interval": [
+        -65.44290353261854,
+        -167.83724567185521,
+        36.95143860661814
+      ],
+      "max_difference": 5.684341886080802e-14
+    }
+  ],
+  "max_difference": 2.2737367544323206e-13
+}
