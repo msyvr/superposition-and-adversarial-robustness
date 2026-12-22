@@ -1,12 +1,12 @@
 # Week 9 B1: second check of the known-geometry numbers
 
-235 of 235 checks pass. Each value is recomputed with this script's own code and compared with the committed one.
+251 of 251 checks pass. Each value is recomputed with this script's own code and compared with the committed one.
 
 Trained toy checkpoint: s29_r01.npz (SHA-256 65293342321b…, as registered).
 
 | what is checked | checks | pass | largest difference |
 | --- | --- | --- | --- |
-| pentagon readouts | 24 | 24 | 1.67e-16 |
+| pentagon readouts | 32 | 32 | 1.67e-16 |
 | pentagon risk | 17 | 17 | 2.22e-16 |
 | pentagon features | 12 | 12 | 0 |
 | figure 1 exact rows | 27 | 27 | 1.67e-16 |
@@ -14,7 +14,7 @@ Trained toy checkpoint: s29_r01.npz (SHA-256 65293342321b…, as registered).
 | risk scale identity | 6 | 6 | 0 |
 | figure 1 fits | 48 | 48 | 1.42e-14 |
 | fit facts | 8 | 8 | 0 |
-| toy readouts | 27 | 27 | 1.21e-12 |
+| toy readouts | 35 | 35 | 1.22e-12 |
 | toy noise level | 1 | 1 | 0.000394 |
 | toy features | 12 | 12 | 1.14e-09 |
 | toy figure 1 exact rows | 27 | 27 | 2.08e-17 |

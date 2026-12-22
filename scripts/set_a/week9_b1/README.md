@@ -61,4 +61,5 @@ uv run python scripts/set_a/week9_b1/b1_comparisons_recheck.py
 uv run pytest tests/test_b1_comparisons_recheck.py -q
 ```
 
-The script rewrites `b1_comparisons_recheck.json` and `.md` and exits 1 if any check fails.
+The script rewrites `b1_comparisons_recheck.json` and `.md` and exits 1 if any check fails. The test that compares
+a rerun with the committed report allows the recomputed floats to differ in their last digits between platforms.

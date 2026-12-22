@@ -22,6 +22,33 @@ b1 = load("b1_comparisons_recheck", "set_a", "week9_b1", "b1_comparisons_recheck
 COMMITTED = ROOT / "scripts" / "set_a" / "week9_b1" / "b1_comparisons_recheck.json"
 
 
+# A rerun on another platform can differ from the committed report in the last bits of a recomputed float (the Gram
+# matrix goes through BLAS, the risk through erfc). Everything that is not a recomputed float must be identical.
+REPLAY_TOLERANCE = {"rel": 1e-9, "abs": 1e-12}
+
+
+def same_up_to_replay(a, b) -> bool:
+    """True if two JSON values are equal, allowing floats to differ within the replay tolerance."""
+    if isinstance(a, dict) and isinstance(b, dict):
+        return a.keys() == b.keys() and all(same_up_to_replay(a[k], b[k]) for k in a)
+    if isinstance(a, list) and isinstance(b, list):
+        return len(a) == len(b) and all(same_up_to_replay(x, y) for x, y in zip(a, b, strict=True))
+    if isinstance(a, float) and isinstance(b, float):
+        return a == pytest.approx(b, **REPLAY_TOLERANCE)
+    return type(a) is type(b) and a == b
+
+
+def assert_same_checks(committed: list, mine: list, replayed: tuple = ("recomputed", "abs_diff")) -> None:
+    """The same checks in the same order: names, committed inputs, limits and pass flags exactly, and the recomputed
+    values within the replay tolerance."""
+    assert [(c["group"], c["name"]) for c in committed] == [(c["group"], c["name"]) for c in mine]
+    for theirs, ours in zip(committed, mine, strict=True):
+        exact = [k for k in theirs if k not in replayed]
+        assert {k: theirs[k] for k in exact} == {k: ours[k] for k in exact}, theirs["name"]
+        assert same_up_to_replay({k: theirs[k] for k in theirs if k in replayed},
+                                 {k: ours[k] for k in ours if k in replayed}), theirs["name"]
+
+
 def test_t_quantile_is_the_closed_form_for_two_degrees_of_freedom():
     # With 2 df the t distribution's CDF is 1/2 + t / (2 sqrt(2 + t^2)), so its 97.5 percent point has a closed form.
     t = b1.t_975_two_df()
@@ -224,4 +251,20 @@ def test_a_missing_late_decline_condition_or_model_value_is_refused(inputs):
 
 def test_committed_report_equals_a_rerun(report):
     committed = json.loads(COMMITTED.read_text(encoding="utf-8"))
-    assert committed == json.loads(json.dumps(report))
+    mine = json.loads(json.dumps(report))
+    assert_same_checks(committed["checks"], mine["checks"])
+    for key in ("inputs", "tolerance", "tally", "not_checked", "passed", "total", "ok"):
+        assert committed[key] == mine[key], key
+    for key in ("series", "calls", "late_decline", "t_975_two_df"):
+        assert same_up_to_replay(committed[key], mine[key]), key
+    assert committed.keys() == mine.keys()
+
+
+def test_the_replay_comparison_allows_last_digits_and_nothing_else():
+    check = {"group": "g", "name": "n", "recomputed": 0.4998701267096978, "recorded": 0.4998701267096979,
+             "abs_diff": 1e-16, "ok": True}
+    assert_same_checks([check], [{**check, "recomputed": 0.4998701267096979, "abs_diff": 0.0}])
+    for changed in ({"recomputed": 0.4999}, {"recorded": 0.5}, {"ok": False}, {"name": "m"}):
+        with pytest.raises(AssertionError):
+            assert_same_checks([check], [{**check, **changed}])
+    assert not same_up_to_replay({"a": 1}, {"a": 1.0})

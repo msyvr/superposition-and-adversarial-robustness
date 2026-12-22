@@ -245,6 +245,24 @@
   },
   {
    "group": "pentagon readouts",
+   "name": "pentagon base mean M over nonzero columns",
+   "recomputed": 0.6312629115019032,
+   "recorded": 0.6312629115019032,
+   "abs_diff": 0.0,
+   "allowed": 6.322629115019032e-10,
+   "ok": true
+  },
+  {
+   "group": "pentagon readouts",
+   "name": "pentagon base mean M over currently stored columns",
+   "recomputed": 0.6312629115019032,
+   "recorded": 0.6312629115019032,
+   "abs_diff": 0.0,
+   "allowed": 6.322629115019032e-10,
+   "ok": true
+  },
+  {
+   "group": "pentagon readouts",
    "name": "pentagon scale energy",
    "recomputed": 0.5,
    "recorded": 0.5,
@@ -295,6 +313,22 @@
    "recorded": 0.6312629115019032,
    "abs_diff": 0.0,
    "allowed": 6.322629115019032e-10,
+   "ok": true
+  },
+  {
+   "group": "pentagon readouts",
+   "name": "pentagon scale mean M over nonzero columns",
+   "recomputed": 0.6312629115019032,
+   "recorded": 0.6312629115019032,
+   "abs_diff": 0.0,
+   "allowed": 6.322629115019032e-10,
+   "ok": true
+  },
+  {
+   "group": "pentagon readouts",
+   "name": "pentagon scale mean M over currently stored columns",
+   "recomputed": null,
+   "recorded": null,
    "ok": true
   },
   {
@@ -353,6 +387,24 @@
   },
   {
    "group": "pentagon readouts",
+   "name": "pentagon rotation mean M over nonzero columns",
+   "recomputed": 0.6324555320336758,
+   "recorded": 0.6324555320336758,
+   "abs_diff": 0.0,
+   "allowed": 6.334555320336758e-10,
+   "ok": true
+  },
+  {
+   "group": "pentagon readouts",
+   "name": "pentagon rotation mean M over currently stored columns",
+   "recomputed": 0.6324555320336758,
+   "recorded": 0.6324555320336758,
+   "abs_diff": 0.0,
+   "allowed": 6.334555320336758e-10,
+   "ok": true
+  },
+  {
+   "group": "pentagon readouts",
    "name": "pentagon drop energy",
    "recomputed": 1.6,
    "recorded": 1.6,
@@ -399,6 +451,24 @@
   {
    "group": "pentagon readouts",
    "name": "pentagon drop mean M",
+   "recomputed": 0.6905184090510506,
+   "recorded": 0.6905184090510506,
+   "abs_diff": 0.0,
+   "allowed": 6.915184090510506e-10,
+   "ok": true
+  },
+  {
+   "group": "pentagon readouts",
+   "name": "pentagon drop mean M over nonzero columns",
+   "recomputed": 0.6905184090510506,
+   "recorded": 0.6905184090510506,
+   "abs_diff": 0.0,
+   "allowed": 6.915184090510506e-10,
+   "ok": true
+  },
+  {
+   "group": "pentagon readouts",
+   "name": "pentagon drop mean M over currently stored columns",
    "recomputed": 0.6905184090510506,
    "recorded": 0.6905184090510506,
    "abs_diff": 0.0,
@@ -1705,6 +1775,24 @@
   },
   {
    "group": "toy readouts",
+   "name": "toy base mean M over nonzero columns",
+   "recomputed": 0.4426934283691936,
+   "recorded": 0.4426934283691936,
+   "abs_diff": 0.0,
+   "allowed": 4.4369342836919365e-10,
+   "ok": true
+  },
+  {
+   "group": "toy readouts",
+   "name": "toy base mean M over currently stored columns",
+   "recomputed": 0.45159109196087355,
+   "recorded": 0.45159109196087355,
+   "abs_diff": 0.0,
+   "allowed": 4.5259109196087355e-10,
+   "ok": true
+  },
+  {
+   "group": "toy readouts",
    "name": "toy scale energy",
    "recomputed": 24.3619305985182,
    "recorded": 24.3619305985182,
@@ -1755,6 +1843,24 @@
    "recorded": 0.45159109196087355,
    "abs_diff": 0.0,
    "allowed": 4.5259109196087355e-10,
+   "ok": true
+  },
+  {
+   "group": "toy readouts",
+   "name": "toy scale mean M over nonzero columns",
+   "recomputed": 0.4426934283691936,
+   "recorded": 0.4426934283691936,
+   "abs_diff": 0.0,
+   "allowed": 4.4369342836919365e-10,
+   "ok": true
+  },
+  {
+   "group": "toy readouts",
+   "name": "toy scale mean M over currently stored columns",
+   "recomputed": 0.45923306811129455,
+   "recorded": 0.45923306811129455,
+   "abs_diff": 0.0,
+   "allowed": 4.602330681112946e-10,
    "ok": true
   },
   {
@@ -1813,6 +1919,24 @@
   },
   {
    "group": "toy readouts",
+   "name": "toy rotation mean M over nonzero columns",
+   "recomputed": 0.4427195400316192,
+   "recorded": 0.44271954003284053,
+   "abs_diff": 1.2213563493901347e-12,
+   "allowed": 1e-08,
+   "ok": true
+  },
+  {
+   "group": "toy readouts",
+   "name": "toy rotation mean M over currently stored columns",
+   "recomputed": 0.45161748496144655,
+   "recorded": 0.45161748496265214,
+   "abs_diff": 1.2055911824404575e-12,
+   "allowed": 1e-08,
+   "ok": true
+  },
+  {
+   "group": "toy readouts",
    "name": "toy drop energy",
    "recomputed": 96.64093053945075,
    "recorded": 96.64093053945075,
@@ -1859,6 +1983,24 @@
   {
    "group": "toy readouts",
    "name": "toy drop mean M",
+   "recomputed": 0.45364281092758063,
+   "recorded": 0.45364281092758063,
+   "abs_diff": 0.0,
+   "allowed": 4.5464281092758064e-10,
+   "ok": true
+  },
+  {
+   "group": "toy readouts",
+   "name": "toy drop mean M over nonzero columns",
+   "recomputed": 0.4446147823925397,
+   "recorded": 0.4446147823925397,
+   "abs_diff": 0.0,
+   "allowed": 4.4561478239253976e-10,
+   "ok": true
+  },
+  {
+   "group": "toy readouts",
+   "name": "toy drop mean M over currently stored columns",
    "recomputed": 0.45364281092758063,
    "recorded": 0.45364281092758063,
    "abs_diff": 0.0,
@@ -2469,7 +2611,7 @@
    "ok": true
   }
  ],
- "passed": 235,
- "total": 235,
+ "passed": 251,
+ "total": 251,
  "ok": true
 }

@@ -7,14 +7,14 @@ count and the TopK error on the same codes. The comparisons' half of B1 is in `s
 
 ## Result
 
-All 235 checks pass. Every committed number in the two tables and in figure 1 is reproduced. The per-group counts and
+All 251 checks pass. Every committed number in the two tables and in figure 1 is reproduced. The per-group counts and
 largest differences are in `b1_known_geometry_recheck.md`, and every check is in `b1_known_geometry_recheck.json`.
 
 | What is checked | Checks | Largest difference |
 | --- | --- | --- |
-| Pentagon: the code, its weight readouts and per-feature values | 38 | 1.8e-15 |
+| Pentagon: the code, its weight readouts and per-feature values | 46 | 1.8e-15 |
 | Pentagon: exact risk at four noise levels, and the mean code norm | 17 | 2.2e-16 |
-| Trained toy: weight readouts and per-feature values | 39 | 1.1e-9 |
+| Trained toy: weight readouts and per-feature values | 47 | 1.1e-9 |
 | Trained toy: the mean code norm that sets the noise, by an independent estimate | 1 | 0.0004 (0.2 combined standard errors) |
 | Trained toy: risks on the registered draws | 12 | 0 |
 | Trained toy: risks with another seed | 12 | 0.035 (2.0 combined standard errors) |
@@ -72,5 +72,9 @@ uv run python scripts/exact/week9_b1/b1_known_geometry_recheck.py --checkpoint <
 IUHA_TOY_CHECKPOINT=<folder>/s29_r01.npz uv run pytest tests/test_b1_known_geometry_recheck.py -q
 ```
 
-The script rewrites `b1_known_geometry_recheck.json` and `.md` and exits 1 if any check fails. Without
-`IUHA_TOY_CHECKPOINT`, the one test that needs the checkpoint is skipped.
+The script rewrites `b1_known_geometry_recheck.json` and `.md` and exits 1 if any check fails. A run without
+`--checkpoint` is partial (152 checks), so it writes nothing unless `--out <folder>` is given, and the committed
+report stays the complete one. Without `IUHA_TOY_CHECKPOINT`, the one test that needs the checkpoint is skipped.
+
+The tests compare a rerun with the committed report exactly, except for the recomputed floats, which may differ in
+their last digits between platforms (within 1e-12 plus 1e-9 times the value).

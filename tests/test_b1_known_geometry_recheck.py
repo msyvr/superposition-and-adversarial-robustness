@@ -23,6 +23,33 @@ def load(name: str, *parts: str):
 kg = load("b1_known_geometry_recheck", "exact", "week9_b1", "b1_known_geometry_recheck.py")
 COMMITTED = ROOT / "scripts" / "exact" / "week9_b1" / "b1_known_geometry_recheck.json"
 CHECKPOINT = os.environ.get("IUHA_TOY_CHECKPOINT")
+# A rerun on another platform can differ from the committed report in the last bits of a recomputed float (the Gram
+# matrix goes through BLAS, the risk through erfc). Everything that is not a recomputed float must be identical.
+REPLAY_TOLERANCE = {"rel": 1e-9, "abs": 1e-12}
+
+
+def same_up_to_replay(a, b) -> bool:
+    """True if two JSON values are equal, allowing floats to differ within the replay tolerance."""
+    if isinstance(a, dict) and isinstance(b, dict):
+        return a.keys() == b.keys() and all(same_up_to_replay(a[k], b[k]) for k in a)
+    if isinstance(a, list) and isinstance(b, list):
+        return len(a) == len(b) and all(same_up_to_replay(x, y) for x, y in zip(a, b, strict=True))
+    if isinstance(a, float) and isinstance(b, float):
+        return a == pytest.approx(b, **REPLAY_TOLERANCE)
+    return type(a) is type(b) and a == b
+
+
+def assert_same_checks(committed: list, mine: list, replayed: tuple = ("recomputed", "abs_diff")) -> None:
+    """The same checks in the same order: names, committed inputs, limits and pass flags exactly, and the recomputed
+    values within the replay tolerance."""
+    assert [(c["group"], c["name"]) for c in committed] == [(c["group"], c["name"]) for c in mine]
+    for theirs, ours in zip(committed, mine, strict=True):
+        exact = [k for k in theirs if k not in replayed]
+        assert {k: theirs[k] for k in exact} == {k: ours[k] for k in exact}, theirs["name"]
+        assert same_up_to_replay({k: theirs[k] for k in theirs if k in replayed},
+                                 {k: ours[k] for k in ours if k in replayed}), theirs["name"]
+
+
 COUNTEREXAMPLE = np.array([[1.0, 1.0, 0.0], [0.0, 0.0, 0.6]])  # week 2 A1's README: columns (1,0), (1,0), (0,.6)
 
 
@@ -140,7 +167,7 @@ def test_every_check_passes_without_the_checkpoint(report):
 
 
 def test_the_pentagon_recheck_covers_every_table_cell(report):
-    assert sum(c["group"] == "pentagon readouts" for c in report["checks"]) == 4 * 6
+    assert sum(c["group"] == "pentagon readouts" for c in report["checks"]) == 4 * 8
     assert sum(c["group"] == "pentagon risk" for c in report["checks"]) == 4 * 4 + 1
     assert report["pentagon"]["drop_column_one_based"] == 1
 
@@ -180,8 +207,8 @@ def test_committed_report_equals_a_rerun_outside_the_toy_checks(report):
     committed = json.loads(COMMITTED.read_text(encoding="utf-8"))
     mine = json.loads(json.dumps(report))
     keep = [c for c in committed["checks"] if not c["group"].startswith("toy")]
-    assert keep == mine["checks"]
-    assert committed["pentagon"] == mine["pentagon"]
+    assert_same_checks(keep, mine["checks"])
+    assert same_up_to_replay(committed["pentagon"], mine["pentagon"])
     assert committed["toy_checkpoint"] is not None  # the committed report was run with the checkpoint
 
 
@@ -196,7 +223,33 @@ def test_every_check_passes_with_the_checkpoint():
     assert len(replayed) == 12 and all(c["abs_diff"] < 1e-9 for c in replayed)
     assert report["toy"]["drop_column_one_based"] == 83
     committed = json.loads(COMMITTED.read_text(encoding="utf-8"))
-    assert committed["checks"] == json.loads(json.dumps(report))["checks"]
+    mine = json.loads(json.dumps(report))
+    sampled = ("toy risk (independent Monte Carlo)", "toy noise level")  # their limits come from the draws
+    for group in dict.fromkeys(c["group"] for c in mine["checks"]):
+        theirs, ours = ([c for c in r["checks"] if c["group"] == group] for r in (committed, mine))
+        assert_same_checks(theirs, ours, ("recomputed", "abs_diff", "allowed") if group in sampled else ("recomputed", "abs_diff"))
+    assert len(committed["checks"]) == len(mine["checks"])
+    assert same_up_to_replay(committed["toy"], mine["toy"])
+
+
+def test_the_other_mean_m_columns_are_checked_and_blank_when_nothing_is_stored(report):
+    checks = {c["name"]: c for c in report["checks"] if c["group"] == "pentagon readouts"}
+    assert checks["pentagon base mean M over nonzero columns"]["recorded"] == pytest.approx(0.6312629115019032)
+    shrunk = checks["pentagon scale mean M over currently stored columns"]  # halved, no column reaches norm 0.5
+    assert shrunk["recomputed"] is None and shrunk["recorded"] is None and shrunk["ok"] is True
+    assert kg.check("g", "n", 0.5, None)["ok"] is False
+
+
+def test_a_run_without_the_checkpoint_does_not_replace_the_committed_report(tmp_path, capsys):
+    before = COMMITTED.read_bytes()
+    assert kg.main([]) == 0
+    assert COMMITTED.read_bytes() == before
+    assert "no report written" in capsys.readouterr().out
+    assert kg.main(["--out", str(tmp_path)]) == 0
+    partial = json.loads((tmp_path / "b1_known_geometry_recheck.json").read_text(encoding="utf-8"))
+    assert partial["toy_checkpoint"] is None and partial["ok"] is True
+    assert (tmp_path / "b1_known_geometry_recheck.md").exists()
+    assert COMMITTED.read_bytes() == before
 
 
 def test_a_checkpoint_with_another_hash_is_refused(tmp_path):

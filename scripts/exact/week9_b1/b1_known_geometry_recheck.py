@@ -19,7 +19,8 @@ The committed tables, summary and fit records are read with `git show` at #47's 
 From the repository root (no GPU, no token):
   uv run python scripts/exact/week9_b1/b1_known_geometry_recheck.py --checkpoint <folder>/s29_r01.npz
 
-Writes b1_known_geometry_recheck.json and .md beside this script. Exits 1 if any check fails.
+Writes b1_known_geometry_recheck.json and .md beside this script. Without --checkpoint the run is partial, so
+nothing is written unless --out names a folder. Exits 1 if any check fails.
 """
 
 import argparse
@@ -50,6 +51,8 @@ READOUTS = ("energy", "fpd", "squared_dot_interference", "fixed_energy_interfere
 EXACT_MEASURES = ("fpd", "squared_dot_interference", "fixed_energy_interference")
 FITTED_MEASURES = ("effective_count", "normalized_topk_error")
 MEAN_M = "cosine_mean_over_base_stored_retained"
+OTHER_MEAN_M = (("mean_m_nonzero", "cosine_mean_over_nonzero_columns", "nonzero"),
+                ("mean_m_stored", "cosine_mean_over_currently_stored", "currently stored"))
 ABS_TOL, REL_TOL = 1e-12, 1e-9
 TIGHT_M_TOL = 1e-8     # the rotated toy code is a numerical optimum; its per-feature M is within 1.2e-9 of a tight frame's
 MC_SEED, MC_SIGMAS = 2026121901, 5.0   # this check's second set of draws; agreement within 5 combined standard errors
@@ -88,7 +91,15 @@ def readouts(w: np.ndarray, base_stored: np.ndarray | None = None) -> dict:
     return {"energy": energy, "fpd": energy / hidden, "squared_dot_interference": raw,
             "fixed_energy_interference": raw / (energy / features) ** 2,
             "stored_count": int((norms >= STORED_NORM).sum()), "norms": norms, "m": m,
-            "mean_m_base_stored": float(m[retained].mean()) if retained.any() else math.nan}
+            "mean_m_base_stored": float(m[retained].mean()) if retained.any() else math.nan,
+            **other_mean_m(m, norms)}
+
+
+def other_mean_m(m: np.ndarray, norms: np.ndarray) -> dict:
+    """The mean M over the nonzero columns, and over the columns stored now (None if none is)."""
+    stored = norms >= STORED_NORM
+    return {"mean_m_nonzero": float(m[norms > 0].mean()) if (norms > 0).any() else None,
+            "mean_m_stored": float(m[stored].mean()) if stored.any() else None}
 
 
 def tight_frame_readouts(w: np.ndarray) -> dict:
@@ -100,10 +111,11 @@ def tight_frame_readouts(w: np.ndarray) -> dict:
     bound = energy * energy / hidden
     raw = (bound - float((squared_norms * squared_norms).sum())) / (features * (features - 1))
     norms = np.sqrt(squared_norms)
+    m = norms * math.sqrt(hidden / energy)
     return {"energy": energy, "fpd": energy / hidden, "squared_dot_interference": raw,
             "fixed_energy_interference": raw / (energy / features) ** 2,
-            "stored_count": int((norms >= STORED_NORM).sum()), "norms": norms,
-            "m": norms * math.sqrt(hidden / energy), "frame_potential_bound": bound}
+            "stored_count": int((norms >= STORED_NORM).sum()), "norms": norms, "m": m,
+            "frame_potential_bound": bound, **other_mean_m(m, norms)}
 
 
 def weakest_stored(w: np.ndarray, tolerance: float = 1e-12) -> int:
@@ -235,7 +247,8 @@ def check(group: str, name: str, recomputed, recorded, allowed: float | None = N
         limit = allowed if allowed is not None else ABS_TOL + REL_TOL * scale
         return {"group": group, "name": name, "recomputed": list(recomputed), "recorded": list(recorded),
                 "abs_diff": float(diff), "allowed": limit, "ok": bool(same_length and diff <= limit)}
-    if isinstance(recomputed, (int, float)) and not isinstance(recomputed, bool):
+    numeric = all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in (recomputed, recorded))
+    if numeric:
         diff = abs(recomputed - recorded)
         limit = allowed if allowed is not None else ABS_TOL + REL_TOL * abs(recorded)
         return {"group": group, "name": name, "recomputed": recomputed, "recorded": recorded, "abs_diff": float(diff),
@@ -254,8 +267,12 @@ def readout_checks(group: str, label: str, mine: dict, recorded: dict) -> list:
         row = recorded[change]
         checks += [check(group, f"{label} {change} {name}", mine[change][name], type(mine[change][name])(row[name]))
                    for name in READOUTS]
+        tolerance = mine[change].get("m_tolerance")
         checks.append(check(group, f"{label} {change} mean M", mine[change]["mean_m_base_stored"], float(row[MEAN_M]),
-                            mine[change].get("m_tolerance")))
+                            tolerance))
+        checks += [check(group, f"{label} {change} mean M over {what} columns", mine[change][key],
+                         float(row[column]) if row[column] != "" else None, tolerance)
+                   for key, column, what in OTHER_MEAN_M]
     return checks
 
 
@@ -480,14 +497,26 @@ def render_md(report: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
-def main() -> int:
+def write_report(report: dict, out: Path) -> None:
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "b1_known_geometry_recheck.json").write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n",
+                                                        encoding="utf-8")
+    (out / "b1_known_geometry_recheck.md").write_text(render_md(report), encoding="utf-8")
+
+
+def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--checkpoint", type=Path, help="s29_r01.npz, the trained toy code (its SHA-256 is checked)")
-    args = parser.parse_args()
+    parser.add_argument("--out", type=Path, help="the folder the report is written to. Default: beside this script "
+                        "with --checkpoint; without it the run is partial and nothing is written unless --out is given")
+    args = parser.parse_args(argv)
     report = recheck(load_inputs(args.checkpoint))
-    (HERE / "b1_known_geometry_recheck.json").write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n",
-                                                         encoding="utf-8")
-    (HERE / "b1_known_geometry_recheck.md").write_text(render_md(report), encoding="utf-8")
+    out = args.out or (HERE if args.checkpoint else None)
+    if out is None:
+        print("no report written: without --checkpoint the trained toy is not checked, and the committed report is "
+              "the complete one. Give --out <folder> to write this partial report.")
+    else:
+        write_report(report, out)
     print(f"{report['passed']} of {report['total']} checks pass")
     for failed in (c for c in report["checks"] if not c["ok"]):
         print(f"FAILED {failed['name']}: recomputed {failed['recomputed']}, committed {failed['recorded']}")
