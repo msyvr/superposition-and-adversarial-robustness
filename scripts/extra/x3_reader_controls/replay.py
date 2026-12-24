@@ -54,6 +54,101 @@ def average(rows):
     return tuple(map(mean, zip(*rows, strict=True)))
 
 
+def comparison(data):
+    """Top-five mass in percentage points. Each network gets equal weight."""
+    from statistics import stdev
+
+    rows = data["cifar10"]
+    cells = []
+    raw = []
+    matched = []
+    for i in range(1, 6):
+        group = [r for r in rows if r["network"] == i]
+        mm, mr, rm, rr = (
+            mean([100 * r["head"][k] for r in group]) for k in ("MM", "MR", "RM", "RR")
+        )
+        # Average input contrast across fitted readers and half its change between readers.
+        cells.append(
+            (mm, mr, rm, rr, ((mm - mr) + (rm - rr)) / 2, ((mm - mr) - (rm - rr)) / 2)
+        )
+        vals = [contrasts(r) for r in group]
+        raw.append(mean(x[0] for x in vals))
+        matched.append(mean(x[1] for x in vals))
+    lines = [
+        "|Network|MM|MR|RM|RR|Input effect|Half interaction|",
+        "|---|---:|---:|---:|---:|---:|---:|",
+    ]
+    for i, vals in enumerate([*cells, average(cells)]):
+        name = str(i + 1) if i < 5 else "Mean"
+        lines.append("|" + name + "|" + "".join(f"{n:.3f}|" for n in vals))
+    lines.extend(
+        [
+            "",
+            "|Comparison|Network mean (pp)|95% t interval (5 networks)|Positive pairs|Minimum pair (pp)|",
+            "|---|---:|---:|---:|---:|",
+        ]
+    )
+    for k, (name, v) in enumerate([("Raw", raw), ("Norm matched", matched)]):
+        half = 2.7764451051977987 * stdev(v) / math.sqrt(len(v))
+        mu = mean(v)
+        a = [contrasts(r)[k] for r in rows]
+        lines.append(
+            f"|{name}|{mu:+.2f}|[{mu - half:+.2f}, {mu + half:+.2f}]|{sum(t > 0 for t in a)}/30|{min(a):+.4f}|"
+        )
+    rotation = [100 * (r["R"] - r["B"]) / r["B"] for r in rows]
+    reduction = mean(100 * (1 - r["cos2"][1] / r["cos2"][0]) for r in rows)
+    lines.extend(
+        [
+            "",
+            f"Rotation alone averaged {mean(rotation):+.2f} pp relative to B (pair SD {stdev(rotation):.2f} pp). Mean squared cosine fell by {reduction:.1f}% on average across the CIFAR dictionaries.",
+        ]
+    )
+    return lines
+
+
+def certificates(data):
+    raw = (HERE / "geometry.json").read_bytes().replace(b"\r\n", b"\n")
+    require(
+        hashlib.sha256(raw).hexdigest()
+        == "caf93622505d07015316d59c9384de78282bb8dc0d1f4c819b66733bc0a39e1d",
+        "certificate file",
+    )
+    entries = json.loads(raw)
+    by = {(r["network"], r["source"]): r for r in data["cifar10"]}
+    by[6, 1003] = data["imagenet"]
+    require(
+        len(entries) == 16
+        and {(r["network"], r["source"]) for r in entries} == set(by),
+        "certificate grid",
+    )
+    for g in entries:
+        i = g["network"]
+        expected = by[i, g["source"]]
+        c = g["certificate"]
+        require(
+            c["converged"]
+            and c["rows"] == expected["dimensions"]
+            and c["columns"] == expected["active"]
+            and c["isolated"] == expected["isolated"]
+            and g["cos2"] == expected["cos2"],
+            "geometry identity",
+        )
+        require(
+            0 <= c["max_relative_norm_change"] < 1e-12
+            and 0 <= c["orth_error"] < 1e-9
+            and 0 <= c["residual_error"] < 1e-8
+            and abs(c["frame_potential"] / c["lower_bound"] - 1) < 1e-9,
+            "frame certificate",
+        )
+        if i != 6:
+            require(
+                g["source_sha"] == expected["source_sha256"]
+                and 0 <= g["displacement_gap"] < 1e-10
+                and 0 <= g["gram_error"] < 1e-10,
+                "rotation certificate",
+            )
+
+
 def report(data):
     rows = data["cifar10"]
     keys = list(itertools.product(range(1, 6), range(1003, 1006), (1001, 1002)))
@@ -186,6 +281,8 @@ def report(data):
             f"ImageNet had {t['active']:,} active columns in {t['dimensions']:,} dimensions. Mean squared cosine changed from {t['cos2'][0]:.6f} to {t['cos2'][1]:.6f}.",
         ]
     )
+    certificates(data)
+    table.extend(["", *comparison(data)])
     return "\n".join(table)
 
 

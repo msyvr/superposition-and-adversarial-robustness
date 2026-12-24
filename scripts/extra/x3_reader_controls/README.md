@@ -1,8 +1,24 @@
-# EXTRA X3 | Count after reducing dictionary overlap
+# EXTRA X3 | Reader response to reduced dictionary overlap
 
-**Exploratory review, December 22, 2026.** This is a separate extension. It changes neither the team's registered X3 result nor its analysis. The question is whether a count increase survives two controls on other dictionaries, and whether it transfers to a different representation.
+**Exploratory extension, revised December 23, 2026.** On five CIFAR-10 networks, the norm-matched input M raised effective count by **4.49 percentage points** of the original reconstruction count relative to rotation R. The descriptive 95% t interval over five network means was **[2.81, 6.17]**. All 30 paired comparisons were positive. The raw contrast was +2.59 points with 28/30 positive pairs. Rotation alone had a pair SD of 1.90 points. These observations concern five specific backbones with shared training seed labels across strata.
 
-The count rose relative to a matched rotation on average for each of five CIFAR-10 networks. Equalizing mean row norms preserved that result. A simple explanation in terms of the input alone failed the fixed-reader check. On the single ImageNet dictionary, both readers gave a large change **in the opposite direction**.
+## What was planned when
+
+This entire extension was designed after the team's registered X3 result merged on December 14. It uses different comparisons and leaves that result intact. The [December 17 plan](plans/dec17_panel.md) included F versus reconstruction B and the additional displacement-matched rotation contrast F versus R. The [December 19 rank plan](plans/dec19_ranks.md) used the rotation comparison after pilot inspection. The [December 20 amendment](plans/dec20_amendment.md) explicitly designated 100(F − R)/B as primary for the amended panel. Letters in that expression denote counts. The team's original comparator was B. These dated local records document chronology. They have no independent prospective timestamp.
+
+The [December 21 reader checks](plans/dec21_controls.md) were chosen after reading the raw panel. We emphasize the matched result here after seeing the controls. This is a reporting choice. The [ImageNet expectations](plans/dec21_imagenet.md) were also written locally after the earlier work, before the transfer fits.
+
+## How to interpret the reader check
+
+Rows of the two-by-two comparison identify the fitted reader M or R. Columns identify its test input M or R. For example, MR measures the share of mass in the five largest atoms when the reader fitted on M sees R. Average MM − MR and RM − RR to estimate the input effect. Half their difference measures how strongly the input contrast changes with the reader.
+
+Averaging over readers, the top-five share fell on all five networks (−1.99 to −0.16 points). The reader interaction was much larger (+10.47 to +26.76 points). Each reader concentrated more mass on its own fit input. The local requirement that both fixed readers show a decrease was unmet. The average input effect agrees with the proposed concentration direction, while the interaction prevents attributing the shift to input alone. These data leave the mechanism unresolved.
+
+By the P5 scale–penalty identity, fitting F at penalty 0.1/c and cF at 0.1 targets the same reading. The +4.39-point penalty result checks that relationship. The two fitted counts agree within 0.4% at the level of network means. They supply one line of evidence.
+
+## A separate case of complete orthogonalization
+
+On one ImageNet ResNet-50 dictionary, all 1,803 active columns fit into 2,048 dimensions. F removes angular overlap entirely. The matched contrast was −51.84 points across two readers. On CIFAR-10 mean squared cosine fell by about 39% and overlap remained. The manipulation, representation, dataset, architecture and sampling all changed together. We cannot infer a dataset effect or a reversal under the same manipulation.
 
 ## What changed
 
@@ -57,7 +73,32 @@ Networks meeting the three raw checks in order were 4/5, 5/5 and 5/5.
 
 ImageNet had 1,803 active columns in 2,048 dimensions. Mean squared cosine changed from 0.000484 to 0.000000.
 
+|Network|MM|MR|RM|RR|Input effect|Half interaction|
+|---|---:|---:|---:|---:|---:|---:|
+|1|40.424|15.792|14.562|42.959|-1.882|26.515|
+|2|40.600|15.829|13.963|42.719|-1.992|26.764|
+|3|20.365|9.888|10.950|21.750|-0.162|10.639|
+|4|20.317|9.523|9.999|21.575|-0.391|11.185|
+|5|18.771|8.856|9.432|20.462|-0.557|10.472|
+|Mean|28.095|11.978|11.781|29.893|-0.997|17.115|
+
+|Comparison|Network mean (pp)|95% t interval (5 networks)|Positive pairs|Minimum pair (pp)|
+|---|---:|---:|---:|---:|
+|Raw|+2.59|[+0.81, +4.38]|28/30|-0.9306|
+|Norm matched|+4.49|[+2.81, +6.17]|30/30|+1.2449|
+
+Rotation alone averaged +0.11 pp relative to B (pair SD 1.90 pp). Mean squared cosine fell by 39.2% on average across the CIFAR dictionaries.
+
+## Construction and reader code
+
+[reader.py](reader.py) contains the source fit, matched rotation and reader implementations. [minfp.py](minfp.py) implements F, including a certificate for the prescribed column lengths, residual tightness and frame potential. The existing repository modules `iuha.x3` and `iuha.measures.count` match the study copies. [origin.sha256](origin.sha256) lists the original local file hashes. The public scripts consolidate the mathematical and training operations into a single entry point. They omit cluster paths, job scheduling and private model and activation files. They are a portable adaptation, not byte-for-byte copies of the launch environment.
+
+For a pinned activation tensor, run from the repo root with its src on PYTHONPATH and the recorded GPU runtime. For example, `python scripts/extra/x3_reader_controls/reader.py clean.pt result.json --network 1 --source 1003 --state source_1003.pt`. Omitting the state fits the source. Networks 1–5 use CIFAR-10 layer4.1 tensors with 16 positions. Index 6 uses the single ImageNet layer4 case with 16 of 49 positions drawn without replacement per image using Torch CPU seed 20261221. Both have 10,000 images. Only the latter uses 8,192 reader atoms. The column-length certificate applies to F before the global rescale. The offline tests exercise the geometry and reader arithmetic on CPU fixtures. The public wrapper has not been rerun on GPU.
+
+The new [geometry summaries](geometry.json) export per-source certificate values from the existing archive. CIFAR displacement differences were below 1e−10 and the rotation preserved the Gram matrix within 1e−10. The ImageNet run enforced those checks in code without saving separate residuals. The public replay checks saved summaries against the scalar identities and tolerances. Independent reconstruction from weights requires the original tensors.
+
 ## Offline replay
+
 
 Run `python scripts/extra/x3_reader_controls/replay.py` from the repository root. Python's standard library suffices. The script checks the pinned scalar file, identities and grids, then recomputes the tables and checks them against this document. The two control comparisons and transfer test do not establish a causal effect of overlap, and the network sample does not support a population-level estimate.
 
