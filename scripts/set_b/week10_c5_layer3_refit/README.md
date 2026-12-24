@@ -38,7 +38,7 @@ minimum and maximum over all 50 epochs in the indicated window.
 
 | Condition | 50 | 75 | 100 | 125 | 150 | Range, 101–150 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Standardized | 1.3233 | 1.3124 | 1.3060 | 1.3039 | 1.3031 | 1.3022–1.3060 |
+| Standardized | 1.3233 | 1.3124 | 1.3060 | 1.3039 | 1.3032 | 1.3022–1.3060 |
 | Rescaled | 1.3207 | 1.2960 | 1.2877 | 1.3050 | 1.2986 | 1.2866–1.3062 |
 
 For each fit, the late decline is 100 × (1 − loss at epoch 150 / loss at

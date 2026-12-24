@@ -16,6 +16,7 @@ Checks:
   4. The CIFAR-10 ResNet-50s' clean accuracies (#101) against their published values.
   5. Set (b)'s earlier stages (#41): the count's R_P, R_G and Delta and the norm ratios in the paper's stage table.
   6. Set (b)'s layer3.1 TopK error at k = 16 (#103): skipped, and reported as skipped, until #103 is on the branch.
+  7. December 22 claim text checked against toy contrasts, stages, refits and X6 records.
 """
 
 import json
@@ -190,6 +191,77 @@ def check_layer3_topk():
         check(f"layer3.1 TopK k16 {condition}", got == printed, f"file {got}, paper {printed}")
 
 
+def check_december22():
+    """Recompute the numeric text in the December 22 claims and the refit table."""
+    from statistics import mean
+
+    doc = (ROOT / 'docs/claims.md').read_text(encoding='utf-8')
+    b = ROOT / 'scripts/set_b'
+    toy = ROOT / 'scripts/exact/week9_toy_wording_review'
+    evidence = load(toy / 'wording_evidence.json')
+    absolute = load(toy/'toy_absolute_errors.json')['adversarial_minus_penalty_welch']
+    def text_ci(x, fmt):
+        a, l, h = (format(x[k], fmt) for k in ('estimate','low','high'))
+        return f'{a} [{l}, {h}]'.replace('-', '−')
+    def row(label, key, terms):
+        lines = [s for s in doc.splitlines() if s.startswith('| '+key)]
+        check(label, len(lines)==1 and all(t in lines[0] for t in terms), ' / '.join(terms))
+
+    toy_terms = [text_ci(evidence['vulnerability_adversarial_minus_penalty'], '+.4f'),
+                 text_ci(absolute['attacked_error'], '+.6f')]
+    row('toy reversal', 'Toy, adversarial minus penalty.', toy_terms)
+    for stage, folder in [('ReLU', 'week10_relu_topk'), ('layer1.1','week9_c5_layer1_topk'),
+                          ('layer2.1','week9_c5_layer2_topk'), ('layer3.1','week9_c5_layer3_topk')]:
+        vals = [v for v in load(b/folder/'summary.json')['summaries'] if v['k']==16 and v['condition'] in ('standardize','rescale')]
+        by = {v['condition']:v for v in vals}
+        if len(vals)!=2 or set(by)!={'standardize','rescale'}:
+            raise ValueError(stage)
+        terms=[name+' '+text_ci(by[k]['slope'],'.2f') for name,k in
+               [('standardized','standardize'),('rescaled','rescale')]]
+        if stage=='ReLU':
+            terms += [' and '.join(f"{by[k]['epsilon_zero_score_mean']:.6f}" for k in ('standardize','rescale'))]
+        row('earlier '+stage, ('Set (b)\'s layer3.1 TopK' if stage=='layer3.1' else stage+','),terms)
+
+    refit = b/'week10_c5_layer3_refit'
+    table = (refit/'README.md').read_text(encoding='utf-8')
+    records = [load(path) for path in (refit/'records').glob('*.json')]
+    if len(records)!=24 or len({x['identity']['key'] for x in records})!=24:
+        raise ValueError('refit grid')
+    for condition,name in [('standardize','Standardized'),('rescale','Rescaled')]:
+        groups = [[v['fit'] for v in records if v['identity']['key'].split('/')[1]==eps
+                   and v['fit']['condition']==condition] for eps in ('eps_0.0','eps_0.03')]
+        if any(len(group)!=6 for group in groups):
+            raise ValueError('endpoints')
+        low=groups[0]
+        curves = [[mean(t) for t in zip(*(f['epoch_errors'] for f in group), strict=True)] for group in groups]
+        ratios = [hi/lo for lo,hi in zip(*curves,strict=True)]
+        if len(ratios)!=150:
+            raise ValueError('epochs')
+        vals=[f'{ratios[i-1]:.4f}' for i in (50,75,100,125,150)]
+        limits=f'{min(ratios[100:]):.4f}–{max(ratios[100:]):.4f}'
+        expected = '| ' + ' | '.join([name,*vals,limits])+' |'
+        check(name+' refit table',expected in table.splitlines(),expected)
+        terms=[f"{name if name=='Standardized' else name.lower()} {vals[0]} to {vals[-1]}",limits.replace("–"," to ")]
+        if condition=='rescale':
+            rises=sum(t['epoch_losses'][149]>t['epoch_losses'][140] for t in low)
+            check('rescaled zero increases',rises==3,str(rises))
+            terms.append('Three of six rescaled zero-radius losses rose')
+        row(name+' endpoint ratios','Layer3.1, ε',terms)
+    terms=[]
+    for condition,name in [('standardize','standardized'),('rescale','rescaled')]:
+        sides=[]
+        for arm in ('CL','NCL'):
+            payload=load(ROOT/f'scripts/set_c/week10_x6/records/{arm}_{condition}_topk.json')
+            vals=[t for t in payload['fits'] if t['k']==16]
+            if sorted(t['seed'] for t in vals)!=[1001,1002]:
+                raise ValueError('X6 seed grid')
+            sides.append({v['seed']:v['error'] for v in vals})
+        diffs=[sides[1][s]-sides[0][s] for s in [1001,1002]]
+        check('X6 signs '+name,min(diffs)>0,str(diffs))
+        terms.append(f'{mean(diffs):+.5f} {name}')
+    row('X6 registered differences','X6, normalized TopK error',terms)
+
+
 def main():
     check_linf()
     check_sign_calls()
@@ -197,6 +269,7 @@ def main():
     check_cifar()
     check_stages()
     check_layer3_topk()
+    check_december22()
     failed = [r for r in results if not r["passes"]]
     out = {"task": "week 10 F, Track Z", "checks": len(results), "failed": len(failed), "results": results}
     (HERE / "verification.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")

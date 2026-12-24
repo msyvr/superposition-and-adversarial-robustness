@@ -1,6 +1,6 @@
 {
  "task": "week 10 F, Track Z",
- "checks": 47,
+ "checks": 60,
  "failed": 0,
  "results": [
   {
@@ -237,6 +237,71 @@
    "check": "layer3.1 TopK k16 paired_standardize_minus_rescale",
    "passes": true,
    "detail": "file (0.06, -0.35, 0.47), paper (0.06, -0.35, 0.47)"
+  },
+  {
+   "check": "toy reversal",
+   "passes": true,
+   "detail": "+0.0167 [+0.0159, +0.0176] / \u22120.000205 [\u22120.000246, \u22120.000165]"
+  },
+  {
+   "check": "earlier ReLU",
+   "passes": true,
+   "detail": "standardized 301.80 [168.47, 435.14] / rescaled 200.30 [119.04, 281.56] / 0.000203 and 0.000223"
+  },
+  {
+   "check": "earlier layer1.1",
+   "passes": true,
+   "detail": "standardized \u221211.72 [\u221219.56, \u22123.88] / rescaled \u22126.45 [\u221218.95, 6.05]"
+  },
+  {
+   "check": "earlier layer2.1",
+   "passes": true,
+   "detail": "standardized \u221211.17 [\u221216.34, \u22126.00] / rescaled \u221210.47 [\u221215.81, \u22125.13]"
+  },
+  {
+   "check": "earlier layer3.1",
+   "passes": true,
+   "detail": "standardized 10.20 [6.99, 13.40] / rescaled 10.14 [6.99, 13.29]"
+  },
+  {
+   "check": "Standardized refit table",
+   "passes": true,
+   "detail": "| Standardized | 1.3233 | 1.3124 | 1.3060 | 1.3039 | 1.3032 | 1.3022\u20131.3060 |"
+  },
+  {
+   "check": "Standardized endpoint ratios",
+   "passes": true,
+   "detail": "Standardized 1.3233 to 1.3032 / 1.3022 to 1.3060"
+  },
+  {
+   "check": "Rescaled refit table",
+   "passes": true,
+   "detail": "| Rescaled | 1.3207 | 1.2960 | 1.2877 | 1.3050 | 1.2986 | 1.2866\u20131.3062 |"
+  },
+  {
+   "check": "rescaled zero increases",
+   "passes": true,
+   "detail": "3"
+  },
+  {
+   "check": "Rescaled endpoint ratios",
+   "passes": true,
+   "detail": "rescaled 1.3207 to 1.2986 / 1.2866 to 1.3062 / Three of six rescaled zero-radius losses rose"
+  },
+  {
+   "check": "X6 signs standardized",
+   "passes": true,
+   "detail": "[0.09593569268583582, 0.09655841807234264]"
+  },
+  {
+   "check": "X6 signs rescaled",
+   "passes": true,
+   "detail": "[0.08123049503226418, 0.08233693980527027]"
+  },
+  {
+   "check": "X6 registered differences",
+   "passes": true,
+   "detail": "+0.09625 standardized / +0.08178 rescaled"
   }
  ]
 }

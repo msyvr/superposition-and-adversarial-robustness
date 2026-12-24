@@ -26,7 +26,7 @@ def diagnostics():
             for i in range(150)
         ]
         print(condition, "ratios at 50, 75, 100, 125, 150 and range at 101-150")
-        print([round(ratios[e - 1], 5) for e in (50, 75, 100, 125, 150)])
+        print([round(ratios[e - 1], 4) for e in (50, 75, 100, 125, 150)])
         print(min(ratios[100:]), max(ratios[100:]))
         for eps, group in ((0.0, low), (0.03, high)):
             if len(group) != 6:
