@@ -1,0 +1,11 @@
+{
+  "status": "REVIEW_ONLY",
+  "launch_sha256": "4a563710777a0023b046c8dbf57d8f330790c4d2c6d688e679d9c4ae4a954f1b",
+  "preflight_portable_sha256": "69440eeb3dae2e40a098ebe2586cba6da47afbe27ee511a1b7c9fc2bb2067811",
+  "execution_fields": {
+    "image_cache_sha256": "82eb9f8a19f0abf085d1b2d4c9af076e42c626b8d2902f57287a67b1f0d1bcf6",
+    "refit_sha256": "0a6a1b7d524064d75401c3ea874c2fafbe031da54d78d6b46ee0f3173f867c11",
+    "launcher_sha256": "2cb0737473d9bc6dc2e8c281b43236f15963b0125ef8acc15a60b7d949541e8d",
+    "decision_sha256": "fdc20e233a51c310fd7e04d42ccbe36574f6cd0ae79d464be10ce57951d4c6a3"
+  }
+}
