@@ -10,7 +10,7 @@ The [December 21 reader checks](plans/dec21_controls.md) were chosen after readi
 
 ## How to interpret the reader check
 
-Rows of the two-by-two comparison identify the fitted reader M or R. Columns identify its test input M or R. For example, MR measures the share of mass in the five largest atoms when the reader fitted on M sees R. Average MM − MR and RM − RR to estimate the input effect. Half their difference measures how strongly the input contrast changes with the reader.
+We split the input effect and reader interaction on December 23, after inspecting the fixed-reader results. Rows of the two-by-two comparison identify the fitted reader M or R. Columns identify its test input M or R. For example, MR measures the share of mass in the five largest atoms when the reader fitted on M sees R. Average MM − MR and RM − RR to estimate the input effect. Half their difference measures how strongly the input contrast changes with the reader.
 
 Averaging over readers, the top-five share fell on all five networks (−1.99 to −0.16 points). The reader interaction was much larger (+10.47 to +26.76 points). Each reader concentrated more mass on its own fit input. The local requirement that both fixed readers show a decrease was unmet. The average input effect agrees with the proposed concentration direction, while the interaction prevents attributing the shift to input alone. These data leave the mechanism unresolved.
 
@@ -89,11 +89,47 @@ ImageNet had 1,803 active columns in 2,048 dimensions. Mean squared cosine chang
 
 Rotation alone averaged +0.11 pp relative to B (pair SD 1.90 pp). Mean squared cosine fell by 39.2% on average across the CIFAR dictionaries.
 
+## Diagnostics recovered from the original archives
+
+The December 20 and 21 runs recorded these checks. We omitted them from the first public report and recovered them from the pinned archives during review. Network 0 is a development check only. No new fits enter these summaries.
+
+|Network|F vs B (pp)|R vs B (pp)|PR change (%)|Fixed log F/R|Refitted log F/R|Δ frequency|Δ amplitude|MB (%)|RB (%)|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|1|+3.205|+1.515|-0.80|+0.0974|+0.0163|-0.0555|-0.0490|26.438|25.333|
+|2|+5.526|+0.897|-1.58|+0.1952|+0.0451|-0.1103|+0.0230|25.762|24.351|
+|3|+2.313|-0.602|+2.60|-0.0600|+0.0289|+0.0045|-0.0878|12.135|14.171|
+|4|+0.371|-0.457|+4.17|-0.0514|+0.0082|+0.0300|-0.1060|11.944|13.809|
+|5|+2.077|-0.818|+6.98|+0.0287|+0.0288|+0.0183|-0.1256|10.415|13.809|
+|Mean|+2.698|+0.107|+2.27|+0.0420|+0.0255|-0.0226|-0.0691|17.339|18.295|
+
+F vs B averaged +2.70 pp (95% t interval over five networks [+0.36, +5.04]). 27/30 pairs were positive. The largest relative error after rotating the encoder was 1.07e-08 across all 18 sources.
+
+PR rose on 9/15 sources. The fixed log contrast was positive on 9/15. At least one top-five member changed between M and R in 46/60 fixed-reader comparisons.
+
+|Stratum|Contrast|Network mean (pp)|Network range (pp)|Positive networks|Positive pairs|
+|---|---|---:|---:|---:|---:|
+|Standard|F − B|+4.366|[+3.205, +5.526]|2/2|11/12|
+|Standard|R − B|+1.206|[+0.897, +1.515]|2/2|8/12|
+|Standard|F − R|+3.160|[+1.690, +4.630]|2/2|11/12|
+|Adversarial|F − B|+1.587|[+0.371, +2.313]|3/3|16/18|
+|Adversarial|R − B|-0.626|[-0.818, -0.457]|0/3|5/18|
+|Adversarial|F − R|+2.213|[+0.827, +2.915]|3/3|17/18|
+
+[All 30 paired changes](paired_changes.csv) use the same reconstruction denominator B. The F versus B column addresses the December 17 plan using the amended frame. The F versus R contrast remains the December 20 primary comparison. Network ranges summarize the six-pair mean for each backbone.
+
+**Covariance and orientation.** PR is the participation ratio of the centered covariance C across 160,000 activation rows, tr(C)² / tr(C²). We average 100 × (PR(F)/PR(B) − 1) within a network. A larger PR means the variance is spread more evenly across directions. PR fell on all six standard sources and rose on all nine adversarial sources. Mean count rose in every network. This pattern is inconsistent with an increase in PR being necessary for the mean count rise in this panel. Rotation preserves PR, and scalar matching does too. F changes the spectrum along with angular overlap, so the comparison cannot isolate either effect.
+
+The fixed column compares the same source encoder, including bias, on F and R using the natural log ratio of effective counts. The refitted column averages the two raw reader log ratios for each source. Networks 3 and 4 switch sign. Rotating the encoder along with R recovered the count on B within the planned relative tolerance of 0.0001. This checks the orientation operation. Replacing the encoder also changes the fit and initialization, so this contrast cannot identify the cause.
+
+**Mass in the top five.** On each native fit we rank atoms by mass. Within the top five and the remaining atoms, mass equals the number of positive events times the mean amplitude per event. The two Δ columns compare MM minus RR on natural log head-to-rest ratios. Their sum gives the change in the log mass ratio. Frequency fell relative to the rest on both standard networks. On all three adversarial networks the frequency term rose, but the amplitude term fell by more. Different fits do not identify corresponding atoms. MB and RB are the two readers’ top-five shares on B scaled to the mean row norm of R. Membership changes above compare the same reader on M and R.
+
+[diagnostics.json](diagnostics.json) includes each source’s mean row norms, centered PRs, fixed counts and rotation check, plus the M and R reader cells on M, R and norm-matched B. Each cell gives count, share and the two log terms. Run `python scripts/extra/x3_reader_controls/diagnostics.py` to check the pinned summaries and tables. With the private archives, append `--archives verified.tgz records.tgz` to regenerate the JSON on stdout. This checks all 180 M/R reader cells from atom totals and event counts. The source summaries are saved measurements and cannot be independently reconstructed from the public scalars alone.
+
 ## Construction and reader code
 
 [reader.py](reader.py) contains the source fit, matched rotation and reader implementations. [minfp.py](minfp.py) implements F, including a certificate for the prescribed column lengths, residual tightness and frame potential. The existing repository modules `iuha.x3` and `iuha.measures.count` match the study copies. [origin.sha256](origin.sha256) lists the original local file hashes. The public scripts consolidate the mathematical and training operations into a single entry point. They omit cluster paths, job scheduling and private model and activation files. They are a portable adaptation, not byte-for-byte copies of the launch environment.
 
-For a pinned activation tensor, run from the repo root with its src on PYTHONPATH and the recorded GPU runtime. For example, `python scripts/extra/x3_reader_controls/reader.py clean.pt result.json --network 1 --source 1003 --state source_1003.pt`. Omitting the state fits the source. Networks 1–5 use CIFAR-10 layer4.1 tensors with 16 positions. Index 6 uses the single ImageNet layer4 case with 16 of 49 positions drawn without replacement per image using Torch CPU seed 20261221. Both have 10,000 images. Only the latter uses 8,192 reader atoms. The column-length certificate applies to F before the global rescale. The offline tests exercise the geometry and reader arithmetic on CPU fixtures. The public wrapper has not been rerun on GPU.
+For a pinned activation tensor, run from the repo root with its src on PYTHONPATH and the recorded GPU runtime. For example, `python scripts/extra/x3_reader_controls/reader.py clean.pt result.json --network 1 --source 1003 --state source_1003.pt`. Omitting the state fits the source. Networks 1–5 use CIFAR-10 layer4.1 tensors with 16 positions. Index 6 uses the single ImageNet layer4 case with 16 of 49 positions drawn without replacement per image using Torch CPU seed 20261221. Both have 10,000 images. Only the latter uses 8,192 reader atoms. The column-length certificate applies to F before the global rescale. The offline tests exercise the geometry and reader arithmetic on CPU fixtures. The public wrapper has not been rerun on GPU. For the network 1, source 1003 example, run `python scripts/extra/x3_reader_controls/compare_reader.py result.json` afterward. The comparator reports exact equality and absolute differences separately for five counts and four top-five shares for each seed. The planned absolute tolerances are 1e−7 in count units and 1e−9 in share fractions. A table replay alone cannot test these fits.
 
 The new [geometry summaries](geometry.json) export per-source certificate values from the existing archive. CIFAR displacement differences were below 1e−10 and the rotation preserved the Gram matrix within 1e−10. The ImageNet run enforced those checks in code without saving separate residuals. The public replay checks saved summaries against the scalar identities and tolerances. Independent reconstruction from weights requires the original tensors.
 
