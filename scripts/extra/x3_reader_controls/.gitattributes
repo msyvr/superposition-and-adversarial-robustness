@@ -1,0 +1,2 @@
+*.json text eol=lf
+plans/*.md text eol=lf

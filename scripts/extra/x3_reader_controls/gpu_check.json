@@ -1,0 +1,190 @@
+{
+  "job": 13431880,
+  "finished_utc": "2026-12-24T06:19:02Z",
+  "reader_commit": "2393461cbfcee9553ebe5ee4c307e5f05fe68e16",
+  "network": 1,
+  "source": 1003,
+  "source_refit": false,
+  "plan": "Code 2393461cbfcee9553ebe5ee4c307e5f05fe68e16. Network 1, source 1003, both reader seeds. No new source fit. Compare B F R M P counts and MM MR RM RR top-five fractions to readings.json. Report all exact agreements, actual differences and tolerance failures. Absolute tolerances 1e-7 counts and 1e-9 fractions. Stop after this one source.",
+  "sha256_lf": {
+    "src/iuha/__init__.py": "35b23fc0d7664c54a2c3492da1806754c1fd35ba64dd2ae7a9d640ecbadce2d9",
+    "src/iuha/measures/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/iuha/measures/count.py": "e9d6b2b6e4c85deeb633139325743b3a2e318cbe617b0aabdb574e414ee1b625",
+    "src/iuha/x3.py": "50f769b1c7e9132f4124045621830831b7edeeb7d145181821447b9af2f83831",
+    "scripts/extra/x3_reader_controls/reader.py": "72d467e7c4e3013e792d63d822679d83dd0d8c1edee04340797f2eda0f1eff01",
+    "scripts/extra/x3_reader_controls/minfp.py": "313875dc9309c29a075a43b91016a6bcb94ee612327154a752ba76702a58dc75",
+    "scripts/extra/x3_reader_controls/readings.json": "5fa77714c84661bb0ef35a039f7935bac16985d608e119ba7df193814becb0eb",
+    "scripts/extra/x3_reader_controls/geometry.json": "caf93622505d07015316d59c9384de78282bb8dc0d1f4c819b66733bc0a39e1d",
+    "scripts/extra/x3_reader_controls/compare_reader.py": "59965bb5d4e1d38db3a5e5292d1c3088bd1cd23034303a6b142f6a9288035967"
+  },
+  "comparison_sha256": "42e28c301dc64285fc12e4a754f7558a9a2eed8e1b2d37f226361d84b6dfe283",
+  "comparison": {
+    "result_sha256": "3ba595b5ec084c09e2bded826e8446b846724900d8c7db86abab4e6a8feb5846",
+    "rows": [
+      {
+        "reader": 1001,
+        "field": "B",
+        "saved": 38.29933709858649,
+        "rerun": 38.29933709858649,
+        "absolute_error": 0.0,
+        "exact": true,
+        "within_tolerance": true
+      },
+      {
+        "reader": 1001,
+        "field": "F",
+        "saved": 40.462515069683995,
+        "rerun": 40.462515069683995,
+        "absolute_error": 0.0,
+        "exact": true,
+        "within_tolerance": true
+      },
+      {
+        "reader": 1001,
+        "field": "R",
+        "saved": 38.92953253686635,
+        "rerun": 38.92953253686635,
+        "absolute_error": 0.0,
+        "exact": true,
+        "within_tolerance": true
+      },
+      {
+        "reader": 1001,
+        "field": "M",
+        "saved": 40.411168115641665,
+        "rerun": 40.411168115641665,
+        "absolute_error": 0.0,
+        "exact": true,
+        "within_tolerance": true
+      },
+      {
+        "reader": 1001,
+        "field": "P",
+        "saved": 40.811702589650984,
+        "rerun": 40.811702589650984,
+        "absolute_error": 0.0,
+        "exact": true,
+        "within_tolerance": true
+      },
+      {
+        "reader": 1001,
+        "field": "MM",
+        "saved": 0.41498547318151263,
+        "rerun": 0.41498547318151263,
+        "absolute_error": 0.0,
+        "exact": true,
+        "within_tolerance": true
+      },
+      {
+        "reader": 1001,
+        "field": "MR",
+        "saved": 0.17538934656373584,
+        "rerun": 0.17538934656373584,
+        "absolute_error": 0.0,
+        "exact": true,
+        "within_tolerance": true
+      },
+      {
+        "reader": 1001,
+        "field": "RM",
+        "saved": 0.15471858816688108,
+        "rerun": 0.15471858816688108,
+        "absolute_error": 0.0,
+        "exact": true,
+        "within_tolerance": true
+      },
+      {
+        "reader": 1001,
+        "field": "RR",
+        "saved": 0.434009993259683,
+        "rerun": 0.434009993259683,
+        "absolute_error": 0.0,
+        "exact": true,
+        "within_tolerance": true
+      },
+      {
+        "reader": 1002,
+        "field": "B",
+        "saved": 39.57485294590228,
+        "rerun": 39.57485294590228,
+        "absolute_error": 0.0,
+        "exact": true,
+        "within_tolerance": true
+      },
+      {
+        "reader": 1002,
+        "field": "F",
+        "saved": 40.25696069715995,
+        "rerun": 40.25696069715995,
+        "absolute_error": 0.0,
+        "exact": true,
+        "within_tolerance": true
+      },
+      {
+        "reader": 1002,
+        "field": "R",
+        "saved": 40.10150900555608,
+        "rerun": 40.10150900555608,
+        "absolute_error": 0.0,
+        "exact": true,
+        "within_tolerance": true
+      },
+      {
+        "reader": 1002,
+        "field": "M",
+        "saved": 40.883958941437704,
+        "rerun": 40.883958941437704,
+        "absolute_error": 0.0,
+        "exact": true,
+        "within_tolerance": true
+      },
+      {
+        "reader": 1002,
+        "field": "P",
+        "saved": 40.219019316841184,
+        "rerun": 40.219019316841184,
+        "absolute_error": 0.0,
+        "exact": true,
+        "within_tolerance": true
+      },
+      {
+        "reader": 1002,
+        "field": "MM",
+        "saved": 0.41437999866383873,
+        "rerun": 0.41437999866383873,
+        "absolute_error": 0.0,
+        "exact": true,
+        "within_tolerance": true
+      },
+      {
+        "reader": 1002,
+        "field": "MR",
+        "saved": 0.16565969089311602,
+        "rerun": 0.16565969089311602,
+        "absolute_error": 0.0,
+        "exact": true,
+        "within_tolerance": true
+      },
+      {
+        "reader": 1002,
+        "field": "RM",
+        "saved": 0.15277033510946797,
+        "rerun": 0.15277033510946797,
+        "absolute_error": 0.0,
+        "exact": true,
+        "within_tolerance": true
+      },
+      {
+        "reader": 1002,
+        "field": "RR",
+        "saved": 0.4302121874581106,
+        "rerun": 0.4302121874581106,
+        "absolute_error": 0.0,
+        "exact": true,
+        "within_tolerance": true
+      }
+    ],
+    "exact": 18,
+    "within_tolerance": true
+  }
+}
