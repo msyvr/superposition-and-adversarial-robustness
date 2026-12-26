@@ -1,5 +1,6 @@
 """Check the diagnostic export without training readers."""
 
+import hashlib
 import json
 import runpy
 from pathlib import Path
@@ -74,3 +75,28 @@ def test_comparison_fixture_demonstrates_detection_only():
     fixture["readers"].pop()
     with pytest.raises(ValueError):
         compare(fixture, ref)
+
+
+def test_gpu_check_matches_saved_counts_shares_and_implementation():
+    packet = json.loads((BASE / "gpu_check.json").read_bytes())
+    assert (packet["job"], packet["network"], packet["source"]) == (13431880, 1, 1003)
+    for path, digest in packet["sha256_lf"].items():
+        raw = (BASE.parents[2] / path).read_bytes().replace(b"\r\n", b"\n")
+        assert hashlib.sha256(raw).hexdigest() == digest
+    check = packet["comparison"]
+    raw = (json.dumps(check, indent=2) + "\n").encode()
+    assert hashlib.sha256(raw).hexdigest() == packet["comparison_sha256"]
+    assert check["exact"] == len(check["rows"]) == 18 and check["within_tolerance"]
+    measured = []
+    readme = (BASE / "README.md").read_text(encoding="utf-8")
+    for seed in (1001, 1002):
+        cells = {r["field"]: r["rerun"] for r in check["rows"] if r["reader"] == seed}
+        assert set(cells) == {"B", "F", "R", "M", "P", "MM", "MR", "RM", "RR"}
+        assert (
+            f"| {seed} | " + " | ".join(f"{v:.6f}" for v in cells.values()) + " |"
+            in readme
+        )
+        measured.append({"reader": seed, "head": cells, **cells})
+    compare = runpy.run_path(str(BASE / "compare_reader.py"))["compare"]
+    assert compare({"readers": measured}, api["inputs"]()) == check["rows"]
+    assert all(row["exact"] and row["absolute_error"] == 0 for row in check["rows"])
