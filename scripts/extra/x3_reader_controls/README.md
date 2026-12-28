@@ -89,6 +89,20 @@ ImageNet had 1,803 active columns in 2,048 dimensions. Mean squared cosine chang
 
 Rotation alone averaged +0.11 pp relative to B (pair SD 1.90 pp). Mean squared cosine fell by 39.2% on average across the CIFAR dictionaries.
 
+## Active atoms and entropy in the CIFAR-10 readers
+
+On December 28 we recovered the December 17 diagnostic from saved atom totals, with no new fits. Each row averages six fits within each network and then the five networks equally. An active reader atom has positive total activation. Entropy uses natural logarithms and the count pipeline's smoothing. Effective count is the exponential of entropy for each fit, so entropy is another expression of the same measurement.
+
+| Input | Mean active reader atoms out of 2,048 | Mean entropy (nats) |
+|---|---:|---:|
+| Reconstruction B | 1576.10 | 4.81261 |
+| Reduced overlap F | 1591.47 | 4.83897 |
+| Rotation R | 1570.53 | 4.81351 |
+| Norm matched M | 1607.50 | 4.85732 |
+| Penalty control P | 1602.00 | 4.85634 |
+
+The original rotation R0 and its refit R had identical effective counts in all 30 pairs. Replacing R with R0 leaves every count contrast unchanged. Counts recomputed from the archived totals agreed with all 150 saved counts to within 6e-13. The public counts recover entropy by taking logs. Verifying active support requires the private per-atom totals.
+
 ## Diagnostics recovered from the original archives
 
 The December 20 and 21 runs recorded these checks. We omitted them from the first public report and recovered them from the pinned archives during review. Network 0 is a development check only. No new fits enter these summaries.

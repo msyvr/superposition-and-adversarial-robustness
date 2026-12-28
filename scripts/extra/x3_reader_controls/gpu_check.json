@@ -1,5 +1,13 @@
 {
   "job": 13431880,
+  "runtime": {
+    "source": "Required by reader.py at the recorded reader commit, added retrospectively on December 28",
+    "gpu": "NVIDIA A100 80GB PCIe",
+    "torch": "2.6.0+cu124",
+    "torchvision": "0.21.0+cu124",
+    "tf32_matmul": false,
+    "tf32_cudnn": false
+  },
   "finished_utc": "2026-12-24T06:19:02Z",
   "reader_commit": "2393461cbfcee9553ebe5ee4c307e5f05fe68e16",
   "network": 1,
