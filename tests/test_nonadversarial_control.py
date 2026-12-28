@@ -1,0 +1,550 @@
+"""Synthetic CPU checks only. No training, downloads or scientific measurements."""
+
+import sys
+import tomllib
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import Mock
+
+import pytest
+import torch
+
+KIT = Path(__file__).resolve().parents[1]
+SCRIPTS = KIT / "scripts/set_b/week11_control"
+sys.path.insert(0, str(SCRIPTS))
+import arm
+import execute
+import readout
+import report
+from arm import Run
+from kit_adapter import (
+    configure,
+    monitor_control,
+    train_epoch_control,
+    validate_location,
+)
+
+sys.path.pop(0)
+
+
+class Attack:
+    attack_type = "pgd"
+    pgd_steps = 10
+    pgd_random_start = True
+
+    def __init__(self, attack_type="pgd"):
+        self.attack_type = attack_type
+
+
+def generate(model, x, y, bound, config):
+    assert config.pgd_steps == 0 and config.pgd_random_start
+    return (x + torch.empty_like(x).uniform_(-bound, bound)).clamp(0, 1)
+
+
+attacks = {"AttackConfig": Attack, "generate_adversarial_examples": generate}
+noise = arm.Run("gaussian", 0.25, 42)
+uniform = arm.Run("bounded", 0.03, 42)
+decay = arm.Run("weight_decay", 0.0, 42)
+
+
+def pilots(high=False):
+    g = {
+        x: arm.Pilot(p, 1.0)
+        for x, p in zip(arm.GAUSS, [89, 85, 82, 78, 65], strict=True)
+    }
+    d = {x: arm.Pilot(84, 1.2 if high and x == 0.002 else 1.0) for x in arm.WD}
+    return g, d
+
+
+@pytest.mark.parametrize("epoch", [0, 40, 100])
+def test_zero_steps_matches_expected_random_start(epoch):
+    a = attacks["AttackConfig"](attack_type="pgd")
+    b = arm.zero_step_attack(a)
+    assert a.pgd_steps == 10 and b.pgd_steps == 0
+    x = torch.linspace(0, 1, 4096).reshape(8, -1)
+    torch.manual_seed(42)
+    expected = attacks["generate_adversarial_examples"](
+        None, x, None, arm.strength(uniform, epoch), b
+    )
+    torch.manual_seed(42)
+    observed = arm.perturbed(uniform, x, epoch)
+    assert torch.equal(expected, observed)
+    assert 0 < (observed - x).abs().max() <= arm.strength(uniform, epoch) + 1e-7
+
+
+def test_unclipped_noise_and_mixed_loss():
+    x = torch.zeros(4, 1024)
+    y = torch.ones_like(x)
+    torch.manual_seed(7)
+    noisy = arm.perturbed(noise, x, 150)
+    assert noisy.min() < 0 and noisy.std().item() == pytest.approx(0.25, abs=0.015)
+    torch.manual_seed(7)
+    loss, ss, n = arm.objective(
+        lambda t: t, torch.nn.functional.mse_loss, x, y, noise, 150
+    )
+    assert loss == 0.5 * (1 + ((noisy - y) ** 2).mean())
+    assert arm.epoch_rms(float(ss), n) == pytest.approx(
+        noisy.square().mean().sqrt().item()
+    )
+    with pytest.raises(ValueError):
+        arm.epoch_rms(0, n)
+
+
+def test_one_pass():
+    x = torch.ones(2, 2)
+    calls = []
+
+    def forward(t):
+        calls.append(1)
+        return t
+
+    _, ss, n = arm.objective(forward, torch.nn.functional.mse_loss, x, x, decay, 0)
+    assert calls == [1] and ss == n == 0
+
+
+def test_unique_paths_and_clean_settings():
+    runs = [
+        arm.Run(k, x, s)
+        for k, levels in arm.GRID.items()
+        for x in levels
+        for s in (42, 43, 44)
+    ]
+    paths = set()
+    seeds = tomllib.loads((KIT / "config.toml").read_text(encoding="utf8"))["seeds"][
+        "autoencoder"
+    ]
+    for r in runs:
+        assert r.prefix().startswith("set_b_noise/")
+        for baseline in ("ncsa", "t4"):
+            for bn in (True, False):
+                a = arm.clean_plan(r, baseline, bn)
+                assert a["epsilon"] == 0 and a["adversarial_inputs"] is None
+                assert (
+                    list(a["count_seeds"]) == seeds
+                    and a["count_inputs"] == ("clean",) * 4
+                )
+                assert a["k"] == 16 and list(a["topk_seeds"]) == seeds[:2]
+                paths.add(a["path"])
+    assert len(paths) == 14 * 3 * 2 * 2
+
+
+def test_resume_mismatch():
+    ck = {"seed": 42, "batch_size": 128, "run_idx": 0, "arm": noise.identity()}
+    noise.resume(ck)
+    for r in (
+        uniform,
+        decay,
+        arm.Run("gaussian", 0.06, 42),
+        arm.Run("gaussian", 0.25, 43),
+    ):
+        with pytest.raises(ValueError):
+            r.resume(ck)
+
+
+@pytest.mark.parametrize("extra", [False, True])
+def test_cap(extra):
+    choice = arm.decide(*pilots(extra))
+    assert choice["levels"] == (0.12, 0.25, 0.5)
+    train, measure = arm.planned_runs(choice)
+    assert (len(train), len(measure)) == ((22, 18) if extra else (18, 12))
+    assert measure <= train
+
+
+def test_skip_sweep_and_fallback():
+    g, d = pilots(True)
+    g = {s: arm.Pilot(85, 1.18) for s in g}
+    r = arm.decide(g, d)
+    assert not r["weight_decay"] and "fallback" in r["coverage"]
+
+
+def test_decay_tiebreak_and_amendment():
+    g, d = pilots(True)
+    d[0] = arm.Pilot(80, 1.24)
+    assert arm.decide(g, d)["weight_decay"] == arm.WD[:2]
+    d[0] = arm.Pilot(80, 1.30)
+    assert arm.decide(g, d)["weight_decay"] == arm.WD[2:]
+    d[0] = arm.Pilot(85, 1.30)
+    assert arm.decide(g, d)["weight_decay"] == arm.WD[:2]
+    d[0] = arm.Pilot(84, 1.30)
+    with pytest.raises(ValueError, match="dated amendment"):
+        arm.decide(g, d)
+
+
+@pytest.mark.parametrize(
+    "lo,mid,hi",
+    [(0.06, 0.08, 0.12), (0.12, 0.17, 0.25), (0.25, 0.35, 0.50), (0.50, 0.71, 1.0)],
+)
+def test_adjacent(lo, mid, hi):
+    g, d = pilots(True)
+    g = {s: arm.Pilot(78 if s == hi else 85, 1) for s in g}
+    choice = arm.decide(g, d)
+    assert choice["levels"] == (lo, mid, hi)
+    train, final = arm.planned_runs(choice)
+    assert (len(train), len(final)) == (23, 18)
+    assert {r.seed for r in final if r.level == mid} == {42, 43, 44}
+    assert not any(r.level == mid for r in execute.FIRST)
+
+
+def test_plain_distance_and_uncovered_case():
+    g, d = pilots()
+    g[0.12] = arm.Pilot(81, 1)
+    g[1.0] = arm.Pilot(90, 1)
+    assert arm.decide(g, d)["levels"] == (0.06, 0.12, 0.5)
+    g[0.06] = arm.Pilot(78, 1)
+    with pytest.raises(ValueError, match="dated amendment"):
+        arm.decide(g, d)
+    g[0.25] = arm.Pilot(49, 1)
+    with pytest.raises(ValueError, match="invalid pilot"):
+        arm.decide(g, d)
+
+
+def test_only_direction_for_two_seeds():
+    row = report.contrast({42: 10, 43: 11, 44: 12}, {42: 30, 43: 10, 44: 9})
+    assert row["seeds_43_44_direction"] == "lower" and row["factor"] > 1
+
+
+def test_welch():
+    assert arm.welch([1, 2, 3], [2, 3, 4]).df == pytest.approx(4)
+    assert arm.welch([1, 2, 3], [2, 2, 2]).df == pytest.approx(2)
+    with pytest.raises(ValueError):
+        arm.welch([1] * 3, [2] * 3)
+
+
+@pytest.fixture
+def inputs():
+    model = torch.nn.Linear(4, 2)
+    return (
+        model,
+        [(torch.ones(8, 4) * 0.5, torch.arange(8) % 2)],
+        attacks["AttackConfig"](attack_type="pgd"),
+    )
+
+
+@pytest.mark.parametrize("run", [noise, uniform])
+def test_two_pass(inputs, run):
+    model, batches, a = inputs
+    seen = []
+    model.register_forward_pre_hook(lambda m, args: seen.append(args[0].clone()))
+    opt = Mock()
+    crit = torch.nn.CrossEntropyLoss()
+    result = train_epoch_control(
+        run,
+        123,
+        model,
+        batches,
+        opt,
+        crit,
+        a,
+        None,
+        attacks["generate_adversarial_examples"],
+    )
+    assert len(seen) == 2 and torch.equal(seen[0], batches[0][0])
+    assert result["perturbation_rms"] == pytest.approx(
+        float((seen[0] - seen[1]).square().mean().sqrt())
+    )
+    assert a.pgd_steps == 10 and opt.step.call_count == 1
+    assert result["loss"] == pytest.approx(
+        sum(
+            float(
+                crit(
+                    torch.nn.functional.linear(x, model.weight, model.bias),
+                    batches[0][1],
+                ).detach()
+            )
+            for x in seen
+        )
+        / 2
+    )
+
+
+def test_nan_never_steps(inputs):
+    model, batches, a = inputs
+    opt = Mock()
+    with pytest.raises(ValueError):
+        train_epoch_control(
+            noise,
+            100,
+            model,
+            batches,
+            opt,
+            lambda x, y: x.mean() * torch.nan,
+            a,
+            None,
+            None,
+        )
+    opt.step.assert_not_called()
+
+
+def test_clean_original(inputs):
+    model, batches, a = inputs
+    cfg = {"training": {"batch_size": 128, "n_epochs": 200, "weight_decay": 0.0005}}
+    assert configure(cfg, decay)["training"]["weight_decay"] == 0
+    assert cfg["training"]["weight_decay"] == 0.0005
+    original = Mock(return_value={"loss": 1.0})
+    out = train_epoch_control(decay, 0, model, batches, None, None, a, original, None)
+    assert original.call_args.args[4] == 0.0 and out["perturbation_rms"] == 0
+
+
+def test_monitor_randomness(inputs):
+    model, batches, a = inputs
+    initial = torch.get_rng_state()
+    result = monitor_control(
+        model,
+        noise,
+        batches,
+        a,
+        lambda *args: {"accuracy": 80},
+        lambda *args: {"0.03": float(torch.rand(()))},
+    )
+    assert (
+        model.training
+        and torch.equal(torch.get_rng_state(), initial)
+        and "monitor_noise" in result
+    )
+
+
+def test_isolation(tmp_path):
+    path = tmp_path / noise.prefix()
+    path.mkdir(parents=True)
+    validate_location(noise, path, None, 10, None, True)
+    f = path / "ckpt_epoch010.pt"
+    f.touch()
+    validate_location(noise, path, f, 10, None, True)
+    for args in [
+        (uniform, path, f),
+        (noise, path, None),
+        (noise, path, tmp_path / f.name),
+    ]:
+        with pytest.raises(ValueError):
+            validate_location(*args, 10, None, True)
+    (path / "model.pt").touch()
+    with pytest.raises(ValueError):
+        validate_location(noise, path, f, 10, None, True)
+
+
+def test_bn_copy():
+    model = torch.nn.Sequential(torch.nn.BatchNorm1d(4), torch.nn.Dropout()).eval()
+    copy = readout.recalibrated_copy(model, [(torch.full((8, 4), 3.0), None)], 8)
+    assert torch.all(copy[0].running_mean == 3) and torch.all(
+        model[0].running_mean == 0
+    )
+    assert not copy.training and not model.training and copy[1].training is False
+
+
+def test_manipulation():
+    rows = {
+        s: {
+            "sigma_0.2": 71.2,
+            "stored": {"statistic": 100},
+            "recomputed": {"statistic": 105},
+        }
+        for s in (42, 43, 44)
+    }
+    assert (
+        readout.level_audit(rows)["all_pass"]
+        and not readout.bn_audit(rows)["repeat_count"]
+    )
+    rows[43]["sigma_0.2"] = 71.19
+    rows[43]["recomputed"]["statistic"] = 106
+    assert (
+        readout.level_audit(rows)["failed_seeds"] == [43]
+        and readout.bn_audit(rows)["repeat_count"]
+    )
+
+
+@pytest.mark.parametrize("rerun", [False, True])
+def test_readout(rerun):
+    x = object()
+    count = SimpleNamespace(measure_count=Mock(return_value={"count": 2.0}))
+    top = SimpleNamespace(
+        model_topk=Mock(
+            return_value={
+                "fits": [
+                    {
+                        "seed": s,
+                        "k": 16,
+                        "fit": {"epoch_dead_latents": [0] * 50},
+                        "error": 0.4,
+                    }
+                    for s in [1001, 1002]
+                ]
+            }
+        )
+    )
+    r = readout.read_clean(Run("bounded", 0.03, 43), x, "ncsa", 12, count, top, rerun)
+    assert len(count.measure_count.call_args_list) == 8
+    for i, call in enumerate(count.measure_count.call_args_list):
+        assert call.args == (
+            x,
+            1001 + i % 4,
+            "raw" if i < 4 else "rescale",
+            None if i < 4 else 12,
+        )
+    assert len(r["topk"]) == (0 if rerun else 2)
+    assert top.model_topk.call_count == len(r["topk"])
+
+
+def make_pilots():
+    ag, wd = pilots()
+    rows = []
+    for i, r in enumerate(sorted(execute.FIRST, key=lambda r: r.prefix()), 1):
+        if r.kind == "bounded":
+            continue
+        v = (ag if r.kind == "gaussian" else wd)[r.level]
+        rows.append(
+            {
+                "kind": r.kind,
+                "level": r.level,
+                "seed": 42,
+                "model_sha256": f"{i:064x}",
+                "clean_pct": v.clean_pct,
+                "norm_ratio": v.norm_ratio,
+            }
+        )
+    return rows
+
+
+def test_selection_readouts_and_duplicates():
+    rows = make_pilots()
+    assert len(execute.FIRST) == 12
+    assert execute.select(rows)["levels"] == (0.12, 0.25, 0.5)
+    with pytest.raises(ValueError):
+        execute.select(rows + rows[:1])
+    rows[0]["count"] = 1000
+    with pytest.raises(ValueError):
+        execute.select(rows)
+
+
+def test_marker_required(monkeypatch):
+    plan = {
+        "status": "REVIEWED_FOR_EXECUTION",
+        "runtime": execute.EXPECTED,
+        "registration": "a" * 40,
+        "prereg_sha256": "b" * 64,
+    }
+    monkeypatch.setattr(execute, "document", lambda *x: plan)
+    monkeypatch.setattr(execute, "committed", lambda *x: b"no marker")
+    with pytest.raises(ValueError, match="registration"):
+        execute.authorize("a" * 40)
+
+
+@pytest.mark.parametrize(
+    ("ref", "slope", "minimum"),
+    [("ncsa", 149.80884, 2.961332), ("t4", 143.82798, 2.884648)],
+)
+def test_historical_clean(ref, slope, minimum):
+    x = report.archived(ref, "rescale")
+    assert x["interval"]["df"] == 10
+    assert x["interval"]["estimate"] == pytest.approx(slope)
+    assert x["minimum_adversarial_factor"] == pytest.approx(minimum)
+
+
+def test_failed_manipulation():
+    base = {42: 10, 43: 9.9, 44: 10.1}
+    failed = {42: 40, 43: 39, 44: 41}
+    old = report.archived("ncsa", "rescale")
+    x = report.outcomes(
+        base,
+        {0.1: base, 0.2: failed, 0.3: base},
+        {0.1: True, 0.2: False, 0.3: True},
+        "gaussian",
+        "rescale",
+        old,
+    )
+    assert (
+        x["slope"] is None and x["reading"] == "unresolved" and 0.2 not in x["levels"]
+    )
+
+
+def test_comparable_units():
+    cs = {1: {"difference": {"low": -0.1, "high": 1.9}}}
+    assert report.reading(cs, None, 2.88, True) == "unresolved"
+    assert "bounded" in report.reading(cs, None, 2.96, True)
+    assert report.reading(cs, None, 2.96, False) == "unresolved"
+    cs[1]["difference"]["low"] = 0.01
+    assert "level" in report.reading(cs, None, 2.96, True)
+    assert "trend" in report.reading(cs, {"low": 1.0}, 2.96, True)
+
+
+def test_reference_paths_match_legacy():
+    import json
+    from pathlib import Path
+
+    ref = json.loads((SCRIPTS / "references.json").read_bytes())
+    legacy = json.loads(
+        (SCRIPTS.parent / "week4_a7/final_verification.json").read_bytes()
+    )
+    t4 = json.loads(
+        (SCRIPTS.parent / "week10_c5_layer3_refit/checkpoint110.json").read_bytes()
+    )
+    assert len({e["sha256"] for g in ref.values() for e in g}) == 6
+    for i in range(3):
+        assert ref["ncsa"][i]["sha256"] == legacy["runs"][i]["sha256"]["model.pt"]
+        assert ref["t4"][i]["sha256"] == t4[ref["t4"][i]["path"]]
+    assert Path(execute.ROOT) == KIT
+
+
+def test_full_scalar_replay(tmp_path):
+    import json
+
+    choice = execute.select(make_pilots())
+    selection = json.loads(json.dumps({"choice": choice, "pilots": make_pilots()}))
+    _, final = arm.planned_runs(choice)
+    audit = [
+        {
+            "kind": kind,
+            "level": level,
+            "all_pass": True,
+            "repeat_count": kind == "bounded",
+        }
+        for kind, level in {(r.kind, r.level) for r in final}
+    ]
+    execute.save(tmp_path / "audits.json", {"values": audit})
+    for ref in ("ncsa", "t4"):
+        baselines = [report.Baseline(ref, i) for i in [42, 43, 44]]
+        for r in list(final) + baselines:
+            for bn in [False, True] if getattr(r, "kind", "") == "bounded" else [False]:
+                m = 1 + (r.seed - 42) / 100 + getattr(r, "level", 0)
+                item = {
+                    "identity": arm.clean_plan(r, ref, bn),
+                    "reference_norm": 1.0,
+                    "counts": {
+                        c: {"mean": m, "fits": [{"count": m}] * 4}
+                        for c in ["raw", "rescale"]
+                    },
+                    "topk": {
+                        c: {
+                            "error": {16: m},
+                            "fits": [
+                                {
+                                    "k": 16,
+                                    "seed": s,
+                                    "error": m,
+                                    "fit": {"epoch_dead_latents": [0] * 50},
+                                }
+                                for s in (1001, 1002)
+                            ],
+                        }
+                        for c in ["rescale", "standardize"]
+                    },
+                }
+                ident = {
+                    "model": r.identity(),
+                    "reference": ref,
+                    "ref_norm": 1.0,
+                    "bn_recomputed": bn,
+                }
+                execute.save(
+                    tmp_path / r.result(ref, bn) / "measure.json",
+                    {"identity": ident, "values": item},
+                )
+    out = report.replay(tmp_path, selection)
+    assert len(out["t4"]["recomputed_counts"]) == 3
+    assert out["ncsa"]["rescale"]["gaussian"]["reading"] == "positive trend"
+    assert out["ncsa"]["rescale"]["gaussian"]["slope"]["df"] == 10
+    corrupt = next(tmp_path.rglob("measure.json"))
+    doc = json.loads(corrupt.read_bytes())
+    doc["values"]["counts"]["raw"]["mean"] += 1
+    corrupt.write_text(json.dumps(doc))
+    with pytest.raises(ValueError, match="count replay"):
+        report.replay(tmp_path, selection)
