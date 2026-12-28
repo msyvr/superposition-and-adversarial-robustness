@@ -1,6 +1,6 @@
 {
  "task": "week 10 F, Track Z",
- "checks": 60,
+ "checks": 67,
  "failed": 0,
  "results": [
   {
@@ -302,6 +302,41 @@
    "check": "X6 registered differences",
    "passes": true,
    "detail": "+0.09625 standardized / +0.08178 rescaled"
+  },
+  {
+   "check": "X6 budget epoch 50 replay",
+   "passes": true,
+   "detail": "36 refit trajectories"
+  },
+  {
+   "check": "X6 Standardized epoch 50",
+   "passes": true,
+   "detail": "| Standardized | 50 | 0.18554 | 0.28179 | +0.09625 | 1.519 |"
+  },
+  {
+   "check": "X6 Standardized epoch 150",
+   "passes": true,
+   "detail": "| Standardized | 150 | 0.07644 | 0.11810 | +0.04166 | 1.545 |"
+  },
+  {
+   "check": "X6 Standardized gap and ratio",
+   "passes": true,
+   "detail": "Standardized NCL minus CL fell from +0.09625 to +0.04166 while NCL/CL rose from 1.519 to 1.545."
+  },
+  {
+   "check": "X6 Globally rescaled epoch 50",
+   "passes": true,
+   "detail": "| Globally rescaled | 50 | 0.18531 | 0.26710 | +0.08178 | 1.441 |"
+  },
+  {
+   "check": "X6 Globally rescaled epoch 150",
+   "passes": true,
+   "detail": "| Globally rescaled | 150 | 0.07582 | 0.11090 | +0.03508 | 1.463 |"
+  },
+  {
+   "check": "X6 Globally rescaled gap and ratio",
+   "passes": true,
+   "detail": "Globally rescaled NCL minus CL fell from +0.08178 to +0.03508 while NCL/CL rose from 1.441 to 1.463."
   }
  ]
 }

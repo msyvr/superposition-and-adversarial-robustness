@@ -17,6 +17,7 @@ Checks:
   5. Set (b)'s earlier stages (#41): the count's R_P, R_G and Delta and the norm ratios in the paper's stage table.
   6. Set (b)'s layer3.1 TopK error at k = 16 (#103): skipped, and reported as skipped, until #103 is on the branch.
   7. December 22 claim text checked against toy contrasts, stages, refits and X6 records.
+  8. X6 training budget (#123). Replay all 36 trajectories and check both gaps and ratios against the tables.
 """
 
 import json
@@ -262,6 +263,44 @@ def check_december22():
     row('X6 registered differences','X6, normalized TopK error',terms)
 
 
+def check_x6_budget():
+    """Use the archived trajectory replay to check both unrounded means and ratios."""
+    import subprocess
+    from statistics import mean
+
+    folder = ROOT / "scripts/set_c/week10_x6_budget"
+    subprocess.run([sys.executable, "-B", str(folder / "replay.py")],
+                   check=True, stdout=subprocess.DEVNULL)
+    rows = load(folder / "verified.json")["individual"]
+    doc = (ROOT / "docs/claims.md").read_text(encoding="utf-8")
+    readme = (folder / "README.md").read_text(encoding="utf-8").splitlines()
+    check("X6 budget epoch 50 replay", len(rows) == 36 and all(
+        r["registered"] == r["at50"]["error"] for r in rows
+    ), "36 refit trajectories")
+
+    for condition, label in (("standardize", "Standardized"), ("rescale", "Globally rescaled")):
+        selected = [r for r in rows if r["condition"] == condition and r["k"] == 16]
+        values = {(r["model"], r["seed"]): r for r in selected}
+        if len(selected) != 4 or set(values) != {
+            (m, s) for m in ("CL", "NCL") for s in (1001, 1002)
+        }:
+            raise ValueError("X6 budget seed grid")
+        gaps, ratios = [], []
+        for epoch in (50, 150):
+            cl, ncl = [[values[m, s][f"at{epoch}"]["error"] for s in (1001, 1002)]
+                       for m in ("CL", "NCL")]
+            a, b = mean(cl), mean(ncl)
+            gaps.append(b - a)
+            ratios.append(b / a)
+            printed = f"| {label} | {epoch} | {a:.5f} | {b:.5f} | {b - a:+.5f} | {b / a:.3f} |"
+            check(f"X6 {label} epoch {epoch}", readme.count(printed) == 1 and
+                  all(y > x for x, y in zip(cl, ncl, strict=True)), printed)
+        text = (f"{label} NCL minus CL fell from {gaps[0]:+.5f} to {gaps[1]:+.5f} "
+                f"while NCL/CL rose from {ratios[0]:.3f} to {ratios[1]:.3f}.")
+        check(f"X6 {label} gap and ratio", doc.count(text) == 1 and
+              gaps[0] > 2 * gaps[1] > 0 and ratios[1] > ratios[0], text)
+
+
 def main():
     check_linf()
     check_sign_calls()
@@ -270,6 +309,7 @@ def main():
     check_stages()
     check_layer3_topk()
     check_december22()
+    check_x6_budget()
     failed = [r for r in results if not r["passes"]]
     out = {"task": "week 10 F, Track Z", "checks": len(results), "failed": len(failed), "results": results}
     (HERE / "verification.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
