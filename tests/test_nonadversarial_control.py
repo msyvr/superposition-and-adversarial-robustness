@@ -11,20 +11,38 @@ import torch
 
 KIT = Path(__file__).resolve().parents[1]
 SCRIPTS = KIT / "scripts/set_b/week11_control"
-sys.path.insert(0, str(SCRIPTS))
-import arm
-import execute
-import readout
-import report
-from arm import Run
-from kit_adapter import (
-    configure,
-    monitor_control,
-    train_epoch_control,
-    validate_location,
+# The older toy scripts also import a module called readout. Keep CLI
+# imports isolated even if the two suites are collected in reverse order.
+_names = (
+    "arm",
+    "execute",
+    "readout",
+    "report",
+    "kit_adapter",
+    "measure",
+    "runtime",
+    "stage",
 )
-
-sys.path.pop(0)
+_saved = {name: sys.modules.pop(name) for name in _names if name in sys.modules}
+_path = sys.path.copy()
+try:
+    sys.path.insert(0, str(SCRIPTS))
+    import arm
+    import execute
+    import readout
+    import report
+    from arm import Run
+    from kit_adapter import (
+        configure,
+        monitor_control,
+        train_epoch_control,
+        validate_location,
+    )
+finally:
+    sys.path[:] = _path
+    for _name in _names:
+        sys.modules.pop(_name, None)
+    sys.modules.update(_saved)
 
 
 class Attack:
