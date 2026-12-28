@@ -1,6 +1,6 @@
 # X6 at 150 epochs
 
-On the released CIFAR-100 checkpoint pair, NCL had higher normalized TopK error than CL for both reader seeds in both conditions. From epoch 50 to 150, both models’ errors fell by about 58–59%. The absolute gap more than halved, while the NCL/CL error ratio rose slightly in both conditions.
+On the released CIFAR-100 checkpoint pair, NCL had higher normalized TopK error than CL for both reader seeds in both conditions. At k = 16, from epoch 50 to 150, both models’ errors fell by about 58–59%. The absolute gap more than halved, while the NCL/CL error ratio rose slightly in both conditions. Across the two conditions the absolute gap narrowed at all three k values. The ratio fell at k = 8 and rose at k = 16 and 32.
 
 | Condition at k = 16 | Epoch | CL | NCL | NCL − CL | NCL / CL |
 |---|---:|---:|---:|---:|---:|
