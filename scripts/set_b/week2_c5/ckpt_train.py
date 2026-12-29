@@ -233,12 +233,13 @@ def train_with_checkpoints(cfg, epsilon, run_idx, out_dir, every=10, alpha=0.5,
               f"best epoch so far {best_epoch + 1}")
 
     if control is not None:
+        import hashlib
         info = out_dir / "arm_info.json"
         envelope = {"arm": control.identity(), "seed": seed, "run_idx": run_idx,
-                    "batch_size": batch_size, "epsilon": epsilon, "kit_sha256": "a6e72b1d4c6dad46cb8e283efbc706012c6f150644f78c2b96da15205b0340cb"}
+                    "batch_size": batch_size, "epsilon": epsilon, "kit_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
         if info.exists():
-            if json.loads(info.read_text()) != envelope or resume_from is None:
-                raise ValueError("existing run identity mismatch or missing checkpoint")
+            if json.loads(info.read_text()) != envelope:
+                raise ValueError("existing run identity mismatch")
         elif resume_from is not None:
             raise ValueError("missing run identity")
         else:

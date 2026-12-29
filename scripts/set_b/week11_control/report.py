@@ -10,7 +10,7 @@ from pathlib import Path
 from statistics import mean
 
 from arm import planned_runs, welch
-from execute import save, select
+from execute import EXTRA, save, select
 from measure import Baseline
 from readout import final_audits, paired_summary
 from runtime import HERE, ROOT, require
@@ -86,7 +86,7 @@ def contrast(base, values):
     def relative(xs):
         return [xs[s] / norm for s in (42, 43, 44)]
 
-    delta = mean(values[s] - base[s] for s in (43, 44))
+    delta = mean(values[s] for s in (43, 44)) - norm
     direction = "higher" if delta > 0 else "lower" if delta < 0 else "equal"
     return {
         "difference": asdict(welch(relative(values), relative(base))),
@@ -202,11 +202,15 @@ def screen_report(folder, final, choice, audit):
     }
 
 
-def replay(folder, selection):
+def replay(folder, selection, extended=False):
     choice = select(selection["pilots"])
     require(json.loads(json.dumps(choice)) == selection["choice"], "pilot mismatch")
     _, final = planned_runs(choice)
-    audit = json.loads((folder / "audits.json").read_bytes())["values"]
+    if extended:
+        final |= EXTRA
+    audit = json.loads(
+        (folder / ("audits_extended.json" if extended else "audits.json")).read_bytes()
+    )["values"]
     audits = {(v["kind"], v["level"]): v for v in audit}
     require(
         len(audit) == len(audits) and set(audits) == {(r.kind, r.level) for r in final},
@@ -303,6 +307,23 @@ def replay(folder, selection):
                     old,
                     {e: audits[kind, e]["stored"]["clean_pct"] for e in levels},
                 )
+            if extended:
+                if ref == "ncsa" and metric == "rescale":
+                    require(
+                        data["bounded"]["levels"][0.03]["difference"]["low"] > 0,
+                        "untriggered comparison",
+                    )
+
+                def group(kind, records=records, metric=metric):
+                    return {
+                        r.seed: value(row, metric)
+                        for r, row in records.items()
+                        if r.kind == kind
+                    }
+
+                data["bounded_vs_double_clean"] = contrast(
+                    group("double_clean"), group("bounded")
+                )
             report[metric] = data
         result[ref] = report
     return result
@@ -313,10 +334,11 @@ if __name__ == "__main__":
     p.add_argument("--folder", type=Path)
     p.add_argument("--selection", type=Path)
     p.add_argument("--out", type=Path)
+    p.add_argument("--extended", action="store_true")
     a = p.parse_args()
     if a.folder is None and a.selection is None and a.out is None:
         for ref in ("ncsa", "t4"):
             print(ref, archived(ref, "rescale"))
     else:
         require(all([a.folder, a.selection, a.out]), "supply folder, selection, out")
-        save(a.out, replay(a.folder, json.loads(a.selection.read_bytes())))
+        save(a.out, replay(a.folder, json.loads(a.selection.read_bytes()), a.extended))

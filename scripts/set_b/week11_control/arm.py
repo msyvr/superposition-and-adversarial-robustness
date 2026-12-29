@@ -15,6 +15,7 @@ GRID = {
     "gaussian": GAUSS + tuple(INTERIOR.values()),
     "bounded": (0.03,),
     "weight_decay": WD,
+    "double_clean": (2.0,),
 }
 DEFAULT_DECAY = 0.0005
 
@@ -46,7 +47,13 @@ class Run:
             weight_decay=level if self.kind == "weight_decay" else DEFAULT_DECAY,
             pgd_steps=0 if self.kind == "bounded" else None,
             measurement_epsilon=0.0,
-            version=1,
+            version=2,
+            loss_weights={
+                "gaussian": [0.5, 1.5],
+                "bounded": [0.5, 1.5],
+                "double_clean": [2.0, 0.0],
+                "weight_decay": [1.0, 0.0],
+            }[self.kind],
         )
 
     def prefix(self):
@@ -68,7 +75,7 @@ class Run:
 def strength(run, epoch):
     if type(epoch) is not int or not 0 <= epoch < 200:
         raise ValueError("zero-based epoch")
-    if run.kind == "weight_decay":
+    if run.kind in ("weight_decay", "double_clean"):
         raise ValueError("one-pass clean step only")
     return run.level * (0.33 if epoch < 40 else 0.66 if epoch < 100 else 1.0)
 
@@ -86,9 +93,11 @@ def objective(model, criterion, x, targets, run, epoch):
     clean = criterion(model(x).squeeze(), targets)
     if run.kind == "weight_decay":
         return clean, 0.0, 0
+    if run.kind == "double_clean":
+        return 2 * clean, 0.0, 0
     noisy = perturbed(run, x, epoch)
     changed = criterion(model(noisy).squeeze(), targets)
-    return (clean + changed) * 0.5, (noisy - x).detach().square().sum(), x.numel()
+    return 0.5 * clean + 1.5 * changed, (noisy - x).detach().square().sum(), x.numel()
 
 
 def epoch_rms(squared_sum, n):

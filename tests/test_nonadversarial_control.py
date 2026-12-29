@@ -100,7 +100,7 @@ def test_unclipped_noise_and_mixed_loss():
     loss, ss, n = arm.objective(
         lambda t: t, torch.nn.functional.mse_loss, x, y, noise, 150
     )
-    assert loss == 0.5 * (1 + ((noisy - y) ** 2).mean())
+    assert loss == 0.5 + 1.5 * ((noisy - y) ** 2).mean()
     assert arm.epoch_rms(float(ss), n) == pytest.approx(
         noisy.square().mean().sqrt().item()
     )
@@ -143,7 +143,7 @@ def test_unique_paths_and_clean_settings():
                 )
                 assert a["k"] == 16 and list(a["topk_seeds"]) == seeds[:2]
                 paths.add(a["path"])
-    assert len(paths) == 14 * 3 * 2 * 2
+    assert len(paths) == 15 * 3 * 2 * 2
 
 
 def test_resume_mismatch():
@@ -365,15 +365,15 @@ def test_two_pass(inputs, run):
     assert a.pgd_steps == 10 and opt.step.call_count == 1
     assert result["loss"] == pytest.approx(
         sum(
-            float(
+            w
+            * float(
                 crit(
                     torch.nn.functional.linear(x, model.weight, model.bias),
                     batches[0][1],
                 ).detach()
             )
-            for x in seen
+            for w, x in zip([0.5, 1.5], seen, strict=True)
         )
-        / 2
     )
 
 
@@ -786,3 +786,109 @@ def test_full_scalar_replay(tmp_path):
     corrupt.write_text(json.dumps(doc))
     with pytest.raises(ValueError, match="count replay"):
         report.replay(tmp_path, selection)
+
+
+@pytest.mark.parametrize(
+    "epoch, mult",
+    [(0, 0.33), (39, 0.33), (40, 0.66), (99, 0.66), (100, 1.0), (199, 1.0)],
+)
+def test_literal_ramp(epoch, mult):
+    for r in (noise, uniform):
+        assert arm.strength(r, epoch) == r.level * mult
+
+
+@pytest.mark.parametrize("run", [noise, uniform, Run("double_clean", 2.0, 42)])
+def test_independent_sgd(run, inputs):
+    from copy import deepcopy
+
+    torch.manual_seed(282)
+    m = (
+        torch.nn.Sequential(torch.nn.BatchNorm1d(4), torch.nn.Linear(4, 2))
+        .double()
+        .eval()
+    )
+    ref = deepcopy(m).train()
+
+    def optimizer(net):
+        return torch.optim.SGD(
+            net.parameters(), lr=0.03, momentum=0.9, weight_decay=0.0005
+        )
+
+    opt, expected = optimizer(m), optimizer(ref)
+    ce = torch.nn.CrossEntropyLoss()
+
+    def original(net, loader, o, loss, *unused):
+        net.train()
+        o.zero_grad()
+        v = loss(net(x), y)
+        v.backward()
+        o.step()
+        return {"loss": v.item()}
+
+    for epoch, mult in [(39, 0.33), (100, 1.0)]:
+        x = torch.rand(8, 4, dtype=torch.double)
+        y = torch.arange(8) % 2
+        state = torch.get_rng_state()
+        actual = train_epoch_control(
+            run,
+            epoch,
+            m,
+            [(x, y)],
+            opt,
+            ce,
+            inputs[2],
+            original,
+            attacks["generate_adversarial_examples"],
+        )
+        after = torch.get_rng_state()
+        torch.set_rng_state(state)
+        expected.zero_grad()
+        clean = ce(ref(x), y)
+        size = run.level * mult
+        if run.kind == "double_clean":
+            loss = 2 * clean
+        else:
+            z = (
+                x + size * torch.randn_like(x)
+                if run.kind == "gaussian"
+                else (x + torch.empty_like(x).uniform_(-size, size)).clamp(0, 1)
+            )
+            loss = 0.5 * clean + 1.5 * ce(ref(z), y)
+        loss.backward()
+        expected.step()
+        assert torch.equal(after, torch.get_rng_state())
+        assert actual["loss"] == pytest.approx(loss.item(), abs=1e-12, rel=0)
+        torch.testing.assert_close(m.state_dict(), ref.state_dict(), rtol=0, atol=1e-12)
+
+
+def test_two_seed_sensitivity_keeps_all_controls():
+    row = report.contrast({42: 1, 43: 10, 44: 10}, {42: 22, 43: 8, 44: 8})
+    assert row["seeds_43_44_direction"] == "higher"
+
+
+@pytest.mark.parametrize("low", [-0.01, 0, 0.001])
+def test_extra_wave_only_after_ncsa_trigger(monkeypatch, tmp_path, low):
+    monkeypatch.setitem(sys.modules, "report", report)
+    result = {
+        "ncsa": {
+            "rescale": {"bounded": {"levels": {0.03: {"difference": {"low": low}}}}}
+        },
+        "t4": {"rescale": {"bounded": {"levels": {0.03: {"difference": {"low": 1}}}}}},
+    }
+    monkeypatch.setattr(report, "replay", lambda *args: result)
+    monkeypatch.setattr(execute, "authorize", lambda *args: ({}, set(), {}))
+    monkeypatch.setattr(execute, "git", lambda *args: b"")
+    record = execute.followup_record(tmp_path, "p", "s", {})
+    monkeypatch.setattr(execute, "document", lambda *args: record)
+
+    def wave():
+        return execute.wave(tmp_path, "p", "s", "f")[1]
+
+    if low > 0:
+        assert wave() == {Run("double_clean", 2.0, s) for s in [42, 43, 44]}
+    else:
+        with pytest.raises(ValueError):
+            wave()
+    record["selection_commit"] = "stale"
+    with pytest.raises(ValueError):
+        wave()

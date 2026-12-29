@@ -9,7 +9,7 @@ from statistics import mean
 
 import torch
 from arm import planned_runs
-from execute import FIRST, authorize, save, select, setup
+from execute import EXTRA, FIRST, save, select, setup, wave
 from readout import (
     final_audits,
     noise_accuracy,
@@ -36,7 +36,7 @@ class Baseline:
         return f"set_b_noise/baselines/{reference}/{self.seed}/layer4.1"
 
 
-def bound_path(root, run, plan, plan_rev, selection_rev):
+def bound_path(root, run, plan, plan_rev, selection_rev, followup_rev=None):
     if isinstance(run, Baseline):
         p = root / "baseline" / run.cohort / str(run.seed) / "model.pt"
         require(
@@ -53,14 +53,15 @@ def bound_path(root, run, plan, plan_rev, selection_rev):
             and info["history_sha256"] == digest(folder / "history.json")
             and info["runtime"] == plan["training_runtime"]
             and info["plan"] == plan_rev
+            and info.get("followup") == (followup_rev if run in EXTRA else None)
             and info["selection"] == (None if run in FIRST else selection_rev),
             "model provenance",
         )
     return p
 
 
-def run_batch(work, data, plan_rev, selection_rev):
-    plan, _, sel = authorize(plan_rev, selection_rev)
+def run_batch(work, data, plan_rev, selection_rev, followup_rev=None):
+    plan, _, sel = wave(work, plan_rev, selection_rev, followup_rev)
     _, _, platform, _, train, test, order = setup(data)
     from training import load_model
 
@@ -81,7 +82,7 @@ def run_batch(work, data, plan_rev, selection_rev):
     out = work / "reports" / plan_rev / (selection_rev or "pilot")
 
     def fetch(run):
-        p = bound_path(work, run, plan, plan_rev, selection_rev)
+        p = bound_path(work, run, plan, plan_rev, selection_rev, followup_rev)
         model, _ = load_model(p, device=torch.device("cuda"))
         return count.load_for_measurement(model), digest(p)
 
@@ -110,8 +111,7 @@ def run_batch(work, data, plan_rev, selection_rev):
                 }
             else:
                 val = paired_screen(model, images, loader, count, comparison)
-            if key["kind"] in ("gaussian", "ncsa"):
-                val.update(noise_accuracy(model, images, week5))
+            val.update(noise_accuracy(model, images, week5))
             return val
 
         ident = {"model": key, "sha256": h, "runtime": platform}
@@ -172,6 +172,8 @@ def run_batch(work, data, plan_rev, selection_rev):
     )
     require(sel == candidate, "different pilot decision")
     _, final = planned_runs(select(sel["pilots"]))
+    if followup_rev:
+        final |= EXTRA
     ordered = sorted(final, key=lambda r: r.prefix())
     selected = {(r["kind"], r["level"]): r["model_sha256"] for r in sel["pilots"]}
     by_level = {}
@@ -186,7 +188,11 @@ def run_batch(work, data, plan_rev, selection_rev):
         by_level.setdefault((r.kind, r.level), {})[r.seed] = value
     audit_record = final_audits(by_level, reference)
     audits = {(v["kind"], v["level"]): v for v in audit_record}
-    record(out / "audits.json", audit_record, lambda: audit_record)
+    record(
+        out / ("audits_extended.json" if followup_rev else "audits.json"),
+        audit_record,
+        lambda: audit_record,
+    )
 
     def measure(r, reference, recompute):
         model, h = fetch(r)
@@ -225,5 +231,12 @@ if __name__ == "__main__":
     cli.add_argument("--plan", required=True)
     cli.add_argument("--selection")
     cli.add_argument("--execute", action="store_true", required=True)
+    cli.add_argument("--followup")
     args = cli.parse_args()
-    run_batch(args.work.resolve(), args.data.resolve(), args.plan, args.selection)
+    run_batch(
+        args.work.resolve(),
+        args.data.resolve(),
+        args.plan,
+        args.selection,
+        args.followup,
+    )

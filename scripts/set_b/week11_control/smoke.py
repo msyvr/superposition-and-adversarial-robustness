@@ -12,7 +12,7 @@ from runtime import HERE, KIT, digest, install, require
 
 
 def smoke():
-    kit, cfg, runtime = install(os.environ["CONTROL_AUTHOR_DIR"])
+    kit, cfg, runtime = install(os.environ["CONTROL_AUTHOR_DIR"], training=True)
     from attacks import generate_adversarial_examples
     from training import evaluate_model, evaluate_model_performance, train_epoch
 
@@ -23,6 +23,7 @@ def smoke():
         Run("gaussian", 0.25, 42),
         Run("bounded", 0.03, 42),
         Run("weight_decay", 0.001, 42),
+        Run("double_clean", 2.0, 42),
     ):
         torch.manual_seed(42)
         opt_cfg = kit.create_training_config(configure(cfg, run))
@@ -55,7 +56,8 @@ def smoke():
                 generate_adversarial_examples,
             )
             require(
-                (result["perturbation_rms"] > 0) == (control.kind != "weight_decay"),
+                (result["perturbation_rms"] > 0)
+                == (control.kind in ("gaussian", "bounded")),
                 "RMS",
             )
             state = torch.cuda.get_rng_state()
@@ -107,7 +109,7 @@ def smoke():
         )
         require(
             int(model[1].num_batches_tracked)
-            == (2 if run.kind == "weight_decay" else 4),
+            == (2 if run.kind in ("weight_decay", "double_clean") else 4),
             "BN updates",
         )
         records.append(

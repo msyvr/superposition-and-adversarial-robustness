@@ -20,7 +20,14 @@ def train_epoch_control(
     run, epoch, model, loader, optimizer, criterion, attack, original, generate
 ):
     """Keep the authors' one-pass clean epoch for weight decay."""
-    if run.kind == "weight_decay":
+    if run.kind in ("weight_decay", "double_clean"):
+        if run.kind == "double_clean":
+            clean_criterion = criterion
+
+            def doubled(pred, target):
+                return 2 * clean_criterion(pred, target)
+
+            criterion = doubled
         result = original(model, loader, optimizer, criterion, 0.0, attack, 0.5)
         if not math.isfinite(result["loss"]):
             raise ValueError("nonfinite pilot loss")
@@ -43,7 +50,7 @@ def train_epoch_control(
         summed += (z - x).detach().square().sum(dtype=torch.float64)
         n += x.numel()
         noise_loss = criterion(model(z).squeeze(), y)
-        loss = clean * 0.5 + noise_loss * 0.5
+        loss = clean * 0.5 + noise_loss * 1.5
         if not math.isfinite(loss.item()):
             raise ValueError("nonfinite pilot loss before update")
         loss.backward()
@@ -70,7 +77,7 @@ def monitor_control(model, run, loader, attack, evaluate, evaluate_pgd):
                 "0.03"
             ]
             model.eval()
-            if run.kind != "weight_decay":
+            if run.kind in ("gaussian", "bounded"):
                 with torch.no_grad():
                     total = correct = 0
                     for x, y in loader:
@@ -93,7 +100,14 @@ def validate_location(run, out_dir, resume, every, upload, monitor):
         or every != 10
     ):
         raise ValueError("expected isolated local 10-epoch checkpoint folder")
-    if monitor is None or (path / "model.pt").exists():
+    if (
+        monitor is None
+        or (path / "complete.json").exists()
+        or (
+            (path / "model.pt").exists()
+            and (not resume or Path(resume).name != "ckpt_epoch200.pt")
+        )
+    ):
         raise ValueError("monitor required and completed models are immutable")
     prior = sorted(path.glob("ckpt_epoch*.pt"))
     if (prior[-1] if prior else None) != (Path(resume).resolve() if resume else None):

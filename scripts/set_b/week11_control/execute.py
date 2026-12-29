@@ -44,7 +44,9 @@ def select(rows):
         )
         run = Run(row["kind"], row["level"], row["seed"])
         require(
-            run.kind != "bounded" and run.seed == 42 and run not in seen,
+            run.kind in ("gaussian", "weight_decay")
+            and run.seed == 42
+            and run not in seen,
             "duplicate or wrong pilot",
         )
         seen[run] = Pilot(row["clean_pct"], row["norm_ratio"])
@@ -110,6 +112,41 @@ def authorize(plan_rev, selection_rev=None):
     return plan, final - FIRST, sel
 
 
+EXTRA = {Run("double_clean", 2.0, seed) for seed in (42, 43, 44)}
+
+
+def followup_record(root, plan_rev, selection_rev, selection):
+    from report import replay
+
+    folder = root / "reports" / plan_rev / selection_rev
+    report = replay(folder, selection)
+    interval = report["ncsa"]["rescale"]["bounded"]["levels"][0.03]["difference"]
+    return {
+        "plan_commit": plan_rev,
+        "selection_commit": selection_rev,
+        "initial_report_sha256": hashlib.sha256(
+            json.dumps(report, sort_keys=True, allow_nan=False).encode()
+        ).hexdigest(),
+        "ncsa_stored_rescaled_difference": interval,
+        "train_double_clean": interval["low"] > 0,
+    }
+
+
+def wave(root, plan_rev, selection_rev, followup_rev):
+    plan, runs, selection = authorize(plan_rev, selection_rev)
+    if followup_rev is None:
+        return plan, runs, selection
+    require(selection is not None, "follow-up requires selection")
+    git("merge-base", "--is-ancestor", selection_rev, followup_rev)
+    recorded = document(followup_rev, "followup.json")
+    expected = followup_record(root, plan_rev, selection_rev, selection)
+    require(
+        recorded == expected and expected["train_double_clean"] is True,
+        "follow-up not triggered or stale",
+    )
+    return plan, EXTRA, selection
+
+
 def setup(data, *, training=False):
     import torch
     from torch.utils.data import DataLoader, TensorDataset
@@ -152,10 +189,10 @@ def save(path, record):
         f.write(raw + "\n")
 
 
-def train(run, root, data, plan_rev, selection_rev):
+def train(run, root, data, plan_rev, selection_rev, followup_rev=None):
     from kit_adapter import monitor_control
 
-    plan, allowed, _ = authorize(plan_rev, selection_rev)
+    plan, allowed, _ = wave(root, plan_rev, selection_rev, followup_rev)
     require(run in allowed, "outside committed training wave")
     kit, cfg, runtime, loader, *_ = setup(data, training=True)
     cfg_attack = kit.create_attack_config(cfg)
@@ -165,6 +202,7 @@ def train(run, root, data, plan_rev, selection_rev):
         "identity": run.identity(),
         "plan": plan_rev,
         "selection": selection_rev,
+        "followup": followup_rev,
         "source": plan["source"],
         "runtime": runtime,
     }
@@ -226,12 +264,31 @@ if __name__ == "__main__":
     parser.add_argument(
         "--execute", type=int, help="zero-based index in the inspected wave"
     )
+    parser.add_argument("--followup")
+    parser.add_argument("--decision-out", type=Path)
     args = parser.parse_args()
-    _, runs, _ = authorize(args.plan, args.selection)
+    _, runs, selection = wave(args.work, args.plan, args.selection, args.followup)
+    if args.decision_out:
+        require(
+            selection is not None and args.execute is None and not args.followup,
+            "decision only after selection",
+        )
+        save(
+            args.decision_out,
+            followup_record(args.work, args.plan, args.selection, selection),
+        )
+        raise SystemExit(0)
     ordered = sorted(runs, key=lambda r: r.prefix())
     if args.execute is None:
         for i, r in enumerate(ordered):
             print(i, r.prefix())
     else:
         require(0 <= args.execute < len(ordered), "run index")
-        train(ordered[args.execute], args.work, args.data, args.plan, args.selection)
+        train(
+            ordered[args.execute],
+            args.work,
+            args.data,
+            args.plan,
+            args.selection,
+            args.followup,
+        )
