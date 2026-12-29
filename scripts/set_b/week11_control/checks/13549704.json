@@ -1,0 +1,59 @@
+{
+  "fixture": "synthetic, 128 rows by 12 inputs, two epochs and replay of second",
+  "tf32": false,
+  "runtime": {
+    "python": "3.12.7",
+    "gpu": "NVIDIA A100 80GB PCIe",
+    "torch": "2.6.0+cu124",
+    "vision": "0.21.0+cu124"
+  },
+  "records": [
+    {
+      "arm": "gaussian",
+      "rms": [
+        0.08376467760839251,
+        0.08097979907991493
+      ],
+      "monitor_keys": [
+        "monitor_clean",
+        "monitor_noise",
+        "monitor_pgd03"
+      ],
+      "resume_exact": true
+    },
+    {
+      "arm": "bounded",
+      "rms": [
+        0.005756773074670541,
+        0.005662945205161983
+      ],
+      "monitor_keys": [
+        "monitor_clean",
+        "monitor_noise",
+        "monitor_pgd03"
+      ],
+      "resume_exact": true
+    },
+    {
+      "arm": "weight_decay",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "monitor_keys": [
+        "monitor_clean",
+        "monitor_pgd03"
+      ],
+      "resume_exact": true
+    }
+  ],
+  "job": "13549704",
+  "hashes": {
+    "smoke.py": "40fb987c626cf2d9cba76211948544d57f38e6973574e3053bbf64033bef5625",
+    "runtime.py": "78d9b0944c03fe9427e91393366cad7bc2a95ae93b485af01127cc20db1be633",
+    "kit_adapter.py": "1e931b7e0ab9f035ee07bba126f9fd9fbe2afc1e826fed66684ca9ee898e6d5e",
+    "arm.py": "f64d46f5377e09969fd18b8cbfa3d9c815045a28cf7fa70bfb3a07e1ad17d21a",
+    "upstream.json": "fa9f04b7de76d16544416679ac99ba7087e22426f925c1596562c0565e41bca0",
+    "ckpt_train.py": "4de46df3aa0c7a85756932a9d548f1b35809b9ec09094e62ff3a4f79511a4da9"
+  }
+}

@@ -16,6 +16,20 @@ The second command replays historical clean-only rescaled slopes, using only the
 
 For the two-epoch software check use the pinned GPU environment, set CONTROL_AUTHOR_DIR to the upstream experiments/adversarial folder at acd8e776a7a484488726378724f4b1b047837947, and run `python -B "$K/smoke.py"` from a fresh scratch directory with K resolved to an absolute path. The source hashes in upstream.json are checked before importing the original controls. The monitor uses the original ten-step PGD. The fixture checks two noise forwards versus one clean forward per optimizer step, logs perturbation RMS, and repeats epoch two from an in-memory checkpoint including optimizer and RNG. A failure stops the check. Treat a pass as a software test only. Full model throughput, study convergence and restart on a real saved network remain unmeasured.
 
+### NCSA synthetic check
+
+[Job 13549704](checks/13549704.json) passed on an NVIDIA A100 80GB PCIe with Python 3.12.7, PyTorch 2.6.0+cu124, torchvision 0.21.0+cu124 and TF32 disabled. Each arm used a tiny classifier and one batch of 128 fabricated examples per epoch. Restoring the in-memory checkpoint after epoch one reproduced the second epoch's outputs and model state exactly in all three arms.
+
+| Training arm | Epoch 1 perturbation RMS | Epoch 2 perturbation RMS |
+| --- | ---: | ---: |
+| Gaussian | 0.083765 | 0.080980 |
+| Bounded random start | 0.005757 | 0.005663 |
+| Clean with weight decay | 0 | 0 |
+
+The monitor preserved the CPU and GPU random states and the BatchNorm batch counter. This check covers the training steps and in-memory replay only. It used no CIFAR-10 data and cannot establish a scientific effect or verify a full ResNet restart.
+
+Run `python scripts/set_b/week11_control/verify_smoke.py` from this revision to verify the saved values and six source hashes offline. Five source files match the draft. The [submitted arm.py](checks/arm_13549704.py.txt) predates the revised pilot grid. Its training functions and Run class match the draft. The two changed functions, decide and planned_runs, have separate CPU tests. This GPU job did not exercise pilot selection.
+
 ## Execution after review only
 
 1. Keep the code and dated section in separate reviews. Both must be merged. Fetch origin/main. In a later commit on main place execution.json in this directory. Include status REVIEWED_FOR_EXECUTION, registration (the merge SHA carrying prereg-set-b-nonadversarial-v1), prereg_sha256 (the entire docs/prereg.md Git blob at that merge, SHA-256 of its content), source (full immutable code SHA), runtime (exactly EXPECTED from runtime.py), and baseline_sha256 (lists in seed order returned by stage.pins()). Record the approved code and registration separately. No executable manifest ships with this proposal.
