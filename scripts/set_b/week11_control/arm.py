@@ -143,12 +143,26 @@ def decide(gauss, decay):
     """Proposed pilot conventions for discussion only. No count or TopK inputs."""
     if set(gauss) != set(GAUSS) or set(decay) != set(WD):
         raise ValueError("require both complete pilot grids")
-    if any(
-        type(r) is not Pilot or not r.valid()
-        for r in (*gauss.values(), *decay.values())
-    ):
-        raise ValueError("invalid pilot: disclose and resolve before selection")
-    upper = [k for k in GAUSS if gauss[k].clean_pct <= 78.2 + 0.5]
+    # Scan in ascending order so a failed pilot cannot set or move the endpoint.
+    for row in (*gauss.values(), *decay.values()):
+        if type(row) is not Pilot or any(
+            type(x) not in (float, int) or not math.isfinite(x)
+            for x in (row.clean_pct, row.norm_ratio)
+        ):
+            raise ValueError("invalid pilot: dated amendment needed")
+    if not all(row.valid() for row in decay.values()):
+        raise ValueError("invalid pilot: dated amendment needed")
+    upper = []
+    excluded = []
+    for s in GAUSS:
+        row = gauss[s]
+        if not row.valid():
+            if upper and 0 <= row.clean_pct < 50 and row.norm_ratio > 0:
+                excluded.append(s)
+                continue
+            raise ValueError("invalid pilot: dated amendment needed")
+        if row.clean_pct <= 78.7:
+            upper.append(s)
     if not upper:
         levels = (0.12, 0.25, 0.5)
         note = "fallback: no comparable clean-accuracy claim"
@@ -171,7 +185,9 @@ def decide(gauss, decay):
             else "low endpoint unavailable: report limitation"
         )
     sweep = ()
-    if max(p.norm_ratio for p in gauss.values()) < 1.18:
+    # No imputed norm for an interpolated middle level, and no second decision.
+    matching = [s for s in levels if s in gauss and gauss[s].norm_ratio >= 1.18]
+    if not matching:
         sides = [
             pair
             for pair in (WD[:2], WD[2:])
@@ -193,7 +209,13 @@ def decide(gauss, decay):
                 raise ValueError("unresolved tie: dated amendment needed")
         if sides:
             sweep = sides[0]
-    return {"levels": levels, "coverage": note, "weight_decay": sweep}
+    return {
+        "levels": levels,
+        "coverage": note,
+        "weight_decay": sweep,
+        "excluded_above_high": excluded,
+        "selected_pilots_at_norm_threshold": matching,
+    }
 
 
 def planned_runs(choice):

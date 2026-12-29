@@ -211,9 +211,103 @@ def test_plain_distance_and_uncovered_case():
     g[0.06] = arm.Pilot(78, 1)
     with pytest.raises(ValueError, match="dated amendment"):
         arm.decide(g, d)
+    g, d = pilots()
     g[0.25] = arm.Pilot(49, 1)
     with pytest.raises(ValueError, match="invalid pilot"):
         arm.decide(g, d)
+
+
+@pytest.mark.parametrize("ratio", [1.17, 1.18, 1.3])
+def test_unselected_pilot_cannot_veto_sweep(ratio):
+    g, d = pilots(True)
+    g[1.0] = arm.Pilot(65, ratio)
+    c = arm.decide(g, d)
+    assert c["levels"] == (0.12, 0.25, 0.50)
+    assert c["selected_pilots_at_norm_threshold"] == []
+    assert c["weight_decay"] == arm.WD[2:]
+    assert len(arm.planned_runs(c)[0]) == 22
+    g[0.25] = arm.Pilot(82, 1.18)
+    c = arm.decide(g, d)
+    assert c["selected_pilots_at_norm_threshold"] == [0.25]
+    assert c["weight_decay"] == ()
+    assert len(arm.planned_runs(c)[0]) == 18
+
+
+def test_fallback_and_interpolated_norm_trigger():
+    g, d = pilots(True)
+    g = {s: arm.Pilot(85, 1.18 if s == 1 else 1) for s in g}
+    assert arm.decide(g, d)["weight_decay"] == arm.WD[2:]
+    g[0.5] = arm.Pilot(78, 1.17)
+    c = arm.decide(g, d)
+    assert c["levels"] == (0.25, 0.35, 0.5)
+    assert len(arm.planned_runs(c)[0]) == 23
+    g[0.5] = arm.Pilot(78, 1.18)
+    c = arm.decide(g, d)
+    assert c["selected_pilots_at_norm_threshold"] == [0.5]
+    assert len(arm.planned_runs(c)[0]) == 19
+
+
+def test_weak_tail_logged_only_after_valid_endpoint():
+    rows = make_pilots()
+    for row in rows:
+        if row["kind"] == "gaussian" and row["level"] in (0.5, 1.0):
+            row.update(clean_pct=49.99, norm_ratio=1.25)
+        if row["level"] == 0.25:
+            row["clean_pct"] = 50
+        if row["level"] == 0.002:
+            row["norm_ratio"] = 1.18
+    c = execute.select(rows)
+    assert c["excluded_above_high"] == [0.5, 1.0]
+    assert c["levels"] == (0.12, 0.17, 0.25)
+    assert len(rows) == 9 and c["weight_decay"] == arm.WD[2:]
+    train, final = arm.planned_runs(c)
+    assert len(train) == 23 and len(final) == 18
+    assert not any(r.level in (0.5, 1.0) for r in final)
+    with pytest.raises(ValueError, match="complete pilot grids"):
+        execute.select([r for r in rows if r["level"] != 1.0])
+
+
+@pytest.mark.parametrize(
+    "accuracy,ratio",
+    [(float("nan"), 1), (49, float("inf")), (49, 0), (-1, 1), (101, 1), (None, 1)],
+)
+def test_invalid_tail_never_exempt(accuracy, ratio):
+    g, d = pilots()
+    g[1.0] = arm.Pilot(accuracy, ratio)
+    with pytest.raises(ValueError, match="invalid pilot"):
+        arm.decide(g, d)
+
+
+def test_failed_decay_and_uncovered_gaussian_stop():
+    g, d = pilots()
+    d[0] = arm.Pilot(49, 1)
+    with pytest.raises(ValueError, match="invalid pilot"):
+        arm.decide(g, d)
+    g, d = pilots()
+    g[0.5] = arm.Pilot(81, 1)
+    g[1.0] = arm.Pilot(49, 1)
+    with pytest.raises(ValueError, match="invalid pilot"):
+        arm.decide(g, d)
+
+
+def test_low_level_must_pass_for_overall_reading():
+    checks = {s: {"sigma_0.2": 71.2} for s in (42, 43, 44)}
+    assert readout.level_audit(checks)["all_pass"]
+    checks[44]["sigma_0.2"] = 71.19
+    audit = readout.level_audit(checks)
+    assert audit == {"all_pass": False, "failed_seeds": [44]}
+    base = {42: 10, 43: 9.9, 44: 10.1}
+    out = report.outcomes(
+        base,
+        {s: base for s in (0.06, 0.12, 0.25)},
+        {0.06: audit["all_pass"], 0.12: True, 0.25: True},
+        "gaussian",
+        "rescale",
+        report.archived("ncsa", "rescale"),
+    )
+    assert set(out["levels"]) == {0.12, 0.25}
+    assert out["slope"] is None and out["sign_comparison"] is None
+    assert out["reading"] == "unresolved"
 
 
 def test_only_direction_for_two_seeds():
