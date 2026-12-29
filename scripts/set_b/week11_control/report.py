@@ -12,6 +12,7 @@ from statistics import mean
 from arm import planned_runs, welch
 from execute import save, select
 from measure import Baseline
+from readout import final_audits, paired_summary
 from runtime import HERE, ROOT, require
 
 sys.path.insert(0, str(ROOT / "src"))
@@ -138,6 +139,52 @@ def value(record, metric):
     return record["topk"][cond]["error"]["16"]
 
 
+def screen_report(folder, final, choice, audit):
+    """Rebuild the registered decisions from paired screens, including the baseline."""
+
+    def load(kind, level, seed):
+        path = folder / "screen" / kind / str(level) / f"{seed}.json"
+        row = json.loads(path.read_bytes())
+        identity = row["identity"]["model"]
+        require(
+            (identity["kind"], identity["level"], identity["seed"])
+            == (kind, level, seed),
+            "screen identity",
+        )
+        return row["values"]
+
+    reference = {s: load("ncsa", 0.0, s) for s in (42, 43, 44)}
+    rows = {}
+    for r in sorted(final, key=lambda x: x.prefix()):
+        rows.setdefault((r.kind, r.level), {})[r.seed] = load(r.kind, r.level, r.seed)
+    require(final_audits(rows, reference) == audit, "paired screen replay")
+    gaussian = {item["level"]: item for item in audit if item["kind"] == "gaussian"}
+    low, _, high = choice["levels"]
+    a, b = (gaussian[s]["stored"]["clean_pct"] for s in (low, high))
+    eligible = all(item["all_pass"] for item in gaussian.values())
+    spans = a >= 84.0 and b <= 78.7
+    close = 84.0 <= a <= 85.0 and 77.7 <= b <= 78.7
+    return {
+        "ncsa_baseline": paired_summary(reference, reference),
+        "levels": audit,
+        "gaussian": {
+            "low_clean_pct": a,
+            "high_clean_pct": b,
+            "covers_accuracy_range": spans,
+            "high_below_tolerance": b < 77.7,
+            "endpoints_within_tolerance": close,
+            "comparable_cost_supported": close
+            and eligible
+            and not choice["coverage"].startswith("fallback"),
+            "eligible_levels_at_norm_threshold": [
+                level
+                for level, item in gaussian.items()
+                if item["all_pass"] and item["stored"]["reaches_norm_threshold"]
+            ],
+        },
+    }
+
+
 def replay(folder, selection):
     choice = select(selection["pilots"])
     require(json.loads(json.dumps(choice)) == selection["choice"], "pilot mismatch")
@@ -148,7 +195,7 @@ def replay(folder, selection):
         len(audit) == len(audits) and set(audits) == {(r.kind, r.level) for r in final},
         "level grid",
     )
-    result = {}
+    result = {"screens": screen_report(folder, final, choice, audit)}
     for ref in ("ncsa", "t4"):
 
         def fetch(run, recomputed, ref=ref):

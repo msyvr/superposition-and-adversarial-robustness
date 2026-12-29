@@ -97,6 +97,51 @@ def bn_audit(rows):
     }
 
 
+MODES = ("stored", "recomputed")
+
+
+def paired_summary(rows, reference):
+    """Compare the same seeds against NCSA in the corresponding BN mode."""
+    if set(rows) not in ({42}, {42, 43, 44}) or set(reference) != {42, 43, 44}:
+        raise ValueError("incomplete paired screen")
+    out = {}
+    for mode in MODES:
+        clean = [r[mode]["clean_pct"] for r in rows.values()]
+        norms = [r[mode]["mean_norm"] for r in rows.values()]
+        base = [r[mode]["mean_norm"] for r in reference.values()]
+        if not all(0 <= x <= 100 for x in clean) or not all(
+            math.isfinite(x) and x > 0 for x in norms + base
+        ):
+            raise ValueError("invalid paired screen")
+        ratio = statistics.mean(norms) / statistics.mean(base)
+        out[mode] = {
+            "clean_pct": statistics.mean(clean),
+            "mean_norm": statistics.mean(norms),
+            "norm_ratio": ratio,
+            "reaches_norm_threshold": ratio >= 1.18,
+        }
+    before, after = (out[mode] for mode in MODES)
+    delta = after["clean_pct"] - before["clean_pct"]
+    out["accuracy_change_pp"] = delta
+    out["accuracy_shift"] = abs(round(delta, 10)) > 0.5
+    out["norm_crossing"] = (
+        before["reaches_norm_threshold"] != after["reaches_norm_threshold"]
+    )
+    return out
+
+
+def final_audits(by_level, reference):
+    items = []
+    for (kind, level), rows in sorted(by_level.items()):
+        flags = bn_audit(rows)
+        if kind == "gaussian":
+            flags.update(level_audit(rows))
+        items.append(
+            {"kind": kind, "level": level, **flags, **paired_summary(rows, reference)}
+        )
+    return items
+
+
 def read_clean(run, clean, reference, ref_norm, count, topk, recalibrated=False):
     """Final models only. This route never accepts attack tensors or pilot records."""
     if not math.isfinite(ref_norm) or ref_norm <= 0:

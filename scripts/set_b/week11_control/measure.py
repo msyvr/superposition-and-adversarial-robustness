@@ -11,10 +11,10 @@ import torch
 from arm import planned_runs
 from execute import FIRST, authorize, save, select, setup
 from readout import (
-    bn_audit,
-    level_audit,
+    final_audits,
     noise_accuracy,
     paired_screen,
+    paired_summary,
     read_clean,
     recalibrated_copy,
 )
@@ -100,7 +100,7 @@ def run_batch(work, data, plan_rev, selection_rev):
         path = out / "screen" / key["kind"] / str(key["level"]) / f"{run.seed}.json"
 
         def compute():
-            if isinstance(run, Baseline):
+            if isinstance(run, Baseline) and run.cohort == "t4":
                 acts = count.extract_activations(model, images.images, "layer4.1")
                 val = {
                     "stored": {
@@ -121,16 +121,28 @@ def run_batch(work, data, plan_rev, selection_rev):
         name: [Baseline(name, s) for s in (42, 43, 44)]
         for name in (("ncsa", "t4") if sel else ("ncsa",))
     }
-    norms = {
-        name: mean(screen(run)[0]["stored"]["mean_norm"] for run in group)
-        for name, group in refs.items()
+    screened = {
+        name: {r.seed: screen(r)[0] for r in group} for name, group in refs.items()
     }
+    norms = {
+        name: mean(row["stored"]["mean_norm"] for row in group.values())
+        for name, group in screened.items()
+    }
+    reference = screened["ncsa"]
     if sel is None:
         rows = []
+        diagnostics = []
         for r in sorted(FIRST, key=lambda x: x.prefix()):
             if r.kind == "bounded":
                 continue
             result, h = screen(r)
+            diagnostics.append(
+                {
+                    "kind": r.kind,
+                    "level": r.level,
+                    **paired_summary({42: result}, reference),
+                }
+            )
             rows.append(
                 {
                     "seed": r.seed,
@@ -141,6 +153,14 @@ def run_batch(work, data, plan_rev, selection_rev):
                     "norm_ratio": result["stored"]["mean_norm"] / norms["ncsa"],
                 }
             )
+        record(
+            out / "pilot_screens.json",
+            {"plan": plan_rev, "diagnostics": diagnostics},
+            lambda: {
+                "ncsa_baseline": paired_summary(reference, reference),
+                "pilots": diagnostics,
+            },
+        )
         save(
             out / "selection_candidate.json",
             {"plan_commit": plan_rev, "pilots": rows, "choice": select(rows)},
@@ -164,12 +184,8 @@ def run_batch(work, data, plan_rev, selection_rev):
             "report exclusion before proceeding",
         )
         by_level.setdefault((r.kind, r.level), {})[r.seed] = value
-    audits = {}
-    for key, values in by_level.items():
-        audits[key] = bn_audit(values)
-        if key[0] == "gaussian":
-            audits[key].update(level_audit(values))
-    audit_record = [{"kind": k, "level": v, **d} for (k, v), d in audits.items()]
+    audit_record = final_audits(by_level, reference)
+    audits = {(v["kind"], v["level"]): v for v in audit_record}
     record(out / "audits.json", audit_record, lambda: audit_record)
 
     def measure(r, reference, recompute):

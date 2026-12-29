@@ -596,21 +596,100 @@ def test_reference_paths_match_legacy():
     assert Path(execute.ROOT) == KIT
 
 
+def screen_pair(accuracy, norm):
+    return {
+        "stored": {"statistic": 100, "clean_pct": accuracy, "mean_norm": norm},
+        "recomputed": {"statistic": 100, "clean_pct": accuracy, "mean_norm": norm},
+        "sigma_0.2": 71.2,
+    }
+
+
+def test_bn_mode_specific_denominator_and_flags():
+    refs = {s: screen_pair(89, 1) for s in (42, 43, 44)}
+    rows = {s: screen_pair(84, 1.18) for s in refs}
+    for r in refs.values():
+        r["recomputed"]["mean_norm"] = 2
+    for r in rows.values():
+        r["recomputed"].update(clean_pct=84.50, mean_norm=2.34)
+    a = readout.paired_summary(rows, refs)
+    assert a["recomputed"]["norm_ratio"] == pytest.approx(1.17)
+    assert a["norm_crossing"] and not a["accuracy_shift"]
+    rows[43]["recomputed"]["clean_pct"] = 84.51
+    assert readout.paired_summary(rows, refs)["accuracy_shift"]
+    assert readout.paired_summary({42: rows[42]}, refs)["norm_crossing"]
+    assert not readout.bn_audit(rows)["repeat_count"]
+
+
+@pytest.mark.parametrize(
+    "low,high,passed,span,close",
+    [
+        (84, 78.7, True, True, True),
+        (83.99, 78.7, True, False, False),
+        (84, 78.71, True, False, False),
+        (84, 66, False, True, False),
+        (84, 78, False, True, False),
+    ],
+)
+def test_final_reading_uses_three_stored_seeds(
+    tmp_path, low, high, passed, span, close
+):
+    g, d = pilots()
+    choice = arm.decide(g, d)
+    _, final = arm.planned_runs(choice)
+    ref = {}
+    levels = {}
+    for r in list(final) + [report.Baseline("ncsa", s) for s in (42, 43, 44)]:
+        key = r.identity()
+        k, x = key["kind"], key["level"]
+        acc = {0.12: low, 0.5: high}.get(x, 80)
+        row = screen_pair(acc + (43 - r.seed), 1.18)
+        row["recomputed"]["clean_pct"] = 88
+        if x == 0.5 and not passed and r.seed == 43:
+            row["sigma_0.2"] = 71.19
+        if k == "ncsa":
+            row = screen_pair(89, 1)
+            ref[r.seed] = row
+        else:
+            levels.setdefault((k, x), {})[r.seed] = row
+        execute.save(
+            tmp_path / "screen" / k / str(x) / f"{r.seed}.json",
+            {"identity": {"model": key}, "values": row},
+        )
+    audit = readout.final_audits(levels, ref)
+    result = report.screen_report(tmp_path, final, choice, audit)["gaussian"]
+    assert result["covers_accuracy_range"] == span
+    assert result["comparable_cost_supported"] == close
+    assert result["high_below_tolerance"] == (high < 77.7)
+    assert (0.5 in result["eligible_levels_at_norm_threshold"]) == passed
+    audit[0]["repeat_count"] = True
+    with pytest.raises(ValueError, match="paired screen replay"):
+        report.screen_report(tmp_path, final, choice, audit)
+
+
 def test_full_scalar_replay(tmp_path):
     import json
 
     choice = execute.select(make_pilots())
     selection = json.loads(json.dumps({"choice": choice, "pilots": make_pilots()}))
     _, final = arm.planned_runs(choice)
-    audit = [
-        {
-            "kind": kind,
-            "level": level,
-            "all_pass": True,
-            "repeat_count": kind == "bounded",
-        }
-        for kind, level in {(r.kind, r.level) for r in final}
-    ]
+    ref = {}
+    by_level = {}
+    for r in list(final) + [report.Baseline("ncsa", i) for i in (42, 43, 44)]:
+        key = r.identity()
+        kind, level = key["kind"], key["level"]
+        acc = {0.12: 84.0, 0.5: 78.7}.get(level, 82.0)
+        v = screen_pair(acc, 1.18 if level == 0.12 else 1.0)
+        if kind == "bounded":
+            v["recomputed"]["statistic"] = 106
+        if kind == "ncsa":
+            ref[r.seed] = v
+        else:
+            by_level.setdefault((kind, level), {})[r.seed] = v
+        execute.save(
+            tmp_path / "screen" / kind / str(level) / f"{r.seed}.json",
+            {"identity": {"model": key}, "values": v},
+        )
+    audit = readout.final_audits(by_level, ref)
     execute.save(tmp_path / "audits.json", {"values": audit})
     for ref in ("ncsa", "t4"):
         baselines = [report.Baseline(ref, i) for i in [42, 43, 44]]
@@ -651,6 +730,10 @@ def test_full_scalar_replay(tmp_path):
                     {"identity": ident, "values": item},
                 )
     out = report.replay(tmp_path, selection)
+    coverage = out["screens"]["gaussian"]
+    assert coverage["covers_accuracy_range"] and coverage["comparable_cost_supported"]
+    assert coverage["eligible_levels_at_norm_threshold"] == [0.12]
+    assert out["screens"]["ncsa_baseline"]["stored"]["norm_ratio"] == 1
     assert len(out["t4"]["recomputed_counts"]) == 3
     assert out["ncsa"]["rescale"]["gaussian"]["reading"] == "positive trend"
     assert out["ncsa"]["rescale"]["gaussian"]["slope"]["df"] == 10
