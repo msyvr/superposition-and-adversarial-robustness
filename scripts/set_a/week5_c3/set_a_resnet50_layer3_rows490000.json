@@ -7,7 +7,7 @@
   3,
   5
  ],
- "reading": "a trend: four models, one per epsilon",
+ "reading": "a description: four models, one per epsilon; no direction is registered at this stage (docs/prereg.md, December 15), so no outcome is assigned",
  "topk_rows": 490000,
  "clean_mean_norms": [
   3.8459337862716505,
@@ -99,10 +99,7 @@
     "high": 0.022251328969840636,
     "df": 2
    },
-   "norm_ratio": 1.3015284149213868,
-   "outcome": "not reproduced",
-   "share": null,
-   "models": 4
+   "norm_ratio": 1.3015284149213868
   },
   "topk": {
    "p": "topk_standardize_k16",
@@ -125,10 +122,7 @@
     "high": 0.01018976587866758,
     "df": 2
    },
-   "norm_ratio": 1.3015284149213868,
-   "outcome": "not reproduced",
-   "share": null,
-   "models": 4
+   "norm_ratio": 1.3015284149213868
   }
  },
  "gpus": [
