@@ -9,7 +9,7 @@ import subprocess
 from pathlib import Path
 
 from arm import GAUSS, WD, Pilot, Run, decide, planned_runs
-from runtime import EXPECTED, ROOT, digest, install, require
+from runtime import EXPECTED, ROOT, TRAINING, digest, install, require
 
 MARKER = "prereg-set-b-nonadversarial-v1"
 BASE = Path("scripts/set_b/week11_control")
@@ -62,7 +62,9 @@ def select(rows):
 def authorize(plan_rev, selection_rev=None):
     plan = document(plan_rev, "execution.json")
     require(
-        plan["status"] == "REVIEWED_FOR_EXECUTION" and plan["runtime"] == EXPECTED,
+        plan["status"] == "REVIEWED_FOR_EXECUTION"
+        and plan["runtime"] == EXPECTED
+        and plan.get("training_runtime") == TRAINING,
         "unreviewed plan or runtime",
     )
     reg = plan["registration"]
@@ -108,7 +110,7 @@ def authorize(plan_rev, selection_rev=None):
     return plan, final - FIRST, sel
 
 
-def setup(data):
+def setup(data, *, training=False):
     import torch
     from torch.utils.data import DataLoader, TensorDataset
 
@@ -120,7 +122,7 @@ def setup(data):
             (root / "cifar-10-batches-py" / suffix).is_file(),
             "stage CIFAR-10 locally first",
         )
-    kit, cfg, runtime = install(os.environ["CONTROL_AUTHOR_DIR"])
+    kit, cfg, runtime = install(os.environ["CONTROL_AUTHOR_DIR"], training=training)
     cfg["data_dir"] = str(root)
     from torchvision.datasets import CIFAR10
 
@@ -155,7 +157,7 @@ def train(run, root, data, plan_rev, selection_rev):
 
     plan, allowed, _ = authorize(plan_rev, selection_rev)
     require(run in allowed, "outside committed training wave")
-    kit, cfg, runtime, loader, *_ = setup(data)
+    kit, cfg, runtime, loader, *_ = setup(data, training=True)
     cfg_attack = kit.create_attack_config(cfg)
     target = root.resolve() / run.prefix()
     target.mkdir(parents=True, exist_ok=True)

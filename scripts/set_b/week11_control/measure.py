@@ -51,7 +51,7 @@ def bound_path(root, run, plan, plan_rev, selection_rev):
             info["identity"] == run.identity()
             and info["model_sha256"] == digest(p)
             and info["history_sha256"] == digest(folder / "history.json")
-            and info["runtime"] == plan["runtime"]
+            and info["runtime"] == plan["training_runtime"]
             and info["plan"] == plan_rev
             and info["selection"] == (None if run in FIRST else selection_rev),
             "model provenance",

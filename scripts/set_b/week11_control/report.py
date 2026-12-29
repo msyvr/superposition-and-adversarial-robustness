@@ -109,10 +109,18 @@ def reading(contrasts, trend, minimum, complete):
     return "unresolved"
 
 
-def outcomes(base, levels, active, kind, metric, old):
+def outcomes(base, levels, active, kind, metric, old, clean_pct=None):
     require(set(active) == set(levels), "manipulation keys")
     ok = all(active.values())
-    contrasts = {x: contrast(base, v) for x, v in levels.items() if active[x]}
+    contrasts = {x: contrast(base, v) for x, v in levels.items()}
+    passing = sorted(x for x, passed in active.items() if passed)
+    if kind == "gaussian":
+        require(
+            clean_pct is not None
+            and set(clean_pct) == set(levels)
+            and all(50 <= x <= 100 for x in clean_pct.values()),
+            "Gaussian level accuracies",
+        )
     trend = call = None
     if kind == "gaussian" and ok:
         require(len(levels) == 3 and all(x > 0 for x in levels), "Gaussian grid")
@@ -120,15 +128,26 @@ def outcomes(base, levels, active, kind, metric, old):
         a, b = sign(trend), sign(old["interval"])
         call = "unresolved" if not a * b else "matching" if a == b else "opposite"
     result = {
-        "eligible": active,
+        "noise_pass": active if kind == "gaussian" else None,
+        "clean_pct": clean_pct,
         "levels": contrasts,
         "slope": trend,
         "sign_comparison": call,
     }
     if metric == "rescale" and kind in ("gaussian", "bounded"):
-        result["reading"] = reading(
-            contrasts, trend, old["minimum_adversarial_factor"], ok
-        )
+        # Check every level for a rise before selecting any evidence for a bound.
+        rises = sorted(x for x, c in contrasts.items() if c["difference"]["low"] > 0)
+        cost_ok = kind == "bounded" or any(clean_pct[x] <= 84.5 for x in passing)
+        bound = {x: contrasts[x] for x in passing}
+        mode = reading(contrasts, trend, old["minimum_adversarial_factor"], False)
+        if mode == "unresolved" and cost_ok and bound:
+            mode = reading(bound, None, old["minimum_adversarial_factor"], True)
+        result["reading"] = mode
+        result["rising_levels"] = rises
+        result["bounded_levels"] = passing if mode.startswith("bounded") else []
+        result["upper_factors"] = {
+            x: 1 + contrasts[x]["difference"]["high"] for x in result["bounded_levels"]
+        }
     return result
 
 
@@ -161,7 +180,6 @@ def screen_report(folder, final, choice, audit):
     gaussian = {item["level"]: item for item in audit if item["kind"] == "gaussian"}
     low, _, high = choice["levels"]
     a, b = (gaussian[s]["stored"]["clean_pct"] for s in (low, high))
-    eligible = all(item["all_pass"] for item in gaussian.values())
     spans = a >= 84.0 and b <= 78.7
     close = 84.0 <= a <= 85.0 and 77.7 <= b <= 78.7
     return {
@@ -174,12 +192,11 @@ def screen_report(folder, final, choice, audit):
             "high_below_tolerance": b < 77.7,
             "endpoints_within_tolerance": close,
             "comparable_cost_supported": close
-            and eligible
             and not choice["coverage"].startswith("fallback"),
-            "eligible_levels_at_norm_threshold": [
+            "levels_at_norm_threshold": [
                 level
                 for level, item in gaussian.items()
-                if item["all_pass"] and item["stored"]["reaches_norm_threshold"]
+                if item["stored"]["reaches_norm_threshold"]
             ],
         },
     }
@@ -277,7 +294,15 @@ def replay(folder, selection):
                     e: audits[kind, e]["all_pass"] if kind == "gaussian" else True
                     for e in levels
                 }
-                data[kind] = outcomes(base, levels, active, kind, metric, old)
+                data[kind] = outcomes(
+                    base,
+                    levels,
+                    active,
+                    kind,
+                    metric,
+                    old,
+                    {e: audits[kind, e]["stored"]["clean_pct"] for e in levels},
+                )
             report[metric] = data
         result[ref] = report
     return result

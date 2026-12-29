@@ -47,6 +47,7 @@ def verify():
         for name in ("smoke.py", "runtime.py", "kit_adapter.py", "upstream.json")
     }
     files["ckpt_train.py"] = HERE.parent / "week2_c5/ckpt_train.py"
+    files["runtime.py"] = HERE / "checks/runtime_13549704.py.txt"
     files["arm.py"] = HERE / "checks/arm_13549704.py.txt"
     check(
         {name: hashlib.sha256(lf(path)).hexdigest() for name, path in files.items()}

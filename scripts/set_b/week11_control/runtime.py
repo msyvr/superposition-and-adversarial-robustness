@@ -31,7 +31,10 @@ def digest(path):
     return h.hexdigest()
 
 
-def install(author):
+TRAINING = {**EXPECTED, "gpu": "Quadro RTX 6000"}
+
+
+def install(author, *, training=False):
     pins = json.loads((HERE / "upstream.json").read_bytes())
     author = Path(author).resolve()
     for name, pin in pins.items():
@@ -52,7 +55,9 @@ def install(author):
         "torch": str(torch.__version__),
         "vision": str(torchvision.__version__),
     }
-    require(runtime == EXPECTED, f"unexpected runtime {runtime}")
+    require(
+        runtime == (TRAINING if training else EXPECTED), f"unexpected runtime {runtime}"
+    )
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = False
     saved = Path.cwd()

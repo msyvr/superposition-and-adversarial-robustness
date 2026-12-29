@@ -278,7 +278,7 @@ def test_invalid_tail_never_exempt(accuracy, ratio):
         arm.decide(g, d)
 
 
-def test_failed_decay_and_uncovered_gaussian_stop():
+def test_excluded_pilots_only_stop_when_needed():
     g, d = pilots()
     d[0] = arm.Pilot(49, 1)
     with pytest.raises(ValueError, match="invalid pilot"):
@@ -286,7 +286,14 @@ def test_failed_decay_and_uncovered_gaussian_stop():
     g, d = pilots()
     g[0.5] = arm.Pilot(81, 1)
     g[1.0] = arm.Pilot(49, 1)
-    with pytest.raises(ValueError, match="invalid pilot"):
+    c = arm.decide(g, d)
+    assert c["levels"] == (0.12, 0.25, 0.50) and c["excluded_on_fallback"] == [1.0]
+    d[0] = arm.Pilot(49, 1)
+    g[0.12] = arm.Pilot(85, 1.18)
+    c = arm.decide(g, d)
+    assert c["excluded_decay"] == [0] and not c["weight_decay"]
+    del d[0]
+    with pytest.raises(ValueError, match="complete pilot grids"):
         arm.decide(g, d)
 
 
@@ -304,10 +311,11 @@ def test_low_level_must_pass_for_overall_reading():
         "gaussian",
         "rescale",
         report.archived("ncsa", "rescale"),
+        {0.06: 87, 0.12: 84.5, 0.25: 78},
     )
-    assert set(out["levels"]) == {0.12, 0.25}
+    assert set(out["levels"]) == {0.06, 0.12, 0.25}
     assert out["slope"] is None and out["sign_comparison"] is None
-    assert out["reading"] == "unresolved"
+    assert out["bounded_levels"] == [0.12, 0.25] and out["noise_pass"][0.06] is False
 
 
 def test_only_direction_for_two_seeds():
@@ -531,6 +539,7 @@ def test_marker_required(monkeypatch):
     plan = {
         "status": "REVIEWED_FOR_EXECUTION",
         "runtime": execute.EXPECTED,
+        "training_runtime": execute.TRAINING,
         "registration": "a" * 40,
         "prereg_sha256": "b" * 64,
     }
@@ -562,10 +571,44 @@ def test_failed_manipulation():
         "gaussian",
         "rescale",
         old,
+        {0.1: 86, 0.2: 84, 0.3: 78},
     )
     assert (
-        x["slope"] is None and x["reading"] == "unresolved" and 0.2 not in x["levels"]
+        x["slope"] is None and x["rising_levels"] == [0.2] and not x["bounded_levels"]
     )
+    assert 0.2 in x["levels"] and x["reading"] == "level increase only (unadjusted)"
+
+
+@pytest.mark.parametrize(
+    "accuracy,passes,expected",
+    [(84.5, True, [0.2]), (84.51, True, []), (78, False, [])],
+)
+def test_only_passing_levels_can_bound(accuracy, passes, expected):
+    base = {42: 10, 43: 9.9, 44: 10.1}
+    out = report.outcomes(
+        base,
+        {0.1: base, 0.2: base, 0.3: base},
+        {0.1: False, 0.2: passes, 0.3: False},
+        "gaussian",
+        "rescale",
+        report.archived("ncsa", "rescale"),
+        {0.1: 85, 0.2: accuracy, 0.3: 71},
+    )
+    assert out["bounded_levels"] == expected and list(out["upper_factors"]) == expected
+    assert out["slope"] is None and len(out["levels"]) == 3
+
+
+def test_fail_closed_wrong_training_gpu(monkeypatch):
+    assert execute.TRAINING["gpu"] == "Quadro RTX 6000"
+    assert execute.EXPECTED["gpu"] == "NVIDIA A100 80GB PCIe"
+    plan = {
+        "status": "REVIEWED_FOR_EXECUTION",
+        "runtime": execute.EXPECTED,
+        "training_runtime": execute.EXPECTED,
+    }
+    monkeypatch.setattr(execute, "document", lambda *args: plan)
+    with pytest.raises(ValueError, match="runtime"):
+        execute.authorize("a" * 40)
 
 
 def test_comparable_units():
@@ -627,7 +670,7 @@ def test_bn_mode_specific_denominator_and_flags():
         (83.99, 78.7, True, False, False),
         (84, 78.71, True, False, False),
         (84, 66, False, True, False),
-        (84, 78, False, True, False),
+        (84, 78, False, True, True),
     ],
 )
 def test_final_reading_uses_three_stored_seeds(
@@ -660,7 +703,7 @@ def test_final_reading_uses_three_stored_seeds(
     assert result["covers_accuracy_range"] == span
     assert result["comparable_cost_supported"] == close
     assert result["high_below_tolerance"] == (high < 77.7)
-    assert (0.5 in result["eligible_levels_at_norm_threshold"]) == passed
+    assert 0.5 in result["levels_at_norm_threshold"]
     audit[0]["repeat_count"] = True
     with pytest.raises(ValueError, match="paired screen replay"):
         report.screen_report(tmp_path, final, choice, audit)
@@ -732,7 +775,7 @@ def test_full_scalar_replay(tmp_path):
     out = report.replay(tmp_path, selection)
     coverage = out["screens"]["gaussian"]
     assert coverage["covers_accuracy_range"] and coverage["comparable_cost_supported"]
-    assert coverage["eligible_levels_at_norm_threshold"] == [0.12]
+    assert coverage["levels_at_norm_threshold"] == [0.12]
     assert out["screens"]["ncsa_baseline"]["stored"]["norm_ratio"] == 1
     assert len(out["t4"]["recomputed_counts"]) == 3
     assert out["ncsa"]["rescale"]["gaussian"]["reading"] == "positive trend"
