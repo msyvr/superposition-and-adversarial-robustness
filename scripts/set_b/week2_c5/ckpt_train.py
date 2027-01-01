@@ -157,7 +157,7 @@ def find_resume_checkpoint(local_dir, repo_id=None, token=None, prefix=None):
 # --------------------------------------------------------------------------
 def train_with_checkpoints(cfg, epsilon, run_idx, out_dir, every=10, alpha=0.5,
                            resume_from=None, upload=None, eval_robustness=True, stop_after=None,
-                           monitor=None, per_epoch_adv_eval=True):
+                           monitor=None, per_epoch_adv_eval=True, control=None):
     """Train one model like run_training_phase does for (epsilon, run_idx).
 
     stop_after: stop once this many epochs are done and checkpointed (used to test resuming).
@@ -170,6 +170,15 @@ def train_with_checkpoints(cfg, epsilon, run_idx, out_dir, every=10, alpha=0.5,
              in kind. Its PGD random start draws from the GPU's random-number stream, so a run with it
              skipped is a different draw from the same procedure, not a copy of a run with it on.
     """
+    if control is not None:
+        import kit_adapter
+        from attacks import generate_adversarial_examples
+        if epsilon != 0 or run_idx != control.seed-42 or alpha != 0.5 or per_epoch_adv_eval:
+            raise ValueError("invalid non-adversarial run settings")
+        if torch.backends.cuda.matmul.allow_tf32 or torch.backends.cudnn.allow_tf32:
+            raise ValueError("disable both TF32 flags")
+        kit_adapter.validate_location(control, out_dir, resume_from, every, upload, monitor)
+        cfg = kit_adapter.configure(cfg, control)
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     device = cfg["device"]
@@ -196,6 +205,14 @@ def train_with_checkpoints(cfg, epsilon, run_idx, out_dir, every=10, alpha=0.5,
         # Load on the CPU: the RNG states must stay CPU tensors; load_state_dict
         # below moves the model and optimizer tensors to the GPU itself.
         ck = torch.load(resume_from, map_location="cpu", weights_only=False)
+        if control is not None:
+            control.resume(ck)
+            if ck["epoch"] not in range(10,201,10) or Path(resume_from).name != f"ckpt_epoch{ck['epoch']:03d}.pt":
+                raise ValueError("wrong checkpoint epoch")
+            if any(g["weight_decay"] != control.identity()["weight_decay"] for g in ck["optimizer"]["param_groups"]):
+                raise ValueError("wrong checkpoint weight decay")
+        elif "arm" in ck:
+            raise ValueError("control checkpoint in original kit")
         for key, want in (("seed", seed), ("epsilon", epsilon), ("batch_size", batch_size)):
             if ck[key] != want:
                 raise ValueError(f"Checkpoint {resume_from} has {key}={ck[key]}, this run needs {want}")
@@ -215,6 +232,19 @@ def train_with_checkpoints(cfg, epsilon, run_idx, out_dir, every=10, alpha=0.5,
         print(f"Resumed from {resume_from}: {start_epoch}/{n_epochs} epochs done, "
               f"best epoch so far {best_epoch + 1}")
 
+    if control is not None:
+        import hashlib
+        info = out_dir / "arm_info.json"
+        envelope = {"arm": control.identity(), "seed": seed, "run_idx": run_idx,
+                    "batch_size": batch_size, "epsilon": epsilon, "kit_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
+        if info.exists():
+            if json.loads(info.read_text()) != envelope:
+                raise ValueError("existing run identity mismatch")
+        elif resume_from is not None:
+            raise ValueError("missing run identity")
+        else:
+            with info.open("x") as f:
+                json.dump(envelope, f, indent=2)
     adversarial = epsilon > 0 and attack_config is not None
     adv_eval = adversarial and per_epoch_adv_eval
     print(f"Training eps={epsilon}, run {run_idx} (seed {seed}), batch {batch_size}, "
@@ -226,8 +256,16 @@ def train_with_checkpoints(cfg, epsilon, run_idx, out_dir, every=10, alpha=0.5,
 
         # --- the authors' epoch (train_model) ---
         train_epsilon = get_progressive_epsilon(epoch, epsilon, n_epochs)
-        train_stats = train_epoch(model, train_loader, optimizer, criterion,
-                                  train_epsilon, attack_config, alpha)
+        if control is None:
+            train_stats = train_epoch(model, train_loader, optimizer, criterion,
+                                      train_epsilon, attack_config, alpha)
+        else:
+            train_stats = kit_adapter.train_epoch_control(
+                control, epoch, model, train_loader, optimizer, criterion,
+                attack_config, train_epoch, generate_adversarial_examples)
+            rms = train_stats["perturbation_rms"]
+            history.setdefault("perturbation_rms", []).append(rms)
+            print(f"epoch {epoch+1} {control.kind} realised RMS {rms:.8g}", flush=True)
         if scheduler is not None:
             scheduler.step()
         val_metrics = evaluate_model(model, val_loader, criterion)
@@ -280,6 +318,8 @@ def train_with_checkpoints(cfg, epsilon, run_idx, out_dir, every=10, alpha=0.5,
                 "per_epoch_adv_eval": per_epoch_adv_eval,
                 "model_config": model_config._asdict(),
             }
+            if control is not None:
+                ck["arm"] = control.identity()
             path = out_dir / f"ckpt_epoch{done:03d}.pt"
             tmp = out_dir / f"ckpt_epoch{done:03d}.tmp"
             torch.save(ck, tmp)

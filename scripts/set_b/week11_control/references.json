@@ -1,0 +1,30 @@
+{
+  "ncsa": [
+    {
+      "path": "set_b_ncsa_controls/cifar10_resnet18/batch128/eps_0.0/run_0/model.pt",
+      "sha256": "19c5efe1e80e8a8b6053d14004069d3f45c33087506c72746ea713135e8ac085"
+    },
+    {
+      "path": "set_b_ncsa_controls/cifar10_resnet18/batch128/eps_0.0/run_1/model.pt",
+      "sha256": "63bdfb56a07a6b695d8b6c99718d998e29800fa370d98deaa9eb3d0714268653"
+    },
+    {
+      "path": "set_b_ncsa_controls/cifar10_resnet18/batch128/eps_0.0/run_2/model.pt",
+      "sha256": "4bbbc036fb82f860f9dfe80ef7db01590c7d6f4847b90203f95ffed0923203d5"
+    }
+  ],
+  "t4": [
+    {
+      "path": "week2_c1/cifar10_resnet18/batch128/eps_0.0/run_0/model.pt",
+      "sha256": "8e655acbda04341dee2ab221fe498419e47cc2aeebc786d4b1f461bed29c5ec0"
+    },
+    {
+      "path": "week2_c1/cifar10_resnet18/batch128/eps_0.0/run_1/model.pt",
+      "sha256": "1c28eee8fd244786e55f6057872b84dd367764871b397a4fe0d1b691286e8d75"
+    },
+    {
+      "path": "week2_c1/cifar10_resnet18/batch128/eps_0.0/run_2/model.pt",
+      "sha256": "2f7d7dfd74d7c43c5e37df2b7eb2f1b6bb9b87b46b9959ba50777877981b7e3c"
+    }
+  ]
+}

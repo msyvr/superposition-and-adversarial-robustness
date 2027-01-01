@@ -1,0 +1,71 @@
+{
+  "fixture": "synthetic, 128 rows by 12 inputs, two epochs and replay of second",
+  "tf32": false,
+  "runtime": {
+    "python": "3.12.7",
+    "gpu": "Quadro RTX 6000",
+    "torch": "2.6.0+cu124",
+    "vision": "0.21.0+cu124"
+  },
+  "records": [
+    {
+      "arm": "gaussian",
+      "rms": [
+        0.08376467760839251,
+        0.08097979907991493
+      ],
+      "monitor_keys": [
+        "monitor_clean",
+        "monitor_noise",
+        "monitor_pgd03"
+      ],
+      "resume_exact": true
+    },
+    {
+      "arm": "bounded",
+      "rms": [
+        0.005756773074670541,
+        0.005662945205161983
+      ],
+      "monitor_keys": [
+        "monitor_clean",
+        "monitor_noise",
+        "monitor_pgd03"
+      ],
+      "resume_exact": true
+    },
+    {
+      "arm": "weight_decay",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "monitor_keys": [
+        "monitor_clean",
+        "monitor_pgd03"
+      ],
+      "resume_exact": true
+    },
+    {
+      "arm": "double_clean",
+      "rms": [
+        0.0,
+        0.0
+      ],
+      "monitor_keys": [
+        "monitor_clean",
+        "monitor_pgd03"
+      ],
+      "resume_exact": true
+    }
+  ],
+  "job": "13592142",
+  "hashes": {
+    "smoke.py": "50fda014f55ed13262debd6eabc91d3d07650d0eb0303b1c0f99b3ee7de1645b",
+    "runtime.py": "300d9d4b3d817db37cc10c9f10f2c6a7099e6107cd2da6f7ba96d1ac4e0a50b6",
+    "kit_adapter.py": "b3d1f2e168b9bede651381d69d6bb87e7b86a0793076e353d0dfaaad13f21b8e",
+    "arm.py": "712c2a344d2e8a1e0352b7bd0c974e32b674f2b0b55ddd99fa34e35278d88372",
+    "upstream.json": "fa9f04b7de76d16544416679ac99ba7087e22426f925c1596562c0565e41bca0",
+    "ckpt_train.py": "76e5958860d921b79043e0a6f346ec6aaf7ef3335740e333f826f438c1283549"
+  }
+}
