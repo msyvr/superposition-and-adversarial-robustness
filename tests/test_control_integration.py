@@ -274,6 +274,15 @@ def test_measurement_references_and_conditional_wave(control, monkeypatch, tmp_p
     assert not list(folder.rglob("measure.json"))
     sel = json.loads((folder / "pilot" / "selection_candidate.json").read_bytes())
     selections[sel_id] = sel
+    with pytest.raises(FileNotFoundError):
+        m.run_batch(tmp_path, None, plan_id, sel_id)
+    m.run_batch(tmp_path, None, plan_id, sel_id, size_first=True)
+    early = ex.followup_record(tmp_path, plan_id, sel_id, sel)
+    assert len(early["size_first_sha256"]) == 6
+    assert early["train_double_clean"]
+    assert {p.parent for p in (folder / sel_id).rglob("measure.json")} == {
+        folder / sel_id / path for path in early["size_first_sha256"]
+    }
     m.run_batch(tmp_path, None, plan_id, sel_id)
     before = {p: p.read_bytes() for p in (folder / sel_id).rglob("*.json")}
     assert set(noise_calls) == {"ncsa", "t4", "gaussian", "bounded", "weight_decay"}
@@ -286,6 +295,7 @@ def test_measurement_references_and_conditional_wave(control, monkeypatch, tmp_p
         assert row["counts"]["rescale"]["mean"] == 2 * norm
         assert row["topk"]["rescale"]["error"]["16"] == 2 * norm / 100
     record = ex.followup_record(tmp_path, plan_id, sel_id, sel)
+    assert record == early
     assert record["train_double_clean"] is True
     monkeypatch.setattr(ex, "git", lambda *a: b"")
     monkeypatch.setattr(ex, "document", lambda *a: record)
@@ -297,3 +307,14 @@ def test_measurement_references_and_conditional_wave(control, monkeypatch, tmp_p
         extended["ncsa"]["rescale"]["bounded_vs_double_clean"]["difference"]["low"] > 0
     )
     assert ex.followup_record(tmp_path, plan_id, sel_id, sel) == record
+    assert (
+        extended["ncsa"]["rescale"]["size_first_sha256"] == early["size_first_sha256"]
+    )
+    assert extended["t4"]["rescale"]["role"] == "sensitivity"
+    assert any(
+        a["kind"] == "double_clean" for a in extended["screens"]["stored_norm_ratios"]
+    )
+    first = folder / sel_id / next(iter(early["size_first_sha256"])) / "measure.json"
+    first.write_bytes(first.read_bytes() + b" ")
+    with pytest.raises(ValueError, match="stale"):
+        ex.wave(tmp_path, plan_id, sel_id, extra_id)

@@ -743,7 +743,13 @@ def test_full_scalar_replay(tmp_path):
                     "identity": arm.clean_plan(r, ref, bn),
                     "reference_norm": 1.0,
                     "counts": {
-                        c: {"mean": m, "fits": [{"count": m}] * 4}
+                        c: {
+                            "mean": m,
+                            "fits": [
+                                {"count": m, "fit": {"seed": s}}
+                                for s in range(1001, 1005)
+                            ],
+                        }
                         for c in ["raw", "rescale"]
                     },
                     "topk": {
@@ -869,13 +875,9 @@ def test_two_seed_sensitivity_keeps_all_controls():
 @pytest.mark.parametrize("low", [-0.01, 0, 0.001])
 def test_extra_wave_only_after_ncsa_trigger(monkeypatch, tmp_path, low):
     monkeypatch.setitem(sys.modules, "report", report)
-    result = {
-        "ncsa": {
-            "rescale": {"bounded": {"levels": {0.03: {"difference": {"low": low}}}}}
-        },
-        "t4": {"rescale": {"bounded": {"levels": {0.03: {"difference": {"low": 1}}}}}},
-    }
-    monkeypatch.setattr(report, "replay", lambda *args: result)
+    monkeypatch.setattr(
+        report, "size_evidence", lambda *args: ({"test": "hash"}, {"low": low})
+    )
     monkeypatch.setattr(execute, "authorize", lambda *args: ({}, set(), {}))
     monkeypatch.setattr(execute, "git", lambda *args: b"")
     record = execute.followup_record(tmp_path, "p", "s", {})
@@ -892,3 +894,40 @@ def test_extra_wave_only_after_ncsa_trigger(monkeypatch, tmp_path, low):
     record["selection_commit"] = "stale"
     with pytest.raises(ValueError):
         wave()
+
+
+@pytest.mark.parametrize("rise", [True, False])
+def test_joint_bound_and_levels(rise):
+    gaussian = {
+        "reading": "bounded relative to observed minimum",
+        "bounded_levels": [0.25],
+        "rising_levels": [],
+        "upper_factors": {0.25: 1.5},
+        "levels": {0.25: 42},
+    }
+    size = {"rising_levels": [0.03] if rise else [], "bounded_levels": []}
+    result = report.joint_reading({"bounded": size, "gaussian": gaussian})
+    assert result["size_matched_rise"] == rise
+    assert bool(gaussian["bounded_levels"]) != rise
+    assert bool(gaussian["upper_factors"]) != rise
+    assert gaussian["levels"] == {0.25: 42}
+    assert result["attribution"] == "open"
+    size.update(rising_levels=[], bounded_levels=[0.03])
+    gaussian.update(rising_levels=[0.25], reading="level increase only (unadjusted)")
+    assert report.joint_reading({"bounded": size, "gaussian": gaussian})[
+        "gaussian_rise_with_bounded_size_control"
+    ]
+
+
+def test_followup_start_limit(tmp_path):
+    from datetime import timedelta
+
+    limit = execute.START_BEFORE
+    with pytest.raises(ValueError, match="cutoff"):
+        execute.check_start(tmp_path, {}, None, limit)
+    execute.check_start(tmp_path, {}, None, limit - timedelta(seconds=1))
+    execute.check_start(tmp_path, {}, "checkpoint", limit)
+    with pytest.raises(ValueError, match="checkpoint"):
+        execute.check_start(tmp_path, {}, None, limit)
+    with pytest.raises(ValueError, match="invalid"):
+        execute.check_start(tmp_path, {"wrong": True}, "checkpoint", limit)

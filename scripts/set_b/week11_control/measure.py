@@ -60,7 +60,13 @@ def bound_path(root, run, plan, plan_rev, selection_rev, followup_rev=None):
     return p
 
 
-def run_batch(work, data, plan_rev, selection_rev, followup_rev=None):
+def run_batch(
+    work, data, plan_rev, selection_rev, followup_rev=None, *, size_first=False
+):
+    require(
+        not size_first or (selection_rev and not followup_rev),
+        "size-first requires selection only",
+    )
     plan, _, sel = wave(work, plan_rev, selection_rev, followup_rev)
     _, _, platform, _, train, test, order = setup(data)
     from training import load_model
@@ -119,7 +125,7 @@ def run_batch(work, data, plan_rev, selection_rev, followup_rev=None):
 
     refs = {
         name: [Baseline(name, s) for s in (42, 43, 44)]
-        for name in (("ncsa", "t4") if sel else ("ncsa",))
+        for name in (("ncsa", "t4") if sel and not size_first else ("ncsa",))
     }
     screened = {
         name: {r.seed: screen(r)[0] for r in group} for name, group in refs.items()
@@ -172,6 +178,12 @@ def run_batch(work, data, plan_rev, selection_rev, followup_rev=None):
     )
     require(sel == candidate, "different pilot decision")
     _, final = planned_runs(select(sel["pilots"]))
+    if size_first:
+        final = {r for r in final if r.kind == "bounded"}
+    else:
+        from report import size_evidence
+
+        size_evidence(out)
     if followup_rev:
         final |= EXTRA
     ordered = sorted(final, key=lambda r: r.prefix())
@@ -189,7 +201,14 @@ def run_batch(work, data, plan_rev, selection_rev, followup_rev=None):
     audit_record = final_audits(by_level, reference)
     audits = {(v["kind"], v["level"]): v for v in audit_record}
     record(
-        out / ("audits_extended.json" if followup_rev else "audits.json"),
+        out
+        / (
+            "audits_size.json"
+            if size_first
+            else "audits_extended.json"
+            if followup_rev
+            else "audits.json"
+        ),
         audit_record,
         lambda: audit_record,
     )
@@ -232,6 +251,7 @@ if __name__ == "__main__":
     cli.add_argument("--selection")
     cli.add_argument("--execute", action="store_true", required=True)
     cli.add_argument("--followup")
+    cli.add_argument("--size-first", action="store_true")
     args = cli.parse_args()
     run_batch(
         args.work.resolve(),
@@ -239,4 +259,5 @@ if __name__ == "__main__":
         args.plan,
         args.selection,
         args.followup,
+        size_first=args.size_first,
     )

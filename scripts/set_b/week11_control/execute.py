@@ -6,6 +6,7 @@ import json
 import os
 import re
 import subprocess
+from datetime import UTC, datetime
 from pathlib import Path
 
 from arm import GAUSS, WD, Pilot, Run, decide, planned_runs
@@ -115,18 +116,37 @@ def authorize(plan_rev, selection_rev=None):
 EXTRA = {Run("double_clean", 2.0, seed) for seed in (42, 43, 44)}
 
 
+# End of January 13, 2027 in Illinois (CST). Changing it requires a dated decision.
+START_BEFORE = datetime(2027, 1, 14, 6, tzinfo=UTC)
+
+
+def check_start(target, binding, checkpoint, now):
+    path = target / "started.json"
+    if path.exists():
+        record = json.loads(path.read_bytes())
+        started = datetime.fromisoformat(record["started_utc"])
+        require(
+            record["binding"] == binding and started <= now and started < START_BEFORE,
+            "invalid follow-up start",
+        )
+        require(
+            checkpoint is not None or now < START_BEFORE, "no checkpoint before cutoff"
+        )
+    else:
+        require(now < START_BEFORE and checkpoint is None, "follow-up start cutoff")
+        save(path, {"binding": binding, "started_utc": now.isoformat()})
+
+
 def followup_record(root, plan_rev, selection_rev, selection):
-    from report import replay
+    from report import size_evidence
 
     folder = root / "reports" / plan_rev / selection_rev
-    report = replay(folder, selection)
-    interval = report["ncsa"]["rescale"]["bounded"]["levels"][0.03]["difference"]
+    files, interval = size_evidence(folder)
     return {
         "plan_commit": plan_rev,
         "selection_commit": selection_rev,
-        "initial_report_sha256": hashlib.sha256(
-            json.dumps(report, sort_keys=True, allow_nan=False).encode()
-        ).hexdigest(),
+        "size_first_sha256": files,
+        "start_before_utc": START_BEFORE.isoformat(),
         "ncsa_stored_rescaled_difference": interval,
         "train_double_clean": interval["low"] > 0,
     }
@@ -228,6 +248,8 @@ def train(run, root, data, plan_rev, selection_rev, followup_rev=None):
     with (target / "run.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         checkpoint, _ = kit.find_resume_checkpoint(target)
+        if run in EXTRA:
+            check_start(target, binding, checkpoint, datetime.now(UTC))
         kit.train_with_checkpoints(
             cfg,
             0.0,

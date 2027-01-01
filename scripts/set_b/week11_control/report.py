@@ -9,11 +9,11 @@ from dataclasses import asdict
 from pathlib import Path
 from statistics import mean
 
-from arm import planned_runs, welch
+from arm import Run, planned_runs, welch
 from execute import EXTRA, save, select
 from measure import Baseline
 from readout import final_audits, paired_summary
-from runtime import HERE, ROOT, require
+from runtime import HERE, ROOT, digest, require
 
 sys.path.insert(0, str(ROOT / "src"))
 from iuha.decision import normalize, slope_interval
@@ -185,6 +185,15 @@ def screen_report(folder, final, choice, audit):
     return {
         "ncsa_baseline": paired_summary(reference, reference),
         "levels": audit,
+        "stored_norm_ratios": [
+            {
+                "kind": a["kind"],
+                "level": a["level"],
+                "norm_ratio": a["stored"]["norm_ratio"],
+            }
+            for a in audit
+            if a["kind"] in ("weight_decay", "double_clean", "bounded")
+        ],
         "gaussian": {
             "low_clean_pct": a,
             "high_clean_pct": b,
@@ -199,6 +208,79 @@ def screen_report(folder, final, choice, audit):
                 if item["stored"]["reaches_norm_threshold"]
             ],
         },
+    }
+
+
+def read_record(folder, run, recomputed, ref):
+    row = json.loads(
+        (folder / run.result(ref, recomputed) / "measure.json").read_bytes()
+    )
+    ident = row["identity"]
+    require(
+        ident["model"] == run.identity()
+        and ident["reference"] == ref
+        and ident["bn_recomputed"] == recomputed,
+        "result identity",
+    )
+    payload = row["values"]
+    require(
+        payload["identity"]["arm"] == run.identity()
+        and payload["identity"]["path"] == run.result(ref, recomputed),
+        "measurement identity",
+    )
+    require(payload["reference_norm"] == ident["ref_norm"], "reference drift")
+    for row in payload["counts"].values():
+        require(
+            [fit["fit"]["seed"] for fit in row["fits"]] == [1001, 1002, 1003, 1004]
+            and all(math.isfinite(f["count"]) and f["count"] > 0 for f in row["fits"])
+            and row["mean"] == mean(v["count"] for v in row["fits"]),
+            "count replay",
+        )
+    if not recomputed:
+        for row in payload["topk"].values():
+            fits = row["fits"]
+            require(
+                [v["seed"] for v in fits] == [1001, 1002]
+                and all(
+                    v["k"] == 16 and len(v["fit"]["epoch_dead_latents"]) == 50
+                    for v in fits
+                )
+                and row["error"]["16"] == sum(v["error"] for v in fits) / 2,
+                "TopK replay",
+            )
+    return payload
+
+
+def size_evidence(folder):
+    """Only the six stored NCSA records can decide the follow-up."""
+    counts = [{}, {}]
+    files = {}
+    norms = set()
+    for seed in (42, 43, 44):
+        for index, run in enumerate(
+            (Baseline("ncsa", seed), Run("bounded", 0.03, seed))
+        ):
+            path = run.result("ncsa", False)
+            payload = read_record(folder, run, False, "ncsa")
+            norms.add(payload["reference_norm"])
+            counts[index][seed] = value(payload, "rescale")
+            files[path] = digest(folder / path / "measure.json")
+    require(len(norms) == 1 and next(iter(norms)) > 0, "mixed reference norms")
+    return files, contrast(*counts)["difference"]
+
+
+def joint_reading(data):
+    """A rise in either noise arm precludes the Gaussian bound."""
+    gaussian, size = data["gaussian"], data["bounded"]
+    if size["rising_levels"] and gaussian["bounded_levels"]:
+        gaussian.update(reading="unresolved", bounded_levels=[], upper_factors={})
+    return {
+        "size_matched_rise": bool(size["rising_levels"]),
+        "gaussian_rise_with_bounded_size_control": (
+            bool(gaussian["rising_levels"] or gaussian["reading"] == "positive trend")
+            and bool(size["bounded_levels"])
+        ),
+        "attribution": "open",
     }
 
 
@@ -220,42 +302,7 @@ def replay(folder, selection, extended=False):
     for ref in ("ncsa", "t4"):
 
         def fetch(run, recomputed, ref=ref):
-            row = json.loads(
-                (folder / run.result(ref, recomputed) / "measure.json").read_bytes()
-            )
-            ident = row["identity"]
-            require(
-                ident["model"] == run.identity()
-                and ident["reference"] == ref
-                and ident["bn_recomputed"] == recomputed,
-                "result identity",
-            )
-            payload = row["values"]
-            require(
-                payload["identity"]["arm"] == run.identity()
-                and payload["identity"]["path"] == run.result(ref, recomputed),
-                "measurement identity",
-            )
-            require(payload["reference_norm"] == ident["ref_norm"], "reference drift")
-            for row in payload["counts"].values():
-                require(
-                    len(row["fits"]) == 4
-                    and row["mean"] == mean(v["count"] for v in row["fits"]),
-                    "count replay",
-                )
-            if not recomputed:
-                for row in payload["topk"].values():
-                    fits = row["fits"]
-                    require(
-                        [v["seed"] for v in fits] == [1001, 1002]
-                        and all(
-                            v["k"] == 16 and len(v["fit"]["epoch_dead_latents"]) == 50
-                            for v in fits
-                        )
-                        and row["error"]["16"] == sum(v["error"] for v in fits) / 2,
-                        "TopK replay",
-                    )
-            return payload
+            return read_record(folder, run, recomputed, ref)
 
         bases = {s: fetch(Baseline(ref, s), False) for s in (42, 43, 44)}
         records = {r: fetch(r, False) for r in final}
@@ -307,6 +354,16 @@ def replay(folder, selection, extended=False):
                     old,
                     {e: audits[kind, e]["stored"]["clean_pct"] for e in levels},
                 )
+            if metric == "rescale":
+                data["joint"] = joint_reading(data)
+                data["role"] = "primary" if ref == "ncsa" else "sensitivity"
+                if ref == "ncsa":
+                    files, interval = size_evidence(folder)
+                    require(
+                        interval == data["bounded"]["levels"][0.03]["difference"],
+                        "size contrast drift",
+                    )
+                    data["size_first_sha256"] = files
             if extended:
                 if ref == "ncsa" and metric == "rescale":
                     require(
