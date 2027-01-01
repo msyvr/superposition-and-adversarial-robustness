@@ -1,0 +1,93 @@
+{
+  "manifest_sha256": "f67b9f6a669b0736df9d93b77b198d0e0bbd531e7cfa6c3500e5b23bf64c5aae",
+  "decided_utc": "2027-01-01T20:52:25.451292+00:00",
+  "reference": "December 31 full-epsilon ImageNet registration (#125), manifest a8840a9 (#128), Slurm array 13595867. Retain all 26 models. The 23 nonzero models project to 30.00 additional GPU-hours at the three measured zero rates, excluding queue time and refits. Each zero finished within four hours on the registered A100. See SELECTION.md.",
+  "series": {
+    "resnet18/linf": [
+      "0",
+      "0.5",
+      "1",
+      "2",
+      "4",
+      "8"
+    ],
+    "resnet50/l2": [
+      "0",
+      "0.01",
+      "0.03",
+      "0.05",
+      "0.1",
+      "0.25",
+      "0.5",
+      "1",
+      "3",
+      "5"
+    ],
+    "resnet18/l2": [
+      "0",
+      "0.01",
+      "0.03",
+      "0.05",
+      "0.1",
+      "0.25",
+      "0.5",
+      "1",
+      "3",
+      "5"
+    ]
+  },
+  "zeros": {
+    "resnet18/linf": {
+      "started_utc": "2027-01-01T07:25:33.129675+00:00",
+      "finished_utc": "2027-01-01T07:38:42.220669+00:00",
+      "seconds": 789.0893494499978,
+      "peak_memory_bytes": 1496950272,
+      "reserved_peak_bytes": 1971322880,
+      "records": {
+        "set_a_full_eps/linf/resnet18/eps_0/layer4/stats.json": "bf0f95458ae86bab53d59688cfc367a4e604ddbdbd509c540c7270d464361739",
+        "set_a_full_eps/linf/resnet18/eps_0/layer4/count_raw.json": "d52cd259a92db83e0637fa40bb043ccc4ee95825c56b87fb39b49810da9380f5",
+        "set_a_full_eps/linf/resnet18/eps_0/layer4/count_rescale.json": "4733036fd74c8505147fe1a1bf913088e9d8d02b2e332c776b4a43d1f09c089c",
+        "set_a_full_eps/linf/resnet18/eps_0/layer4/count_standardize.json": "ccf07af4564849948ee3f269da7b81d4bae07ddfc106f767afaddbbde7635762",
+        "set_a_full_eps/linf/resnet18/eps_0/layer4/topk_standardize.json": "a7bcf49f505eaa60d6c364c724649d761222c767c045139977798761ea9d213d",
+        "set_a_full_eps/linf/resnet18/eps_0/layer4/topk_rescale.json": "94a954e1077e62f76e46661ab7fe852e799767070dd6820bb472b738f5ff0013"
+      }
+    },
+    "resnet50/l2": {
+      "started_utc": "2027-01-01T07:39:21.230828+00:00",
+      "finished_utc": "2027-01-01T10:38:23.481280+00:00",
+      "seconds": 10742.248678651995,
+      "peak_memory_bytes": 6621987840,
+      "reserved_peak_bytes": 8021606400,
+      "records": {
+        "set_a_full_eps/l2/resnet50/eps_0/layer4/stats.json": "2dca5a6c0032b2fb495112f666692a74fe9b7ea0ad91d9350bafd6efa45e55a9",
+        "set_a_full_eps/l2/resnet50/eps_0/layer4/count_raw.json": "2ef2e01a8cdfed8d9711906c49ea6a459235bdc6ebd73d8464964497075d1102",
+        "set_a_full_eps/l2/resnet50/eps_0/layer4/count_rescale.json": "655a6553dd9ba872ccd9003533dcadd1263b2dcef70f33a427d5efe2350d88c3",
+        "set_a_full_eps/l2/resnet50/eps_0/layer4/count_standardize.json": "e6fb5c3bd2b5746cd340fd5242193bf1dd2adb118597c3beab026bea3eae9072",
+        "set_a_full_eps/l2/resnet50/eps_0/layer4/topk_standardize.json": "f4ad5ce141fcac6e89fcc80895224aac78411ec41878deb6bcd11700bf69cdef",
+        "set_a_full_eps/l2/resnet50/eps_0/layer4/topk_rescale.json": "dd4f8586c8e00d8148ff836f6ed800b8005e553cc2be3d876fedc995703b66df"
+      }
+    },
+    "resnet18/l2": {
+      "started_utc": "2027-01-01T10:39:02.841492+00:00",
+      "finished_utc": "2027-01-01T10:52:42.017353+00:00",
+      "seconds": 819.1739844510012,
+      "peak_memory_bytes": 1496950272,
+      "reserved_peak_bytes": 1971322880,
+      "records": {
+        "set_a_full_eps/l2/resnet18/eps_0/layer4/stats.json": "ac3bddd976a53001cdbc0eff24dd11157ccb6a44ae153c9cb3619fe811885c3e",
+        "set_a_full_eps/l2/resnet18/eps_0/layer4/count_raw.json": "ac9e860fcec6f49458f4087980d6cddd88d118fd95d627821e718122c314bddd",
+        "set_a_full_eps/l2/resnet18/eps_0/layer4/count_rescale.json": "dde6b0a5cd42beb811bbe4431bca3c77901ae9e1d79fba31c0a3654ff8a8d626",
+        "set_a_full_eps/l2/resnet18/eps_0/layer4/count_standardize.json": "0781659355a67e3cf490c78e1c82e9a07c1515ce731fd8eddb00d47c904b7109",
+        "set_a_full_eps/l2/resnet18/eps_0/layer4/topk_standardize.json": "0ee35a0389e1cdfca8e74a267e6c7504df80b890e6b55a31b7749433115a1e6e",
+        "set_a_full_eps/l2/resnet18/eps_0/layer4/topk_rescale.json": "79c5cb4fd1a752596b26fc79471c28e4c6118e479419593ff0a7faf60364e5c7"
+      }
+    }
+  },
+  "compute_reasons": {},
+  "order_exception": "",
+  "excluded": {
+    "resnet18/linf": [],
+    "resnet50/l2": [],
+    "resnet18/l2": []
+  }
+}
