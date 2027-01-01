@@ -32,7 +32,9 @@ Run `python scripts/set_b/week11_control/verify_smoke.py` from this revision to 
 
 ### Revised software check
 
-Job 13592142 was submitted to the NCSA Quadro RTX 6000 queue using the six source files at 3652ef9. It tests two epochs on synthetic inputs for Gaussian, size-matched, weight-decay and double-weight clean training. Submission alone supplies no evidence of a pass. Record the result separately from the historical equal-weight check.
+[Job 13592142](checks/13592142.json) completed on an NCSA Quadro RTX 6000 with Python 3.12.7, PyTorch 2.6.0+cu124, torchvision 0.21.0+cu124 and TF32 off. The four training modes used 128 synthetic rows with 12 inputs. Each reproduced epoch two exactly from an in-memory checkpoint. The Gaussian and size-matched modes used the revised weights of 0.5 clean and 1.5 perturbed. The weight-decay and doubled-clean controls had zero perturbation RMS.
+
+The six recorded source hashes match both the submission at 3652ef9 and the current training files. Run `python scripts/set_b/week11_control/verify_smoke.py` to check both jobs offline. This fixture does not measure CIFAR-10, verify a full ResNet restart or estimate a scientific effect.
 
 ## Interpreting the controls
 
