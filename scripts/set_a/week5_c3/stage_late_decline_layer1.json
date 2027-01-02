@@ -1,0 +1,129 @@
+{
+ "task": "week 5 C3 part 2, late-decline check",
+ "arch": "resnet50",
+ "norm": "l2",
+ "stage": "layer1",
+ "topk_rows": 490000,
+ "epsilons": [
+  0,
+  1,
+  3,
+  5
+ ],
+ "k": 16,
+ "epochs": [
+  41,
+  50
+ ],
+ "rule": "docs/prereg.md, December 5, 2026 (week 6 A3), applied by the December 15, 2026 section (#105)",
+ "checks": [
+  {
+   "condition": "standardize",
+   "k": 16,
+   "epochs": [
+    41,
+    50
+   ],
+   "declines": {
+    "0": {
+     "seeds": {
+      "1001": 0.011553533124834384,
+      "1002": 0.011555397952485476
+     },
+     "mean": 0.011554465538659929
+    },
+    "1": {
+     "seeds": {
+      "1001": 0.017308518396335817,
+      "1002": 0.017008850317758957
+     },
+     "mean": 0.017158684357047385
+    },
+    "3": {
+     "seeds": {
+      "1001": 0.01876721667050741,
+      "1002": 0.018241482646844078
+     },
+     "mean": 0.018504349658675742
+    },
+    "5": {
+     "seeds": {
+      "1001": 0.01952162698906905,
+      "1002": 0.019594061871906054
+     },
+     "mean": 0.019557844430487553
+    }
+   },
+   "seed_spread_mean": 0.00022492545318207212,
+   "seed_spread_max": 0.0005257340236633316,
+   "endpoint_difference": -0.008003378891827624,
+   "endpoint_over_seed_spread": 35.58236197194218,
+   "exceeds_seed_spread": true,
+   "interval": {
+    "which": "r_p",
+    "estimate": -0.0737898888581072,
+    "low": -0.2294827559287456,
+    "high": 0.0819029782125312
+   },
+   "nonpositive_declines": [],
+   "longer_training_moves_slope": "down",
+   "direction_could_cross_zero": true,
+   "refit": true
+  },
+  {
+   "condition": "rescale",
+   "k": 16,
+   "epochs": [
+    41,
+    50
+   ],
+   "declines": {
+    "0": {
+     "seeds": {
+      "1001": 0.0108229417037014,
+      "1002": 0.011084788982243314
+     },
+     "mean": 0.010953865342972357
+    },
+    "1": {
+     "seeds": {
+      "1001": 0.016314559585648744,
+      "1002": 0.01672155645616927
+     },
+     "mean": 0.016518058020909006
+    },
+    "3": {
+     "seeds": {
+      "1001": 0.01894618184386306,
+      "1002": 0.01883331270471797
+     },
+     "mean": 0.018889747274290512
+    },
+    "5": {
+     "seeds": {
+      "1001": 0.019243465423207533,
+      "1002": 0.019653047949810317
+     },
+     "mean": 0.019448256686508923
+    }
+   },
+   "seed_spread_mean": 0.0002978239537025787,
+   "seed_spread_max": 0.0004095825266027843,
+   "endpoint_difference": -0.008494391343536566,
+   "endpoint_over_seed_spread": 28.521518292714198,
+   "exceeds_seed_spread": true,
+   "interval": {
+    "which": "r_g",
+    "estimate": -0.08407207803030692,
+    "low": -0.24726408840415537,
+    "high": 0.07911993234354153
+   },
+   "nonpositive_declines": [],
+   "longer_training_moves_slope": "down",
+   "direction_could_cross_zero": true,
+   "refit": true
+  }
+ ],
+ "refit_needed": true,
+ "verdict": "Both conditions of the rule hold by direction: post the diagnostic before the TopK reading. Whether the shift could be large enough to reach zero is the owner's call, posted with its reason (as #78 and #82 were); if it could, refit \u03b5 = 0 and \u03b5 = 5 for 150 epochs. standardize: the declines differ by more than the seed spread and the direction could move the interval across zero; rescale: the declines differ by more than the seed spread and the direction could move the interval across zero. The direction is a diagnostic judgment from the late decline, not a bound on what longer training would give."
+}

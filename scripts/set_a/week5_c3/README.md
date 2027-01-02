@@ -6,7 +6,8 @@ subset (week 3 C5), loaded and preprocessed as week 3 C6:
 1. **Robustness readouts** (`set_a_robustness.py`, this folder): accuracy clean, under Gaussian noise and under a
    PGD-20 attack. Done; below.
 2. **Earlier stages** (`scripts/set_a/week3_c6/set_a_measure.py --stage layer3|layer2|layer1`): the count and the TopK
-   error at layer1–3, the TopK error on a fixed 490,000-row sample (the preregistered section on sampled TopK). To come.
+   error at layer1–3, the TopK error on a fixed 490,000-row sample (docs/prereg.md, December 15, #105), with the
+   late-decline check and the 150-epoch refits. Done; below.
 
 ## Robustness readouts
 
@@ -47,6 +48,58 @@ Top-1 accuracy (%), and under noise the share of clean accuracy kept (%, in brac
 **Reviewed choices:** the attack radius stays ℓ2 ε = 5, as week 5 C3 specifies. The final iterate is scored, while
 the robustness library's default scores the best iterate; week 5 C2's methods state this.
 
+## Earlier stages
+
+The four models at layer3, layer2 and layer1, measured as the December 15 section registers them (#105). The count
+uses every row, and TopK uses a fixed 490,000-row sample (row seed 0). Two seeds, k = 8, 16 and 32, and every fit runs
+all 50 epochs. Platform: Colab NVIDIA A100-SXM4-40GB, torch 2.11.0+cu130, TF32 off (Colab's Python); code at 1f3f48d.
+Per-stage tables: `set_a_resnet50_<stage>_rows490000.{md,json,csv}`.
+
+**No direction is registered at these stages, so the slopes below describe the series. They are not within-series
+outcomes, and the reports assign none.** Normalized slopes with 95% t intervals:
+
+| stage | count, R_P (raw) | count, R_G (rescale) | TopK k = 16, R_P (standardize) | TopK k = 16, R_G (rescale) | TopK Δ |
+| --- | --- | --- | --- | --- | --- |
+| layer3 | −0.091 [−0.199, +0.018] | −0.094 [−0.199, +0.012] | −0.031 [−0.076, +0.013] | −0.034 [−0.086, +0.018] | +0.003 [−0.005, +0.010] |
+| layer2 | −0.077 [−0.214, +0.060] | −0.083 [−0.215, +0.049] | −0.073 [−0.229, +0.084] | −0.076 [−0.237, +0.086] | +0.003 [−0.002, +0.008] |
+| layer1 | −0.048 [−0.127, +0.030] | −0.044 [−0.129, +0.041] | −0.074 [−0.229, +0.082] | −0.084 [−0.247, +0.079] | +0.010 [+0.003, +0.018] |
+
+- The count falls with ε in its point estimates at every stage, under both P and G, but every interval includes zero.
+- TopK error also falls with ε in its point estimates at every stage, and every R_P and R_G interval includes zero.
+  At layer1, Δ's interval lies above zero.
+- Capped count fits (800 of 800 epochs): layer3 ε 5 standardized, seed 1002; layer1 ε 5 raw, both seeds; layer1 ε 3
+  rescaled, seed 1002 (best epoch 797).
+
+### Late-decline check and 150-epoch refits
+
+The December 5 rule, as the December 15 section applies it: refit ε = 0 and ε = 5 for 150 epochs if their k = 16
+declines over epochs 41 to 50 differ by more than the seed spread, and the direction could move the interval across
+zero (`stage_late_decline.py`). Both conditions held at every stage, so both endpoints were refit in both conditions,
+seeds 1001 and 1002, k = 16 (`stage_refit.py`, code at ac7c15c). Each refit's epoch-50 error and first 50 epoch losses
+equal the original fit's bit for bit (24 of 24).
+
+| stage | condition | check: (ε 0 − ε 5 decline) / seed spread | check's direction | ε 0 fall, 50→150 | ε 5 fall, 50→150 | ε 5 / ε 0, epoch 50 | ε 5 / ε 0, epoch 150 | ratio moved |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| layer3 | standardize | +3.0 | up | −2.75% | −3.27% | 0.8285 | 0.8241 | −0.0045 |
+| layer3 | rescale | +6.3 | up | −3.19% | −3.36% | 0.8122 | 0.8108 | −0.0014 |
+| layer2 | standardize | −25.6 | down | −2.81% | −4.75% | 0.5691 | 0.5577 | −0.0113 |
+| layer2 | rescale | −34.6 | down | −2.92% | −5.07% | 0.5522 | 0.5400 | −0.0122 |
+| layer1 | standardize | −35.6 | down | −3.41% | −6.22% | 0.5705 | 0.5539 | −0.0166 |
+| layer1 | rescale | −28.5 | down | −3.51% | −6.67% | 0.5171 | 0.5002 | −0.0169 |
+
+- **The 50-epoch slopes stay the readings.** The refits are reported beside them, as the rule asks and as set (b)'s
+  refits did (#72, #119).
+- **No 150-epoch slope is computed.** ε 1 and ε 3 were not refit, and putting 150-epoch endpoints beside 50-epoch
+  middle models produces a spurious result. At layer3 it gives R_P −0.033 [−0.058, −0.008]: the interval excludes
+  zero only because the 50-epoch values are divided by a longer-trained ε 0.
+- **The ratio ε 5 / ε 0 fell by 0.001 to 0.017 at every stage and in both conditions.** Longer training lowers ε 5's
+  error slightly more than ε 0's, which steepens each estimated fall a little. The sign is unchanged.
+- **At layer3 the check predicted the direction wrongly.** ε 0's loss declined more over epochs 41 to 50 (3.0 and 6.3
+  times the seed spread), so the check pointed up, toward zero. The refit went the other way: ε 5's error fell more
+  than ε 0's (−3.27% against −2.75% standardized, −3.36% against −3.19% rescaled), so the ratio dropped. At layer2
+  and layer1 the refits moved in the direction the check gave. The check's direction is a diagnostic judgment from
+  ten epochs of training loss, and layer3 shows that it can be wrong.
+
 ## Files
 
 | File | What it is |
@@ -54,11 +107,16 @@ the robustness library's default scores the best iterate; week 5 C2's methods st
 | `set_a_robustness.py` | the readouts: clean, noise and PGD-20 accuracy for the four models |
 | `set_a_robustness_resnet50.json` | every accuracy, the mean input norm, noise norms, attack settings, seeds, checkpoints' sha256, platform |
 | `set_a_robustness_resnet50.csv` / `.md` | the table above |
+| `stage_report.py`, `set_a_resnet50_<stage>_rows490000.{json,md,csv}` | each earlier stage's values and descriptive slopes, with no outcome assigned |
+| `stage_late_decline.py`, `stage_late_decline_<stage>.{json,md}` | the late-decline check per stage |
+| `stage_refit.py`, `stage_refit_<stage>.{json,md}` | the 150-epoch refits of ε 0 and ε 5 per stage |
 
 `scripts/set_a/week3_c6/set_a_measure.py` gains `--stage` (layer1–3; layer4, the default, is week 3 C6 unchanged)
 and `--topk-rows` (TopK on a fixed row sample). A sampled fit goes to `topk_<cond>_rows<n>.json` and its report to
 `set_a_<arch>_<stage>_rows<n>.*`, so it never replaces, or is skipped because of, an every-row fit at the same stage;
-`--report` takes the same `--topk-rows` value.
+`--report` takes the same `--topk-rows` value. The earlier stages' reports come from `stage_report.py` in this folder
+(`--stage layer3 --topk-rows 490000`), which reads the same records and assigns no outcome.
+`set_a_measure.py` itself stays as it is on main, since the full-ε execution code is pinned on its hash (#104).
 
 ## Running it
 
