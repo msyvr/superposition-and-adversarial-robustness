@@ -362,9 +362,6 @@ def report(a, hub: Hub) -> None:
         for k in ("8", "16", "32"):
             values[f"topk_{c}_k{k}"] = [rec[e][f"topk_{c}"]["error"][k] for e in eps]
 
-    # The December 15 section registers no direction at the earlier stages: their slopes are descriptions, so no
-    # within-series outcome is assigned there (layer4, C6, and the l-inf series keep theirs).
-    described = stage != "layer4"
     outcomes = {}
     for name, p_key, g_key, sign_key in (("count", "count_raw", "count_rescale", "count"),
                                          ("topk", "topk_standardize_k16", "topk_rescale_k16", "topk")):
@@ -372,17 +369,13 @@ def report(a, hub: Hub) -> None:
             r = decision.activation_outcome(values[p_key], values[g_key], eps, decision.PUBLISHED_SIGN[sign_key],
                                             norms)
             outcomes[name] = {"p": p_key, "g": g_key, "r_p": vars(r.r_p), "r_g": vars(r.r_g),
-                              "delta": vars(r.delta), "norm_ratio": r.norm_ratio}
-            if not described:
-                outcomes[name].update({"outcome": r.outcome, "share": r.share, "models": r.models})
+                              "delta": vars(r.delta), "norm_ratio": r.norm_ratio, "outcome": r.outcome,
+                              "share": r.share, "models": r.models}
         except decision.UncoveredOutcome as err:
             outcomes[name] = {"p": p_key, "g": g_key, "outcome": "uncovered", "reason": str(err)}
 
     summary = {"arch": a.arch, **({} if norm == "l2" else {"norm": norm, "epsilon_units": "1/255"}),
-               "stage": stage, "epsilons": eps,
-               "reading": ("a description: four models, one per epsilon; no direction is registered at this stage "
-                           "(docs/prereg.md, December 15), so no outcome is assigned" if described else
-                           "a trend: four models, one per epsilon"),
+               "stage": stage, "epsilons": eps, "reading": "a trend: four models, one per epsilon",
                **({"topk_rows": a.topk_rows} if a.topk_rows else {}),
                "clean_mean_norms": norms, "top1_accuracy": [rec[e]["stats"]["top1_accuracy"] for e in eps],
                "values": values, "outcomes": outcomes, "gpus": sorted({rec[e]["stats"]["gpu"] for e in eps})}
@@ -415,23 +408,15 @@ def report(a, hub: Hub) -> None:
         tr = " / ".join(f"{values[f'topk_rescale_k{k}'][i]:.4f}" for k in ("8", "16", "32"))
         lines.append(f"| {e} | {summary['top1_accuracy'][i]:.2f} | {norms[i]:.4f} | {values['count_raw'][i]:.2f} | "
                      f"{values['count_rescale'][i]:.2f} | {values['count_standardize'][i]:.2f} | {ts} | {tr} |")
-    if described:
-        lines += ["", "## decision.py slopes (four models and no seeds: descriptions)", "",
-                  ("No direction is registered at this stage (docs/prereg.md, December 15), so these slopes describe "
-                   "the series; they are not within-series outcomes."), "",
-                  "| measure | P | G | R_P | R_G | Δ | norm ratio |",
-                  "| --- | --- | --- | --- | --- | --- | --- |"]
-    else:
-        lines += ["", "## decision.py (four models and no seeds: read as a trend)", "",
-                  "| measure | P | G | R_P | R_G | Δ | norm ratio | outcome |",
-                  "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+    lines += ["", "## decision.py (four models and no seeds: read as a trend)", "",
+              "| measure | P | G | R_P | R_G | Δ | norm ratio | outcome |",
+              "| --- | --- | --- | --- | --- | --- | --- | --- |"]
     for measure, o in outcomes.items():   # not `name`, which names the report's files
-        if o.get("outcome") == "uncovered":
+        if o["outcome"] == "uncovered":
             lines.append(f"| {measure} | {o['p']} | {o['g']} | | | | | uncovered: {o['reason']} |")
         else:
-            row = (f"| {measure} | {o['p']} | {o['g']} | {iv(o['r_p'])} | {iv(o['r_g'])} | {iv(o['delta'])} | "
-                   f"{o['norm_ratio']:.4f} |")
-            lines.append(row if described else f"{row} {o['outcome']} (trend) |")
+            lines.append(f"| {measure} | {o['p']} | {o['g']} | {iv(o['r_p'])} | {iv(o['r_g'])} | {iv(o['delta'])} | "
+                         f"{o['norm_ratio']:.4f} | {o['outcome']} (trend) |")
     lines += ["", f"GPU: {', '.join(summary['gpus'])}. Two seeds per value (config.toml [seeds] autoencoder s1, s2)."]
     (out / f"{name}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))

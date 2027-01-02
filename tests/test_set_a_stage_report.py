@@ -1,5 +1,6 @@
-"""Set (a)'s report: the earlier stages carry descriptive slopes and no within-series outcome (docs/prereg.md,
-December 15: no direction is registered there); layer4 (C6) keeps its outcome. Fabricated records; no Hub, no GPU."""
+"""Set (a)'s earlier-stage report (scripts/set_a/week5_c3/stage_report.py): descriptive slopes and no within-series
+outcome (docs/prereg.md, December 15: no direction is registered there). Layer4 (C6) keeps set_a_measure.py's report
+and its outcome. Fabricated records; no Hub, no GPU."""
 
 import importlib.util
 import json
@@ -11,10 +12,17 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts" / "set_a" / "week3_c6"))
-_spec = importlib.util.spec_from_file_location("set_a_measure_report_test",
-                                               ROOT / "scripts" / "set_a" / "week3_c6" / "set_a_measure.py")
-sam = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(sam)
+
+
+def _load(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+sam = _load("set_a_measure_report_test", ROOT / "scripts" / "set_a" / "week3_c6" / "set_a_measure.py")
+stage_report = _load("stage_report_test", ROOT / "scripts" / "set_a" / "week5_c3" / "stage_report.py")
 
 
 class FakeHub:
@@ -38,8 +46,8 @@ class FakeHub:
 
 @pytest.mark.parametrize("stage", ["layer3", "layer2", "layer1"])
 def test_earlier_stage_reports_describe_slopes_without_outcomes(stage, tmp_path, capsys):
-    a = types.SimpleNamespace(arch="resnet50", stage=stage, topk_rows=490000, out=tmp_path, norm="l2")
-    sam.report(a, FakeHub(stage, 490000))
+    a = types.SimpleNamespace(arch="resnet50", stage=stage, topk_rows=490000, out=tmp_path)
+    stage_report.report(a, FakeHub(stage, 490000))
     name = f"set_a_resnet50_{stage}_rows490000"
     summary = json.loads((tmp_path / f"{name}.json").read_text(encoding="utf-8"))
     assert summary["reading"].startswith("a description")
@@ -58,3 +66,9 @@ def test_layer4_keeps_its_outcome(tmp_path, capsys):
     assert summary["reading"] == "a trend: four models, one per epsilon"
     assert all("outcome" in o for o in summary["outcomes"].values())
     assert "| outcome |" in (tmp_path / "set_a_c6_resnet50.md").read_text(encoding="utf-8")
+
+
+def test_stage_report_refuses_layer4(tmp_path):
+    a = types.SimpleNamespace(arch="resnet50", stage="layer4", topk_rows=None, out=tmp_path)
+    with pytest.raises(ValueError):
+        stage_report.report(a, FakeHub("layer4", None))

@@ -107,14 +107,16 @@ equal the original fit's bit for bit (24 of 24).
 | `set_a_robustness.py` | the readouts: clean, noise and PGD-20 accuracy for the four models |
 | `set_a_robustness_resnet50.json` | every accuracy, the mean input norm, noise norms, attack settings, seeds, checkpoints' sha256, platform |
 | `set_a_robustness_resnet50.csv` / `.md` | the table above |
-| `set_a_resnet50_<stage>_rows490000.{json,md,csv}` | each earlier stage's values and descriptive slopes (`set_a_measure.py --report`) |
+| `stage_report.py`, `set_a_resnet50_<stage>_rows490000.{json,md,csv}` | each earlier stage's values and descriptive slopes, with no outcome assigned |
 | `stage_late_decline.py`, `stage_late_decline_<stage>.{json,md}` | the late-decline check per stage |
 | `stage_refit.py`, `stage_refit_<stage>.{json,md}` | the 150-epoch refits of ε 0 and ε 5 per stage |
 
 `scripts/set_a/week3_c6/set_a_measure.py` gains `--stage` (layer1–3; layer4, the default, is week 3 C6 unchanged)
 and `--topk-rows` (TopK on a fixed row sample). A sampled fit goes to `topk_<cond>_rows<n>.json` and its report to
 `set_a_<arch>_<stage>_rows<n>.*`, so it never replaces, or is skipped because of, an every-row fit at the same stage;
-`--report` takes the same `--topk-rows` value.
+`--report` takes the same `--topk-rows` value. The earlier stages' reports come from `stage_report.py` in this folder
+(`--stage layer3 --topk-rows 490000`), which reads the same records and assigns no outcome.
+`set_a_measure.py` itself stays as it is on main, since the full-ε execution code is pinned on its hash (#104).
 
 ## Running it
 
