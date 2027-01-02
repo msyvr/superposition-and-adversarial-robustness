@@ -1,0 +1,129 @@
+{
+  "protocol": "docs/prereg.md, December 5, X6",
+  "pair": {
+    "CL": {
+      "file": "cifar100-simclr-e200-3a7937mb-ep=199.ckpt",
+      "sha256": "3c063c14b9dfc870ff7cdcebb81b7e92a2da3f4aa0095da65b7fd0560276fcaa",
+      "bytes": 102467009
+    },
+    "NCL": {
+      "file": "cifar100-simclr-e200-gelu_relu-jt2gegkm-ep=199.ckpt",
+      "sha256": "f3c72e63d2a4971dc3ca8fa685e55890dc903bd9c64b52675ab80cb6d05e37ea",
+      "bytes": 102467009
+    }
+  },
+  "extraction": {
+    "status": "FEATURES_EXTRACTED_NOT_MEASURED",
+    "started_utc": "2026-12-20T21:06:03.391897+00:00",
+    "torch": "2.6.0+cu124",
+    "cuda_runtime": "12.4",
+    "device": "cuda:0",
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "TF32": false,
+    "batch_size": 256,
+    "workers": 0,
+    "shuffle": false,
+    "dataset_split": "CIFAR100 TRAIN only; original held-out sample",
+    "sample_order_sha256": "191c6c362b680369cbb8c34dc31340dde02489f2378bb92408fa06d1d10ee30e",
+    "feature_recipe_sha256": "614a328c1231ed3cf953468cb02d729c23a31d081f04957c31442f487700ad5e",
+    "runner_sha256": "e1b3d02ed6aa401c348aff85ed06a661840d71289161221131e13d2294b46128",
+    "readiness_sha256": "073ec56a061e5de1a8c7dd9882a51770fce07e5acdc43228c33f60ce4afc34c5",
+    "dataset_pins_sha256": "3af216eab1c57e6b4b59f0ddd77316eca30f91fb7f6e4fc17887e62ba72416f8",
+    "predecessor_release_only": true,
+    "models": {
+      "CL": {
+        "checkpoint_sha256": "3c063c14b9dfc870ff7cdcebb81b7e92a2da3f4aa0095da65b7fd0560276fcaa",
+        "features_sha256": "4a6f944b6b7ad10919bedd4d1070bbd58924fe0ae8c2f8f48b57721d3737d76a",
+        "shape": [
+          5000,
+          256,
+          1
+        ]
+      },
+      "NCL": {
+        "checkpoint_sha256": "f3c72e63d2a4971dc3ca8fa685e55890dc903bd9c64b52675ab80cb6d05e37ea",
+        "features_sha256": "422edb485104235c00033e6769f6bbafc3c2f59fb52c39b5ca43d1b1b82858ed",
+        "shape": [
+          5000,
+          256,
+          1
+        ]
+      }
+    },
+    "SAE_fits": 0,
+    "completed_utc": "2026-12-20T21:06:07.494391+00:00"
+  },
+  "runtime": [
+    "NVIDIA H100 80GB HBM3",
+    "2.6.0+cu124",
+    "0.21.0+cu124"
+  ],
+  "source_manifest": "18f41db50e098125971e18289d3e097653739914db37ba725c7575ce4fa130e5",
+  "packet": "5a981975f85425064f91645d1ecdc633b759a0c06055b1bef7aeb4edb6fbb761",
+  "original_packet": "cea7d52fb57dcf96eeb85359c4ab5561799e9e586e8fb0a2fc5ec545acee49d4",
+  "config": {
+    "sample_rows": 5000,
+    "channels": 256,
+    "seeds": [
+      1001,
+      1002
+    ],
+    "conditions": [
+      "raw",
+      "rescale",
+      "standardize"
+    ],
+    "k_values": [
+      8,
+      16,
+      32
+    ],
+    "primary_k": 16,
+    "count_dictionary_size": 1024,
+    "count": {
+      "l1_lambda": 0.1,
+      "expansion": 4.0,
+      "learning_rate": 0.001,
+      "batch_size": 128,
+      "max_epochs": 800,
+      "patience": 50,
+      "n_fit_rows": 10000
+    },
+    "topk": {
+      "expansion": 8,
+      "batch_size": 4096,
+      "learning_rate": 0.0005,
+      "max_epochs": 50,
+      "tolerance": 0.01,
+      "aux_k": 512,
+      "aux_coefficient": 1.0,
+      "stop_early": false
+    }
+  },
+  "CL_reference_mean_norm": 5.451734035791601,
+  "source_hashes": {
+    "count": "e9d6b2b6e4c85deeb633139325743b3a2e318cbe617b0aabdb574e414ee1b625",
+    "topk": "ec04a052001f1d99d344b3ee1aa2df0ca4eb651a61e2a05f7773fd50e1caf7a8"
+  },
+  "records": {
+    "NCL_standardize_count_seed1002.json": "35746e3a7a1aed9bca3a0a6af73ad7ae8217dd975404e3b420d7d177b89065b5",
+    "NCL_standardize_count_seed1001.json": "33daab17b0030c2673d08f116b5b7777bf206d9282ea1d9be21225f2e122e5a6",
+    "CL_standardize_count_seed1001.json": "26343a8549af672d18eae956ef9a10582463c4294d03dba7eb836017c3cca766",
+    "NCL_rescale_count_seed1002.json": "9ed3954a918baf71cfdfa763af2d3325b6e5f67fff23728e420509bcc192970f",
+    "completed.json": "eed762a733904b980492c7892f0b713ec5564574312528c4198da706c5f8231b",
+    "CL_rescale_count_seed1002.json": "4526deca1eca3a54350a33961466e462381f05ac745167cfd906906be1cb1f5d",
+    "CL_standardize_topk.json": "7be5de47936d1fd543372d49220e32896e9e4074ec30230013d753f8d38d10d2",
+    "NCL_rescale_topk.json": "df7125cdaed651fe6e145d98a89d0b6573a02edf7e1c05e497b1eb29f1c717c8",
+    "CL_standardize_count_seed1002.json": "374d167fcd6b079ce8e19b17aa0ec1b90549bc13eb32c8222a988f171ad3d867",
+    "CL_raw_topk.json": "338c4ded789ef0c8484e7e79b84c5d8d04ec193ab759bffb96d8fe2cbb15726b",
+    "CL_raw_count_seed1001.json": "fa8e2e71d643ba2248fe2f25d785eb744e0e016716fa3fd8f0087875d8c29c19",
+    "NCL_standardize_topk.json": "26bfbcaed116d15794fbb48a9a84f96e52ce7e1b879bb94e6062355c2846f8b9",
+    "CL_raw_count_seed1002.json": "9451f51e246fe017ce55e6c6f6be77890c6fbf9023dcd6e97d1a5e23eba28646",
+    "NCL_raw_count_seed1002.json": "81d3a3f0fdb68b3e07d607ef2abaeefbbd986d1c5692d6b789804ef1463d5ea1",
+    "NCL_rescale_count_seed1001.json": "8a68e9662dd6f62865bb12b53093c91d6e1e62d5caaff07cbb4900462d006a81",
+    "NCL_raw_topk.json": "b6d9af6158c6a0f88727f7f02c36c533e17d0c9937997349d9e350ddb58d7171",
+    "CL_rescale_count_seed1001.json": "abb5e5e8d2f22844540eb85bcce0cec01e990a52de8b6501a7fb5267358b81a4",
+    "NCL_raw_count_seed1001.json": "7d5180ab5657b15af875bafa3bc76e9f324d883f86f511d110a77a52e92ba878",
+    "CL_rescale_topk.json": "1dd75b90d2a91c31120ea087244834b2f435d42eac799184c433636420a4755e"
+  }
+}

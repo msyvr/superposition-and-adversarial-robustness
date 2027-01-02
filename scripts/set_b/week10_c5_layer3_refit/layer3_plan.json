@@ -1,0 +1,283 @@
+{
+  "status": "PROPOSED_ONLY_WAIT_FOR_MERGED_PR_110",
+  "report": "9e6ed627c267fddff1c23891e9e8827d0e204d25",
+  "source_revision": "ce300d2851e4c0df193c7ae2fda400e0a78006b8",
+  "stage": "layer3.1",
+  "k": 16,
+  "images_fingerprint": "a903dedb0eb5cfd3",
+  "rows": 640000,
+  "tf32": false,
+  "gpu": "NVIDIA A100 80GB PCIe",
+  "torch": "2.6.0+cu124",
+  "epochs": 150,
+  "compare_epochs": [
+    50,
+    150
+  ],
+  "fits": {
+    "t4/eps_0.0/run_0/standardize/seed_1001": {
+      "source_record": {
+        "path": "week4_c1/t4_ref/t4/eps_0.0/run_0/layer3.1/topk_standardize.json",
+        "sha256": "7d2b22821535d836ccc1ae796ff150f3cc767c5556bdb65d85c9bf9fe6e7ffd3"
+      },
+      "model": "week2_c1/cifar10_resnet18/batch128/eps_0.0/run_0/model.pt",
+      "reference_norm": null,
+      "original_50_error": 0.09697245456100406,
+      "condition": "standardize",
+      "seed": 1001
+    },
+    "t4/eps_0.0/run_0/standardize/seed_1002": {
+      "source_record": {
+        "path": "week4_c1/t4_ref/t4/eps_0.0/run_0/layer3.1/topk_standardize.json",
+        "sha256": "7d2b22821535d836ccc1ae796ff150f3cc767c5556bdb65d85c9bf9fe6e7ffd3"
+      },
+      "model": "week2_c1/cifar10_resnet18/batch128/eps_0.0/run_0/model.pt",
+      "reference_norm": null,
+      "original_50_error": 0.09704968230200485,
+      "condition": "standardize",
+      "seed": 1002
+    },
+    "t4/eps_0.0/run_0/rescale/seed_1001": {
+      "source_record": {
+        "path": "week4_c1/t4_ref/t4/eps_0.0/run_0/layer3.1/topk_rescale.json",
+        "sha256": "ba652a47d1a6fafe0aa69d3e9c8a867502fbfeb9ca204aa7e28d927b30cd722f"
+      },
+      "model": "week2_c1/cifar10_resnet18/batch128/eps_0.0/run_0/model.pt",
+      "reference_norm": 0.8007275528861758,
+      "original_50_error": 0.09778980148480146,
+      "condition": "rescale",
+      "seed": 1001
+    },
+    "t4/eps_0.0/run_0/rescale/seed_1002": {
+      "source_record": {
+        "path": "week4_c1/t4_ref/t4/eps_0.0/run_0/layer3.1/topk_rescale.json",
+        "sha256": "ba652a47d1a6fafe0aa69d3e9c8a867502fbfeb9ca204aa7e28d927b30cd722f"
+      },
+      "model": "week2_c1/cifar10_resnet18/batch128/eps_0.0/run_0/model.pt",
+      "reference_norm": 0.8007275528861758,
+      "original_50_error": 0.09775551381109647,
+      "condition": "rescale",
+      "seed": 1002
+    },
+    "t4/eps_0.0/run_1/standardize/seed_1001": {
+      "source_record": {
+        "path": "week4_c1/t4_ref/t4/eps_0.0/run_1/layer3.1/topk_standardize.json",
+        "sha256": "8cbecfc0af85c3adbd1102f34e7a99e04629821eb1a24e988b231d1a18b71bb5"
+      },
+      "model": "week2_c1/cifar10_resnet18/batch128/eps_0.0/run_1/model.pt",
+      "reference_norm": null,
+      "original_50_error": 0.09747651431160831,
+      "condition": "standardize",
+      "seed": 1001
+    },
+    "t4/eps_0.0/run_1/standardize/seed_1002": {
+      "source_record": {
+        "path": "week4_c1/t4_ref/t4/eps_0.0/run_1/layer3.1/topk_standardize.json",
+        "sha256": "8cbecfc0af85c3adbd1102f34e7a99e04629821eb1a24e988b231d1a18b71bb5"
+      },
+      "model": "week2_c1/cifar10_resnet18/batch128/eps_0.0/run_1/model.pt",
+      "reference_norm": null,
+      "original_50_error": 0.09782244336575437,
+      "condition": "standardize",
+      "seed": 1002
+    },
+    "t4/eps_0.0/run_1/rescale/seed_1001": {
+      "source_record": {
+        "path": "week4_c1/t4_ref/t4/eps_0.0/run_1/layer3.1/topk_rescale.json",
+        "sha256": "c9fb53d38efd26d49ffb4c9bbb171046e5706c209b87feb3298a3d21c9c2ec43"
+      },
+      "model": "week2_c1/cifar10_resnet18/batch128/eps_0.0/run_1/model.pt",
+      "reference_norm": 0.8007275528861758,
+      "original_50_error": 0.09663007030869615,
+      "condition": "rescale",
+      "seed": 1001
+    },
+    "t4/eps_0.0/run_1/rescale/seed_1002": {
+      "source_record": {
+        "path": "week4_c1/t4_ref/t4/eps_0.0/run_1/layer3.1/topk_rescale.json",
+        "sha256": "c9fb53d38efd26d49ffb4c9bbb171046e5706c209b87feb3298a3d21c9c2ec43"
+      },
+      "model": "week2_c1/cifar10_resnet18/batch128/eps_0.0/run_1/model.pt",
+      "reference_norm": 0.8007275528861758,
+      "original_50_error": 0.09703094435254364,
+      "condition": "rescale",
+      "seed": 1002
+    },
+    "t4/eps_0.0/run_2/standardize/seed_1001": {
+      "source_record": {
+        "path": "week4_c1/t4_ref/t4/eps_0.0/run_2/layer3.1/topk_standardize.json",
+        "sha256": "2298d0ab2503348b39768e5f3ebee1551550b7246ce6ec251d124e9525ca4753"
+      },
+      "model": "week2_c1/cifar10_resnet18/batch128/eps_0.0/run_2/model.pt",
+      "reference_norm": null,
+      "original_50_error": 0.09403318952111461,
+      "condition": "standardize",
+      "seed": 1001
+    },
+    "t4/eps_0.0/run_2/standardize/seed_1002": {
+      "source_record": {
+        "path": "week4_c1/t4_ref/t4/eps_0.0/run_2/layer3.1/topk_standardize.json",
+        "sha256": "2298d0ab2503348b39768e5f3ebee1551550b7246ce6ec251d124e9525ca4753"
+      },
+      "model": "week2_c1/cifar10_resnet18/batch128/eps_0.0/run_2/model.pt",
+      "reference_norm": null,
+      "original_50_error": 0.09398669703853937,
+      "condition": "standardize",
+      "seed": 1002
+    },
+    "t4/eps_0.0/run_2/rescale/seed_1001": {
+      "source_record": {
+        "path": "week4_c1/t4_ref/t4/eps_0.0/run_2/layer3.1/topk_rescale.json",
+        "sha256": "43c4d75dabbe6c8e0929848b50044daa0cdc1047dfb5e82a1e27c8e5b822de8f"
+      },
+      "model": "week2_c1/cifar10_resnet18/batch128/eps_0.0/run_2/model.pt",
+      "reference_norm": 0.8007275528861758,
+      "original_50_error": 0.09456903171753746,
+      "condition": "rescale",
+      "seed": 1001
+    },
+    "t4/eps_0.0/run_2/rescale/seed_1002": {
+      "source_record": {
+        "path": "week4_c1/t4_ref/t4/eps_0.0/run_2/layer3.1/topk_rescale.json",
+        "sha256": "43c4d75dabbe6c8e0929848b50044daa0cdc1047dfb5e82a1e27c8e5b822de8f"
+      },
+      "model": "week2_c1/cifar10_resnet18/batch128/eps_0.0/run_2/model.pt",
+      "reference_norm": 0.8007275528861758,
+      "original_50_error": 0.09529516370884505,
+      "condition": "rescale",
+      "seed": 1002
+    },
+    "adversarial/eps_0.03/run_0/standardize/seed_1001": {
+      "source_record": {
+        "path": "week4_c1/t4_ref/adversarial/eps_0.03/run_0/layer3.1/topk_standardize.json",
+        "sha256": "f7a8470a7e5a378d0c696d2b5253e4fad35886fef95dd6b666832f09faabb612"
+      },
+      "model": "set_b/cifar10_resnet18/batch128/eps_0.03/run_0/model.pt",
+      "reference_norm": null,
+      "original_50_error": 0.12593161654787965,
+      "condition": "standardize",
+      "seed": 1001
+    },
+    "adversarial/eps_0.03/run_0/standardize/seed_1002": {
+      "source_record": {
+        "path": "week4_c1/t4_ref/adversarial/eps_0.03/run_0/layer3.1/topk_standardize.json",
+        "sha256": "f7a8470a7e5a378d0c696d2b5253e4fad35886fef95dd6b666832f09faabb612"
+      },
+      "model": "set_b/cifar10_resnet18/batch128/eps_0.03/run_0/model.pt",
+      "reference_norm": null,
+      "original_50_error": 0.1257796543840728,
+      "condition": "standardize",
+      "seed": 1002
+    },
+    "adversarial/eps_0.03/run_0/rescale/seed_1001": {
+      "source_record": {
+        "path": "week4_c1/t4_ref/adversarial/eps_0.03/run_0/layer3.1/topk_rescale.json",
+        "sha256": "578d5da82ac9fbc6412443ffa87c0920a4ce725c3b20d3b708a6b99ebe900fff"
+      },
+      "model": "set_b/cifar10_resnet18/batch128/eps_0.03/run_0/model.pt",
+      "reference_norm": 0.8007275528861758,
+      "original_50_error": 0.1252155603695629,
+      "condition": "rescale",
+      "seed": 1001
+    },
+    "adversarial/eps_0.03/run_0/rescale/seed_1002": {
+      "source_record": {
+        "path": "week4_c1/t4_ref/adversarial/eps_0.03/run_0/layer3.1/topk_rescale.json",
+        "sha256": "578d5da82ac9fbc6412443ffa87c0920a4ce725c3b20d3b708a6b99ebe900fff"
+      },
+      "model": "set_b/cifar10_resnet18/batch128/eps_0.03/run_0/model.pt",
+      "reference_norm": 0.8007275528861758,
+      "original_50_error": 0.12518772708059495,
+      "condition": "rescale",
+      "seed": 1002
+    },
+    "adversarial/eps_0.03/run_1/standardize/seed_1001": {
+      "source_record": {
+        "path": "week4_c1/t4_ref/adversarial/eps_0.03/run_1/layer3.1/topk_standardize.json",
+        "sha256": "dcc7aac13e04140d5877682e92e4aa9d13f819573a7f48260d3aee93a5ef6dc1"
+      },
+      "model": "set_b/cifar10_resnet18/batch128/eps_0.03/run_1/model.pt",
+      "reference_norm": null,
+      "original_50_error": 0.12508045540932297,
+      "condition": "standardize",
+      "seed": 1001
+    },
+    "adversarial/eps_0.03/run_1/standardize/seed_1002": {
+      "source_record": {
+        "path": "week4_c1/t4_ref/adversarial/eps_0.03/run_1/layer3.1/topk_standardize.json",
+        "sha256": "dcc7aac13e04140d5877682e92e4aa9d13f819573a7f48260d3aee93a5ef6dc1"
+      },
+      "model": "set_b/cifar10_resnet18/batch128/eps_0.03/run_1/model.pt",
+      "reference_norm": null,
+      "original_50_error": 0.12495436285491807,
+      "condition": "standardize",
+      "seed": 1002
+    },
+    "adversarial/eps_0.03/run_1/rescale/seed_1001": {
+      "source_record": {
+        "path": "week4_c1/t4_ref/adversarial/eps_0.03/run_1/layer3.1/topk_rescale.json",
+        "sha256": "811a59dd9124b7f1316c02d3078bdffb0e69716c5c5d528baf978c45c0b2b83d"
+      },
+      "model": "set_b/cifar10_resnet18/batch128/eps_0.03/run_1/model.pt",
+      "reference_norm": 0.8007275528861758,
+      "original_50_error": 0.12475647141639026,
+      "condition": "rescale",
+      "seed": 1001
+    },
+    "adversarial/eps_0.03/run_1/rescale/seed_1002": {
+      "source_record": {
+        "path": "week4_c1/t4_ref/adversarial/eps_0.03/run_1/layer3.1/topk_rescale.json",
+        "sha256": "811a59dd9124b7f1316c02d3078bdffb0e69716c5c5d528baf978c45c0b2b83d"
+      },
+      "model": "set_b/cifar10_resnet18/batch128/eps_0.03/run_1/model.pt",
+      "reference_norm": 0.8007275528861758,
+      "original_50_error": 0.12511942852033855,
+      "condition": "rescale",
+      "seed": 1002
+    },
+    "adversarial/eps_0.03/run_2/standardize/seed_1001": {
+      "source_record": {
+        "path": "week4_c1/t4_ref/adversarial/eps_0.03/run_2/layer3.1/topk_standardize.json",
+        "sha256": "edc0532c77d74992346c0166f89c0b0fecd0da3b4a1c33270c5753d8ad5fd91f"
+      },
+      "model": "set_b/cifar10_resnet18/batch128/eps_0.03/run_2/model.pt",
+      "reference_norm": null,
+      "original_50_error": 0.130934063614617,
+      "condition": "standardize",
+      "seed": 1001
+    },
+    "adversarial/eps_0.03/run_2/standardize/seed_1002": {
+      "source_record": {
+        "path": "week4_c1/t4_ref/adversarial/eps_0.03/run_2/layer3.1/topk_standardize.json",
+        "sha256": "edc0532c77d74992346c0166f89c0b0fecd0da3b4a1c33270c5753d8ad5fd91f"
+      },
+      "model": "set_b/cifar10_resnet18/batch128/eps_0.03/run_2/model.pt",
+      "reference_norm": null,
+      "original_50_error": 0.13132410353507926,
+      "condition": "standardize",
+      "seed": 1002
+    },
+    "adversarial/eps_0.03/run_2/rescale/seed_1001": {
+      "source_record": {
+        "path": "week4_c1/t4_ref/adversarial/eps_0.03/run_2/layer3.1/topk_rescale.json",
+        "sha256": "f49bffe710ce1a05665ca66c23378baf0bca10d4dd3f46427dc64fe6d2b3a79f"
+      },
+      "model": "set_b/cifar10_resnet18/batch128/eps_0.03/run_2/model.pt",
+      "reference_norm": 0.8007275528861758,
+      "original_50_error": 0.13245475496471665,
+      "condition": "rescale",
+      "seed": 1001
+    },
+    "adversarial/eps_0.03/run_2/rescale/seed_1002": {
+      "source_record": {
+        "path": "week4_c1/t4_ref/adversarial/eps_0.03/run_2/layer3.1/topk_rescale.json",
+        "sha256": "f49bffe710ce1a05665ca66c23378baf0bca10d4dd3f46427dc64fe6d2b3a79f"
+      },
+      "model": "set_b/cifar10_resnet18/batch128/eps_0.03/run_2/model.pt",
+      "reference_norm": 0.8007275528861758,
+      "original_50_error": 0.1320586940512512,
+      "condition": "rescale",
+      "seed": 1002
+    }
+  }
+}

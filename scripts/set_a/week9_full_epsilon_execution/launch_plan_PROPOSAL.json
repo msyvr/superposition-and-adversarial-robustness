@@ -1,0 +1,553 @@
+{
+  "status": "PROPOSED_PLAN_NOT_AUTHORIZATION",
+  "models": [
+    {
+      "checkpoint": {
+        "architecture": "resnet18",
+        "norm": "l2",
+        "epsilon_file_label": "0",
+        "file": "resnet18_l2_eps0.ckpt",
+        "sha256": "d762c58693a2ecaf93160060bb2c32493598540a08852fb3068e95e88f032623",
+        "size_bytes": 93613210
+      },
+      "directory": "set_a_full_eps/l2/resnet18/eps_0/layer4",
+      "reference_path": "set_a_full_eps/l2/resnet18/eps_0/layer4/stats.json",
+      "epsilon_pixel_fraction": "0",
+      "files": [
+        "set_a_full_eps/l2/resnet18/eps_0/layer4/stats.json",
+        "set_a_full_eps/l2/resnet18/eps_0/layer4/count_raw.json",
+        "set_a_full_eps/l2/resnet18/eps_0/layer4/count_rescale.json",
+        "set_a_full_eps/l2/resnet18/eps_0/layer4/count_standardize.json",
+        "set_a_full_eps/l2/resnet18/eps_0/layer4/topk_standardize.json",
+        "set_a_full_eps/l2/resnet18/eps_0/layer4/topk_rescale.json"
+      ]
+    },
+    {
+      "checkpoint": {
+        "architecture": "resnet18",
+        "norm": "l2",
+        "epsilon_file_label": "0.01",
+        "file": "resnet18_l2_eps0.01.ckpt",
+        "sha256": "629a82377947785e5481eeaf4e22e3ca59a2eedeb4e385730ee2392b2678407d",
+        "size_bytes": 93613210
+      },
+      "directory": "set_a_full_eps/l2/resnet18/eps_0.01/layer4",
+      "reference_path": "set_a_full_eps/l2/resnet18/eps_0/layer4/stats.json",
+      "epsilon_pixel_fraction": "1/100",
+      "files": [
+        "set_a_full_eps/l2/resnet18/eps_0.01/layer4/stats.json",
+        "set_a_full_eps/l2/resnet18/eps_0.01/layer4/count_raw.json",
+        "set_a_full_eps/l2/resnet18/eps_0.01/layer4/count_rescale.json",
+        "set_a_full_eps/l2/resnet18/eps_0.01/layer4/count_standardize.json",
+        "set_a_full_eps/l2/resnet18/eps_0.01/layer4/topk_standardize.json",
+        "set_a_full_eps/l2/resnet18/eps_0.01/layer4/topk_rescale.json"
+      ]
+    },
+    {
+      "checkpoint": {
+        "architecture": "resnet18",
+        "norm": "l2",
+        "epsilon_file_label": "0.03",
+        "file": "resnet18_l2_eps0.03.ckpt",
+        "sha256": "599f757516a67d716dcc5bbeab54a70db431f7fdc6c4b04617af6e8cb4b27e86",
+        "size_bytes": 93613210
+      },
+      "directory": "set_a_full_eps/l2/resnet18/eps_0.03/layer4",
+      "reference_path": "set_a_full_eps/l2/resnet18/eps_0/layer4/stats.json",
+      "epsilon_pixel_fraction": "3/100",
+      "files": [
+        "set_a_full_eps/l2/resnet18/eps_0.03/layer4/stats.json",
+        "set_a_full_eps/l2/resnet18/eps_0.03/layer4/count_raw.json",
+        "set_a_full_eps/l2/resnet18/eps_0.03/layer4/count_rescale.json",
+        "set_a_full_eps/l2/resnet18/eps_0.03/layer4/count_standardize.json",
+        "set_a_full_eps/l2/resnet18/eps_0.03/layer4/topk_standardize.json",
+        "set_a_full_eps/l2/resnet18/eps_0.03/layer4/topk_rescale.json"
+      ]
+    },
+    {
+      "checkpoint": {
+        "architecture": "resnet18",
+        "norm": "l2",
+        "epsilon_file_label": "0.05",
+        "file": "resnet18_l2_eps0.05.ckpt",
+        "sha256": "00912b1aa6d60cf7536b52762ed702e0b9cae822187200f42fe4f6a678771bed",
+        "size_bytes": 93613210
+      },
+      "directory": "set_a_full_eps/l2/resnet18/eps_0.05/layer4",
+      "reference_path": "set_a_full_eps/l2/resnet18/eps_0/layer4/stats.json",
+      "epsilon_pixel_fraction": "1/20",
+      "files": [
+        "set_a_full_eps/l2/resnet18/eps_0.05/layer4/stats.json",
+        "set_a_full_eps/l2/resnet18/eps_0.05/layer4/count_raw.json",
+        "set_a_full_eps/l2/resnet18/eps_0.05/layer4/count_rescale.json",
+        "set_a_full_eps/l2/resnet18/eps_0.05/layer4/count_standardize.json",
+        "set_a_full_eps/l2/resnet18/eps_0.05/layer4/topk_standardize.json",
+        "set_a_full_eps/l2/resnet18/eps_0.05/layer4/topk_rescale.json"
+      ]
+    },
+    {
+      "checkpoint": {
+        "architecture": "resnet18",
+        "norm": "l2",
+        "epsilon_file_label": "0.1",
+        "file": "resnet18_l2_eps0.1.ckpt",
+        "sha256": "2477188559680d096a4eccf5bc7610317cab4b46a97094072d38a29a11bfa8fc",
+        "size_bytes": 93613210
+      },
+      "directory": "set_a_full_eps/l2/resnet18/eps_0.1/layer4",
+      "reference_path": "set_a_full_eps/l2/resnet18/eps_0/layer4/stats.json",
+      "epsilon_pixel_fraction": "1/10",
+      "files": [
+        "set_a_full_eps/l2/resnet18/eps_0.1/layer4/stats.json",
+        "set_a_full_eps/l2/resnet18/eps_0.1/layer4/count_raw.json",
+        "set_a_full_eps/l2/resnet18/eps_0.1/layer4/count_rescale.json",
+        "set_a_full_eps/l2/resnet18/eps_0.1/layer4/count_standardize.json",
+        "set_a_full_eps/l2/resnet18/eps_0.1/layer4/topk_standardize.json",
+        "set_a_full_eps/l2/resnet18/eps_0.1/layer4/topk_rescale.json"
+      ]
+    },
+    {
+      "checkpoint": {
+        "architecture": "resnet18",
+        "norm": "l2",
+        "epsilon_file_label": "0.25",
+        "file": "resnet18_l2_eps0.25.ckpt",
+        "sha256": "2bed566c554755a0f6f82ddbe83c707d259801308f966e787bcd287f969c7911",
+        "size_bytes": 93613210
+      },
+      "directory": "set_a_full_eps/l2/resnet18/eps_0.25/layer4",
+      "reference_path": "set_a_full_eps/l2/resnet18/eps_0/layer4/stats.json",
+      "epsilon_pixel_fraction": "1/4",
+      "files": [
+        "set_a_full_eps/l2/resnet18/eps_0.25/layer4/stats.json",
+        "set_a_full_eps/l2/resnet18/eps_0.25/layer4/count_raw.json",
+        "set_a_full_eps/l2/resnet18/eps_0.25/layer4/count_rescale.json",
+        "set_a_full_eps/l2/resnet18/eps_0.25/layer4/count_standardize.json",
+        "set_a_full_eps/l2/resnet18/eps_0.25/layer4/topk_standardize.json",
+        "set_a_full_eps/l2/resnet18/eps_0.25/layer4/topk_rescale.json"
+      ]
+    },
+    {
+      "checkpoint": {
+        "architecture": "resnet18",
+        "norm": "l2",
+        "epsilon_file_label": "0.5",
+        "file": "resnet18_l2_eps0.5.ckpt",
+        "sha256": "69a10462280f266ab855547fde0649ac909f06174ed8df83b8bf2ea0f6fc8150",
+        "size_bytes": 93613210
+      },
+      "directory": "set_a_full_eps/l2/resnet18/eps_0.5/layer4",
+      "reference_path": "set_a_full_eps/l2/resnet18/eps_0/layer4/stats.json",
+      "epsilon_pixel_fraction": "1/2",
+      "files": [
+        "set_a_full_eps/l2/resnet18/eps_0.5/layer4/stats.json",
+        "set_a_full_eps/l2/resnet18/eps_0.5/layer4/count_raw.json",
+        "set_a_full_eps/l2/resnet18/eps_0.5/layer4/count_rescale.json",
+        "set_a_full_eps/l2/resnet18/eps_0.5/layer4/count_standardize.json",
+        "set_a_full_eps/l2/resnet18/eps_0.5/layer4/topk_standardize.json",
+        "set_a_full_eps/l2/resnet18/eps_0.5/layer4/topk_rescale.json"
+      ]
+    },
+    {
+      "checkpoint": {
+        "architecture": "resnet18",
+        "norm": "l2",
+        "epsilon_file_label": "1",
+        "file": "resnet18_l2_eps1.ckpt",
+        "sha256": "92e6c37af550167c7c49c77ad31aad027de4e1f47fbef57546a48ef43626ebcf",
+        "size_bytes": 93613210
+      },
+      "directory": "set_a_full_eps/l2/resnet18/eps_1/layer4",
+      "reference_path": "set_a_full_eps/l2/resnet18/eps_0/layer4/stats.json",
+      "epsilon_pixel_fraction": "1",
+      "files": [
+        "set_a_full_eps/l2/resnet18/eps_1/layer4/stats.json",
+        "set_a_full_eps/l2/resnet18/eps_1/layer4/count_raw.json",
+        "set_a_full_eps/l2/resnet18/eps_1/layer4/count_rescale.json",
+        "set_a_full_eps/l2/resnet18/eps_1/layer4/count_standardize.json",
+        "set_a_full_eps/l2/resnet18/eps_1/layer4/topk_standardize.json",
+        "set_a_full_eps/l2/resnet18/eps_1/layer4/topk_rescale.json"
+      ]
+    },
+    {
+      "checkpoint": {
+        "architecture": "resnet18",
+        "norm": "l2",
+        "epsilon_file_label": "3",
+        "file": "resnet18_l2_eps3.ckpt",
+        "sha256": "b4315784a1a10257b05906aee94d6884678f7b77412d10100d7c05daa959eab0",
+        "size_bytes": 93613210
+      },
+      "directory": "set_a_full_eps/l2/resnet18/eps_3/layer4",
+      "reference_path": "set_a_full_eps/l2/resnet18/eps_0/layer4/stats.json",
+      "epsilon_pixel_fraction": "3",
+      "files": [
+        "set_a_full_eps/l2/resnet18/eps_3/layer4/stats.json",
+        "set_a_full_eps/l2/resnet18/eps_3/layer4/count_raw.json",
+        "set_a_full_eps/l2/resnet18/eps_3/layer4/count_rescale.json",
+        "set_a_full_eps/l2/resnet18/eps_3/layer4/count_standardize.json",
+        "set_a_full_eps/l2/resnet18/eps_3/layer4/topk_standardize.json",
+        "set_a_full_eps/l2/resnet18/eps_3/layer4/topk_rescale.json"
+      ]
+    },
+    {
+      "checkpoint": {
+        "architecture": "resnet18",
+        "norm": "l2",
+        "epsilon_file_label": "5",
+        "file": "resnet18_l2_eps5.ckpt",
+        "sha256": "d3ef126afdf9144a22020988dc46f552a0c39347e954c34359a3cb6bf83df186",
+        "size_bytes": 93613210
+      },
+      "directory": "set_a_full_eps/l2/resnet18/eps_5/layer4",
+      "reference_path": "set_a_full_eps/l2/resnet18/eps_0/layer4/stats.json",
+      "epsilon_pixel_fraction": "5",
+      "files": [
+        "set_a_full_eps/l2/resnet18/eps_5/layer4/stats.json",
+        "set_a_full_eps/l2/resnet18/eps_5/layer4/count_raw.json",
+        "set_a_full_eps/l2/resnet18/eps_5/layer4/count_rescale.json",
+        "set_a_full_eps/l2/resnet18/eps_5/layer4/count_standardize.json",
+        "set_a_full_eps/l2/resnet18/eps_5/layer4/topk_standardize.json",
+        "set_a_full_eps/l2/resnet18/eps_5/layer4/topk_rescale.json"
+      ]
+    },
+    {
+      "checkpoint": {
+        "architecture": "resnet50",
+        "norm": "l2",
+        "epsilon_file_label": "0",
+        "file": "resnet50_l2_eps0.ckpt",
+        "sha256": "72d4a99582db5d7fa86c3fd2a089f0bfd6a10f69d635bca51f6ad72ac6b458f0",
+        "size_bytes": 204818947
+      },
+      "directory": "set_a_full_eps/l2/resnet50/eps_0/layer4",
+      "reference_path": "set_a_full_eps/l2/resnet50/eps_0/layer4/stats.json",
+      "epsilon_pixel_fraction": "0",
+      "files": [
+        "set_a_full_eps/l2/resnet50/eps_0/layer4/stats.json",
+        "set_a_full_eps/l2/resnet50/eps_0/layer4/count_raw.json",
+        "set_a_full_eps/l2/resnet50/eps_0/layer4/count_rescale.json",
+        "set_a_full_eps/l2/resnet50/eps_0/layer4/count_standardize.json",
+        "set_a_full_eps/l2/resnet50/eps_0/layer4/topk_standardize.json",
+        "set_a_full_eps/l2/resnet50/eps_0/layer4/topk_rescale.json"
+      ]
+    },
+    {
+      "checkpoint": {
+        "architecture": "resnet50",
+        "norm": "l2",
+        "epsilon_file_label": "0.01",
+        "file": "resnet50_l2_eps0.01.ckpt",
+        "sha256": "53d7a7c09d2733b113e255ac9fc578091f44adb8d00eee274c0e71dd1f4dc41e",
+        "size_bytes": 204818947
+      },
+      "directory": "set_a_full_eps/l2/resnet50/eps_0.01/layer4",
+      "reference_path": "set_a_full_eps/l2/resnet50/eps_0/layer4/stats.json",
+      "epsilon_pixel_fraction": "1/100",
+      "files": [
+        "set_a_full_eps/l2/resnet50/eps_0.01/layer4/stats.json",
+        "set_a_full_eps/l2/resnet50/eps_0.01/layer4/count_raw.json",
+        "set_a_full_eps/l2/resnet50/eps_0.01/layer4/count_rescale.json",
+        "set_a_full_eps/l2/resnet50/eps_0.01/layer4/count_standardize.json",
+        "set_a_full_eps/l2/resnet50/eps_0.01/layer4/topk_standardize.json",
+        "set_a_full_eps/l2/resnet50/eps_0.01/layer4/topk_rescale.json"
+      ]
+    },
+    {
+      "checkpoint": {
+        "architecture": "resnet50",
+        "norm": "l2",
+        "epsilon_file_label": "0.03",
+        "file": "resnet50_l2_eps0.03.ckpt",
+        "sha256": "e375df3bf07bf1360c04b0aff5cc19bb215e850b1af713327c87cf0353a5598f",
+        "size_bytes": 204818947
+      },
+      "directory": "set_a_full_eps/l2/resnet50/eps_0.03/layer4",
+      "reference_path": "set_a_full_eps/l2/resnet50/eps_0/layer4/stats.json",
+      "epsilon_pixel_fraction": "3/100",
+      "files": [
+        "set_a_full_eps/l2/resnet50/eps_0.03/layer4/stats.json",
+        "set_a_full_eps/l2/resnet50/eps_0.03/layer4/count_raw.json",
+        "set_a_full_eps/l2/resnet50/eps_0.03/layer4/count_rescale.json",
+        "set_a_full_eps/l2/resnet50/eps_0.03/layer4/count_standardize.json",
+        "set_a_full_eps/l2/resnet50/eps_0.03/layer4/topk_standardize.json",
+        "set_a_full_eps/l2/resnet50/eps_0.03/layer4/topk_rescale.json"
+      ]
+    },
+    {
+      "checkpoint": {
+        "architecture": "resnet50",
+        "norm": "l2",
+        "epsilon_file_label": "0.05",
+        "file": "resnet50_l2_eps0.05.ckpt",
+        "sha256": "e09d8763fcf825542f07389a1904adf15930451b8661a0de209c3bc39828c2ea",
+        "size_bytes": 204818947
+      },
+      "directory": "set_a_full_eps/l2/resnet50/eps_0.05/layer4",
+      "reference_path": "set_a_full_eps/l2/resnet50/eps_0/layer4/stats.json",
+      "epsilon_pixel_fraction": "1/20",
+      "files": [
+        "set_a_full_eps/l2/resnet50/eps_0.05/layer4/stats.json",
+        "set_a_full_eps/l2/resnet50/eps_0.05/layer4/count_raw.json",
+        "set_a_full_eps/l2/resnet50/eps_0.05/layer4/count_rescale.json",
+        "set_a_full_eps/l2/resnet50/eps_0.05/layer4/count_standardize.json",
+        "set_a_full_eps/l2/resnet50/eps_0.05/layer4/topk_standardize.json",
+        "set_a_full_eps/l2/resnet50/eps_0.05/layer4/topk_rescale.json"
+      ]
+    },
+    {
+      "checkpoint": {
+        "architecture": "resnet50",
+        "norm": "l2",
+        "epsilon_file_label": "0.1",
+        "file": "resnet50_l2_eps0.1.ckpt",
+        "sha256": "3298f8cf689e514d096df883ab491a11ee32c3b8d456d674add29d7b50721a43",
+        "size_bytes": 204818947
+      },
+      "directory": "set_a_full_eps/l2/resnet50/eps_0.1/layer4",
+      "reference_path": "set_a_full_eps/l2/resnet50/eps_0/layer4/stats.json",
+      "epsilon_pixel_fraction": "1/10",
+      "files": [
+        "set_a_full_eps/l2/resnet50/eps_0.1/layer4/stats.json",
+        "set_a_full_eps/l2/resnet50/eps_0.1/layer4/count_raw.json",
+        "set_a_full_eps/l2/resnet50/eps_0.1/layer4/count_rescale.json",
+        "set_a_full_eps/l2/resnet50/eps_0.1/layer4/count_standardize.json",
+        "set_a_full_eps/l2/resnet50/eps_0.1/layer4/topk_standardize.json",
+        "set_a_full_eps/l2/resnet50/eps_0.1/layer4/topk_rescale.json"
+      ]
+    },
+    {
+      "checkpoint": {
+        "architecture": "resnet50",
+        "norm": "l2",
+        "epsilon_file_label": "0.25",
+        "file": "resnet50_l2_eps0.25.ckpt",
+        "sha256": "26c9eefb5f24ddf765c3e24659ab9879501715f3ab403fb972940582c9d951e8",
+        "size_bytes": 204818947
+      },
+      "directory": "set_a_full_eps/l2/resnet50/eps_0.25/layer4",
+      "reference_path": "set_a_full_eps/l2/resnet50/eps_0/layer4/stats.json",
+      "epsilon_pixel_fraction": "1/4",
+      "files": [
+        "set_a_full_eps/l2/resnet50/eps_0.25/layer4/stats.json",
+        "set_a_full_eps/l2/resnet50/eps_0.25/layer4/count_raw.json",
+        "set_a_full_eps/l2/resnet50/eps_0.25/layer4/count_rescale.json",
+        "set_a_full_eps/l2/resnet50/eps_0.25/layer4/count_standardize.json",
+        "set_a_full_eps/l2/resnet50/eps_0.25/layer4/topk_standardize.json",
+        "set_a_full_eps/l2/resnet50/eps_0.25/layer4/topk_rescale.json"
+      ]
+    },
+    {
+      "checkpoint": {
+        "architecture": "resnet50",
+        "norm": "l2",
+        "epsilon_file_label": "0.5",
+        "file": "resnet50_l2_eps0.5.ckpt",
+        "sha256": "a5fc6fcc54946b73af7bd74289b0003cc9d2744fa0ff55c1a3d9fb2bce8fbd30",
+        "size_bytes": 204818947
+      },
+      "directory": "set_a_full_eps/l2/resnet50/eps_0.5/layer4",
+      "reference_path": "set_a_full_eps/l2/resnet50/eps_0/layer4/stats.json",
+      "epsilon_pixel_fraction": "1/2",
+      "files": [
+        "set_a_full_eps/l2/resnet50/eps_0.5/layer4/stats.json",
+        "set_a_full_eps/l2/resnet50/eps_0.5/layer4/count_raw.json",
+        "set_a_full_eps/l2/resnet50/eps_0.5/layer4/count_rescale.json",
+        "set_a_full_eps/l2/resnet50/eps_0.5/layer4/count_standardize.json",
+        "set_a_full_eps/l2/resnet50/eps_0.5/layer4/topk_standardize.json",
+        "set_a_full_eps/l2/resnet50/eps_0.5/layer4/topk_rescale.json"
+      ]
+    },
+    {
+      "checkpoint": {
+        "architecture": "resnet50",
+        "norm": "l2",
+        "epsilon_file_label": "1",
+        "file": "resnet50_l2_eps1.ckpt",
+        "sha256": "09f5273a568830ae23caf9162a06f4831a920293e0da1801aa182289052dcf90",
+        "size_bytes": 204818947
+      },
+      "directory": "set_a_full_eps/l2/resnet50/eps_1/layer4",
+      "reference_path": "set_a_full_eps/l2/resnet50/eps_0/layer4/stats.json",
+      "epsilon_pixel_fraction": "1",
+      "files": [
+        "set_a_full_eps/l2/resnet50/eps_1/layer4/stats.json",
+        "set_a_full_eps/l2/resnet50/eps_1/layer4/count_raw.json",
+        "set_a_full_eps/l2/resnet50/eps_1/layer4/count_rescale.json",
+        "set_a_full_eps/l2/resnet50/eps_1/layer4/count_standardize.json",
+        "set_a_full_eps/l2/resnet50/eps_1/layer4/topk_standardize.json",
+        "set_a_full_eps/l2/resnet50/eps_1/layer4/topk_rescale.json"
+      ]
+    },
+    {
+      "checkpoint": {
+        "architecture": "resnet50",
+        "norm": "l2",
+        "epsilon_file_label": "3",
+        "file": "resnet50_l2_eps3.ckpt",
+        "sha256": "380b14e6f9750bffa1447cf7017f65da4dc5ce71a3dd112f107515dcf7b14d9d",
+        "size_bytes": 204818947
+      },
+      "directory": "set_a_full_eps/l2/resnet50/eps_3/layer4",
+      "reference_path": "set_a_full_eps/l2/resnet50/eps_0/layer4/stats.json",
+      "epsilon_pixel_fraction": "3",
+      "files": [
+        "set_a_full_eps/l2/resnet50/eps_3/layer4/stats.json",
+        "set_a_full_eps/l2/resnet50/eps_3/layer4/count_raw.json",
+        "set_a_full_eps/l2/resnet50/eps_3/layer4/count_rescale.json",
+        "set_a_full_eps/l2/resnet50/eps_3/layer4/count_standardize.json",
+        "set_a_full_eps/l2/resnet50/eps_3/layer4/topk_standardize.json",
+        "set_a_full_eps/l2/resnet50/eps_3/layer4/topk_rescale.json"
+      ]
+    },
+    {
+      "checkpoint": {
+        "architecture": "resnet50",
+        "norm": "l2",
+        "epsilon_file_label": "5",
+        "file": "resnet50_l2_eps5.ckpt",
+        "sha256": "c50db4bbd9a61bc0e0a33290e1f07a79080e16489aa5ada869efc88306f497be",
+        "size_bytes": 204818947
+      },
+      "directory": "set_a_full_eps/l2/resnet50/eps_5/layer4",
+      "reference_path": "set_a_full_eps/l2/resnet50/eps_0/layer4/stats.json",
+      "epsilon_pixel_fraction": "5",
+      "files": [
+        "set_a_full_eps/l2/resnet50/eps_5/layer4/stats.json",
+        "set_a_full_eps/l2/resnet50/eps_5/layer4/count_raw.json",
+        "set_a_full_eps/l2/resnet50/eps_5/layer4/count_rescale.json",
+        "set_a_full_eps/l2/resnet50/eps_5/layer4/count_standardize.json",
+        "set_a_full_eps/l2/resnet50/eps_5/layer4/topk_standardize.json",
+        "set_a_full_eps/l2/resnet50/eps_5/layer4/topk_rescale.json"
+      ]
+    },
+    {
+      "checkpoint": {
+        "architecture": "resnet18",
+        "norm": "linf",
+        "epsilon_file_label": "0",
+        "file": "resnet18_linf_eps0.ckpt",
+        "sha256": "de129f83759af4f5572abdf30344b955b71413a96059bf3b69ab1c9e1e7e7bab",
+        "size_bytes": 93613210
+      },
+      "directory": "set_a_full_eps/linf/resnet18/eps_0/layer4",
+      "reference_path": "set_a_full_eps/linf/resnet18/eps_0/layer4/stats.json",
+      "epsilon_pixel_fraction": "0",
+      "files": [
+        "set_a_full_eps/linf/resnet18/eps_0/layer4/stats.json",
+        "set_a_full_eps/linf/resnet18/eps_0/layer4/count_raw.json",
+        "set_a_full_eps/linf/resnet18/eps_0/layer4/count_rescale.json",
+        "set_a_full_eps/linf/resnet18/eps_0/layer4/count_standardize.json",
+        "set_a_full_eps/linf/resnet18/eps_0/layer4/topk_standardize.json",
+        "set_a_full_eps/linf/resnet18/eps_0/layer4/topk_rescale.json"
+      ]
+    },
+    {
+      "checkpoint": {
+        "architecture": "resnet18",
+        "norm": "linf",
+        "epsilon_file_label": "0.5",
+        "file": "resnet18_linf_eps0.5.ckpt",
+        "sha256": "48d5e933d4ec99b390a0b7c628a4303343f9517a46245cbd7d2f2c034cbd93ee",
+        "size_bytes": 93613210
+      },
+      "directory": "set_a_full_eps/linf/resnet18/eps_0.5/layer4",
+      "reference_path": "set_a_full_eps/linf/resnet18/eps_0/layer4/stats.json",
+      "epsilon_pixel_fraction": "1/510",
+      "files": [
+        "set_a_full_eps/linf/resnet18/eps_0.5/layer4/stats.json",
+        "set_a_full_eps/linf/resnet18/eps_0.5/layer4/count_raw.json",
+        "set_a_full_eps/linf/resnet18/eps_0.5/layer4/count_rescale.json",
+        "set_a_full_eps/linf/resnet18/eps_0.5/layer4/count_standardize.json",
+        "set_a_full_eps/linf/resnet18/eps_0.5/layer4/topk_standardize.json",
+        "set_a_full_eps/linf/resnet18/eps_0.5/layer4/topk_rescale.json"
+      ]
+    },
+    {
+      "checkpoint": {
+        "architecture": "resnet18",
+        "norm": "linf",
+        "epsilon_file_label": "1.0",
+        "file": "resnet18_linf_eps1.0.ckpt",
+        "sha256": "b49800111d38197deefb0c236055fbdd9d91a0607e55d6cc0bce15504adc9582",
+        "size_bytes": 93613210
+      },
+      "directory": "set_a_full_eps/linf/resnet18/eps_1.0/layer4",
+      "reference_path": "set_a_full_eps/linf/resnet18/eps_0/layer4/stats.json",
+      "epsilon_pixel_fraction": "1/255",
+      "files": [
+        "set_a_full_eps/linf/resnet18/eps_1.0/layer4/stats.json",
+        "set_a_full_eps/linf/resnet18/eps_1.0/layer4/count_raw.json",
+        "set_a_full_eps/linf/resnet18/eps_1.0/layer4/count_rescale.json",
+        "set_a_full_eps/linf/resnet18/eps_1.0/layer4/count_standardize.json",
+        "set_a_full_eps/linf/resnet18/eps_1.0/layer4/topk_standardize.json",
+        "set_a_full_eps/linf/resnet18/eps_1.0/layer4/topk_rescale.json"
+      ]
+    },
+    {
+      "checkpoint": {
+        "architecture": "resnet18",
+        "norm": "linf",
+        "epsilon_file_label": "2.0",
+        "file": "resnet18_linf_eps2.0.ckpt",
+        "sha256": "bf2611291cc5f792c7f8f17ff6f841f9a0ede32dbe575cbd5bc57233139ae8bd",
+        "size_bytes": 93613210
+      },
+      "directory": "set_a_full_eps/linf/resnet18/eps_2.0/layer4",
+      "reference_path": "set_a_full_eps/linf/resnet18/eps_0/layer4/stats.json",
+      "epsilon_pixel_fraction": "2/255",
+      "files": [
+        "set_a_full_eps/linf/resnet18/eps_2.0/layer4/stats.json",
+        "set_a_full_eps/linf/resnet18/eps_2.0/layer4/count_raw.json",
+        "set_a_full_eps/linf/resnet18/eps_2.0/layer4/count_rescale.json",
+        "set_a_full_eps/linf/resnet18/eps_2.0/layer4/count_standardize.json",
+        "set_a_full_eps/linf/resnet18/eps_2.0/layer4/topk_standardize.json",
+        "set_a_full_eps/linf/resnet18/eps_2.0/layer4/topk_rescale.json"
+      ]
+    },
+    {
+      "checkpoint": {
+        "architecture": "resnet18",
+        "norm": "linf",
+        "epsilon_file_label": "4.0",
+        "file": "resnet18_linf_eps4.0.ckpt",
+        "sha256": "6f8ccef1ae4958c381617081e9e0fb5f50e7cccd4965192d1caa452fd6c5cd1e",
+        "size_bytes": 93613210
+      },
+      "directory": "set_a_full_eps/linf/resnet18/eps_4.0/layer4",
+      "reference_path": "set_a_full_eps/linf/resnet18/eps_0/layer4/stats.json",
+      "epsilon_pixel_fraction": "4/255",
+      "files": [
+        "set_a_full_eps/linf/resnet18/eps_4.0/layer4/stats.json",
+        "set_a_full_eps/linf/resnet18/eps_4.0/layer4/count_raw.json",
+        "set_a_full_eps/linf/resnet18/eps_4.0/layer4/count_rescale.json",
+        "set_a_full_eps/linf/resnet18/eps_4.0/layer4/count_standardize.json",
+        "set_a_full_eps/linf/resnet18/eps_4.0/layer4/topk_standardize.json",
+        "set_a_full_eps/linf/resnet18/eps_4.0/layer4/topk_rescale.json"
+      ]
+    },
+    {
+      "checkpoint": {
+        "architecture": "resnet18",
+        "norm": "linf",
+        "epsilon_file_label": "8.0",
+        "file": "resnet18_linf_eps8.0.ckpt",
+        "sha256": "3c0b894521fbc7a8a38d6441fa07b884657b98644cbb729c3da72b54c36f00a4",
+        "size_bytes": 93613210
+      },
+      "directory": "set_a_full_eps/linf/resnet18/eps_8.0/layer4",
+      "reference_path": "set_a_full_eps/linf/resnet18/eps_0/layer4/stats.json",
+      "epsilon_pixel_fraction": "8/255",
+      "files": [
+        "set_a_full_eps/linf/resnet18/eps_8.0/layer4/stats.json",
+        "set_a_full_eps/linf/resnet18/eps_8.0/layer4/count_raw.json",
+        "set_a_full_eps/linf/resnet18/eps_8.0/layer4/count_rescale.json",
+        "set_a_full_eps/linf/resnet18/eps_8.0/layer4/count_standardize.json",
+        "set_a_full_eps/linf/resnet18/eps_8.0/layer4/topk_standardize.json",
+        "set_a_full_eps/linf/resnet18/eps_8.0/layer4/topk_rescale.json"
+      ]
+    }
+  ],
+  "fresh_models": 26,
+  "old_result_namespace_reused": false
+}

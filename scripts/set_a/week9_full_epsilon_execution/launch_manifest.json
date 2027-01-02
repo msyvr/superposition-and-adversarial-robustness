@@ -1,0 +1,10 @@
+{
+  "status": "FROZEN_FOR_REVIEW",
+  "source_commit": "3836cd02054e6c783c8a4d6cf63bdc97c7ef4764",
+  "files_lf_sha256": {
+    "execution_manifest_PROPOSAL.json": "d2f7ae9406362309e2ef97b03da1430e7ee42b0c5c8b86aa36178757a1d4ec4e",
+    "launch_plan_PROPOSAL.json": "c78ccf35e8d239ba27c7b2b41290ab44eec1c8bc59721a043bd3231fd414c906",
+    "preflight_13371050.json": "ff4443139eca8683dc1f78f142f5086caff3dfea29825b4aa441bd1f2d92ef0d"
+  },
+  "scope": "Part 2 design and source only. A separate execution manifest requires merged registration, approval and runtime validation."
+}

@@ -1,0 +1,155 @@
+{
+  "accounting": "13371050|COMPLETED|0:0|00:00:42",
+  "records": [
+    {
+      "label": "TRACK_SUPPORT_PREFLIGHT",
+      "source_commit": "3836cd02054e6c783c8a4d6cf63bdc97c7ef4764",
+      "architecture": "resnet18",
+      "norm": "l2",
+      "epsilon_file_label": "0",
+      "job_id": "13371050",
+      "scope": "Already-seen zero only; classification and100-image hook check; no SAE fit, norm, outcome or upload.",
+      "new_radius_models": 0,
+      "count_fits": 0,
+      "topk_fits": 0,
+      "hub_writes": 0,
+      "source_pins_checked": {
+        "scripts/set_a/week9_full_epsilon_execution/measure.py": "93d0e37ebd6a4f279c585e2818cb5f98978673ec606a24e3c8556895c87fc67e",
+        "scripts/set_a/week8_full_epsilon_loading/checkpoints.py": "150a67dd9a64c4db0ed0b14e2f2172ecde6ef58d6409e2c0b21529b40e695a90",
+        "scripts/set_a/week8_full_epsilon_loading/checkpoints.json": "7b3411cd87bfc51082f8d380dfe71aaa487ca596752addc50ca5ebd25857ee7f",
+        "scripts/set_a/week8_full_epsilon_protocol/model_card_source.json": "8f396011eaf558f087acd7864f12696f534d41bd12fc892788e893e10bb7216d",
+        "scripts/set_a/week3_c6/set_a_measure.py": "1821da2a1b89fb915e21387f4289cd3cf4faef2ae2b8f065f4454ced058f828c",
+        "scripts/set_a/week3_c6/set_a_stats.py": "90259b7e462f47121fe2cb5ca85725bddbf523f420fa390c00b8791084111490",
+        "scripts/set_a/week3_c5/imagenet_val_subset.csv": "2b5064264686992617c6bfa4fd815e1aee0a5edcb2637195aa980c9195e75b76",
+        "scripts/set_a/week3_c5/imagenet_val_subset.json": "8ab34c8c6b0f5ccc79448e12f7b08ba93de37c04f5223a4adf77d96ee2c0d775",
+        "src/iuha/measures/count.py": "e9d6b2b6e4c85deeb633139325743b3a2e318cbe617b0aabdb574e414ee1b625",
+        "src/iuha/measures/topk.py": "ec04a052001f1d99d344b3ee1aa2df0ca4eb651a61e2a05f7773fd50e1caf7a8",
+        "config.toml": "71b416e7376cd16607b90b9b749ececd9e216c88ae4f66778b173635d02c24e0"
+      },
+      "runtime": {
+        "gpu": "NVIDIA A100 80GB PCIe",
+        "torch": "2.6.0+cu124",
+        "torchvision": "0.21.0+cu124",
+        "python": "3.12.7"
+      },
+      "tf32_matmul": false,
+      "tf32_cudnn": false,
+      "image_cache_sha256": "82eb9f8a19f0abf085d1b2d4c9af076e42c626b8d2902f57287a67b1f0d1bcf6",
+      "image_subset": {
+        "rows": 10000,
+        "revision": "49e2ee26f3810fb5a7536bbf732a7b07389a47b5",
+        "ids_sha256": "2d5e20894b9ce92d78345377fe64c7704935f72b24e4f77553fa2c583a6809f2",
+        "csv_sha256": "60161a7a432ce7cc45a5a0dd40ccf93a78bee7cfc3e4d4792aea20b2f65d6aac"
+      },
+      "zero_anchor_top1": 70.24,
+      "accuracy_check": {
+        "published_top1": 69.79,
+        "tolerance_points": 1.0,
+        "gap_points": 0.45,
+        "within": true,
+        "source_url": "https://huggingface.co/madrylab/robust-imagenet-models/raw/3f04ac96136001cfe402022100728124cbe3fac5/README.md",
+        "source_content_sha256": "85e8187ad382adf5253ebd86c43ffab0b34cab15bcdd9c829344b8b365f94f7b",
+        "note": "Reviewed one-point convention"
+      },
+      "hook_check": {
+        "images": 100,
+        "shape": [
+          100,
+          512,
+          49
+        ],
+        "dtype": "torch.float32",
+        "all_finite": true
+      },
+      "checkpoint": {
+        "file": "resnet18_l2_eps0.ckpt",
+        "sha256": "d762c58693a2ecaf93160060bb2c32493598540a08852fb3068e95e88f032623",
+        "epoch": 90,
+        "architecture": "resnet18",
+        "norm": "l2",
+        "epsilon_file_label": "0",
+        "epsilon_pixel_fraction": "0",
+        "models_repo": "madrylab/robust-imagenet-models",
+        "models_revision": "3f04ac96136001cfe402022100728124cbe3fac5"
+      },
+      "gpu_peak_allocated_bytes": 773505024,
+      "status": "PASSED_BOUNDED_ANCHOR_PREFLIGHT",
+      "elapsed_seconds": 19.056501626968384
+    },
+    {
+      "label": "TRACK_SUPPORT_PREFLIGHT",
+      "source_commit": "3836cd02054e6c783c8a4d6cf63bdc97c7ef4764",
+      "architecture": "resnet50",
+      "norm": "l2",
+      "epsilon_file_label": "0",
+      "job_id": "13371050",
+      "scope": "Already-seen zero only; classification and100-image hook check; no SAE fit, norm, outcome or upload.",
+      "new_radius_models": 0,
+      "count_fits": 0,
+      "topk_fits": 0,
+      "hub_writes": 0,
+      "source_pins_checked": {
+        "scripts/set_a/week9_full_epsilon_execution/measure.py": "93d0e37ebd6a4f279c585e2818cb5f98978673ec606a24e3c8556895c87fc67e",
+        "scripts/set_a/week8_full_epsilon_loading/checkpoints.py": "150a67dd9a64c4db0ed0b14e2f2172ecde6ef58d6409e2c0b21529b40e695a90",
+        "scripts/set_a/week8_full_epsilon_loading/checkpoints.json": "7b3411cd87bfc51082f8d380dfe71aaa487ca596752addc50ca5ebd25857ee7f",
+        "scripts/set_a/week8_full_epsilon_protocol/model_card_source.json": "8f396011eaf558f087acd7864f12696f534d41bd12fc892788e893e10bb7216d",
+        "scripts/set_a/week3_c6/set_a_measure.py": "1821da2a1b89fb915e21387f4289cd3cf4faef2ae2b8f065f4454ced058f828c",
+        "scripts/set_a/week3_c6/set_a_stats.py": "90259b7e462f47121fe2cb5ca85725bddbf523f420fa390c00b8791084111490",
+        "scripts/set_a/week3_c5/imagenet_val_subset.csv": "2b5064264686992617c6bfa4fd815e1aee0a5edcb2637195aa980c9195e75b76",
+        "scripts/set_a/week3_c5/imagenet_val_subset.json": "8ab34c8c6b0f5ccc79448e12f7b08ba93de37c04f5223a4adf77d96ee2c0d775",
+        "src/iuha/measures/count.py": "e9d6b2b6e4c85deeb633139325743b3a2e318cbe617b0aabdb574e414ee1b625",
+        "src/iuha/measures/topk.py": "ec04a052001f1d99d344b3ee1aa2df0ca4eb651a61e2a05f7773fd50e1caf7a8",
+        "config.toml": "71b416e7376cd16607b90b9b749ececd9e216c88ae4f66778b173635d02c24e0"
+      },
+      "runtime": {
+        "gpu": "NVIDIA A100 80GB PCIe",
+        "torch": "2.6.0+cu124",
+        "torchvision": "0.21.0+cu124",
+        "python": "3.12.7"
+      },
+      "tf32_matmul": false,
+      "tf32_cudnn": false,
+      "image_cache_sha256": "82eb9f8a19f0abf085d1b2d4c9af076e42c626b8d2902f57287a67b1f0d1bcf6",
+      "image_subset": {
+        "rows": 10000,
+        "revision": "49e2ee26f3810fb5a7536bbf732a7b07389a47b5",
+        "ids_sha256": "2d5e20894b9ce92d78345377fe64c7704935f72b24e4f77553fa2c583a6809f2",
+        "csv_sha256": "60161a7a432ce7cc45a5a0dd40ccf93a78bee7cfc3e4d4792aea20b2f65d6aac"
+      },
+      "zero_anchor_top1": 76.21,
+      "accuracy_check": {
+        "published_top1": 75.8,
+        "tolerance_points": 1.0,
+        "gap_points": 0.41,
+        "within": true,
+        "source_url": "https://huggingface.co/madrylab/robust-imagenet-models/raw/3f04ac96136001cfe402022100728124cbe3fac5/README.md",
+        "source_content_sha256": "85e8187ad382adf5253ebd86c43ffab0b34cab15bcdd9c829344b8b365f94f7b",
+        "note": "Reviewed one-point convention"
+      },
+      "hook_check": {
+        "images": 100,
+        "shape": [
+          100,
+          2048,
+          49
+        ],
+        "dtype": "torch.float32",
+        "all_finite": true
+      },
+      "checkpoint": {
+        "file": "resnet50_l2_eps0.ckpt",
+        "sha256": "72d4a99582db5d7fa86c3fd2a089f0bfd6a10f69d635bca51f6ad72ac6b458f0",
+        "epoch": 90,
+        "architecture": "resnet50",
+        "norm": "l2",
+        "epsilon_file_label": "0",
+        "epsilon_pixel_fraction": "0",
+        "models_repo": "madrylab/robust-imagenet-models",
+        "models_revision": "3f04ac96136001cfe402022100728124cbe3fac5"
+      },
+      "gpu_peak_allocated_bytes": 1230592512,
+      "status": "PASSED_BOUNDED_ANCHOR_PREFLIGHT",
+      "elapsed_seconds": 14.68287968635559
+    }
+  ]
+}

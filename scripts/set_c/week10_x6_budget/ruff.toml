@@ -1,0 +1,4 @@
+# The pinned runner imports iuha from a separate checkout (x6_candidate_src).
+# Treat it as external here to preserve the original source digest.
+[lint.isort]
+known-third-party = ["iuha"]

@@ -1,0 +1,10 @@
+{
+  "approved_by_mentor": true,
+  "decision_reference": "https://github.com/msyvr/superposition-and-adversarial-robustness/pull/118#pullrequestreview-6469869335",
+  "registration_commit": "8398881d685c6fe716e0a19facc333a16bbf415d",
+  "pins": {
+    "X6_dated_section.md": "0aaee93997e7bd8966999fa6d4b8e7b19bb46b2313fe4f17fae7af78b9d70405",
+    "diagnostic.py": "35f50c408d26366480e664e3e1107a0b10ba5c1318d72591c1c71eacac2355f0",
+    "evidence.json": "361284b956770ef113c6abbb27d69571fa46802237c6ab0ea0b499b9a13c82dc"
+  }
+}

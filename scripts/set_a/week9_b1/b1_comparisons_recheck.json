@@ -1,0 +1,2889 @@
+{
+ "task": "week 9 B1, second check of the comparisons' outcomes",
+ "rule": "docs/prereg.md, December 5, 2026 (week 6 A3)",
+ "inputs": {
+  "scripts/set_a/week3_c6/set_a_c6_resnet50.json": {
+   "commit": "6f114882c939cd8967d2959703a283539da6fb3c",
+   "sha256": "162bc2f93a77dba38cc32027045679463ae02992f31b48f79f7f6ed64a089e8f"
+  },
+  "scripts/set_a/week5_resnet18/outcome.json": {
+   "commit": "727144b9255bf49fc3029a28e062f5bdee516033",
+   "sha256": "063b8c62ab50100000fb3a33735c7494f1d6ffd1915ec3ed60686a6257d00ce9"
+  },
+  "scripts/set_a/week7_linf/set_a_c6_resnet18_linf.json": {
+   "commit": "39f96fc4efb1768305da903dd5b76fa0e1fe056f",
+   "sha256": "b7f9c3b3b74650e62e2de8952d210735d4c6b5228e6cf6019b2721e51c3c4d32"
+  },
+  "scripts/set_a/week3_c6/set_a_c6_resnet50_per_seed.csv": {
+   "commit": "6f114882c939cd8967d2959703a283539da6fb3c",
+   "sha256": "f2fb3bd3003c9a9adc395c6b34091c013a08fb4cb6d55297a3ff92fc50ce62b8"
+  },
+  "scripts/set_a/week5_resnet18/records/eps_0/layer4/count_raw.json": {
+   "commit": "727144b9255bf49fc3029a28e062f5bdee516033",
+   "sha256": "f78660759ca5db8ed273df028b61bd38cd7ea5fba025ab00c0337b13100ab435"
+  },
+  "scripts/set_a/week5_resnet18/records/eps_0/layer4/count_rescale.json": {
+   "commit": "727144b9255bf49fc3029a28e062f5bdee516033",
+   "sha256": "d458e7dd16c9d0b1c8fa0fa093d3867b83addf70ca9f63542e6b1beb667bd3a9"
+  },
+  "scripts/set_a/week5_resnet18/records/eps_0/layer4/count_standardize.json": {
+   "commit": "727144b9255bf49fc3029a28e062f5bdee516033",
+   "sha256": "7d18dabc4bbf909264b445753a2980bfff8fcd18ae1b8f5b74729ffbd39c80c9"
+  },
+  "scripts/set_a/week5_resnet18/records/eps_0/layer4/topk_standardize.json": {
+   "commit": "727144b9255bf49fc3029a28e062f5bdee516033",
+   "sha256": "a9025af8834b3787570ee27dcccb059de9cd0ce77d488f3ed920fe8bcdc15950"
+  },
+  "scripts/set_a/week5_resnet18/records/eps_0/layer4/topk_rescale.json": {
+   "commit": "727144b9255bf49fc3029a28e062f5bdee516033",
+   "sha256": "1dc108e66bb757a5803bd06176cc409c0a28a0f09ae33819d9f9f86e9c5898f4"
+  },
+  "scripts/set_a/week5_resnet18/records/eps_1/layer4/count_raw.json": {
+   "commit": "727144b9255bf49fc3029a28e062f5bdee516033",
+   "sha256": "ea32b1f7f887fa02abd311ddb18bf8b2087615e373c75ce17140ff8440af32ab"
+  },
+  "scripts/set_a/week5_resnet18/records/eps_1/layer4/count_rescale.json": {
+   "commit": "727144b9255bf49fc3029a28e062f5bdee516033",
+   "sha256": "697409eab89e18bad00cd0672f3ae14e1cdaead45203e4726f0e4725d682951e"
+  },
+  "scripts/set_a/week5_resnet18/records/eps_1/layer4/count_standardize.json": {
+   "commit": "727144b9255bf49fc3029a28e062f5bdee516033",
+   "sha256": "764b7cb783e3bd636f30720be52d8a40e198acfe48e12000024beb27e8a0244a"
+  },
+  "scripts/set_a/week5_resnet18/records/eps_1/layer4/topk_standardize.json": {
+   "commit": "727144b9255bf49fc3029a28e062f5bdee516033",
+   "sha256": "10c95ab7520098aa630c6712c5dc5bbe4fcc2e750ac19ce749f3b9c64335a86e"
+  },
+  "scripts/set_a/week5_resnet18/records/eps_1/layer4/topk_rescale.json": {
+   "commit": "727144b9255bf49fc3029a28e062f5bdee516033",
+   "sha256": "cbacf72d9e10ee505890b76dae54700f765e5cdf238bde7d3728240bbea50206"
+  },
+  "scripts/set_a/week5_resnet18/records/eps_3/layer4/count_raw.json": {
+   "commit": "727144b9255bf49fc3029a28e062f5bdee516033",
+   "sha256": "bed592afcd0e1afe104a49b341ffdf483cbfb7bf4dc162aceac8ef063ec96c7e"
+  },
+  "scripts/set_a/week5_resnet18/records/eps_3/layer4/count_rescale.json": {
+   "commit": "727144b9255bf49fc3029a28e062f5bdee516033",
+   "sha256": "3a751850e52875af0d692ef5e87d68c80b77ad4f1377b87ffe8b3282b85271b2"
+  },
+  "scripts/set_a/week5_resnet18/records/eps_3/layer4/count_standardize.json": {
+   "commit": "727144b9255bf49fc3029a28e062f5bdee516033",
+   "sha256": "039c133c8bfa8838c94c5e58f9d625db0bbda2a0438c96eefba029cd3a5c9d28"
+  },
+  "scripts/set_a/week5_resnet18/records/eps_3/layer4/topk_standardize.json": {
+   "commit": "727144b9255bf49fc3029a28e062f5bdee516033",
+   "sha256": "7c484c4dd565d11937f180b13dc0809052ac3e50c0e1e69aec080d44ff522f6b"
+  },
+  "scripts/set_a/week5_resnet18/records/eps_3/layer4/topk_rescale.json": {
+   "commit": "727144b9255bf49fc3029a28e062f5bdee516033",
+   "sha256": "ac538913debc9a8dbfe0afa4234e5e0abb8cdb6d56a9c176dd6bcd6f695f734c"
+  },
+  "scripts/set_a/week5_resnet18/records/eps_5/layer4/count_raw.json": {
+   "commit": "727144b9255bf49fc3029a28e062f5bdee516033",
+   "sha256": "7a906b8b2a76413646e5f271b836baa161b8f270c0df19b3aeb5395cdd652c77"
+  },
+  "scripts/set_a/week5_resnet18/records/eps_5/layer4/count_rescale.json": {
+   "commit": "727144b9255bf49fc3029a28e062f5bdee516033",
+   "sha256": "eb10f977082f9348e56780bf31131d8cf5f1150fe70643d8803554ef0badd7ee"
+  },
+  "scripts/set_a/week5_resnet18/records/eps_5/layer4/count_standardize.json": {
+   "commit": "727144b9255bf49fc3029a28e062f5bdee516033",
+   "sha256": "142950409358f726af4b0d723dc84cc608cd9f699acb4e8fb855a6b8f6440485"
+  },
+  "scripts/set_a/week5_resnet18/records/eps_5/layer4/topk_standardize.json": {
+   "commit": "727144b9255bf49fc3029a28e062f5bdee516033",
+   "sha256": "e5f7443626214683e82fc6fffd38bd6b5e1d33ce3643f6277076b6a235d00494"
+  },
+  "scripts/set_a/week5_resnet18/records/eps_5/layer4/topk_rescale.json": {
+   "commit": "727144b9255bf49fc3029a28e062f5bdee516033",
+   "sha256": "ea7556cad32426659c490f87ccca8a5d951b2c95f8b75f9dc2179150a30f6a9b"
+  },
+  "scripts/set_a/week7_linf/set_a_c6_resnet18_linf.csv": {
+   "commit": "39f96fc4efb1768305da903dd5b76fa0e1fe056f",
+   "sha256": "976d1e37e4becfd26e805b85da5ba0f65a8bb73e705b07f90c06cbf71b975b6a"
+  },
+  "scripts/set_a/week7_linf/sign_calls.json": {
+   "commit": "39f96fc4efb1768305da903dd5b76fa0e1fe056f",
+   "sha256": "63c5ada193df6bdc8c5036679f392e06cc1389b24d844997b2a8aa30fb61207f"
+  },
+  "scripts/set_a/week7_linf/sign_calls.md": {
+   "commit": "39f96fc4efb1768305da903dd5b76fa0e1fe056f",
+   "sha256": "544736530f96b28efc47a92b81066b5af30899e174e74e51687169c153e8d4bc"
+  },
+  "scripts/set_a/week7_linf/linf_late_decline.json": {
+   "commit": "39f96fc4efb1768305da903dd5b76fa0e1fe056f",
+   "sha256": "683e117549b9c497f63bda80b2832cb3f92217e12198521a1ee0bd916d1333ae"
+  }
+ },
+ "tolerance": {
+  "absolute": 1e-12,
+  "relative": 1e-09
+ },
+ "t_975_two_df": 4.302652729749463,
+ "series": {
+  "resnet50_l2": {
+   "label": "ResNet-50 ℓ2",
+   "epsilons": [
+    0,
+    1,
+    3,
+    5
+   ],
+   "norm_ratio": 1.0245572537877574,
+   "measures": {
+    "count": {
+     "r_p": {
+      "estimate": 0.04437898821827642,
+      "low": -0.018595453212557886,
+      "high": 0.10735342964911072
+     },
+     "r_g": {
+      "estimate": 0.05719930003553522,
+      "low": 0.01832927201099576,
+      "high": 0.09606932806007468
+     },
+     "delta": {
+      "estimate": -0.012820311817258805,
+      "low": -0.07952446811702683,
+      "high": 0.05388384448250923
+     },
+     "outcome": "not reproduced",
+     "share": null
+    },
+    "topk": {
+     "r_p": {
+      "estimate": -0.005733601426017673,
+      "low": -0.04627057294273971,
+      "high": 0.03480337009070437
+     },
+     "r_g": {
+      "estimate": -0.004224557965034799,
+      "low": -0.04617197619712471,
+      "high": 0.03772286026705511
+     },
+     "delta": {
+      "estimate": -0.0015090434609828741,
+      "low": -0.0029397552524248393,
+      "high": -7.83316695409091e-05
+     },
+     "outcome": "not reproduced",
+     "share": null
+    }
+   }
+  },
+  "resnet18_l2": {
+   "label": "ResNet-18 ℓ2",
+   "epsilons": [
+    0,
+    1,
+    3,
+    5
+   ],
+   "norm_ratio": 0.8169241164920588,
+   "measures": {
+    "count": {
+     "r_p": {
+      "estimate": 0.00019961388212003388,
+      "low": -0.022032673565461264,
+      "high": 0.022431901329701333
+     },
+     "r_g": {
+      "estimate": 0.0012615462216811419,
+      "low": -0.017338012440786144,
+      "high": 0.019861104884148426
+     },
+     "delta": {
+      "estimate": -0.001061932339561108,
+      "low": -0.009523384363175267,
+      "high": 0.0073995196840530505
+     },
+     "outcome": "not reproduced",
+     "share": null
+    },
+    "topk": {
+     "r_p": {
+      "estimate": -0.02488369464412964,
+      "low": -0.04730172229976302,
+      "high": -0.0024656669884962623
+     },
+     "r_g": {
+      "estimate": -0.02632101948209789,
+      "low": -0.046312508381190554,
+      "high": -0.006329530583005224
+     },
+     "delta": {
+      "estimate": 0.0014373248379682482,
+      "low": -0.00152419416693003,
+      "high": 0.004398843842866526
+     },
+     "outcome": "remains",
+     "share": -0.05776171338396206
+    }
+   }
+  },
+  "resnet18_linf": {
+   "label": "ResNet-18 ℓ∞",
+   "epsilons": [
+    0,
+    1,
+    4,
+    8
+   ],
+   "norm_ratio": 0.752113223537036,
+   "measures": {
+    "count": {
+     "r_p": {
+      "estimate": 0.0003382680530691516,
+      "low": -0.010853093833693678,
+      "high": 0.01152962993983198
+     },
+     "r_g": {
+      "estimate": 0.0001737987795597339,
+      "low": -0.01454814816021782,
+      "high": 0.014895745719337288
+     },
+     "delta": {
+      "estimate": 0.00016446927350941768,
+      "low": -0.00572658401135334,
+      "high": 0.006055522558372176
+     },
+     "outcome": "not reproduced",
+     "share": null
+    },
+    "topk": {
+     "r_p": {
+      "estimate": -0.024879275113463745,
+      "low": -0.030217439362781744,
+      "high": -0.019541110864145745
+     },
+     "r_g": {
+      "estimate": -0.02651141102244555,
+      "low": -0.03284749490271779,
+      "high": -0.020175327142173318
+     },
+     "delta": {
+      "estimate": 0.0016321359089818076,
+      "low": 0.0005184882699036282,
+      "high": 0.002745783548059987
+     },
+     "outcome": "remains",
+     "share": -0.06560222922646794
+    }
+   }
+  }
+ },
+ "calls": [
+  {
+   "comparison": "capacity",
+   "measure": "count",
+   "condition": "P",
+   "series": [
+    {
+     "series": "resnet18_l2",
+     "interval": {
+      "estimate": 0.00019961388212003388,
+      "low": -0.022032673565461264,
+      "high": 0.022431901329701333
+     },
+     "sign": "unresolved"
+    },
+    {
+     "series": "resnet50_l2",
+     "interval": {
+      "estimate": 0.04437898821827642,
+      "low": -0.018595453212557886,
+      "high": 0.10735342964911072
+     },
+     "sign": "unresolved"
+    }
+   ],
+   "call": "unresolved"
+  },
+  {
+   "comparison": "capacity",
+   "measure": "count",
+   "condition": "G",
+   "series": [
+    {
+     "series": "resnet18_l2",
+     "interval": {
+      "estimate": 0.0012615462216811419,
+      "low": -0.017338012440786144,
+      "high": 0.019861104884148426
+     },
+     "sign": "unresolved"
+    },
+    {
+     "series": "resnet50_l2",
+     "interval": {
+      "estimate": 0.05719930003553522,
+      "low": 0.01832927201099576,
+      "high": 0.09606932806007468
+     },
+     "sign": "positive"
+    }
+   ],
+   "call": "unresolved"
+  },
+  {
+   "comparison": "capacity",
+   "measure": "topk",
+   "condition": "P",
+   "series": [
+    {
+     "series": "resnet18_l2",
+     "interval": {
+      "estimate": -0.02488369464412964,
+      "low": -0.04730172229976302,
+      "high": -0.0024656669884962623
+     },
+     "sign": "negative"
+    },
+    {
+     "series": "resnet50_l2",
+     "interval": {
+      "estimate": -0.005733601426017673,
+      "low": -0.04627057294273971,
+      "high": 0.03480337009070437
+     },
+     "sign": "unresolved"
+    }
+   ],
+   "call": "unresolved"
+  },
+  {
+   "comparison": "capacity",
+   "measure": "topk",
+   "condition": "G",
+   "series": [
+    {
+     "series": "resnet18_l2",
+     "interval": {
+      "estimate": -0.02632101948209789,
+      "low": -0.046312508381190554,
+      "high": -0.006329530583005224
+     },
+     "sign": "negative"
+    },
+    {
+     "series": "resnet50_l2",
+     "interval": {
+      "estimate": -0.004224557965034799,
+      "low": -0.04617197619712471,
+      "high": 0.03772286026705511
+     },
+     "sign": "unresolved"
+    }
+   ],
+   "call": "unresolved"
+  },
+  {
+   "comparison": "perturbation model",
+   "measure": "count",
+   "condition": "P",
+   "series": [
+    {
+     "series": "resnet18_linf",
+     "interval": {
+      "estimate": 0.0003382680530691516,
+      "low": -0.010853093833693678,
+      "high": 0.01152962993983198
+     },
+     "sign": "unresolved"
+    },
+    {
+     "series": "resnet18_l2",
+     "interval": {
+      "estimate": 0.00019961388212003388,
+      "low": -0.022032673565461264,
+      "high": 0.022431901329701333
+     },
+     "sign": "unresolved"
+    }
+   ],
+   "call": "unresolved"
+  },
+  {
+   "comparison": "perturbation model",
+   "measure": "count",
+   "condition": "G",
+   "series": [
+    {
+     "series": "resnet18_linf",
+     "interval": {
+      "estimate": 0.0001737987795597339,
+      "low": -0.01454814816021782,
+      "high": 0.014895745719337288
+     },
+     "sign": "unresolved"
+    },
+    {
+     "series": "resnet18_l2",
+     "interval": {
+      "estimate": 0.0012615462216811419,
+      "low": -0.017338012440786144,
+      "high": 0.019861104884148426
+     },
+     "sign": "unresolved"
+    }
+   ],
+   "call": "unresolved"
+  },
+  {
+   "comparison": "perturbation model",
+   "measure": "topk",
+   "condition": "P",
+   "series": [
+    {
+     "series": "resnet18_linf",
+     "interval": {
+      "estimate": -0.024879275113463745,
+      "low": -0.030217439362781744,
+      "high": -0.019541110864145745
+     },
+     "sign": "negative"
+    },
+    {
+     "series": "resnet18_l2",
+     "interval": {
+      "estimate": -0.02488369464412964,
+      "low": -0.04730172229976302,
+      "high": -0.0024656669884962623
+     },
+     "sign": "negative"
+    }
+   ],
+   "call": "matching"
+  },
+  {
+   "comparison": "perturbation model",
+   "measure": "topk",
+   "condition": "G",
+   "series": [
+    {
+     "series": "resnet18_linf",
+     "interval": {
+      "estimate": -0.02651141102244555,
+      "low": -0.03284749490271779,
+      "high": -0.020175327142173318
+     },
+     "sign": "negative"
+    },
+    {
+     "series": "resnet18_l2",
+     "interval": {
+      "estimate": -0.02632101948209789,
+      "low": -0.046312508381190554,
+      "high": -0.006329530583005224
+     },
+     "sign": "negative"
+    }
+   ],
+   "call": "matching"
+  }
+ ],
+ "tally": {
+  "opposite": 0,
+  "matching": 2,
+  "unresolved": 6
+ },
+ "late_decline": [
+  {
+   "condition": "standardize",
+   "means": {
+    "0": 0.008652272587565141,
+    "1": 0.00813876252123527,
+    "4": 0.00901713766693768,
+    "8": 0.009637655428343885
+   },
+   "interval": {
+    "estimate": -0.024879275113463745,
+    "low": -0.030217439362781744,
+    "high": -0.019541110864145745
+   },
+   "seed_spread_mean": 0.0001853427542723436,
+   "endpoint_difference": -0.0009853828407787434,
+   "endpoint_over_seed_spread": 5.31654363639604,
+   "exceeds_seed_spread": true,
+   "longer_training_moves_slope": "down",
+   "direction_could_cross_zero": false,
+   "refit": false
+  },
+  {
+   "condition": "rescale",
+   "means": {
+    "0": 0.008847153864614056,
+    "1": 0.008386088339970243,
+    "4": 0.009084825664144251,
+    "8": 0.010347574925178193
+   },
+   "interval": {
+    "estimate": -0.02651141102244555,
+    "low": -0.03284749490271779,
+    "high": -0.020175327142173318
+   },
+   "seed_spread_mean": 0.00010639613056237984,
+   "endpoint_difference": -0.001500421060564137,
+   "endpoint_over_seed_spread": 14.10221455078616,
+   "exceeds_seed_spread": true,
+   "longer_training_moves_slope": "down",
+   "direction_could_cross_zero": false,
+   "refit": false
+  }
+ ],
+ "not_checked": [
+  "The ResNet-18 ℓ∞ series has no committed per-seed file, so its model values are checked against its CSV only.",
+  "No per-epoch loss is committed for the ℓ∞ fits, so the late-decline check starts from the recorded declines.",
+  "Each model's value is taken as committed: no checkpoint is loaded and no autoencoder is refitted."
+ ],
+ "checks": [
+  {
+   "group": "model values",
+   "name": "ResNet-50 ℓ2 count_raw at ε = 0",
+   "recomputed": 1296.92219603149,
+   "recorded": 1296.92219603149,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-50 ℓ2 count_raw at ε = 1",
+   "recomputed": 1461.3284619733117,
+   "recorded": 1461.3284619733117,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-50 ℓ2 count_raw at ε = 3",
+   "recomputed": 1442.858478819912,
+   "recorded": 1442.858478819912,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-50 ℓ2 count_raw at ε = 5",
+   "recomputed": 1640.561475844972,
+   "recorded": 1640.561475844972,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-50 ℓ2 count_rescale at ε = 0",
+   "recomputed": 1296.92219603149,
+   "recorded": 1296.92219603149,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-50 ℓ2 count_rescale at ε = 1",
+   "recomputed": 1442.5797467401962,
+   "recorded": 1442.5797467401962,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-50 ℓ2 count_rescale at ε = 3",
+   "recomputed": 1587.5644553657814,
+   "recorded": 1587.5644553657814,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-50 ℓ2 count_rescale at ε = 5",
+   "recomputed": 1681.7549635351384,
+   "recorded": 1681.7549635351384,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-50 ℓ2 count_standardize at ε = 0",
+   "recomputed": 7067.119852808399,
+   "recorded": 7067.119852808399,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-50 ℓ2 count_standardize at ε = 1",
+   "recomputed": 7014.380896744554,
+   "recorded": 7014.380896744554,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-50 ℓ2 count_standardize at ε = 3",
+   "recomputed": 6710.780121783675,
+   "recorded": 6710.780121783675,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-50 ℓ2 count_standardize at ε = 5",
+   "recomputed": 6421.015614733443,
+   "recorded": 6421.015614733443,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-50 ℓ2 topk_rescale_k16 at ε = 0",
+   "recomputed": 0.19080881980178194,
+   "recorded": 0.19080881980178194,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-50 ℓ2 topk_rescale_k16 at ε = 1",
+   "recomputed": 0.20317687035513243,
+   "recorded": 0.20317687035513243,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-50 ℓ2 topk_rescale_k16 at ε = 3",
+   "recomputed": 0.1974293419420725,
+   "recorded": 0.1974293419420725,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-50 ℓ2 topk_rescale_k16 at ε = 5",
+   "recomputed": 0.19030152835594766,
+   "recorded": 0.19030152835594766,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-50 ℓ2 topk_rescale_k32 at ε = 0",
+   "recomputed": 0.14741286090987343,
+   "recorded": 0.14741286090987343,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-50 ℓ2 topk_rescale_k32 at ε = 1",
+   "recomputed": 0.16092113893732765,
+   "recorded": 0.16092113893732765,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-50 ℓ2 topk_rescale_k32 at ε = 3",
+   "recomputed": 0.15546410474424405,
+   "recorded": 0.15546410474424405,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-50 ℓ2 topk_rescale_k32 at ε = 5",
+   "recomputed": 0.14800852987205698,
+   "recorded": 0.14800852987205698,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-50 ℓ2 topk_rescale_k8 at ε = 0",
+   "recomputed": 0.26697828005021584,
+   "recorded": 0.26697828005021584,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-50 ℓ2 topk_rescale_k8 at ε = 1",
+   "recomputed": 0.28694445086324183,
+   "recorded": 0.28694445086324183,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-50 ℓ2 topk_rescale_k8 at ε = 3",
+   "recomputed": 0.286406528976215,
+   "recorded": 0.286406528976215,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-50 ℓ2 topk_rescale_k8 at ε = 5",
+   "recomputed": 0.2816148853492925,
+   "recorded": 0.2816148853492925,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-50 ℓ2 topk_standardize_k16 at ε = 0",
+   "recomputed": 0.19923098621902352,
+   "recorded": 0.19923098621902352,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-50 ℓ2 topk_standardize_k16 at ε = 1",
+   "recomputed": 0.2114101360964804,
+   "recorded": 0.2114101360964804,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-50 ℓ2 topk_standardize_k16 at ε = 3",
+   "recomputed": 0.2048787502864506,
+   "recorded": 0.2048787502864506,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-50 ℓ2 topk_standardize_k16 at ε = 5",
+   "recomputed": 0.19709972296903783,
+   "recorded": 0.19709972296903783,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-50 ℓ2 topk_standardize_k32 at ε = 0",
+   "recomputed": 0.15476033193089628,
+   "recorded": 0.15476033193089628,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-50 ℓ2 topk_standardize_k32 at ε = 1",
+   "recomputed": 0.16791861333774244,
+   "recorded": 0.16791861333774244,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-50 ℓ2 topk_standardize_k32 at ε = 3",
+   "recomputed": 0.16182436730160565,
+   "recorded": 0.16182436730160565,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-50 ℓ2 topk_standardize_k32 at ε = 5",
+   "recomputed": 0.1538712289609646,
+   "recorded": 0.1538712289609646,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-50 ℓ2 topk_standardize_k8 at ε = 0",
+   "recomputed": 0.2808398065211147,
+   "recorded": 0.2808398065211147,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-50 ℓ2 topk_standardize_k8 at ε = 1",
+   "recomputed": 0.2998847880424874,
+   "recorded": 0.2998847880424874,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-50 ℓ2 topk_standardize_k8 at ε = 3",
+   "recomputed": 0.29923936908709936,
+   "recorded": 0.29923936908709936,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-50 ℓ2 topk_standardize_k8 at ε = 5",
+   "recomputed": 0.29270279118062825,
+   "recorded": 0.29270279118062825,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-50 ℓ2 count r_p estimate",
+   "recomputed": 0.04437898821827642,
+   "recorded": 0.04437898821827642,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-50 ℓ2 count r_p low",
+   "recomputed": -0.018595453212557886,
+   "recorded": -0.018595453212557872,
+   "abs_diff": 1.3877787807814457e-17,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-50 ℓ2 count r_p high",
+   "recomputed": 0.10735342964911072,
+   "recorded": 0.10735342964911071,
+   "abs_diff": 1.3877787807814457e-17,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-50 ℓ2 count r_g estimate",
+   "recomputed": 0.05719930003553522,
+   "recorded": 0.05719930003553522,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-50 ℓ2 count r_g low",
+   "recomputed": 0.01832927201099576,
+   "recorded": 0.018329272010995767,
+   "abs_diff": 6.938893903907228e-18,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-50 ℓ2 count r_g high",
+   "recomputed": 0.09606932806007468,
+   "recorded": 0.09606932806007468,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-50 ℓ2 count delta estimate",
+   "recomputed": -0.012820311817258805,
+   "recorded": -0.012820311817258805,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-50 ℓ2 count delta low",
+   "recomputed": -0.07952446811702683,
+   "recorded": -0.07952446811702682,
+   "abs_diff": 1.3877787807814457e-17,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-50 ℓ2 count delta high",
+   "recomputed": 0.05388384448250923,
+   "recorded": 0.05388384448250921,
+   "abs_diff": 1.3877787807814457e-17,
+   "ok": true
+  },
+  {
+   "group": "norm ratio",
+   "name": "ResNet-50 ℓ2 count norm ratio",
+   "recomputed": 1.0245572537877574,
+   "recorded": 1.0245572537877574,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "within-series outcome",
+   "name": "ResNet-50 ℓ2 count outcome",
+   "recomputed": "not reproduced",
+   "recorded": "not reproduced",
+   "ok": true
+  },
+  {
+   "group": "within-series outcome",
+   "name": "ResNet-50 ℓ2 count share",
+   "recomputed": null,
+   "recorded": null,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-50 ℓ2 topk r_p estimate",
+   "recomputed": -0.005733601426017673,
+   "recorded": -0.005733601426017673,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-50 ℓ2 topk r_p low",
+   "recomputed": -0.04627057294273971,
+   "recorded": -0.0462705729427397,
+   "abs_diff": 6.938893903907228e-18,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-50 ℓ2 topk r_p high",
+   "recomputed": 0.03480337009070437,
+   "recorded": 0.03480337009070436,
+   "abs_diff": 6.938893903907228e-18,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-50 ℓ2 topk r_g estimate",
+   "recomputed": -0.004224557965034799,
+   "recorded": -0.004224557965034799,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-50 ℓ2 topk r_g low",
+   "recomputed": -0.04617197619712471,
+   "recorded": -0.0461719761971247,
+   "abs_diff": 6.938893903907228e-18,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-50 ℓ2 topk r_g high",
+   "recomputed": 0.03772286026705511,
+   "recorded": 0.037722860267055104,
+   "abs_diff": 6.938893903907228e-18,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-50 ℓ2 topk delta estimate",
+   "recomputed": -0.0015090434609828741,
+   "recorded": -0.0015090434609828741,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-50 ℓ2 topk delta low",
+   "recomputed": -0.0029397552524248393,
+   "recorded": -0.0029397552524248385,
+   "abs_diff": 8.673617379884035e-19,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-50 ℓ2 topk delta high",
+   "recomputed": -7.83316695409091e-05,
+   "recorded": -7.833166954090975e-05,
+   "abs_diff": 6.505213034913027e-19,
+   "ok": true
+  },
+  {
+   "group": "norm ratio",
+   "name": "ResNet-50 ℓ2 topk norm ratio",
+   "recomputed": 1.0245572537877574,
+   "recorded": 1.0245572537877574,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "within-series outcome",
+   "name": "ResNet-50 ℓ2 topk outcome",
+   "recomputed": "not reproduced",
+   "recorded": "not reproduced",
+   "ok": true
+  },
+  {
+   "group": "within-series outcome",
+   "name": "ResNet-50 ℓ2 topk share",
+   "recomputed": null,
+   "recorded": null,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ2 count_raw at ε = 0",
+   "recomputed": 698.5572981899154,
+   "recorded": 698.5572981899154,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ2 count_raw at ε = 1",
+   "recomputed": 720.4857442304972,
+   "recorded": 720.4857442304972,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ2 count_raw at ε = 3",
+   "recomputed": 720.089297403275,
+   "recorded": 720.089297403275,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ2 count_raw at ε = 5",
+   "recomputed": 703.4003249971112,
+   "recorded": 703.4003249971112,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ2 count_rescale at ε = 0",
+   "recomputed": 698.5572981899154,
+   "recorded": 698.5572981899154,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ2 count_rescale at ε = 1",
+   "recomputed": 721.4341000049767,
+   "recorded": 721.4341000049767,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ2 count_rescale at ε = 3",
+   "recomputed": 714.714345035339,
+   "recorded": 714.714345035339,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ2 count_rescale at ε = 5",
+   "recomputed": 709.2761477743184,
+   "recorded": 709.2761477743184,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ2 count_standardize at ε = 0",
+   "recomputed": 898.4113340666689,
+   "recorded": 898.4113340666689,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ2 count_standardize at ε = 1",
+   "recomputed": 907.9447402290999,
+   "recorded": 907.9447402290999,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ2 count_standardize at ε = 3",
+   "recomputed": 905.8597526729706,
+   "recorded": 905.8597526729706,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ2 count_standardize at ε = 5",
+   "recomputed": 892.639511058625,
+   "recorded": 892.639511058625,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ2 topk_rescale_k16 at ε = 0",
+   "recomputed": 0.25479739800069656,
+   "recorded": 0.25479739800069656,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ2 topk_rescale_k16 at ε = 1",
+   "recomputed": 0.25702678687495717,
+   "recorded": 0.25702678687495717,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ2 topk_rescale_k16 at ε = 3",
+   "recomputed": 0.23850560385396002,
+   "recorded": 0.23850560385396002,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ2 topk_rescale_k16 at ε = 5",
+   "recomputed": 0.224282599590008,
+   "recorded": 0.224282599590008,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ2 topk_rescale_k32 at ε = 0",
+   "recomputed": 0.19884462810165265,
+   "recorded": 0.19884462810165265,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ2 topk_rescale_k32 at ε = 1",
+   "recomputed": 0.20536275336827092,
+   "recorded": 0.20536275336827092,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ2 topk_rescale_k32 at ε = 3",
+   "recomputed": 0.18922146901600867,
+   "recorded": 0.18922146901600867,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ2 topk_rescale_k32 at ε = 5",
+   "recomputed": 0.17757704046005235,
+   "recorded": 0.17757704046005235,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ2 topk_rescale_k8 at ε = 0",
+   "recomputed": 0.3110429061718457,
+   "recorded": 0.3110429061718457,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ2 topk_rescale_k8 at ε = 1",
+   "recomputed": 0.31003594194618833,
+   "recorded": 0.31003594194618833,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ2 topk_rescale_k8 at ε = 3",
+   "recomputed": 0.2906974501322285,
+   "recorded": 0.2906974501322285,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ2 topk_rescale_k8 at ε = 5",
+   "recomputed": 0.2757029194723369,
+   "recorded": 0.2757029194723369,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ2 topk_standardize_k16 at ε = 0",
+   "recomputed": 0.2574123650410105,
+   "recorded": 0.2574123650410105,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ2 topk_standardize_k16 at ε = 1",
+   "recomputed": 0.2610802250734849,
+   "recorded": 0.2610802250734849,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ2 topk_standardize_k16 at ε = 3",
+   "recomputed": 0.24311275186696615,
+   "recorded": 0.24311275186696615,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ2 topk_standardize_k16 at ε = 5",
+   "recomputed": 0.22862338949697275,
+   "recorded": 0.22862338949697275,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ2 topk_standardize_k32 at ε = 0",
+   "recomputed": 0.2007814853594953,
+   "recorded": 0.2007814853594953,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ2 topk_standardize_k32 at ε = 1",
+   "recomputed": 0.20853845820399358,
+   "recorded": 0.20853845820399358,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ2 topk_standardize_k32 at ε = 3",
+   "recomputed": 0.19352017954456915,
+   "recorded": 0.19352017954456915,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ2 topk_standardize_k32 at ε = 5",
+   "recomputed": 0.18151889491861917,
+   "recorded": 0.18151889491861917,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ2 topk_standardize_k8 at ε = 0",
+   "recomputed": 0.3138389530332688,
+   "recorded": 0.3138389530332688,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ2 topk_standardize_k8 at ε = 1",
+   "recomputed": 0.3144552519846214,
+   "recorded": 0.3144552519846214,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ2 topk_standardize_k8 at ε = 3",
+   "recomputed": 0.2958218808549758,
+   "recorded": 0.2958218808549758,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ2 topk_standardize_k8 at ε = 5",
+   "recomputed": 0.2806027500387319,
+   "recorded": 0.2806027500387319,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-18 ℓ2 count r_p estimate",
+   "recomputed": 0.00019961388212003388,
+   "recorded": 0.00019961388212003388,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-18 ℓ2 count r_p low",
+   "recomputed": -0.022032673565461264,
+   "recorded": -0.022032673565461257,
+   "abs_diff": 6.938893903907228e-18,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-18 ℓ2 count r_p high",
+   "recomputed": 0.022431901329701333,
+   "recorded": 0.022431901329701326,
+   "abs_diff": 6.938893903907228e-18,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-18 ℓ2 count r_g estimate",
+   "recomputed": 0.0012615462216811419,
+   "recorded": 0.0012615462216811419,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-18 ℓ2 count r_g low",
+   "recomputed": -0.017338012440786144,
+   "recorded": -0.01733801244078614,
+   "abs_diff": 3.469446951953614e-18,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-18 ℓ2 count r_g high",
+   "recomputed": 0.019861104884148426,
+   "recorded": 0.019861104884148422,
+   "abs_diff": 3.469446951953614e-18,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-18 ℓ2 count delta estimate",
+   "recomputed": -0.001061932339561108,
+   "recorded": -0.001061932339561108,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-18 ℓ2 count delta low",
+   "recomputed": -0.009523384363175267,
+   "recorded": -0.009523384363175265,
+   "abs_diff": 1.734723475976807e-18,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-18 ℓ2 count delta high",
+   "recomputed": 0.0073995196840530505,
+   "recorded": 0.007399519684053049,
+   "abs_diff": 1.734723475976807e-18,
+   "ok": true
+  },
+  {
+   "group": "norm ratio",
+   "name": "ResNet-18 ℓ2 count norm ratio",
+   "recomputed": 0.8169241164920588,
+   "recorded": 0.8169241164920588,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "within-series outcome",
+   "name": "ResNet-18 ℓ2 count outcome",
+   "recomputed": "not reproduced",
+   "recorded": "not reproduced",
+   "ok": true
+  },
+  {
+   "group": "within-series outcome",
+   "name": "ResNet-18 ℓ2 count share",
+   "recomputed": null,
+   "recorded": null,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-18 ℓ2 topk r_p estimate",
+   "recomputed": -0.02488369464412964,
+   "recorded": -0.02488369464412964,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-18 ℓ2 topk r_p low",
+   "recomputed": -0.04730172229976302,
+   "recorded": -0.04730172229976301,
+   "abs_diff": 6.938893903907228e-18,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-18 ℓ2 topk r_p high",
+   "recomputed": -0.0024656669884962623,
+   "recorded": -0.0024656669884962658,
+   "abs_diff": 3.469446951953614e-18,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-18 ℓ2 topk r_g estimate",
+   "recomputed": -0.02632101948209789,
+   "recorded": -0.02632101948209789,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-18 ℓ2 topk r_g low",
+   "recomputed": -0.046312508381190554,
+   "recorded": -0.046312508381190554,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-18 ℓ2 topk r_g high",
+   "recomputed": -0.006329530583005224,
+   "recorded": -0.006329530583005227,
+   "abs_diff": 3.469446951953614e-18,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-18 ℓ2 topk delta estimate",
+   "recomputed": 0.0014373248379682482,
+   "recorded": 0.0014373248379682482,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-18 ℓ2 topk delta low",
+   "recomputed": -0.00152419416693003,
+   "recorded": -0.0015241941669300295,
+   "abs_diff": 4.336808689942018e-19,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-18 ℓ2 topk delta high",
+   "recomputed": 0.004398843842866526,
+   "recorded": 0.004398843842866526,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "norm ratio",
+   "name": "ResNet-18 ℓ2 topk norm ratio",
+   "recomputed": 0.8169241164920588,
+   "recorded": 0.8169241164920588,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "within-series outcome",
+   "name": "ResNet-18 ℓ2 topk outcome",
+   "recomputed": "remains",
+   "recorded": "remains",
+   "ok": true
+  },
+  {
+   "group": "within-series outcome",
+   "name": "ResNet-18 ℓ2 topk share",
+   "recomputed": -0.05776171338396206,
+   "recorded": -0.05776171338396206,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ∞ count_raw at ε = 0",
+   "recomputed": 699.1419512223035,
+   "recorded": 699.1419512223035,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ∞ count_raw at ε = 1",
+   "recomputed": 719.6566839322372,
+   "recorded": 719.6566839322372,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ∞ count_raw at ε = 4",
+   "recomputed": 716.8240607691785,
+   "recorded": 716.8240607691785,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ∞ count_raw at ε = 8",
+   "recomputed": 707.9968649423515,
+   "recorded": 707.9968649423515,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ∞ count_rescale at ε = 0",
+   "recomputed": 699.1419512223035,
+   "recorded": 699.1419512223035,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ∞ count_rescale at ε = 1",
+   "recomputed": 728.7630585172276,
+   "recorded": 728.7630585172276,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ∞ count_rescale at ε = 4",
+   "recomputed": 714.8114744257839,
+   "recorded": 714.8114744257839,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ∞ count_rescale at ε = 8",
+   "recomputed": 711.6901327387457,
+   "recorded": 711.6901327387457,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ∞ count_standardize at ε = 0",
+   "recomputed": 899.0062059741502,
+   "recorded": 899.0062059741502,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ∞ count_standardize at ε = 1",
+   "recomputed": 903.3691922383268,
+   "recorded": 903.3691922383268,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ∞ count_standardize at ε = 4",
+   "recomputed": 896.1668927034477,
+   "recorded": 896.1668927034477,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ∞ count_standardize at ε = 8",
+   "recomputed": 888.6764553702578,
+   "recorded": 888.6764553702578,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ∞ topk_rescale_k16 at ε = 0",
+   "recomputed": 0.2547882969947066,
+   "recorded": 0.2547882969947066,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ∞ topk_rescale_k16 at ε = 1",
+   "recomputed": 0.24766764012595435,
+   "recorded": 0.24766764012595435,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ∞ topk_rescale_k16 at ε = 4",
+   "recomputed": 0.22402645035183544,
+   "recorded": 0.22402645035183544,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ∞ topk_rescale_k16 at ε = 8",
+   "recomputed": 0.20116756288853954,
+   "recorded": 0.20116756288853954,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ∞ topk_rescale_k32 at ε = 0",
+   "recomputed": 0.19874712781441434,
+   "recorded": 0.19874712781441434,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ∞ topk_rescale_k32 at ε = 1",
+   "recomputed": 0.1977792378971175,
+   "recorded": 0.1977792378971175,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ∞ topk_rescale_k32 at ε = 4",
+   "recomputed": 0.17797873812247472,
+   "recorded": 0.17797873812247472,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ∞ topk_rescale_k32 at ε = 8",
+   "recomputed": 0.15868059199401452,
+   "recorded": 0.15868059199401452,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ∞ topk_rescale_k8 at ε = 0",
+   "recomputed": 0.31114389717103574,
+   "recorded": 0.31114389717103574,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ∞ topk_rescale_k8 at ε = 1",
+   "recomputed": 0.29905821843021424,
+   "recorded": 0.29905821843021424,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ∞ topk_rescale_k8 at ε = 4",
+   "recomputed": 0.2736899206644693,
+   "recorded": 0.2736899206644693,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ∞ topk_rescale_k8 at ε = 8",
+   "recomputed": 0.2509548771145842,
+   "recorded": 0.2509548771145842,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ∞ topk_standardize_k16 at ε = 0",
+   "recomputed": 0.2578218784036186,
+   "recorded": 0.2578218784036186,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ∞ topk_standardize_k16 at ε = 1",
+   "recomputed": 0.25143163408159386,
+   "recorded": 0.25143163408159386,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ∞ topk_standardize_k16 at ε = 4",
+   "recomputed": 0.22911665708241713,
+   "recorded": 0.22911665708241713,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ∞ topk_standardize_k16 at ε = 8",
+   "recomputed": 0.20699914900303806,
+   "recorded": 0.20699914900303806,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ∞ topk_standardize_k32 at ε = 0",
+   "recomputed": 0.20136641170412248,
+   "recorded": 0.20136641170412248,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ∞ topk_standardize_k32 at ε = 1",
+   "recomputed": 0.20091575217483754,
+   "recorded": 0.20091575217483754,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ∞ topk_standardize_k32 at ε = 4",
+   "recomputed": 0.18218263598993237,
+   "recorded": 0.18218263598993237,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ∞ topk_standardize_k32 at ε = 8",
+   "recomputed": 0.16352051661379297,
+   "recorded": 0.16352051661379297,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ∞ topk_standardize_k8 at ε = 0",
+   "recomputed": 0.3142899975646858,
+   "recorded": 0.3142899975646858,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ∞ topk_standardize_k8 at ε = 1",
+   "recomputed": 0.30321936169215385,
+   "recorded": 0.30321936169215385,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ∞ topk_standardize_k8 at ε = 4",
+   "recomputed": 0.2791660308195898,
+   "recorded": 0.2791660308195898,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "model values",
+   "name": "ResNet-18 ℓ∞ topk_standardize_k8 at ε = 8",
+   "recomputed": 0.2570586533213203,
+   "recorded": 0.2570586533213203,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-18 ℓ∞ count r_p estimate",
+   "recomputed": 0.0003382680530691516,
+   "recorded": 0.0003382680530691516,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-18 ℓ∞ count r_p low",
+   "recomputed": -0.010853093833693678,
+   "recorded": -0.010853093833693674,
+   "abs_diff": 3.469446951953614e-18,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-18 ℓ∞ count r_p high",
+   "recomputed": 0.01152962993983198,
+   "recorded": 0.01152962993983198,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-18 ℓ∞ count r_g estimate",
+   "recomputed": 0.0001737987795597339,
+   "recorded": 0.0001737987795597339,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-18 ℓ∞ count r_g low",
+   "recomputed": -0.01454814816021782,
+   "recorded": -0.014548148160217817,
+   "abs_diff": 3.469446951953614e-18,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-18 ℓ∞ count r_g high",
+   "recomputed": 0.014895745719337288,
+   "recorded": 0.014895745719337284,
+   "abs_diff": 3.469446951953614e-18,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-18 ℓ∞ count delta estimate",
+   "recomputed": 0.00016446927350941768,
+   "recorded": 0.00016446927350941768,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-18 ℓ∞ count delta low",
+   "recomputed": -0.00572658401135334,
+   "recorded": -0.005726584011353339,
+   "abs_diff": 8.673617379884035e-19,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-18 ℓ∞ count delta high",
+   "recomputed": 0.006055522558372176,
+   "recorded": 0.006055522558372175,
+   "abs_diff": 8.673617379884035e-19,
+   "ok": true
+  },
+  {
+   "group": "norm ratio",
+   "name": "ResNet-18 ℓ∞ count norm ratio",
+   "recomputed": 0.752113223537036,
+   "recorded": 0.752113223537036,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "within-series outcome",
+   "name": "ResNet-18 ℓ∞ count outcome",
+   "recomputed": "not reproduced",
+   "recorded": "not reproduced",
+   "ok": true
+  },
+  {
+   "group": "within-series outcome",
+   "name": "ResNet-18 ℓ∞ count share",
+   "recomputed": null,
+   "recorded": null,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-18 ℓ∞ topk r_p estimate",
+   "recomputed": -0.024879275113463745,
+   "recorded": -0.024879275113463745,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-18 ℓ∞ topk r_p low",
+   "recomputed": -0.030217439362781744,
+   "recorded": -0.030217439362781744,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-18 ℓ∞ topk r_p high",
+   "recomputed": -0.019541110864145745,
+   "recorded": -0.019541110864145745,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-18 ℓ∞ topk r_g estimate",
+   "recomputed": -0.02651141102244555,
+   "recorded": -0.02651141102244555,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-18 ℓ∞ topk r_g low",
+   "recomputed": -0.03284749490271779,
+   "recorded": -0.03284749490271778,
+   "abs_diff": 6.938893903907228e-18,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-18 ℓ∞ topk r_g high",
+   "recomputed": -0.020175327142173318,
+   "recorded": -0.020175327142173318,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-18 ℓ∞ topk delta estimate",
+   "recomputed": 0.0016321359089818076,
+   "recorded": 0.0016321359089818076,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-18 ℓ∞ topk delta low",
+   "recomputed": 0.0005184882699036282,
+   "recorded": 0.0005184882699036286,
+   "abs_diff": 4.336808689942018e-19,
+   "ok": true
+  },
+  {
+   "group": "interval",
+   "name": "ResNet-18 ℓ∞ topk delta high",
+   "recomputed": 0.002745783548059987,
+   "recorded": 0.0027457835480599866,
+   "abs_diff": 4.336808689942018e-19,
+   "ok": true
+  },
+  {
+   "group": "norm ratio",
+   "name": "ResNet-18 ℓ∞ topk norm ratio",
+   "recomputed": 0.752113223537036,
+   "recorded": 0.752113223537036,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "within-series outcome",
+   "name": "ResNet-18 ℓ∞ topk outcome",
+   "recomputed": "remains",
+   "recorded": "remains",
+   "ok": true
+  },
+  {
+   "group": "within-series outcome",
+   "name": "ResNet-18 ℓ∞ topk share",
+   "recomputed": -0.06560222922646794,
+   "recorded": -0.06560222922646794,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "ResNet-50 ℓ2 input SHA-256",
+   "recomputed": "162bc2f93a77dba38cc32027045679463ae02992f31b48f79f7f6ed64a089e8f",
+   "recorded": "162bc2f93a77dba38cc32027045679463ae02992f31b48f79f7f6ed64a089e8f",
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "ResNet-18 ℓ2 input SHA-256",
+   "recomputed": "063b8c62ab50100000fb3a33735c7494f1d6ffd1915ec3ed60686a6257d00ce9",
+   "recorded": "063b8c62ab50100000fb3a33735c7494f1d6ffd1915ec3ed60686a6257d00ce9",
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "ResNet-18 ℓ∞ input SHA-256",
+   "recomputed": "b7f9c3b3b74650e62e2de8952d210735d4c6b5228e6cf6019b2721e51c3c4d32",
+   "recorded": "b7f9c3b3b74650e62e2de8952d210735d4c6b5228e6cf6019b2721e51c3c4d32",
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "capacity, count, P: series order",
+   "recomputed": [
+    "resnet18_l2",
+    "resnet50_l2"
+   ],
+   "recorded": [
+    "resnet18_l2",
+    "resnet50_l2"
+   ],
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "capacity, count, P: resnet18_l2 interval estimate",
+   "recomputed": 0.00019961388212003388,
+   "recorded": 0.00019961388212003388,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "capacity, count, P: resnet18_l2 interval low",
+   "recomputed": -0.022032673565461264,
+   "recorded": -0.022032673565461257,
+   "abs_diff": 6.938893903907228e-18,
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "capacity, count, P: resnet18_l2 interval high",
+   "recomputed": 0.022431901329701333,
+   "recorded": 0.022431901329701326,
+   "abs_diff": 6.938893903907228e-18,
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "capacity, count, P: resnet50_l2 interval estimate",
+   "recomputed": 0.04437898821827642,
+   "recorded": 0.04437898821827642,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "capacity, count, P: resnet50_l2 interval low",
+   "recomputed": -0.018595453212557886,
+   "recorded": -0.018595453212557872,
+   "abs_diff": 1.3877787807814457e-17,
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "capacity, count, P: resnet50_l2 interval high",
+   "recomputed": 0.10735342964911072,
+   "recorded": 0.10735342964911071,
+   "abs_diff": 1.3877787807814457e-17,
+   "ok": true
+  },
+  {
+   "group": "sign",
+   "name": "capacity, count, P: resnet18_l2",
+   "recomputed": "unresolved",
+   "recorded": "unresolved",
+   "ok": true
+  },
+  {
+   "group": "sign",
+   "name": "capacity, count, P: resnet50_l2",
+   "recomputed": "unresolved",
+   "recorded": "unresolved",
+   "ok": true
+  },
+  {
+   "group": "call",
+   "name": "capacity, count, P",
+   "recomputed": "unresolved",
+   "recorded": "unresolved",
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "capacity, count, G: series order",
+   "recomputed": [
+    "resnet18_l2",
+    "resnet50_l2"
+   ],
+   "recorded": [
+    "resnet18_l2",
+    "resnet50_l2"
+   ],
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "capacity, count, G: resnet18_l2 interval estimate",
+   "recomputed": 0.0012615462216811419,
+   "recorded": 0.0012615462216811419,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "capacity, count, G: resnet18_l2 interval low",
+   "recomputed": -0.017338012440786144,
+   "recorded": -0.01733801244078614,
+   "abs_diff": 3.469446951953614e-18,
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "capacity, count, G: resnet18_l2 interval high",
+   "recomputed": 0.019861104884148426,
+   "recorded": 0.019861104884148422,
+   "abs_diff": 3.469446951953614e-18,
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "capacity, count, G: resnet50_l2 interval estimate",
+   "recomputed": 0.05719930003553522,
+   "recorded": 0.05719930003553522,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "capacity, count, G: resnet50_l2 interval low",
+   "recomputed": 0.01832927201099576,
+   "recorded": 0.018329272010995767,
+   "abs_diff": 6.938893903907228e-18,
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "capacity, count, G: resnet50_l2 interval high",
+   "recomputed": 0.09606932806007468,
+   "recorded": 0.09606932806007468,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "sign",
+   "name": "capacity, count, G: resnet18_l2",
+   "recomputed": "unresolved",
+   "recorded": "unresolved",
+   "ok": true
+  },
+  {
+   "group": "sign",
+   "name": "capacity, count, G: resnet50_l2",
+   "recomputed": "positive",
+   "recorded": "positive",
+   "ok": true
+  },
+  {
+   "group": "call",
+   "name": "capacity, count, G",
+   "recomputed": "unresolved",
+   "recorded": "unresolved",
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "capacity, topk, P: series order",
+   "recomputed": [
+    "resnet18_l2",
+    "resnet50_l2"
+   ],
+   "recorded": [
+    "resnet18_l2",
+    "resnet50_l2"
+   ],
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "capacity, topk, P: resnet18_l2 interval estimate",
+   "recomputed": -0.02488369464412964,
+   "recorded": -0.02488369464412964,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "capacity, topk, P: resnet18_l2 interval low",
+   "recomputed": -0.04730172229976302,
+   "recorded": -0.04730172229976301,
+   "abs_diff": 6.938893903907228e-18,
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "capacity, topk, P: resnet18_l2 interval high",
+   "recomputed": -0.0024656669884962623,
+   "recorded": -0.0024656669884962658,
+   "abs_diff": 3.469446951953614e-18,
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "capacity, topk, P: resnet50_l2 interval estimate",
+   "recomputed": -0.005733601426017673,
+   "recorded": -0.005733601426017673,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "capacity, topk, P: resnet50_l2 interval low",
+   "recomputed": -0.04627057294273971,
+   "recorded": -0.0462705729427397,
+   "abs_diff": 6.938893903907228e-18,
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "capacity, topk, P: resnet50_l2 interval high",
+   "recomputed": 0.03480337009070437,
+   "recorded": 0.03480337009070436,
+   "abs_diff": 6.938893903907228e-18,
+   "ok": true
+  },
+  {
+   "group": "sign",
+   "name": "capacity, topk, P: resnet18_l2",
+   "recomputed": "negative",
+   "recorded": "negative",
+   "ok": true
+  },
+  {
+   "group": "sign",
+   "name": "capacity, topk, P: resnet50_l2",
+   "recomputed": "unresolved",
+   "recorded": "unresolved",
+   "ok": true
+  },
+  {
+   "group": "call",
+   "name": "capacity, topk, P",
+   "recomputed": "unresolved",
+   "recorded": "unresolved",
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "capacity, topk, G: series order",
+   "recomputed": [
+    "resnet18_l2",
+    "resnet50_l2"
+   ],
+   "recorded": [
+    "resnet18_l2",
+    "resnet50_l2"
+   ],
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "capacity, topk, G: resnet18_l2 interval estimate",
+   "recomputed": -0.02632101948209789,
+   "recorded": -0.02632101948209789,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "capacity, topk, G: resnet18_l2 interval low",
+   "recomputed": -0.046312508381190554,
+   "recorded": -0.046312508381190554,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "capacity, topk, G: resnet18_l2 interval high",
+   "recomputed": -0.006329530583005224,
+   "recorded": -0.006329530583005227,
+   "abs_diff": 3.469446951953614e-18,
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "capacity, topk, G: resnet50_l2 interval estimate",
+   "recomputed": -0.004224557965034799,
+   "recorded": -0.004224557965034799,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "capacity, topk, G: resnet50_l2 interval low",
+   "recomputed": -0.04617197619712471,
+   "recorded": -0.0461719761971247,
+   "abs_diff": 6.938893903907228e-18,
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "capacity, topk, G: resnet50_l2 interval high",
+   "recomputed": 0.03772286026705511,
+   "recorded": 0.037722860267055104,
+   "abs_diff": 6.938893903907228e-18,
+   "ok": true
+  },
+  {
+   "group": "sign",
+   "name": "capacity, topk, G: resnet18_l2",
+   "recomputed": "negative",
+   "recorded": "negative",
+   "ok": true
+  },
+  {
+   "group": "sign",
+   "name": "capacity, topk, G: resnet50_l2",
+   "recomputed": "unresolved",
+   "recorded": "unresolved",
+   "ok": true
+  },
+  {
+   "group": "call",
+   "name": "capacity, topk, G",
+   "recomputed": "unresolved",
+   "recorded": "unresolved",
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "perturbation model, count, P: series order",
+   "recomputed": [
+    "resnet18_linf",
+    "resnet18_l2"
+   ],
+   "recorded": [
+    "resnet18_linf",
+    "resnet18_l2"
+   ],
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "perturbation model, count, P: resnet18_linf interval estimate",
+   "recomputed": 0.0003382680530691516,
+   "recorded": 0.0003382680530691516,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "perturbation model, count, P: resnet18_linf interval low",
+   "recomputed": -0.010853093833693678,
+   "recorded": -0.010853093833693674,
+   "abs_diff": 3.469446951953614e-18,
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "perturbation model, count, P: resnet18_linf interval high",
+   "recomputed": 0.01152962993983198,
+   "recorded": 0.01152962993983198,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "perturbation model, count, P: resnet18_l2 interval estimate",
+   "recomputed": 0.00019961388212003388,
+   "recorded": 0.00019961388212003388,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "perturbation model, count, P: resnet18_l2 interval low",
+   "recomputed": -0.022032673565461264,
+   "recorded": -0.022032673565461257,
+   "abs_diff": 6.938893903907228e-18,
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "perturbation model, count, P: resnet18_l2 interval high",
+   "recomputed": 0.022431901329701333,
+   "recorded": 0.022431901329701326,
+   "abs_diff": 6.938893903907228e-18,
+   "ok": true
+  },
+  {
+   "group": "sign",
+   "name": "perturbation model, count, P: resnet18_linf",
+   "recomputed": "unresolved",
+   "recorded": "unresolved",
+   "ok": true
+  },
+  {
+   "group": "sign",
+   "name": "perturbation model, count, P: resnet18_l2",
+   "recomputed": "unresolved",
+   "recorded": "unresolved",
+   "ok": true
+  },
+  {
+   "group": "call",
+   "name": "perturbation model, count, P",
+   "recomputed": "unresolved",
+   "recorded": "unresolved",
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "perturbation model, count, G: series order",
+   "recomputed": [
+    "resnet18_linf",
+    "resnet18_l2"
+   ],
+   "recorded": [
+    "resnet18_linf",
+    "resnet18_l2"
+   ],
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "perturbation model, count, G: resnet18_linf interval estimate",
+   "recomputed": 0.0001737987795597339,
+   "recorded": 0.0001737987795597339,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "perturbation model, count, G: resnet18_linf interval low",
+   "recomputed": -0.01454814816021782,
+   "recorded": -0.014548148160217817,
+   "abs_diff": 3.469446951953614e-18,
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "perturbation model, count, G: resnet18_linf interval high",
+   "recomputed": 0.014895745719337288,
+   "recorded": 0.014895745719337284,
+   "abs_diff": 3.469446951953614e-18,
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "perturbation model, count, G: resnet18_l2 interval estimate",
+   "recomputed": 0.0012615462216811419,
+   "recorded": 0.0012615462216811419,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "perturbation model, count, G: resnet18_l2 interval low",
+   "recomputed": -0.017338012440786144,
+   "recorded": -0.01733801244078614,
+   "abs_diff": 3.469446951953614e-18,
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "perturbation model, count, G: resnet18_l2 interval high",
+   "recomputed": 0.019861104884148426,
+   "recorded": 0.019861104884148422,
+   "abs_diff": 3.469446951953614e-18,
+   "ok": true
+  },
+  {
+   "group": "sign",
+   "name": "perturbation model, count, G: resnet18_linf",
+   "recomputed": "unresolved",
+   "recorded": "unresolved",
+   "ok": true
+  },
+  {
+   "group": "sign",
+   "name": "perturbation model, count, G: resnet18_l2",
+   "recomputed": "unresolved",
+   "recorded": "unresolved",
+   "ok": true
+  },
+  {
+   "group": "call",
+   "name": "perturbation model, count, G",
+   "recomputed": "unresolved",
+   "recorded": "unresolved",
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "perturbation model, topk, P: series order",
+   "recomputed": [
+    "resnet18_linf",
+    "resnet18_l2"
+   ],
+   "recorded": [
+    "resnet18_linf",
+    "resnet18_l2"
+   ],
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "perturbation model, topk, P: resnet18_linf interval estimate",
+   "recomputed": -0.024879275113463745,
+   "recorded": -0.024879275113463745,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "perturbation model, topk, P: resnet18_linf interval low",
+   "recomputed": -0.030217439362781744,
+   "recorded": -0.030217439362781744,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "perturbation model, topk, P: resnet18_linf interval high",
+   "recomputed": -0.019541110864145745,
+   "recorded": -0.019541110864145745,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "perturbation model, topk, P: resnet18_l2 interval estimate",
+   "recomputed": -0.02488369464412964,
+   "recorded": -0.02488369464412964,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "perturbation model, topk, P: resnet18_l2 interval low",
+   "recomputed": -0.04730172229976302,
+   "recorded": -0.04730172229976301,
+   "abs_diff": 6.938893903907228e-18,
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "perturbation model, topk, P: resnet18_l2 interval high",
+   "recomputed": -0.0024656669884962623,
+   "recorded": -0.0024656669884962658,
+   "abs_diff": 3.469446951953614e-18,
+   "ok": true
+  },
+  {
+   "group": "sign",
+   "name": "perturbation model, topk, P: resnet18_linf",
+   "recomputed": "negative",
+   "recorded": "negative",
+   "ok": true
+  },
+  {
+   "group": "sign",
+   "name": "perturbation model, topk, P: resnet18_l2",
+   "recomputed": "negative",
+   "recorded": "negative",
+   "ok": true
+  },
+  {
+   "group": "call",
+   "name": "perturbation model, topk, P",
+   "recomputed": "matching",
+   "recorded": "matching",
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "perturbation model, topk, G: series order",
+   "recomputed": [
+    "resnet18_linf",
+    "resnet18_l2"
+   ],
+   "recorded": [
+    "resnet18_linf",
+    "resnet18_l2"
+   ],
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "perturbation model, topk, G: resnet18_linf interval estimate",
+   "recomputed": -0.02651141102244555,
+   "recorded": -0.02651141102244555,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "perturbation model, topk, G: resnet18_linf interval low",
+   "recomputed": -0.03284749490271779,
+   "recorded": -0.03284749490271778,
+   "abs_diff": 6.938893903907228e-18,
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "perturbation model, topk, G: resnet18_linf interval high",
+   "recomputed": -0.020175327142173318,
+   "recorded": -0.020175327142173318,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "perturbation model, topk, G: resnet18_l2 interval estimate",
+   "recomputed": -0.02632101948209789,
+   "recorded": -0.02632101948209789,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "perturbation model, topk, G: resnet18_l2 interval low",
+   "recomputed": -0.046312508381190554,
+   "recorded": -0.046312508381190554,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "calls file",
+   "name": "perturbation model, topk, G: resnet18_l2 interval high",
+   "recomputed": -0.006329530583005224,
+   "recorded": -0.006329530583005227,
+   "abs_diff": 3.469446951953614e-18,
+   "ok": true
+  },
+  {
+   "group": "sign",
+   "name": "perturbation model, topk, G: resnet18_linf",
+   "recomputed": "negative",
+   "recorded": "negative",
+   "ok": true
+  },
+  {
+   "group": "sign",
+   "name": "perturbation model, topk, G: resnet18_l2",
+   "recomputed": "negative",
+   "recorded": "negative",
+   "ok": true
+  },
+  {
+   "group": "call",
+   "name": "perturbation model, topk, G",
+   "recomputed": "matching",
+   "recorded": "matching",
+   "ok": true
+  },
+  {
+   "group": "tally",
+   "name": "opposite / matching / unresolved, of 8",
+   "recomputed": {
+    "opposite": 0,
+    "matching": 2,
+    "unresolved": 6
+   },
+   "recorded": {
+    "opposite": 0,
+    "matching": 2,
+    "unresolved": 6
+   },
+   "ok": true
+  },
+  {
+   "group": "late decline",
+   "name": "ℓ∞ standardize mean decline at ε = 0",
+   "recomputed": 0.008652272587565141,
+   "recorded": 0.008652272587565141,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "late decline",
+   "name": "ℓ∞ standardize mean decline at ε = 1",
+   "recomputed": 0.00813876252123527,
+   "recorded": 0.00813876252123527,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "late decline",
+   "name": "ℓ∞ standardize mean decline at ε = 4",
+   "recomputed": 0.00901713766693768,
+   "recorded": 0.00901713766693768,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "late decline",
+   "name": "ℓ∞ standardize mean decline at ε = 8",
+   "recomputed": 0.009637655428343885,
+   "recorded": 0.009637655428343885,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "late decline",
+   "name": "ℓ∞ standardize interval estimate",
+   "recomputed": -0.024879275113463745,
+   "recorded": -0.024879275113463745,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "late decline",
+   "name": "ℓ∞ standardize interval low",
+   "recomputed": -0.030217439362781744,
+   "recorded": -0.030217439362781744,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "late decline",
+   "name": "ℓ∞ standardize interval high",
+   "recomputed": -0.019541110864145745,
+   "recorded": -0.019541110864145745,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "late decline",
+   "name": "ℓ∞ standardize seed_spread_mean",
+   "recomputed": 0.0001853427542723436,
+   "recorded": 0.0001853427542723436,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "late decline",
+   "name": "ℓ∞ standardize endpoint_difference",
+   "recomputed": -0.0009853828407787434,
+   "recorded": -0.0009853828407787434,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "late decline",
+   "name": "ℓ∞ standardize endpoint_over_seed_spread",
+   "recomputed": 5.31654363639604,
+   "recorded": 5.31654363639604,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "late decline",
+   "name": "ℓ∞ standardize exceeds_seed_spread",
+   "recomputed": true,
+   "recorded": true,
+   "ok": true
+  },
+  {
+   "group": "late decline",
+   "name": "ℓ∞ standardize longer_training_moves_slope",
+   "recomputed": "down",
+   "recorded": "down",
+   "ok": true
+  },
+  {
+   "group": "late decline",
+   "name": "ℓ∞ standardize direction_could_cross_zero",
+   "recomputed": false,
+   "recorded": false,
+   "ok": true
+  },
+  {
+   "group": "late decline",
+   "name": "ℓ∞ standardize refit",
+   "recomputed": false,
+   "recorded": false,
+   "ok": true
+  },
+  {
+   "group": "late decline",
+   "name": "ℓ∞ rescale mean decline at ε = 0",
+   "recomputed": 0.008847153864614056,
+   "recorded": 0.008847153864614056,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "late decline",
+   "name": "ℓ∞ rescale mean decline at ε = 1",
+   "recomputed": 0.008386088339970243,
+   "recorded": 0.008386088339970243,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "late decline",
+   "name": "ℓ∞ rescale mean decline at ε = 4",
+   "recomputed": 0.009084825664144251,
+   "recorded": 0.009084825664144251,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "late decline",
+   "name": "ℓ∞ rescale mean decline at ε = 8",
+   "recomputed": 0.010347574925178193,
+   "recorded": 0.010347574925178193,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "late decline",
+   "name": "ℓ∞ rescale interval estimate",
+   "recomputed": -0.02651141102244555,
+   "recorded": -0.02651141102244555,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "late decline",
+   "name": "ℓ∞ rescale interval low",
+   "recomputed": -0.03284749490271779,
+   "recorded": -0.03284749490271778,
+   "abs_diff": 6.938893903907228e-18,
+   "ok": true
+  },
+  {
+   "group": "late decline",
+   "name": "ℓ∞ rescale interval high",
+   "recomputed": -0.020175327142173318,
+   "recorded": -0.020175327142173318,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "late decline",
+   "name": "ℓ∞ rescale seed_spread_mean",
+   "recomputed": 0.00010639613056237984,
+   "recorded": 0.00010639613056237984,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "late decline",
+   "name": "ℓ∞ rescale endpoint_difference",
+   "recomputed": -0.001500421060564137,
+   "recorded": -0.001500421060564137,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "late decline",
+   "name": "ℓ∞ rescale endpoint_over_seed_spread",
+   "recomputed": 14.10221455078616,
+   "recorded": 14.10221455078616,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "group": "late decline",
+   "name": "ℓ∞ rescale exceeds_seed_spread",
+   "recomputed": true,
+   "recorded": true,
+   "ok": true
+  },
+  {
+   "group": "late decline",
+   "name": "ℓ∞ rescale longer_training_moves_slope",
+   "recomputed": "down",
+   "recorded": "down",
+   "ok": true
+  },
+  {
+   "group": "late decline",
+   "name": "ℓ∞ rescale direction_could_cross_zero",
+   "recomputed": false,
+   "recorded": false,
+   "ok": true
+  },
+  {
+   "group": "late decline",
+   "name": "ℓ∞ rescale refit",
+   "recomputed": false,
+   "recorded": false,
+   "ok": true
+  },
+  {
+   "group": "late decline",
+   "name": "ℓ∞ refit needed",
+   "recomputed": false,
+   "recorded": false,
+   "ok": true
+  }
+ ],
+ "passed": 293,
+ "total": 293,
+ "ok": true
+}
